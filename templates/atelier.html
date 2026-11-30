@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Atelier Scratch · Digital Kids{% endblock %}
+{% block qui %}{% if eleve %}<span>👋 {{ eleve.prenom }}</span><a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a>{% else %}<a class="btn-lien" href="{{ url_for('tableau_de_bord') }}">← Retour</a>{% endif %}{% endblock %}
+{% block contenu %}
+<span class="pastille">ATELIER SCRATCH · JEU LIBRE</span>
+<h1 class="titre-page" style="margin-top:8px">🎮 Mon atelier Scratch</h1>
+<p class="sous">Programme le <b>chat</b> et la <b>pomme</b> : choisis le lutin en haut du programme, clique sur les blocs, puis sur 🏁. Rien n'est noté : essaie tout ce que tu veux ! Ton programme reste gardé sur cet appareil.</p>
+<div class="carte" style="margin-top:16px;padding:16px" id="atelier"></div>
+<div class="grille-admin" style="margin-top:16px">
+  <div class="carte"><h2 style="color:var(--nuit);font-size:19px">💡 Idée 1 : attrape la pomme</h2><p class="aide" style="margin:6px 0 0">Chat : quand 🏁 → répéter indéfiniment → aller au pointeur de souris. Pomme : quand 🏁 → mettre score à 0 → répéter indéfiniment → si touche Chat ? alors → ajouter 1 à score, aller à position aléatoire.</p></div>
+  <div class="carte"><h2 style="color:var(--nuit);font-size:19px">💡 Idée 2 : le chat qui rebondit</h2><p class="aide" style="margin:6px 0 0">Chat : quand 🏁 → s'orienter à 45 → répéter indéfiniment → avancer de 10 pas, rebondir si le bord est atteint.</p></div>
+  <div class="carte"><h2 style="color:var(--nuit);font-size:19px">💡 Idée 3 : le chat qui parle</h2><p class="aide" style="margin:6px 0 0">Chat : quand 🏁 → dire « Bonjour ! » pendant 2 secondes → jouer le son Miaou → répéter 4 fois → tourner ↻ de 90 degrés.</p></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='scratch.js') }}?v=1"></script>
+<script>
+MiniScratch.creer(document.getElementById("atelier"), {
+  sprites: [
+    { nom: "Chat", emoji: "🐱", emoji2: "😺", x: -120, y: -60, taille: 110 },
+    { nom: "Pomme", emoji: "🍎", x: 120, y: 60, taille: 80 }
+  ],
+  cible: null, palette: "tout", sauvegarde: "dk-atelier-scratch-{{ eleve.id if eleve else 'prof' }}",
+  aide: "Astuce : passe la souris ou ton doigt sur la scène pour le bloc « aller au pointeur de souris »."
+});
+</script>
+{% endblock %}

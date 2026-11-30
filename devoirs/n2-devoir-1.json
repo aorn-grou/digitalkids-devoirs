@@ -516,48 +516,90 @@
   {
    "id": "e14",
    "titre": "Attrape la pomme",
-   "lecon": "<p>Dans le jeu, la pomme vérifie sans arrêt : <b>SI</b> elle touche le chat, <b>ALORS</b> +1 point et elle saute ailleurs. Le score commence à 0.</p>",
-   "consigne": "Clique sur les blocs dans le bon ordre pour construire le programme de la pomme.",
-   "type": "blocs",
+   "lecon": "<p>Dans le jeu, le <b>chat</b> suit ta souris (ou ton doigt). La <b>pomme</b> vérifie sans arrêt : <b>SI</b> elle touche le chat, <b>ALORS</b> +1 point et elle saute ailleurs. Le score commence à 0.</p>",
+   "consigne": "Construis le programme de la <b>pomme</b> : clique sur les blocs dans le bon ordre. Les blocs <b>« répéter »</b> et <b>« si »</b> s'ouvrent : les blocs suivants vont <b>dedans</b>. Clique sur 🏁 pour essayer, puis attrape la pomme avec le chat !",
+   "type": "scratch",
    "data": {
-    "blocs": [
+    "cible": "Pomme",
+    "sprites": [
      {
-      "t": "si touche Sprite1 ? alors",
-      "c": "ct"
+      "nom": "Chat",
+      "emoji": "🐱",
+      "emoji2": "😺",
+      "x": -120,
+      "y": -60,
+      "taille": 110,
+      "programme": [
+       [
+        "drapeau",
+        0
+       ],
+       [
+        "toujours",
+        0
+       ],
+       [
+        "aller_souris",
+        1
+       ]
+      ]
      },
      {
-      "t": "ajouter 1 à score",
-      "c": "vr"
-     },
-     {
-      "t": "quand 🏁 est cliqué",
-      "c": "ev"
-     },
-     {
-      "t": "aller à position aléatoire",
-      "c": "mv"
-     },
-     {
-      "t": "répéter indéfiniment",
-      "c": "ct"
-     },
-     {
-      "t": "mettre score à 0",
-      "c": "vr"
+      "nom": "Pomme",
+      "emoji": "🍎",
+      "x": 120,
+      "y": 60,
+      "taille": 80
      }
-    ]
+    ],
+    "palette": [
+     "drapeau",
+     "score_mettre",
+     "toujours",
+     "si_touche",
+     "score_ajouter",
+     "aller_hasard"
+    ],
+    "aide": "Passe la souris (ou ton doigt) sur la scène : le chat la suit. Si ton programme est juste, la pomme saute et le score monte quand le chat la touche."
    },
    "solution": {
-    "ordre": [
-     "quand 🏁 est cliqué",
-     "mettre score à 0",
-     "répéter indéfiniment",
-     "si touche Sprite1 ? alors",
-     "ajouter 1 à score",
-     "aller à position aléatoire"
+    "programme": [
+     [
+      "drapeau",
+      0
+     ],
+     [
+      "score_mettre",
+      0,
+      [
+       "0"
+      ]
+     ],
+     [
+      "toujours",
+      0
+     ],
+     [
+      "si_touche",
+      1,
+      [
+       "Chat"
+      ]
+     ],
+     [
+      "score_ajouter",
+      2,
+      [
+       "1"
+      ]
+     ],
+     [
+      "aller_hasard",
+      2
+     ]
     ]
    },
-   "corrige": "quand 🏁 est cliqué → mettre score à 0 → répéter indéfiniment → si touche Sprite1 ? alors → ajouter 1 à score → aller à position aléatoire.",
+   "corrige": "quand 🏁 est cliqué → mettre score à 0 → répéter indéfiniment { si touche Chat ? alors { ajouter 1 à score → aller à position aléatoire } }.",
    "pratique": {
     "texte": "Faire le vrai jeu dans Scratch",
     "url": "https://scratch.mit.edu/projects/editor"
@@ -597,5 +639,6 @@
    },
    "corrige": "rebondir → Mouvement · costume suivant → Apparence · quand ce sprite est cliqué → Événements · répéter 10 fois → Contrôle."
   }
- ]
+ ],
+ "version": 2
 }

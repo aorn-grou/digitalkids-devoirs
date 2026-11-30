@@ -8,6 +8,12 @@
 <div class="carte" style="margin-top:20px"><h2>Pas encore de devoir</h2><p>Ton animateur n'a pas encore mis de devoir pour le niveau {{ eleve.niveau }}. Reviens bientôt !</p></div>
 {% endif %}
 <div class="grille-devoirs">
+  <a class="carte devoir-carte atelier-carte" href="{{ url_for('atelier') }}">
+    <span class="pastille" style="align-self:flex-start">JEU LIBRE</span>
+    <h2>🎮 Atelier Scratch</h2>
+    <p class="aide" style="margin:0">Programme le chat et la pomme, et regarde-les bouger. Rien n'est noté !</p>
+    <span class="btn petit bleu" style="align-self:flex-start">Jouer ➜</span>
+  </a>
 {% for d in devoirs %}
   <a class="carte devoir-carte" href="{{ url_for('devoir', devoir_id=d.id) }}">
     <span class="pastille" style="align-self:flex-start">{{ d.semaine or 'Devoir' }}</span>

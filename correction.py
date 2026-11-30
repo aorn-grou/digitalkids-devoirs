@@ -91,6 +91,49 @@ def c_blocs(data, sol, rep):
     return ratio(bons, len(sol["ordre"]))
 
 
+ANCIENS_BLOCS = {"quand 🏁 est cliqué": "drapeau", "mettre score à 0": "score_mettre", "répéter indéfiniment": "toujours",
+                 "si touche Sprite1 ? alors": "si_touche", "ajouter 1 à score": "score_ajouter", "aller à position aléatoire": "aller_hasard"}
+
+
+def lignes_scratch(prog):
+    """Programme du mini Scratch → [(id, profondeur, [valeurs])]."""
+    out = []
+    for l in prog or []:
+        if isinstance(l, str):
+            if l in ANCIENS_BLOCS:
+                out.append((ANCIENS_BLOCS[l], 0, None))
+        elif isinstance(l, dict) and isinstance(l.get("id"), str):
+            try:
+                n = int(l.get("n") or 0)
+            except (TypeError, ValueError):
+                n = 0
+            out.append((l["id"], n, [str(x).strip().replace(",", ".") for x in (l.get("v") or [])][:6]))
+        elif isinstance(l, list) and l and isinstance(l[0], str):
+            out.append((l[0], int(l[1]) if len(l) > 1 else 0, [str(x) for x in l[2]] if len(l) > 2 else None))
+        if len(out) > 200:
+            break
+    return out
+
+
+def meme_valeur(a, b):
+    try:
+        return float(a) == float(b)
+    except (TypeError, ValueError):
+        return str(a).strip().lower() == str(b).strip().lower()
+
+
+def c_scratch(data, sol, rep):
+    """Chaque ligne juste (même bloc, au même endroit, à la même profondeur, bonnes valeurs) rapporte des points ;
+    les blocs en trop font baisser la note."""
+    attendu, donne = lignes_scratch(sol["programme"]), lignes_scratch(rep)
+    bons = 0
+    for i, (bid, n, v) in enumerate(attendu):
+        if i < len(donne) and donne[i][0] == bid and donne[i][1] == n:
+            if v is None or donne[i][2] is None or all(meme_valeur(x, y) for x, y in zip(v, donne[i][2])):
+                bons += 1
+    return ratio(bons, max(len(attendu), len(donne)))
+
+
 def c_grille_clic(data, sol, rep):
     return 20.0 if str(rep or "").upper() in [c.upper() for c in sol["cases"]] else 0.0
 
@@ -196,7 +239,7 @@ def c_dossiers(data, sol, rep):
 
 CORRECTEURS = {
     "relier": c_relier, "classer": c_classer, "vraifaux": c_vraifaux, "trous": c_trous, "quiz": c_quiz,
-    "ordre": c_ordre, "blocs": c_blocs, "grille_clic": c_grille_clic, "texte": c_texte, "chemin": c_chemin,
+    "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "texte": c_texte, "chemin": c_chemin,
     "fenetre": c_fenetre, "affiche": c_affiche, "frappe": c_frappe, "dossiers": c_dossiers,
 }
 

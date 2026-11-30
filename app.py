@@ -108,7 +108,29 @@ def init_db():
     if con.execute("SELECT COUNT(*) FROM devoirs").fetchone()[0] == 0:
         importer_dossier(con, None)
     installer_classes_digital_kids(con)
+    mettre_a_jour_devoirs(con)
     con.close()
+
+
+def mettre_a_jour_devoirs(con):
+    """Quand un fichier de devoirs/ a une « version » plus récente, toutes les copies (une par classe) sont mises à jour.
+    Les notes déjà données restent."""
+    if not os.path.isdir(DOSSIER_DEVOIRS):
+        return
+    for nom in sorted(os.listdir(DOSSIER_DEVOIRS)):
+        if not nom.endswith(".json"):
+            continue
+        with open(os.path.join(DOSSIER_DEVOIRS, nom), encoding="utf-8") as f:
+            d = json.load(f)
+        if verifier_devoir(d) is not None or not d.get("version"):
+            continue
+        for r in con.execute("SELECT id, contenu FROM devoirs").fetchall():
+            if id_base(r[0]) != d["id"]:
+                continue
+            if json.loads(r[1]).get("version", 1) < d["version"]:
+                con.execute("UPDATE devoirs SET contenu=?, titre=?, semaine=? WHERE id=?",
+                            (json.dumps(dict(d, id=r[0]), ensure_ascii=False), d["titre"], d.get("semaine", ""), r[0]))
+    con.commit()
 
 
 CLASSES_DIGITAL_KIDS = [
@@ -673,6 +695,15 @@ def valider():
         if len(notes) == len(d["exercices"]):
             noter(e["id"], "fini", f"{r['titre']} · moyenne {moyenne(notes)}/20")
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
+
+
+@app.route("/atelier-scratch")
+def atelier():
+    """Atelier Scratch libre : on programme le chat et la pomme, rien n'est noté."""
+    if not session.get("eleve_id") and session.get("role") not in ("admin", "prof"):
+        return redirect(url_for("connexion"))
+    e = eleve_courant() if session.get("eleve_id") else None
+    return render_template("atelier.html", eleve=e)
 
 
 # ------------------------------------------------------------------ connexion animateur / admin

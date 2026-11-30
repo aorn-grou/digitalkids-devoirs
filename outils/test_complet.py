@@ -29,6 +29,7 @@ def bonne_reponse(e):
     if t == "quiz": return [a[0] if isinstance(a, list) else a for a in s["reponses"]]
     if t == "ordre": return {it: i + 1 for i, it in enumerate(s["ordre"])}
     if t == "blocs": return s["ordre"]
+    if t == "scratch": return [{"id": l[0], "n": l[1], "v": (l[2] if len(l) > 2 else [])} for l in s["programme"]]
     if t == "grille_clic": return s["cases"][0]
     if t == "texte": return "Rivo\nLala\nHery\nMia"
     if t == "chemin": return ["D", "D", "B", "B", "B", "D"]
@@ -368,4 +369,26 @@ r = A.app.test_client().post("/inscription", data={"nom": "Rabe", "prenom": "Her
 ok("9 caractère(s)" in r, "mot de passe collé par Chrome : le message dit combien de caractères il y avait")
 pi = A.app.test_client().get("/inscription").get_data(as_text=True)
 ok('type="password"' not in pi, "à l'inscription, Chrome ne peut plus remplir le code avec un mot de passe enregistré")
+# ---- mini Scratch : note du programme, mise à jour automatique des devoirs déjà en base
+ex14 = next(x for x in d2["exercices"] if x["id"] == "e14")
+ok(ex14["type"] == "scratch", "« Attrape la pomme » est un vrai mini Scratch")
+plat = [{"id": l[0], "n": 0, "v": (l[2] if len(l) > 2 else [])} for l in ex14["solution"]["programme"]]
+ok(corriger(ex14, plat) == 10.0, "blocs dans le bon ordre mais pas dans les « répéter / si » : 10/20")
+ok(corriger(ex14, ["quand 🏁 est cliqué", "mettre score à 0"]) == round(20 * 2 / 6 * 2) / 2, "ancienne réponse (liste) encore lisible")
+faux = [dict(x) for x in bonne_reponse(ex14)]; faux[1] = dict(faux[1], v=["5"])
+ok(corriger(ex14, faux) < 20, "mauvaise valeur (mettre score à 5) : moins de 20")
+ok(corriger(ex14, bonne_reponse(ex14) + [{"id": "avancer", "n": 0, "v": ["10"]}]) < 20, "bloc en trop : moins de 20")
+import sqlite3 as _sq
+c2 = _sq.connect(A.BASE)
+for rid, cont in c2.execute("SELECT id, contenu FROM devoirs").fetchall():
+    if A.id_base(rid) == "n2-devoir-1":
+        dd = json.loads(cont); dd["version"] = 1
+        for x in dd["exercices"]:
+            if x["id"] == "e14": x["type"] = "blocs"
+        c2.execute("UPDATE devoirs SET contenu=? WHERE id=?", (json.dumps(dd, ensure_ascii=False), rid))
+c2.commit()
+A.init_db()
+ok(all(next(x for x in json.loads(cont)["exercices"] if x["id"] == "e14")["type"] == "scratch"
+       for rid, cont in c2.execute("SELECT id, contenu FROM devoirs").fetchall() if A.id_base(rid) == "n2-devoir-1"), "les devoirs déjà en base reçoivent automatiquement le nouveau mini Scratch")
+ok(c.get("/atelier-scratch").status_code == 200 and A.app.test_client().get("/atelier-scratch").status_code == 302, "Atelier Scratch : ouvert aux élèves/profs connectés seulement")
 print("\nTOUS LES TESTS SONT PASSÉS")

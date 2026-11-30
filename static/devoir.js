@@ -156,6 +156,9 @@
     return { get: () => prog };
   };
 
+  // ---------------------------------------------------------------- mini Scratch (lutins animés)
+  T.scratch = (zone, ex, prev) => window.MiniScratch.creer(zone, Object.assign({}, ex.data, { programme: prev, lectureSeule: prev !== undefined && !window.APERCU }));
+
   // ---------------------------------------------------------------- clic sur une case
   T.grille_clic = (zone, ex, prev) => {
     let rep = prev || "";
