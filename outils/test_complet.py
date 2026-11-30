@@ -428,7 +428,7 @@ ok(A.app.test_client().get("/exercices").status_code == 302 and A.app.test_clien
 ok(c.get("/exercices?niveau=2").status_code == 200, "les profs voient aussi les exercices")
 # ---- résultats d'un devoir : notes de chaque élève + qui n'a pas commencé
 rr = c.get("/animateur/devoir/n1-devoir-1/resultats").get_data(as_text=True)
-ok("Rivo" in rr and "Les notes de chaque élève" in rr and "20/20" in rr and "Moyenne par exercice" in rr, "page Résultats : chaque élève, chaque exercice, sa moyenne")
+ok("Rivo" in rr and "Les notes de chaque élève" in rr and "20/20" in rr and "Moyenne par exercice" in rr and "220</b><small> / 220" in rr, "page Résultats : chaque élève, chaque exercice, sa moyenne")
 ok("📊 Résultats" in c.get("/animateur/devoirs").get_data(as_text=True), "bouton « Résultats » sur la page Devoirs")
 ok(pb.get(f"/animateur/devoir/c{ia}-n1-devoir-1/resultats").status_code == 404, "un prof ne voit pas les résultats d'une autre classe")
 ra = pa.get(f"/animateur/devoir/c{ia}-n1-devoir-1/resultats").get_data(as_text=True)
