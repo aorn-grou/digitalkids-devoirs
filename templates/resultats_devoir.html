@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titre %}Résultats · {{ r.titre }} · Digital Kids{% endblock %}
+{% block ruban %}{% set actif = 'devoirs_admin' %}{% include '_nav.html' %}{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<a class="aide no-print" href="{{ url_for('devoirs_admin') }}">← Tous les devoirs</a>
+<h1 class="titre-page">Résultats du devoir</h1>
+<p class="sous"><b>{{ r.titre }}</b> · niveau {{ r.niveau }} · {{ r.semaine }}</p>
+<div class="kpis">
+  <div class="kpi"><span class="v">{{ participants|length }}</span><span class="l">élève(s) ont participé</span></div>
+  <div class="kpi"><span class="v">{{ finis }}</span><span class="l">ont tout terminé</span></div>
+  <div class="kpi"><span class="v">{{ absents|length }}</span><span class="l">pas encore commencé</span></div>
+  <div class="kpi"><span class="v">{{ (moy_gen|string|replace('.0','') ~ '/20') if moy_gen is not none else '—' }}</span><span class="l">moyenne de la classe</span></div>
+</div>
+<div class="carte" style="margin-top:18px">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2 style="color:var(--nuit)">Les notes de chaque élève</h2>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="search" id="rq" placeholder="Rechercher un élève…" aria-label="Rechercher un élève" style="min-width:220px">
+      <button class="btn petit gris" onclick="window.print()">Imprimer</button>
+    </div>
+  </div>
+  {% if participants %}
+  <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table">
+    <thead><tr><th class="res-nom">Élève</th><th>Moyenne</th><th>Faits</th>
+      {% for x in exos %}<th title="{{ x.titre }}">{{ loop.index }}<br><small>{{ x.titre|truncate(14, true, '…') }}</small></th>{% endfor %}<th>Dernière activité</th></tr></thead>
+    <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
+      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
+      <td>{% if p.moyenne is not none %}<span class="chip {{ 'vert' if p.moyenne >= 14 else ('orange' if p.moyenne >= 10 else 'rouge') }}">{{ p.moyenne|string|replace('.0','') }}/20</span>{% endif %}</td>
+      <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
+      {% for x in exos %}{% set n = p.notes.get(x.id) %}<td class="res-n {{ 'res-vide' if n is none else ('ok' if n >= 14 else ('moy' if n >= 10 else 'ko')) }}">{{ n|string|replace('.0','') if n is not none else '·' }}</td>{% endfor %}
+      <td class="aide" style="white-space:nowrap">{{ p.fin[8:10] }}/{{ p.fin[5:7] }} à {{ p.fin[11:16] }}</td>
+    </tr>{% endfor %}</tbody>
+    <tfoot><tr><td class="res-nom"><b>Moyenne par exercice</b></td><td></td><td></td>
+      {% for x in exos %}<td class="res-n"><b>{{ moy_ex[x.id]|string|replace('.0','') if moy_ex[x.id] is not none else '·' }}</b></td>{% endfor %}<td></td></tr></tfoot>
+  </table></div>
+  <p class="aide" style="margin:8px 0 0">Notes sur 20 · « · » = exercice pas encore fait. Cliquez sur un nom pour voir sa fiche.</p>
+  {% else %}<p class="vide" style="margin-top:12px">Aucun élève n'a encore commencé ce devoir.</p>{% endif %}
+</div>
+<div class="carte" style="margin-top:18px">
+  <h2 style="color:var(--nuit)">⏳ Pas encore commencé ({{ absents|length }})</h2>
+  {% if absents %}<div class="pas-commence">{% for a in absents %}<a class="chip gris" href="{{ url_for('eleve_detail', eid=a.e.id) }}">{{ a.e.prenom }}{% if a.cr %} · {{ a.cr.horaire }}{% endif %}</a>{% endfor %}</div>
+  {% else %}<p class="aide" style="margin:6px 0 0">Tous les élèves de ce niveau ont commencé. 👍</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const q=document.getElementById('rq');if(q)q.addEventListener('input',()=>{const k=q.value.trim().toLowerCase();document.querySelectorAll('#res-table tbody tr').forEach(r=>r.hidden=k&&!r.dataset.nom.includes(k));});
+</script>{% endblock %}

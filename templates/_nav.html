@@ -21,7 +21,7 @@
  ('Données', [('excel','Import / Export Excel')]),
  ('Réglages', ([('profs','Animateurs & cours')] if role == 'admin' else []) + [('mot_de_passe','Mot de passe')])
 ] %}
-{% set actif = {'eleve_detail':'eleves','apercu':'devoirs_admin','presence':'presence'}.get(request.endpoint, request.endpoint) %}
+{% set actif = {'eleve_detail':'eleves','apercu':'devoirs_admin','resultats_devoir':'devoirs_admin','presence':'presence'}.get(request.endpoint, request.endpoint) %}
 {% set ka = {'classe': classe_choisie} if (role == 'admin' and classe_choisie) else {} %}
 <nav class="nav-admin">
 {% for titre, liens in groupes %}

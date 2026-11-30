@@ -815,3 +815,12 @@ input.sc-val{min-width:0}
 .resultat{flex-wrap:wrap}
 .resultat .corr-x{flex-basis:100%}
 .nav-lecons{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* ---- résultats d'un devoir ---- */
+.res-table th{text-align:center}
+.res-table .res-nom{text-align:left;min-width:170px;position:sticky;left:0;background:#fff;z-index:1}
+.res-table th.res-nom{background:#F7F9FD}
+.res-n{text-align:center;font-weight:800;min-width:48px}
+.res-n.ok{background:#ECFDF3;color:#15803D}.res-n.moy{background:#FFF4E6;color:#B45309}.res-n.ko{background:#FEF0EE;color:#B91C1C}.res-n.res-vide{color:#CBD5E1}
+.res-table tfoot td{background:#F7F9FD;border-top:2px solid var(--bord)}
+.pas-commence{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pas-commence a{text-decoration:none}

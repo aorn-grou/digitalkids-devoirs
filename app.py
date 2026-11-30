@@ -1211,6 +1211,34 @@ def devoirs_admin():
     return render_template("devoirs_admin.html", devoirs=liste)
 
 
+@app.route("/animateur/devoir/<devoir_id>/resultats")
+@animateur_requis
+def resultats_devoir(devoir_id):
+    """Toutes les notes d'un devoir : chaque élève, chaque exercice, sa moyenne ; et qui ne l'a pas encore fait."""
+    r, d = charger_devoir(devoir_id)
+    if not r or not peut_voir(r["classe_id"]):
+        abort(404)
+    exos = d["exercices"]
+    noms_cr = {c["id"]: c for c in tous_creneaux()}
+    reps = {}
+    for x in db().execute("SELECT * FROM reponses WHERE devoir_id=?", (devoir_id,)):
+        reps.setdefault(x["eleve_id"], {})[x["ex_id"]] = x
+    participants, absents = [], []
+    for e in db().execute("SELECT * FROM eleves ORDER BY lower(prenom)"):
+        if e["id"] in reps:
+            notes = {k: v["note"] for k, v in reps[e["id"]].items()}
+            dates = [v["date"] for v in reps[e["id"]].values()]
+            participants.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "notes": notes, "faits": len(notes),
+                                 "moyenne": moyenne(list(notes.values())), "debut": min(dates), "fin": max(dates)})
+        elif meme_classe(e["classe_id"], r["classe_id"]) and e["niveau"] == r["niveau"]:
+            absents.append({"e": e, "cr": noms_cr.get(e["creneau_id"])})
+    participants.sort(key=lambda p: (-p["faits"], -(p["moyenne"] or 0), p["e"]["prenom"].lower()))
+    moy_ex = {x["id"]: moyenne([p["notes"][x["id"]] for p in participants if x["id"] in p["notes"]]) for x in exos}
+    finis = sum(1 for p in participants if p["faits"] == len(exos))
+    return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents,
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["moyenne"] for p in participants if p["moyenne"] is not None]))
+
+
 @app.route("/animateur/apercu/<devoir_id>")
 @animateur_requis
 def apercu(devoir_id):
