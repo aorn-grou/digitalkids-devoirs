@@ -22,22 +22,20 @@
   </div>
   {% if participants %}
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table">
-    <thead><tr><th class="res-nom">Élève</th><th class="res-tot">Total</th><th>Note /20</th><th>Faits</th>
-      {% for x in exos %}<th title="{{ x.titre }}">{{ loop.index }}<br><small>{{ x.titre|truncate(14, true, '…') }}</small></th>{% endfor %}<th class="res-tot">Total</th><th>Note /20</th><th>Dernière activité</th></tr></thead>
+    <thead><tr><th class="res-nom">Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
+      {% for x in exos %}<th title="{{ x.titre }}">{{ loop.index }}<br><small>{{ x.titre|truncate(14, true, '…') }}</small></th>{% endfor %}<th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
       <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
-      <td class="res-tot"><b>{{ p.total|string|replace('.0','') }}</b><small> / {{ exos|length * 20 }}</small></td>
-      <td>{% set n20 = p.sur20 %}<span class="chip {{ 'vert' if n20 >= 14 else ('orange' if n20 >= 10 else 'rouge') }}">{{ n20|string|replace('.0','') }}/20</span></td>
+      {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
       <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
       {% for x in exos %}{% set n = p.notes.get(x.id) %}<td class="res-n {{ 'res-vide' if n is none else ('ok' if n >= 14 else ('moy' if n >= 10 else 'ko')) }}">{{ n|string|replace('.0','') if n is not none else '·' }}</td>{% endfor %}
-      <td class="res-tot"><b>{{ p.total|string|replace('.0','') }}</b><small> / {{ exos|length * 20 }}</small></td>
-      <td>{% set n20 = p.sur20 %}<span class="chip {{ 'vert' if n20 >= 14 else ('orange' if n20 >= 10 else 'rouge') }}">{{ n20|string|replace('.0','') }}/20</span></td>
+      {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
       <td class="aide" style="white-space:nowrap">{{ p.fin[8:10] }}/{{ p.fin[5:7] }} à {{ p.fin[11:16] }}</td>
     </tr>{% endfor %}</tbody>
-    <tfoot><tr><td class="res-nom"><b>Moyenne par exercice</b></td><td></td><td></td><td></td>
-      {% for x in exos %}<td class="res-n"><b>{{ moy_ex[x.id]|string|replace('.0','') if moy_ex[x.id] is not none else '·' }}</b></td>{% endfor %}<td></td><td></td><td></td></tr></tfoot>
+    <tfoot><tr><td class="res-nom"><b>Moyenne par exercice</b></td><td></td><td></td>
+      {% for x in exos %}<td class="res-n"><b>{{ moy_ex[x.id]|string|replace('.0','') if moy_ex[x.id] is not none else '·' }}</b></td>{% endfor %}<td></td><td></td></tr></tfoot>
   </table></div>
-  <p class="aide" style="margin:8px 0 0"><b>Total</b> = toutes les notes additionnées (sur {{ exos|length * 20 }} points) · <b>Note /20</b> = total ÷ {{ exos|length }} exercices (un exercice pas fait compte 0) · « · » = exercice pas encore fait. Cliquez sur un nom pour voir sa fiche.</p>
+  <p class="aide" style="margin:8px 0 0"><b>Total /20</b> = toutes les notes additionnées puis divisées par {{ exos|length }} exercices (un exercice pas fait compte 0) · « · » = exercice pas encore fait. Cliquez sur un nom pour voir sa fiche.</p>
   {% else %}<p class="vide" style="margin-top:12px">Aucun élève n'a encore commencé ce devoir.</p>{% endif %}
 </div>
 <div class="carte" style="margin-top:18px">

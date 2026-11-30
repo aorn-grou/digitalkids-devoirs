@@ -826,3 +826,5 @@ input.sc-val{min-width:0}
 .pas-commence a{text-decoration:none}
 .res-table td.res-tot,.res-table th.res-tot{background:#EEF4FF;text-align:center;white-space:nowrap;color:var(--nuit)}
 .res-table td.res-tot b{font:800 18px var(--titre)}
+.res-table td.t20.ok b{color:#15803D}.res-table td.t20.moy b{color:#B45309}.res-table td.t20.ko b{color:#B91C1C}
+.res-table td.t20 b{font-size:22px}
