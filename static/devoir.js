@@ -393,6 +393,45 @@
   const notes = Object.values(FAITS).map(x => x.note);
   majSuivi(notes.length, D.exercices.length, notes.length ? Math.round(10 * notes.reduce((a, b) => a + b, 0) / notes.length) / 10 : null);
 
+  // ---------------------------------------------------------------- mode « Exercices » : vérifier sans note enregistrée, correction à la demande
+  if (window.MODE_EXERCICE) {
+    const M = window.MODE_EXERCICE, reussis = new Set(), total = D.exercices.length;
+    const suivi = () => {
+      document.getElementById("suivi-txt").textContent = `${reussis.size} / ${total} exercices réussis`;
+      document.getElementById("suivi-barre").style.width = Math.round(100 * reussis.size / total) + "%";
+      document.getElementById("fin").hidden = reussis.size !== total;
+    };
+    const montrerCorrection = (id) => {
+      const res = document.getElementById("res-" + id);
+      let c = res.querySelector(".corr-x");
+      if (!c) { c = el("div", { class: "corr corr-x" }, el("b", { text: "CORRECTION" }), el("span", { text: window.CORRIGES[id] || "" })); res.append(c); }
+      res.hidden = false; c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    document.querySelectorAll(".corriger").forEach(bt => bt.addEventListener("click", () => montrerCorrection(bt.dataset.id)));
+    document.getElementById("toutes-corrections").addEventListener("click", () => D.exercices.forEach(x => montrerCorrection(x.id)));
+    document.querySelectorAll(".valider").forEach(bt => bt.addEventListener("click", async () => {
+      const id = bt.dataset.id, res = document.getElementById("res-" + id);
+      bt.disabled = true; bt.textContent = "Je vérifie…";
+      try {
+        const r = await fetch(window.URL_VALIDER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ niveau: M.niveau, lecon: M.lecon, ex: id, reponse: etats[id].get() }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.erreur || "Erreur");
+        const garde = res.querySelector(".corr-x");
+        const msg = j.note >= 20 ? "Bravo, tout est juste ! 🎉" : (j.note >= 10 ? "Presque ! Corrige ce qui est faux et vérifie encore." : "Essaie encore, ou regarde la correction.");
+        res.replaceChildren(el("span", { class: "note-ronde" + classeNote(j.note) }, String(j.note).replace(".", ","), el("small", { text: "/20" })),
+          el("div", { class: "corr" }, el("b", { text: j.note >= 20 ? "RÉUSSI" : "PAS ENCORE" }), el("span", { text: msg })), garde || "");
+        res.hidden = false;
+        if (j.note >= 20) reussis.add(id);
+        suivi();
+      } catch (e) {
+        res.replaceChildren(el("div", { class: "corr", text: "Pas de connexion : vérifie internet et réessaie." })); res.hidden = false;
+      }
+      bt.disabled = false; bt.textContent = "Vérifier encore ✓";
+    }));
+    suivi();
+    return;
+  }
+
   document.querySelectorAll(".valider").forEach(bt => bt.addEventListener("click", async () => {
     const id = bt.dataset.id;
     if (window.APERCU) { bt.textContent = "Aperçu : pas de note"; return; }

@@ -1,0 +1,821 @@
+{
+ "niveau": 1,
+ "titre": "Clavier, souris, dossiers et Writer",
+ "lecons": [
+  {
+   "id": "l1",
+   "partie": "A",
+   "titre": "Les doigts et la souris",
+   "icone": "🖐️",
+   "lecon": "<p><b>Au clavier</b>, mes doigts se posent sur la <b>rangée de repos</b> : main gauche sur <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>, main droite sur <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>M</kbd>. Les <b>petites bosses</b> sur <kbd>F</kbd> et <kbd>J</kbd> aident mes index à retrouver leur place sans regarder. Les <b>pouces</b> tapent la barre d'espace.</p><p><b>La souris</b> : un <b>clic gauche</b> pour choisir, un <b>double-clic</b> pour ouvrir, un <b>clic droit</b> pour ouvrir un menu, et je <b>glisse</b> (je garde le bouton appuyé) pour déplacer.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Quel doigt pour quelle touche ?",
+     "consigne": "Relie chaque touche au doigt qui la tape.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "F",
+       "D",
+       "K",
+       "L",
+       "Espace"
+      ],
+      "droite": [
+       "index gauche",
+       "majeur gauche",
+       "majeur droit",
+       "annulaire droit",
+       "pouce"
+      ]
+     },
+     "solution": {
+      "F": "index gauche",
+      "D": "majeur gauche",
+      "K": "majeur droit",
+      "L": "annulaire droit",
+      "Espace": "pouce"
+     },
+     "corrige": "F → index gauche · D → majeur gauche · K → majeur droit · L → annulaire droit · Espace → pouce."
+    },
+    {
+     "id": "e2",
+     "titre": "La souris",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour ouvrir un dossier, je fais…",
+        "options": [
+         "un clic droit",
+         "un double-clic",
+         "je glisse"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour ouvrir un petit menu avec des choix, je fais…",
+        "options": [
+         "un clic droit",
+         "un double-clic",
+         "rien"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour déplacer une icône, je…",
+        "options": [
+         "fais un double-clic",
+         "la glisse en gardant le bouton appuyé",
+         "appuie sur Entrée"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       1,
+       0,
+       1
+      ]
+     },
+     "corrige": "Ouvrir = double-clic · menu = clic droit · déplacer = glisser en gardant le bouton appuyé."
+    },
+    {
+     "id": "e3",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase : vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Les petites bosses sont sur les touches F et J.",
+       "Je regarde mes doigts tout le temps quand je tape.",
+       "Les pouces tapent la barre d'espace.",
+       "Mes index se posent sur A et P."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Faux (on regarde l'écran) · Vrai · Faux (les index sont sur F et J)."
+    },
+    {
+     "id": "e4",
+     "titre": "Je tape la rangée de repos",
+     "consigne": "Recopie le modèle le plus de fois possible en 1 minute, sans regarder tes doigts.",
+     "type": "frappe",
+     "data": {
+      "texte": "qsdf jklm fjfj dkdk slsl qsdf jklm",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 10
+     },
+     "corrige": "Il fallait 10 groupes justes. Garde les index sur F et J et regarde l'écran."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "partie": "B",
+   "titre": "Majuscules, espace, effacer",
+   "icone": "⇧",
+   "lecon": "<p>Pour <b>une majuscule</b>, je garde la touche <kbd>⇧ Maj</kbd> appuyée et je tape la lettre. La touche <kbd>Verr Maj</kbd> écrit TOUT en majuscules (je la rappuie pour arrêter).</p><p><kbd>Espace</kbd> met un blanc entre deux mots. <kbd>⌫</kbd> (retour arrière) efface la lettre <b>à gauche</b> du curseur, <kbd>Suppr</kbd> efface la lettre <b>à droite</b>. <kbd>Entrée ↵</kbd> va à la ligne.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "La bonne touche",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour écrire UNE majuscule, je…",
+        "options": [
+         "garde Maj appuyée et tape la lettre",
+         "appuie sur Entrée",
+         "appuie sur Espace"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "La touche qui efface la lettre à GAUCHE du curseur :",
+        "options": [
+         "⌫ retour arrière",
+         "Suppr",
+         "Échap"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour aller à la ligne, j'appuie sur…",
+        "options": [
+         "Espace",
+         "Entrée ↵",
+         "Maj"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       1
+      ]
+     },
+     "corrige": "Maj + lettre · ⌫ efface à gauche · Entrée va à la ligne."
+    },
+    {
+     "id": "e2",
+     "titre": "À quoi sert la touche ?",
+     "consigne": "Relie chaque touche à ce qu'elle fait.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Espace",
+       "Entrée ↵",
+       "⌫ retour arrière",
+       "Suppr",
+       "Verr Maj"
+      ],
+      "droite": [
+       "un blanc entre deux mots",
+       "aller à la ligne",
+       "effacer à gauche",
+       "effacer à droite",
+       "tout en majuscules"
+      ]
+     },
+     "solution": {
+      "Espace": "un blanc entre deux mots",
+      "Entrée ↵": "aller à la ligne",
+      "⌫ retour arrière": "effacer à gauche",
+      "Suppr": "effacer à droite",
+      "Verr Maj": "tout en majuscules"
+     },
+     "corrige": "Espace → blanc · Entrée → ligne · ⌫ → efface à gauche · Suppr → efface à droite · Verr Maj → tout en majuscules."
+    },
+    {
+     "id": "e3",
+     "titre": "Des prénoms avec une majuscule",
+     "consigne": "Écris 4 prénoms, un par ligne, chacun avec une majuscule au début (Entrée pour aller à la ligne).",
+     "type": "texte",
+     "data": {
+      "lignes": 5,
+      "placeholder": "Rivo\nLala\n…"
+     },
+     "solution": {
+      "regle": "majuscules",
+      "min": 4
+     },
+     "corrige": "Chaque prénom commence par une majuscule : Maj + la première lettre. Exemple : Rivo, Lala, Hery, Mia."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "partie": "C",
+   "titre": "Accents et ponctuation",
+   "icone": "é",
+   "lecon": "<p>Sur le clavier AZERTY, les lettres avec accent sont sur la rangée des chiffres : <kbd>é</kbd> sur la touche <b>2</b>, <kbd>è</kbd> sur <b>7</b>, <kbd>ç</kbd> sur <b>9</b>, <kbd>à</kbd> sur <b>0</b> (sans appuyer sur Maj).</p><p>Pour le <b>point</b> « . », je fais <kbd>Maj</kbd> + <kbd>;</kbd>. Le point d'interrogation « ? » : <kbd>Maj</kbd> + <kbd>,</kbd>. Une phrase commence par une majuscule et finit par un point.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "é, è, à ou ç ?",
+     "consigne": "Complète chaque mot avec la bonne lettre (é, è, à ou ç).",
+     "type": "trous",
+     "data": {
+      "texte": "l'[]cole · ma m[]re · le gar[]on · il va [] Tana · une le[]on · mon fr[]re"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "é"
+       ],
+       [
+        "è"
+       ],
+       [
+        "ç"
+       ],
+       [
+        "à"
+       ],
+       [
+        "ç"
+       ],
+       [
+        "è"
+       ]
+      ],
+      "strict": true
+     },
+     "corrige": "l'école · ma mère · le garçon · il va à Tana · une leçon · mon frère."
+    },
+    {
+     "id": "e2",
+     "titre": "Sur quelle touche ?",
+     "consigne": "Relie chaque lettre à la touche du chiffre où elle se trouve.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "é",
+       "è",
+       "ç",
+       "à"
+      ],
+      "droite": [
+       "2",
+       "7",
+       "9",
+       "0"
+      ]
+     },
+     "solution": {
+      "é": "2",
+      "è": "7",
+      "ç": "9",
+      "à": "0"
+     },
+     "corrige": "é → 2 · è → 7 · ç → 9 · à → 0."
+    },
+    {
+     "id": "e3",
+     "titre": "La ponctuation",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour écrire un point « . », je fais…",
+        "options": [
+         "Maj + ;",
+         "la touche ; seule",
+         "Ctrl + ."
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "À la fin d'une question, je mets…",
+        "options": [
+         "un point « . »",
+         "un point d'interrogation « ? »",
+         "une virgule « , »"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Une phrase commence par…",
+        "options": [
+         "une majuscule",
+         "un chiffre",
+         "un espace"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       1,
+       0
+      ]
+     },
+     "corrige": "Point = Maj + ; · une question finit par « ? » · une phrase commence par une majuscule."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "partie": "D",
+   "titre": "Mon dossier sur le Bureau",
+   "icone": "📁",
+   "lecon": "<p>Le <b>Bureau</b>, c'est l'écran de départ de l'ordinateur. Pour créer un dossier : <b>clic droit</b> sur le Bureau → <b>Nouveau</b> → <b>Dossier</b>, j'écris son nom puis j'appuie sur <kbd>Entrée</kbd>.</p><p>Un <b>dossier</b> 📁 est comme une boîte : il range des <b>fichiers</b> 📄 (dessins, textes…) et même d'autres dossiers. Un fichier, lui, ne contient pas de dossier.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Créer un dossier",
+     "consigne": "Remets les étapes dans l'ordre (1 = la première).",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "appuyer sur Entrée",
+       "choisir Dossier",
+       "faire un clic droit sur le Bureau",
+       "écrire le nom du dossier",
+       "choisir Nouveau"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "faire un clic droit sur le Bureau",
+       "choisir Nouveau",
+       "choisir Dossier",
+       "écrire le nom du dossier",
+       "appuyer sur Entrée"
+      ]
+     },
+     "corrige": "1 clic droit sur le Bureau · 2 Nouveau · 3 Dossier · 4 écrire le nom · 5 Entrée."
+    },
+    {
+     "id": "e2",
+     "titre": "Dossier ou fichier ?",
+     "consigne": "Range chaque nom : est-ce un dossier ou un fichier ?",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "📁 Dossier",
+       "📄 Fichier"
+      ],
+      "items": [
+       "Mes images",
+       "dessin.png",
+       "Exercices",
+       "lettre.odt",
+       "chanson.mp3",
+       "Documents"
+      ]
+     },
+     "solution": {
+      "Mes images": "📁 Dossier",
+      "dessin.png": "📄 Fichier",
+      "Exercices": "📁 Dossier",
+      "lettre.odt": "📄 Fichier",
+      "chanson.mp3": "📄 Fichier",
+      "Documents": "📁 Dossier"
+     },
+     "corrige": "Les fichiers ont souvent un point et une extension (.png, .odt, .mp3). Dossiers : Mes images, Exercices, Documents."
+    },
+    {
+     "id": "e3",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase : vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Un dossier peut contenir d'autres dossiers.",
+       "Un fichier peut contenir un dossier.",
+       "Le Bureau est l'écran de départ.",
+       "Pour créer un dossier, je commence par un clic droit."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "corrige": "Vrai · Faux · Vrai · Vrai."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "partie": "E",
+   "titre": "Enregistrer et rouvrir",
+   "icone": "💾",
+   "lecon": "<p>J'<b>enregistre</b> souvent avec <kbd>Ctrl</kbd> + <kbd>S</kbd>. La première fois, l'ordinateur demande <b>où</b> ranger le fichier (mon dossier) et <b>quel nom</b> lui donner.</p><p>Un <b>bon nom</b> est court, dit ce qu'il y a dedans, sans espace : <i>ma-recette</i>, <i>devoir-maths</i>. Pour <b>rouvrir</b> : double-clic sur le fichier, ou <kbd>Ctrl</kbd> + <kbd>O</kbd>.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Les raccourcis",
+     "consigne": "Complète avec la bonne lettre.",
+     "type": "trous",
+     "data": {
+      "texte": "Enregistrer : Ctrl + [] · Ouvrir : Ctrl + [] · Imprimer : Ctrl + []"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "s"
+       ],
+       [
+        "o"
+       ],
+       [
+        "p"
+       ]
+      ]
+     },
+     "corrige": "Ctrl + S enregistrer · Ctrl + O ouvrir · Ctrl + P imprimer."
+    },
+    {
+     "id": "e2",
+     "titre": "Bon nom ou mauvais nom ?",
+     "consigne": "Range chaque nom de fichier.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "Bon nom",
+       "Mauvais nom"
+      ],
+      "items": [
+       "ma-recette",
+       "Document1",
+       "devoir-maths",
+       "Sans nom 1",
+       "poeme-maman",
+       "aaaa"
+      ]
+     },
+     "solution": {
+      "ma-recette": "Bon nom",
+      "Document1": "Mauvais nom",
+      "devoir-maths": "Bon nom",
+      "Sans nom 1": "Mauvais nom",
+      "poeme-maman": "Bon nom",
+      "aaaa": "Mauvais nom"
+     },
+     "corrige": "Bons noms : ma-recette, devoir-maths, poeme-maman (on sait ce qu'il y a dedans). Document1, Sans nom 1 et aaaa ne disent rien."
+    },
+    {
+     "id": "e3",
+     "titre": "Enregistrer, pourquoi ?",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "La première fois que j'enregistre, je dois choisir…",
+        "options": [
+         "l'endroit et le nom",
+         "la couleur de l'écran",
+         "la taille de la souris"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "J'ai enregistré, puis le courant coupe. Mon travail…",
+        "options": [
+         "est gardé",
+         "est perdu"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour rouvrir un fichier, je peux…",
+        "options": [
+         "faire un double-clic dessus",
+         "éteindre l'ordinateur",
+         "appuyer sur Espace"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "L'endroit et le nom · gardé, car il était enregistré · double-clic sur le fichier."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "partie": "F",
+   "titre": "Renommer, déplacer, supprimer",
+   "icone": "✏️",
+   "lecon": "<p><b>Renommer</b> : clic droit sur le fichier → <b>Renommer</b> (ou touche <kbd>F2</kbd>). <b>Déplacer</b> : je <b>glisse</b> le fichier sur le dossier. <b>Supprimer</b> : touche <kbd>Suppr</kbd>, le fichier va dans la <b>Corbeille</b> 🗑️.</p><p>Je me suis trompé ? J'ouvre la Corbeille et je clique sur <b>Restaurer</b>. Attention : si on <b>vide</b> la Corbeille, c'est perdu pour toujours.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Comment faire ?",
+     "consigne": "Relie chaque action à la façon de la faire.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Renommer",
+       "Déplacer",
+       "Supprimer",
+       "Récupérer un fichier supprimé"
+      ],
+      "droite": [
+       "clic droit puis « Renommer » (ou F2)",
+       "glisser le fichier sur le dossier",
+       "touche Suppr",
+       "ouvrir la Corbeille puis « Restaurer »"
+      ]
+     },
+     "solution": {
+      "Renommer": "clic droit puis « Renommer » (ou F2)",
+      "Déplacer": "glisser le fichier sur le dossier",
+      "Supprimer": "touche Suppr",
+      "Récupérer un fichier supprimé": "ouvrir la Corbeille puis « Restaurer »"
+     },
+     "corrige": "Renommer → clic droit « Renommer » (F2) · Déplacer → glisser · Supprimer → Suppr · Récupérer → Corbeille, « Restaurer »."
+    },
+    {
+     "id": "e2",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase : vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Un fichier supprimé va d'abord dans la Corbeille.",
+       "Si je vide la Corbeille, je peux encore récupérer le fichier.",
+       "La touche F2 sert à renommer.",
+       "Pour déplacer un fichier, je fais un double-clic."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Faux (perdu pour toujours) · Vrai · Faux (on glisse)."
+    },
+    {
+     "id": "e3",
+     "titre": "La bonne touche",
+     "consigne": "Écris la réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "Quelle touche permet de renommer un fichier choisi ?"
+       },
+       {
+        "kind": "champ",
+        "q": "Quelle touche envoie un fichier à la Corbeille ?"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "F2"
+       ],
+       [
+        "Suppr",
+        "Supprimer",
+        "Del",
+        "Delete"
+       ]
+      ]
+     },
+     "corrige": "F2 pour renommer · Suppr pour supprimer."
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "partie": "G",
+   "titre": "Copier-coller et mise en forme",
+   "icone": "📋",
+   "lecon": "<p>D'abord je <b>sélectionne</b> le texte (je le surligne avec la souris). Puis : <kbd>Ctrl</kbd>+<kbd>C</kbd> <b>copier</b>, <kbd>Ctrl</kbd>+<kbd>X</kbd> <b>couper</b>, <kbd>Ctrl</kbd>+<kbd>V</kbd> <b>coller</b>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> <b>annuler</b> ma dernière action.</p><p>Dans Writer, je mets en forme : <b>G</b> = gras, <i>I</i> = italique, <u>S</u> = souligné, je change la <b>taille</b>, la <b>couleur</b>, et je <b>centre</b> un titre.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Les raccourcis magiques",
+     "consigne": "Relie chaque raccourci à ce qu'il fait.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Ctrl + C",
+       "Ctrl + V",
+       "Ctrl + X",
+       "Ctrl + Z"
+      ],
+      "droite": [
+       "copier",
+       "coller",
+       "couper",
+       "annuler"
+      ]
+     },
+     "solution": {
+      "Ctrl + C": "copier",
+      "Ctrl + V": "coller",
+      "Ctrl + X": "couper",
+      "Ctrl + Z": "annuler"
+     },
+     "corrige": "Ctrl+C copier · Ctrl+V coller · Ctrl+X couper · Ctrl+Z annuler."
+    },
+    {
+     "id": "e2",
+     "titre": "Copier-coller",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "appuyer sur Ctrl + V",
+       "sélectionner le texte",
+       "cliquer à l'endroit où je veux le mettre",
+       "appuyer sur Ctrl + C"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "sélectionner le texte",
+       "appuyer sur Ctrl + C",
+       "cliquer à l'endroit où je veux le mettre",
+       "appuyer sur Ctrl + V"
+      ]
+     },
+     "corrige": "1 sélectionner · 2 Ctrl + C · 3 cliquer où je veux · 4 Ctrl + V."
+    },
+    {
+     "id": "e3",
+     "titre": "Dans Writer",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Le bouton G sert à…",
+        "options": [
+         "mettre en gras",
+         "grossir l'image",
+         "garder le fichier"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour mettre un titre au milieu de la ligne, je clique sur…",
+        "options": [
+         "Centrer",
+         "Gras",
+         "Souligner"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Avant de copier ou de mettre en gras, je dois…",
+        "options": [
+         "sélectionner le texte",
+         "éteindre l'ordinateur",
+         "fermer Writer"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "G = gras · Centrer · toujours sélectionner d'abord."
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "partie": "H",
+   "titre": "Image, vitesse et bilan",
+   "icone": "🖼️",
+   "lecon": "<p>Pour mettre une <b>image</b> dans Writer : menu <b>Insertion</b> → <b>Image</b>, je choisis l'image dans mon dossier, puis <b>Ouvrir</b>. Je peux l'agrandir en tirant ses coins.</p><p>Pour taper <b>vite</b> : doigts sur la rangée de repos, je regarde l'<b>écran</b>, pas mes doigts. On va doucement d'abord : la vitesse vient avec l'entraînement.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Insérer une image",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "cliquer sur Ouvrir",
+       "choisir Image",
+       "cliquer sur le menu Insertion",
+       "choisir l'image dans mon dossier"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "cliquer sur le menu Insertion",
+       "choisir Image",
+       "choisir l'image dans mon dossier",
+       "cliquer sur Ouvrir"
+      ]
+     },
+     "corrige": "1 Insertion · 2 Image · 3 choisir l'image · 4 Ouvrir."
+    },
+    {
+     "id": "e2",
+     "titre": "Ma vitesse",
+     "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+     "type": "frappe",
+     "data": {
+      "texte": "Les enfants de Digital Kids apprennent le clavier. Ils tapent vite et bien.",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 12
+     },
+     "corrige": "Il fallait 12 mots justes. Entraîne-toi encore : doigts sur la rangée de repos, yeux sur l'écran."
+    },
+    {
+     "id": "e3",
+     "titre": "Bilan du niveau 1",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour enregistrer, je fais…",
+        "options": [
+         "Ctrl + S",
+         "Ctrl + Z",
+         "Ctrl + P"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour ouvrir un dossier…",
+        "options": [
+         "double-clic",
+         "clic droit",
+         "Suppr"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Le fichier supprimé va…",
+        "options": [
+         "dans la Corbeille",
+         "sur Internet",
+         "dans l'imprimante"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour écrire « é »…",
+        "options": [
+         "touche 2",
+         "touche 7",
+         "touche 0"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "Ctrl + S · double-clic · la Corbeille · touche 2."
+    }
+   ]
+  }
+ ]
+}

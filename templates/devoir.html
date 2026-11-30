@@ -44,6 +44,6 @@ window.APERCU = {{ 'true' if apercu else 'false' }};
 window.CORRIGES = {{ (corriges or {})|tojson }};
 window.URL_VALIDER = "{{ url_for('valider') }}";
 </script>
-<script src="{{ url_for('static', filename='scratch.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='scratch.js') }}?v=2"></script>
 <script src="{{ url_for('static', filename='devoir.js') }}?v=4"></script>
 {% endblock %}

@@ -697,6 +697,74 @@ def valider():
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
 
 
+# ------------------------------------------------------------------ exercices d'entraînement (non notés)
+DOSSIER_EXERCICES = os.path.join(ICI, "exercices")
+_cache_exercices = {}
+
+
+def charger_exercices(niveau):
+    p = os.path.join(DOSSIER_EXERCICES, f"niveau{niveau}.json")
+    if not os.path.exists(p):
+        return None
+    m = os.path.getmtime(p)
+    if _cache_exercices.get(niveau, (None,))[0] != m:
+        with open(p, encoding="utf-8") as f:
+            _cache_exercices[niveau] = (m, json.load(f))
+    return _cache_exercices[niveau][1]
+
+
+def connecte_ou_prof():
+    return bool(session.get("eleve_id")) or session.get("role") in ("admin", "prof")
+
+
+@app.route("/exercices")
+def exercices():
+    if not connecte_ou_prof():
+        return redirect(url_for("connexion"))
+    e = eleve_courant() if session.get("eleve_id") else None
+    n = request.args.get("niveau", "")
+    niveau = int(n) if n in ("1", "2") else (e["niveau"] if e and e["niveau"] in (1, 2) else 1)
+    return render_template("exercices.html", eleve=e, niveau=niveau, contenu=charger_exercices(niveau))
+
+
+@app.route("/exercices/<int:niveau>/<lid>")
+def exercice_lecon(niveau, lid):
+    if not connecte_ou_prof():
+        return redirect(url_for("connexion"))
+    contenu = charger_exercices(niveau)
+    lecons = contenu["lecons"] if contenu else []
+    i = next((k for k, l in enumerate(lecons) if l["id"] == lid), None)
+    if i is None:
+        abort(404)
+    l = lecons[i]
+    d = {"id": f"x{niveau}-{l['id']}", "titre": l["titre"], "exercices": l["exercices"]}
+    page = version_eleve(d)
+    e = eleve_courant() if session.get("eleve_id") else None
+    return render_template("exercice_lecon.html", eleve=e, niveau=niveau, l=l, devoir=page,
+                           corriges={x["id"]: x.get("corrige", "") for x in l["exercices"]},
+                           precedente=lecons[i - 1] if i > 0 else None, suivante=lecons[i + 1] if i + 1 < len(lecons) else None)
+
+
+@app.route("/api/exercices/verifier", methods=["POST"])
+def verifier_exercice():
+    """Vérifie un exercice d'entraînement : la note est seulement montrée, rien n'est enregistré."""
+    if not connecte_ou_prof():
+        return jsonify(erreur="Connecte-toi d'abord."), 403
+    corps = request.get_json(silent=True) or {}
+    try:
+        niveau = int(corps.get("niveau"))
+    except (TypeError, ValueError):
+        return jsonify(erreur="Niveau inconnu."), 400
+    contenu = charger_exercices(niveau) or {"lecons": []}
+    l = next((x for x in contenu["lecons"] if x["id"] == corps.get("lecon")), None)
+    ex = next((x for x in (l or {}).get("exercices", []) if x["id"] == corps.get("ex")), None)
+    if not ex:
+        return jsonify(erreur="Exercice introuvable."), 404
+    if len(json.dumps(corps.get("reponse"), ensure_ascii=False)) > 20000:
+        return jsonify(erreur="Réponse trop longue."), 400
+    return jsonify(note=corriger(ex, corps.get("reponse")))
+
+
 @app.route("/atelier-scratch")
 def atelier():
     """Atelier Scratch libre : on programme le chat et la pomme, rien n'est noté."""

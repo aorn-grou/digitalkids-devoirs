@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}Exercices · Digital Kids{% endblock %}
+{% block qui %}{% if eleve %}<span>👋 {{ eleve.prenom }}</span><a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a>{% else %}<a class="btn-lien" href="{{ url_for('tableau_de_bord') }}">← Retour</a>{% endif %}{% endblock %}
+{% block contenu %}
+<span class="pastille">S'ENTRAÎNER · PAS DE NOTE</span>
+<h1 class="titre-page" style="margin-top:8px">📚 Exercices</h1>
+<p class="sous">Une petite leçon, des exercices, un bouton <b>Vérifier</b> et un bouton <b>Correction</b>. Tu peux recommencer autant de fois que tu veux : rien n'est noté.</p>
+<div class="bascule" role="tablist" style="margin-top:14px">
+  <a href="{{ url_for('exercices', niveau=1) }}" class="{{ 'on' if niveau == 1 }}">Niveau 1</a>
+  <a href="{{ url_for('exercices', niveau=2) }}" class="{{ 'on' if niveau == 2 }}">Niveau 2</a>
+</div>
+{% if contenu %}
+<p class="aide" style="margin:10px 0 0">Niveau {{ niveau }} · {{ contenu.titre }}</p>
+<div class="lecons-grille">
+  {% for l in contenu.lecons %}
+  <a class="carte lecon-carte" href="{{ url_for('exercice_lecon', niveau=niveau, lid=l.id) }}">
+    <span class="lecon-ic">{{ l.icone }}</span>
+    <span class="lecon-num">Leçon {{ loop.index }} · Partie {{ l.partie }}</span>
+    <h2>{{ l.titre }}</h2>
+    <span class="aide">{{ l.exercices|length }} exercices</span>
+    <span class="btn petit" style="align-self:flex-start">Exercice ➜</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}<div class="carte" style="margin-top:16px"><p style="margin:0">Pas encore d'exercices pour ce niveau.</p></div>{% endif %}
+{% endblock %}

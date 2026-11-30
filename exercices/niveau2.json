@@ -1,0 +1,1048 @@
+{
+ "niveau": 2,
+ "titre": "Logique, algorithmes et Scratch",
+ "lecons": [
+  {
+   "id": "l1",
+   "partie": "A",
+   "titre": "Affiche créative et suites logiques",
+   "icone": "🎨",
+   "lecon": "<p>Une bonne <b>affiche</b> se lit de loin : un <b>grand titre</b>, une <b>image</b>, <b>peu de mots</b>, des couleurs qui se voient.</p><p>Une <b>suite logique</b> suit une règle : 2, 4, 6, 8… (on ajoute 2 à chaque fois). Pour trouver la suite, je cherche d'abord la règle.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Trouve la suite",
+     "consigne": "Écris le nombre qui vient ensuite.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "3, 6, 9, 12, …"
+       },
+       {
+        "kind": "champ",
+        "q": "1, 2, 4, 8, …"
+       },
+       {
+        "kind": "champ",
+        "q": "20, 18, 16, 14, …"
+       },
+       {
+        "kind": "choix",
+        "q": "🔴 🔵 🔵 🔴 🔵 🔵 🔴 … : qu'est-ce qui vient ensuite ?",
+        "options": [
+         "🔴",
+         "🔵"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "15"
+       ],
+       [
+        "16"
+       ],
+       [
+        "12"
+       ],
+       1
+      ]
+     },
+     "corrige": "+3 → 15 · ×2 → 16 · −2 → 12 · après 🔴 viennent deux 🔵."
+    },
+    {
+     "id": "e2",
+     "titre": "Une bonne affiche ?",
+     "consigne": "Vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Le titre doit être grand.",
+       "Une affiche doit avoir beaucoup de texte.",
+       "Une image aide à comprendre.",
+       "On écrit tout petit pour mettre plus de mots."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Faux (peu de mots) · Vrai · Faux (elle doit se lire de loin)."
+    },
+    {
+     "id": "e3",
+     "titre": "L'intrus",
+     "consigne": "Trouve l'intrus.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "🍎 🍌 🍇 🚗",
+        "options": [
+         "🍎",
+         "🍌",
+         "🍇",
+         "🚗"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "2 · 4 · 7 · 8",
+        "options": [
+         "2",
+         "4",
+         "7",
+         "8"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "chat · chien · vache · table",
+        "options": [
+         "chat",
+         "chien",
+         "vache",
+         "table"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       3,
+       2,
+       3
+      ]
+     },
+     "corrige": "🚗 n'est pas un fruit · 7 est impair · une table n'est pas un animal."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "partie": "B",
+   "titre": "L'algorithme du robot",
+   "icone": "🤖",
+   "lecon": "<p>Un <b>algorithme</b>, c'est une <b>suite d'instructions</b> dans le <b>bon ordre</b> pour arriver à un but. Comme une recette de cuisine !</p><p>Le robot ne réfléchit pas : il fait <b>exactement</b> ce qu'on lui dit, une flèche après l'autre. Un mur sur le chemin ? Il est bloqué.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Se brosser les dents",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "rincer la bouche",
+       "mettre le dentifrice sur la brosse",
+       "ranger la brosse",
+       "brosser les dents"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "mettre le dentifrice sur la brosse",
+       "brosser les dents",
+       "rincer la bouche",
+       "ranger la brosse"
+      ]
+     },
+     "corrige": "1 dentifrice · 2 brosser · 3 rincer · 4 ranger."
+    },
+    {
+     "id": "e2",
+     "titre": "Guide le robot",
+     "consigne": "Clique sur les flèches pour amener le robot 🤖 jusqu'au drapeau sans toucher les murs, puis lance.",
+     "type": "chemin",
+     "data": {
+      "grille": [
+       [
+        "R",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "#",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        "D"
+       ]
+      ]
+     },
+     "solution": {
+      "grille": [
+       [
+        "R",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "#",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        "D"
+       ]
+      ]
+     },
+     "corrige": "Un chemin juste : → ↓ ↓ → → ↓ (droite, bas, bas, droite, droite, bas)."
+    },
+    {
+     "id": "e3",
+     "titre": "C'est quoi ?",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Un algorithme, c'est…",
+        "options": [
+         "une suite d'instructions dans le bon ordre",
+         "un ordinateur",
+         "un jeu vidéo"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Le robot fait…",
+        "options": [
+         "exactement ce qu'on lui dit",
+         "ce qu'il veut"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "Une suite d'instructions dans le bon ordre · exactement ce qu'on lui dit."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "partie": "C",
+   "titre": "Code secret et Tangram",
+   "icone": "🔐",
+   "lecon": "<p>Pour trouver un <b>code secret</b>, je fais de la <b>déduction</b> : j'utilise chaque indice l'un après l'autre et j'élimine ce qui est impossible.</p><p>Le <b>Tangram</b> est un puzzle chinois de <b>7 pièces</b> : 2 grands triangles, 1 moyen, 2 petits, 1 carré et 1 parallélogramme. Avec les 7 pièces, on forme des animaux, des maisons…</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Le cadenas",
+     "consigne": "Lis les indices et écris le code.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "Code à 3 chiffres : le 1er est 2 · le 2e est le double du 1er · le 3e est le 1er + le 2e. Le code est…"
+       },
+       {
+        "kind": "champ",
+        "q": "Je pense à un nombre. Si j'ajoute 3, j'obtiens 10. Quel est mon nombre ?"
+       },
+       {
+        "kind": "champ",
+        "q": "Code à 2 chiffres : les deux chiffres sont pareils, et ensemble ils font 8. Le code est…"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "246"
+       ],
+       [
+        "7"
+       ],
+       [
+        "44"
+       ]
+      ]
+     },
+     "corrige": "2, 4 (double de 2), 6 (2 + 4) → 246 · 7 + 3 = 10 → 7 · 4 + 4 = 8 → 44."
+    },
+    {
+     "id": "e2",
+     "titre": "Le Tangram",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Combien de pièces a un Tangram ?",
+        "options": [
+         "5",
+         "7",
+         "10"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Combien de grands triangles ?",
+        "options": [
+         "1",
+         "2",
+         "3"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Combien de carrés ?",
+        "options": [
+         "1",
+         "2",
+         "0"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       1,
+       1,
+       0
+      ]
+     },
+     "corrige": "7 pièces · 2 grands triangles · 1 carré."
+    },
+    {
+     "id": "e3",
+     "titre": "Déduction",
+     "consigne": "Vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Pour trouver un code, j'utilise les indices un par un.",
+       "On peut deviner au hasard, c'est pareil.",
+       "Avec les 7 pièces du Tangram on peut faire un chat."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true
+     ],
+     "corrige": "Vrai · Faux (la déduction est plus sûre) · Vrai."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "partie": "D",
+   "titre": "Morpion et coordonnées",
+   "icone": "❌",
+   "lecon": "<p>Au <b>morpion</b>, je gagne avec <b>3 pions alignés</b> (ligne, colonne ou diagonale). Stratégie : 1) si je peux gagner, je joue la case gagnante ; 2) sinon, je <b>bloque</b> l'adversaire.</p><p>Une case se repère par ses <b>coordonnées</b> : la <b>lettre</b> de la colonne puis le <b>chiffre</b> de la ligne, par exemple <b>B2</b>.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Gagne en un coup",
+     "consigne": "Tu joues les ❌. Clique sur la case qui te fait gagner.",
+     "type": "grille_clic",
+     "data": {
+      "plateau": [
+       [
+        "X",
+        "O",
+        ""
+       ],
+       [
+        "",
+        "X",
+        "O"
+       ],
+       [
+        "",
+        "",
+        ""
+       ]
+      ],
+      "cols": "ABC",
+      "rows": "123",
+      "pion": "X"
+     },
+     "solution": {
+      "cases": [
+       "C3"
+      ]
+     },
+     "corrige": "C3 : la diagonale A1 – B2 – C3."
+    },
+    {
+     "id": "e2",
+     "titre": "Bloque l'adversaire",
+     "consigne": "Tu joues les ❌. Les ⭕ vont gagner : clique sur la case qui les bloque.",
+     "type": "grille_clic",
+     "data": {
+      "plateau": [
+       [
+        "O",
+        "O",
+        ""
+       ],
+       [
+        "X",
+        "",
+        ""
+       ],
+       [
+        "X",
+        "",
+        ""
+       ]
+      ],
+      "cols": "ABC",
+      "rows": "123",
+      "pion": "X"
+     },
+     "solution": {
+      "cases": [
+       "C1"
+      ]
+     },
+     "corrige": "C1 : sinon les ⭕ gagnent avec la ligne A1 – B1 – C1."
+    },
+    {
+     "id": "e3",
+     "titre": "Les coordonnées",
+     "consigne": "Écris la case (lettre puis chiffre).",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "Colonne C, ligne 2 : la case s'appelle…"
+       },
+       {
+        "kind": "champ",
+        "q": "Colonne A, ligne 3 : la case s'appelle…"
+       },
+       {
+        "kind": "champ",
+        "q": "Colonne B, ligne 1 : la case s'appelle…"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "C2"
+       ],
+       [
+        "A3"
+       ],
+       [
+        "B1"
+       ]
+      ]
+     },
+     "corrige": "C2 · A3 · B1 (toujours la lettre, puis le chiffre)."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "partie": "E",
+   "titre": "Programme et bug",
+   "icone": "🐞",
+   "lecon": "<p>Un <b>programme</b>, c'est un algorithme écrit pour l'ordinateur. Un <b>bug</b>, c'est une <b>erreur</b> dans le programme : une instruction oubliée, dans le mauvais ordre, ou fausse.</p><p>Pour corriger un bug, je <b>lis le programme étape par étape</b> et je regarde où ça ne marche plus.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "C'est quoi un bug ?",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Un bug, c'est…",
+        "options": [
+         "une erreur dans le programme",
+         "un insecte dans l'écran",
+         "un nouveau jeu"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour trouver un bug, je…",
+        "options": [
+         "lis le programme étape par étape",
+         "éteins l'ordinateur",
+         "tape très fort sur le clavier"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "Une erreur dans le programme · on lit étape par étape."
+    },
+    {
+     "id": "e2",
+     "titre": "Le sandwich sans bug",
+     "consigne": "Remets les étapes dans l'ordre pour que le programme marche.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "mettre la garniture",
+       "manger",
+       "couper le pain",
+       "fermer le sandwich",
+       "prendre le pain"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "prendre le pain",
+       "couper le pain",
+       "mettre la garniture",
+       "fermer le sandwich",
+       "manger"
+      ]
+     },
+     "corrige": "1 prendre · 2 couper · 3 garniture · 4 fermer · 5 manger."
+    },
+    {
+     "id": "e3",
+     "titre": "Robot : évite le bug",
+     "consigne": "Amène le robot au drapeau sans toucher les murs.",
+     "type": "chemin",
+     "data": {
+      "grille": [
+       [
+        "",
+        "",
+        "",
+        "D"
+       ],
+       [
+        "",
+        "#",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        ""
+       ]
+      ]
+     },
+     "solution": {
+      "grille": [
+       [
+        "",
+        "",
+        "",
+        "D"
+       ],
+       [
+        "",
+        "#",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "R",
+        "",
+        "",
+        ""
+       ]
+      ]
+     },
+     "corrige": "Un chemin juste : → → → ↑ ↑ ↑ (droite 3 fois, puis haut 3 fois)."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "partie": "F",
+   "titre": "Scratch et les boucles",
+   "icone": "🐱",
+   "lecon": "<p>Dans <b>Scratch</b>, on programme un <b>lutin</b> (le chat) avec des <b>blocs</b> de couleur qui s'emboîtent. Le programme commence par <b>« quand 🏁 est cliqué »</b>.</p><p>Une <b>boucle</b> répète des blocs : <b>« répéter 4 fois »</b> fait 4 fois ce qui est <b>dedans</b>. C'est plus court que d'écrire 4 fois les mêmes blocs !</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Calcule la boucle",
+     "consigne": "Écris le résultat.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "répéter 4 fois : avancer de 10 pas. Le chat avance de combien de pas en tout ?"
+       },
+       {
+        "kind": "champ",
+        "q": "répéter 3 fois : jouer le son Miaou. Combien de « miaou » ?"
+       },
+       {
+        "kind": "champ",
+        "q": "répéter 2 fois [ répéter 3 fois : sauter ]. Combien de sauts ?"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "40"
+       ],
+       [
+        "3"
+       ],
+       [
+        "6"
+       ]
+      ]
+     },
+     "corrige": "4 × 10 = 40 · 3 miaou · 2 × 3 = 6 sauts."
+    },
+    {
+     "id": "e2",
+     "titre": "Les familles de blocs",
+     "consigne": "Relie chaque bloc à sa famille.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "avancer de 10 pas",
+       "dire Bonjour !",
+       "quand 🏁 est cliqué",
+       "répéter 10 fois"
+      ],
+      "droite": [
+       "Mouvement",
+       "Apparence",
+       "Événements",
+       "Contrôle"
+      ]
+     },
+     "solution": {
+      "avancer de 10 pas": "Mouvement",
+      "dire Bonjour !": "Apparence",
+      "quand 🏁 est cliqué": "Événements",
+      "répéter 10 fois": "Contrôle"
+     },
+     "corrige": "avancer → Mouvement (bleu) · dire → Apparence (violet) · quand 🏁 → Événements (jaune) · répéter → Contrôle (orange)."
+    },
+    {
+     "id": "e3",
+     "titre": "Le chat fait un carré",
+     "consigne": "Programme le chat : <b>quand 🏁 est cliqué</b> → <b>répéter 4 fois</b> et, <b>dedans</b> : <b>avancer de 100 pas</b>, <b>tourner ↻ de 90 degrés</b>, <b>attendre 1 secondes</b>. Change les nombres dans les blocs, puis clique sur 🏁 !",
+     "type": "scratch",
+     "data": {
+      "cible": "Chat",
+      "sprites": [
+       {
+        "nom": "Chat",
+        "emoji": "🐱",
+        "emoji2": "😺",
+        "x": -60,
+        "y": 60,
+        "taille": 100
+       }
+      ],
+      "palette": [
+       "drapeau",
+       "repeter",
+       "avancer",
+       "tourner_d",
+       "attendre",
+       "dire"
+      ],
+      "aide": "Pour changer un nombre, clique dans la case blanche du bloc et écris."
+     },
+     "solution": {
+      "programme": [
+       [
+        "drapeau",
+        0
+       ],
+       [
+        "repeter",
+        0,
+        [
+         "4"
+        ]
+       ],
+       [
+        "avancer",
+        1,
+        [
+         "100"
+        ]
+       ],
+       [
+        "tourner_d",
+        1,
+        [
+         "90"
+        ]
+       ],
+       [
+        "attendre",
+        1,
+        [
+         "1"
+        ]
+       ]
+      ]
+     },
+     "corrige": "quand 🏁 est cliqué → répéter 4 fois { avancer de 100 pas → tourner ↻ de 90 degrés → attendre 1 secondes }."
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "partie": "G",
+   "titre": "Si… alors… sinon",
+   "icone": "🔀",
+   "lecon": "<p>Une <b>condition</b> permet au programme de <b>choisir</b> : <b>SI</b> quelque chose est vrai, <b>ALORS</b> il fait une action, <b>SINON</b> il en fait une autre.</p><p>Exemple : SI il pleut ALORS je prends mon parapluie SINON je prends ma casquette. Dans un jeu : SI le chat touche la pomme ALORS +1 point.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Si… alors… sinon",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "SI il pleut ALORS parapluie SINON casquette. Il fait beau, je prends…",
+        "options": [
+         "mon parapluie",
+         "ma casquette"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "SI le feu est rouge ALORS je m'arrête SINON j'avance. Le feu est rouge, je…",
+        "options": [
+         "m'arrête",
+         "avance"
+        ]
+       },
+       {
+        "kind": "champ",
+        "q": "SI le chat touche l'étoile ALORS score + 1. Le score est 3, le chat touche l'étoile. Le score devient…"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       1,
+       0,
+       [
+        "4"
+       ]
+      ]
+     },
+     "corrige": "Il fait beau → casquette · rouge → je m'arrête · 3 + 1 = 4."
+    },
+    {
+     "id": "e2",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase : vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Une condition permet au programme de choisir.",
+       "Le bloc « si … alors » est orange (Contrôle).",
+       "Ce qui est dans « si » se fait toujours, même si c'est faux."
+      ]
+     },
+     "solution": [
+      true,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Vrai · Faux (seulement si la condition est vraie)."
+    },
+    {
+     "id": "e3",
+     "titre": "Miaou quand j'attrape la pomme",
+     "consigne": "Programme le <b>chat</b> : quand 🏁 → répéter indéfiniment, et dedans : <b>aller au pointeur de souris</b> puis <b>si touche Pomme ? alors</b> → <b>jouer le son Miaou</b>. Clique sur 🏁 et attrape la pomme !",
+     "type": "scratch",
+     "data": {
+      "cible": "Chat",
+      "sprites": [
+       {
+        "nom": "Chat",
+        "emoji": "🐱",
+        "emoji2": "😺",
+        "x": -100,
+        "y": 40,
+        "taille": 100
+       },
+       {
+        "nom": "Pomme",
+        "emoji": "🍎",
+        "x": 120,
+        "y": 0,
+        "taille": 80
+       }
+      ],
+      "palette": [
+       "drapeau",
+       "toujours",
+       "aller_souris",
+       "si_touche",
+       "son",
+       "avancer"
+      ],
+      "aide": "Passe la souris (ou ton doigt) sur la scène : le chat la suit. Monte le son !"
+     },
+     "solution": {
+      "programme": [
+       [
+        "drapeau",
+        0
+       ],
+       [
+        "toujours",
+        0
+       ],
+       [
+        "aller_souris",
+        1
+       ],
+       [
+        "si_touche",
+        1,
+        [
+         "Pomme"
+        ]
+       ],
+       [
+        "son",
+        2
+       ]
+      ]
+     },
+     "corrige": "quand 🏁 est cliqué → répéter indéfiniment { aller au pointeur de souris → si touche Pomme ? alors { jouer le son Miaou } }."
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "partie": "H",
+   "titre": "Labyrinthe et présentation",
+   "icone": "🧭",
+   "lecon": "<p>Dans un <b>labyrinthe</b>, je prépare tout le chemin <b>avant</b> de lancer, puis je vérifie : si le robot touche un mur, je cherche l'erreur (le bug) et je corrige.</p><p>Pour <b>présenter</b> mon jeu : je dis bonjour et mon prénom, je montre le jeu, j'explique mon programme, puis je réponds aux questions.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Le grand labyrinthe",
+     "consigne": "Amène le robot au drapeau sans toucher les murs.",
+     "type": "chemin",
+     "data": {
+      "grille": [
+       [
+        "R",
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "#",
+        "#",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "#",
+        "#",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "#",
+        "D"
+       ]
+      ]
+     },
+     "solution": {
+      "grille": [
+       [
+        "R",
+        "",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "#",
+        "#",
+        "",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "#",
+        "#",
+        "#",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        "#",
+        "D"
+       ]
+      ]
+     },
+     "corrige": "Un chemin juste : → → ↓ ↓ → → ↓ ↓ (droite 2, bas 2, droite 2, bas 2)."
+    },
+    {
+     "id": "e2",
+     "titre": "Je présente mon jeu",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "répondre aux questions",
+       "montrer mon jeu",
+       "dire bonjour et mon prénom",
+       "expliquer mon programme"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "dire bonjour et mon prénom",
+       "montrer mon jeu",
+       "expliquer mon programme",
+       "répondre aux questions"
+      ]
+     },
+     "corrige": "1 bonjour et prénom · 2 montrer · 3 expliquer · 4 questions."
+    },
+    {
+     "id": "e3",
+     "titre": "Bilan du niveau 2",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Un algorithme, c'est…",
+        "options": [
+         "une suite d'instructions dans l'ordre",
+         "un dessin"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "« répéter 5 fois » est…",
+        "options": [
+         "une boucle",
+         "une condition"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "« si … alors » est…",
+        "options": [
+         "une condition",
+         "une boucle"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Un bug, c'est…",
+        "options": [
+         "une erreur dans le programme",
+         "un bloc jaune"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "Suite d'instructions · boucle · condition · erreur."
+    }
+   ]
+  }
+ ]
+}

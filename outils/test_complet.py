@@ -391,4 +391,39 @@ A.init_db()
 ok(all(next(x for x in json.loads(cont)["exercices"] if x["id"] == "e14")["type"] == "scratch"
        for rid, cont in c2.execute("SELECT id, contenu FROM devoirs").fetchall() if A.id_base(rid) == "n2-devoir-1"), "les devoirs déjà en base reçoivent automatiquement le nouveau mini Scratch")
 ok(c.get("/atelier-scratch").status_code == 200 and A.app.test_client().get("/atelier-scratch").status_code == 302, "Atelier Scratch : ouvert aux élèves/profs connectés seulement")
+# ---- Exercices d'entraînement : chaque exercice a sa bonne réponse à 20/20, rien n'est enregistré
+from collections import deque
+def chemin_bfs(g):
+    R = [(i, j) for i, r in enumerate(g) for j, x in enumerate(r) if x == "R"][0]
+    file, vu = deque([(R, [])]), {R}
+    while file:
+        (i, j), ch = file.popleft()
+        if g[i][j] == "D": return ch
+        for m, (di, dj) in {"H": (-1, 0), "B": (1, 0), "G": (0, -1), "D": (0, 1)}.items():
+            a, b2 = i + di, j + dj
+            if 0 <= a < len(g) and 0 <= b2 < len(g[0]) and g[a][b2] != "#" and (a, b2) not in vu:
+                vu.add((a, b2)); file.append(((a, b2), ch + [m]))
+eleve_x = A.app.test_client(); eleve_x.post("/connexion", data={"identifiant": els["Rivo"]["identifiant"], "code": els["Rivo"]["code"]})
+ok("Exercice" in eleve_x.get("/mes-devoirs").get_data(as_text=True), "bouton « Exercice » sur la page de l'élève")
+nb_rep = con.execute("SELECT COUNT(*) FROM reponses").fetchone()[0]
+for niv in (1, 2):
+    cont = json.load(open(os.path.join(RACINE, "exercices", f"niveau{niv}.json"), encoding="utf-8"))
+    ok(len(cont["lecons"]) == 8 and eleve_x.get(f"/exercices?niveau={niv}").status_code == 200, f"niveau {niv} : 8 leçons")
+    for l in cont["lecons"]:
+        page = eleve_x.get(f"/exercices/{niv}/{l['id']}").get_data(as_text=True)
+        assert "Correction" in page and "Toutes les corrections" in page and '"solution"' not in page.split("window.DEVOIR")[1].split("window.FAITS")[0], l["id"]
+        for x in l["exercices"]:
+            assert A.verifier_devoir({"id": "test-x", "niveau": 1, "titre": "t", "exercices": [x]}) is None, (l["id"], x["id"])
+            assert x.get("corrige"), (l["id"], x["id"])
+            rep = chemin_bfs(x["solution"]["grille"]) if x["type"] == "chemin" else (["", "", ""] if x["type"] == "grille_clic" else bonne_reponse(x))
+            if x["type"] == "grille_clic": rep = x["solution"]["cases"][0]
+            if x["type"] == "frappe": rep = {"texte": (x["data"]["texte"] + " ") * 3}
+            j = eleve_x.post("/api/exercices/verifier", json={"niveau": niv, "lecon": l["id"], "ex": x["id"], "reponse": rep}).get_json()
+            assert j["note"] == 20.0, (niv, l["id"], x["id"], x["type"], j)
+            j0 = eleve_x.post("/api/exercices/verifier", json={"niveau": niv, "lecon": l["id"], "ex": x["id"], "reponse": None}).get_json()
+            assert j0["note"] < 20, (niv, l["id"], x["id"], "réponse vide")
+    ok(True, f"niveau {niv} : chaque exercice a 20/20 avec la bonne réponse, et moins avec une réponse vide")
+ok(con.execute("SELECT COUNT(*) FROM reponses").fetchone()[0] == nb_rep, "les exercices d'entraînement ne sont pas enregistrés (pas de note)")
+ok(A.app.test_client().get("/exercices").status_code == 302 and A.app.test_client().post("/api/exercices/verifier", json={}).status_code == 403, "Exercices : réservé aux élèves et profs connectés")
+ok(c.get("/exercices?niveau=2").status_code == 200, "les profs voient aussi les exercices")
 print("\nTOUS LES TESTS SONT PASSÉS")
