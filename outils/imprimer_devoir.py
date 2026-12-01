@@ -35,7 +35,8 @@ body { margin: 0; font: calc(10.2pt * var(--k, 1))/1.3 'DejaVu Sans', sans-serif
 .tag { font-size: 7.5pt; border: 1px solid #000; border-radius: 8px; padding: 0 6px; font-weight: bold; white-space: nowrap; height: fit-content; }
 .tag.plein { background: #000; color: #fff; }
 .consigne { margin: 0 0 4px; font-weight: bold; font-size: 9.5pt; }
-.facon { display: grid; grid-template-columns: 22mm 1fr; gap: 4px; margin: 2px 0; font-size: 9pt; align-items: start; }
+.site { font-size: 7.5pt; font-style: italic; margin: 2px 0 0; }
+.facon { display: grid; grid-template-columns: 24mm 1fr; gap: 4px; margin: 2px 0; font-size: 9pt; align-items: start; }
 .facon b { border: 1px solid #000; border-radius: 4px; text-align: center; font-size: 8pt; padding: 1px 2px; }
 kbd { border: 1px solid #000; border-bottom-width: 2px; border-radius: 3px; padding: 0 3px; font: 8.5pt 'DejaVu Sans Mono', monospace; }
 .blk { border: 1px solid #000; border-radius: 6px; padding: 0 5px; font-size: 8.5pt; white-space: nowrap; }
@@ -76,12 +77,14 @@ def papier(ex, num):
     t, d = ex["type"], ex.get("data", {})
     out = []
     if t in ECRAN:
-        out.append(f'<div class="facon"><b>Sur le site</b><span>Fais l\'exercice {num} sur le site Digital Kids (bouton Valider).</span></div>')
-        out.append(f'<div class="facon"><b>Sans écran</b><span>{esc(ex.get("papier", "Fais-le sur papier."))}</span></div>')
+        out.append(f'<div class="facon"><b>💻 Ordinateur</b><span>{esc(ex.get("ordinateur", "Fais-le avec les logiciels de l\'ordinateur."))}</span></div>')
+        out.append(f'<div class="facon"><b>📱 Tablette</b><span>{esc(ex.get("tablette", "Fais-le avec les applications de la tablette."))}</span></div>')
+        out.append(f'<div class="facon"><b>✏️ Sans écran</b><span>{esc(ex.get("papier", "Fais-le sur la feuille."))}</span></div>')
         if t == "affiche":
             out.append('<div class="affiche-cadre"></div>')
         elif t in ("dossiers", "frappe", "fenetre", "scratch"):
             out.append('<div class="ligne"></div><div class="ligne"></div>')
+        out.append(f'<p class="site">Tu as accès au site Digital Kids ? Tu peux aussi faire l\'exercice {num} en ligne.</p>')
         return "".join(out)
     if t == "relier":
         droite = list(d["droite"])
@@ -123,10 +126,21 @@ def papier(ex, num):
     return ""
 
 
+def consigne_papier(ex):
+    """Les consignes écrites pour l'écran (« clique… ») deviennent des consignes pour la feuille."""
+    c = ex.get("consigne_papier") or ex["consigne"]
+    if ex["type"] == "chemin":
+        return "Amène le robot R jusqu'au drapeau D sans toucher les murs (cases noires)."
+    c = re.sub(r"[Cc]lique sur la case", "Écris la case", c)
+    c = re.sub(r"[Cc]lique sur les flèches pour amener", "Amène", c)
+    c = c.replace(", puis lance.", ".").replace(" puis clique sur <b>Valider</b>.", ".")
+    return nettoyer(c)
+
+
 def bloc_ex(ex, num):
-    tag = '<span class="tag">2 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
+    tag = '<span class="tag">3 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
     return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>'
-            f'<p class="consigne">{nettoyer(ex["consigne"])}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
+            f'<p class="consigne">{consigne_papier(ex)}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
             f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{papier(ex, num)}</div>')
 
 
@@ -170,8 +184,8 @@ def construire(d, paquets, essai=False):
         derniere = fin == len(d["exercices"]) if essai else k == total
         intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
                  '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon, puis fais l\'exercice. '
-                 'Les exercices « <b>2 façons</b> » se font <b>sur le site Digital Kids</b> (ordinateur ou tablette) ou <b>sans écran</b>, sur la feuille. '
-                 'Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
+                 'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
+                 'Pas d\'écran ? Tout se fait sur la feuille. Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
         lec = '<h2 class="sec">Les petites leçons</h2>' + "".join(bloc_lecon(e, debut + i + 1) for i, e in enumerate(exs))
         exh = '<h2 class="sec">Les exercices</h2>' + "".join(bloc_ex(e, debut + i + 1) for i, e in enumerate(exs))
         feuilles.append(
@@ -187,7 +201,7 @@ def construire(d, paquets, essai=False):
 CSS_FLUX = """
 .feuille { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 18mm; padding: 8mm 10mm 7mm; position: relative; }
 .feuille::after { content: ""; position: absolute; left: 50%; top: 6mm; bottom: 6mm; border-left: 1px dashed #888; }
-.flux { grid-column: 1 / 3; columns: 2; column-gap: 18mm; column-fill: auto; overflow: hidden; min-height: 0; }
+.flux { grid-column: 1 / 3; columns: 2; column-gap: 18mm; column-fill: balance; overflow: hidden; min-height: 0; }
 .sec { font-size: 11pt; margin: 2px 0 4px; text-transform: uppercase; letter-spacing: .5px; }
 .flux .cadre, .flux .ident, .flux .lec, .flux .ex, .flux table.parents { break-inside: avoid; }
 """

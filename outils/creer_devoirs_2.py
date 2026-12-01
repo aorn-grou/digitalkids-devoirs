@@ -155,6 +155,28 @@ N2 = [
 N2[6]["consigne"] = "Code de 3 couleurs parmi Rouge, Bleu, Vert, Jaune (pas deux fois la même). Essai 1 : Vert – Rouge – Bleu → ● ○. Essai 2 : Vert – Jaune – Bleu → ● ●. Essai 3 : Jaune – Bleu – Rouge → ● ○. Choisis les 3 couleurs du code."
 N2[6]["corrige"] = "Vert – Jaune – Rouge. Essai 3 : Rouge est bien placé à la fin, Jaune est dans le code mais pas au début. Essai 2 : Vert et Jaune sont bien placés (Bleu n'est pas dans le code)."
 
+# ---------------- 3 façons pour les exercices qui demandent un écran (version papier)
+FACONS = {
+ ("N1", "e4"): ("Ouvre une fenêtre (par exemple Documents). Clique □ pour l'agrandir, □ encore pour la remettre en petit, — pour la réduire, clique dans la barre du bas pour la faire revenir, puis ✕ pour la fermer. Coche quand c'est fait : ☐",
+                "Ouvre une application, reviens à l'écran d'accueil, puis rouvre-la avec le bouton des applications ouvertes et ferme-la. Coche quand c'est fait : ☐"),
+ ("N1", "e6"): ("Sur le Bureau : clic droit → Nouveau → Dossier → « Mon dossier ». Dedans, crée « Textes », puis dans Textes crée « Histoires ». Coche : ☐",
+                "Dans l'application Fichiers (ou Mes fichiers), crée un dossier « Textes », puis dedans un dossier « Histoires ». Coche : ☐"),
+ ("N1", "e8"): ("Dans Mon dossier : crée un fichier texte « doc1 », renomme-le « recette » (clic droit → Renommer), supprime-le, puis récupère-le dans la Corbeille (Restaurer). Coche : ☐",
+                "Dans Fichiers : renomme une photo en « chat », déplace-la dans un dossier « Images », supprime-la puis récupère-la (Corbeille ou « Supprimés récemment »). Coche : ☐"),
+ ("N1", "e10"): ("Dans Writer : titre « MON ANIMAL PRÉFÉRÉ » taille 28, en gras, centré ; une image (Insertion → Image) ; une phrase courte. Enregistre-la sous le nom « affiche-animal ».",
+                 "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."),
+ ("N1", "e11"): ("Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte le plus de fois possible, sans regarder le clavier. Nombre de mots : ……",
+                 "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……"),
+ ("N2", "e4"): ("Dans Writer : titre « MA FÊTE PRÉFÉRÉE » taille 28, en gras, centré ; une image (Insertion → Image) ; une phrase courte. Enregistre-la sous le nom « affiche-fete ».",
+                "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."),
+ ("N2", "e14"): ("Va sur scratch.mit.edu → Créer. Construis le programme du chat qui rebondit, puis clique sur le drapeau vert. Coche quand le chat rebondit : ☐",
+                 "Sur scratch.mit.edu (ou l'application ScratchJr) : fais avancer le chat dans une boucle qui se répète. Coche : ☐"),
+}
+for nom, liste in (("N1", N1), ("N2", N2)):
+    for e in liste:
+        if (nom, e["id"]) in FACONS:
+            e["ordinateur"], e["tablette"] = FACONS[(nom, e["id"])]
+
 # ---------------- vérifications automatiques
 def verifier_cadenas():
     indices = [("491", 1, 0), ("538", 0, 0), ("746", 0, 2), ("260", 0, 1), ("129", 1, 0)]

@@ -150,7 +150,9 @@
     ]
    },
    "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
-   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte."
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte.",
+   "ordinateur": "Dans Writer : titre « MA FÊTE PRÉFÉRÉE » taille 28, en gras, centré ; une image (Insertion → Image) ; une phrase courte. Enregistre-la sous le nom « affiche-fete ».",
+   "tablette": "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."
   },
   {
    "id": "e5",
@@ -600,7 +602,9 @@
    "pratique": {
     "texte": "Faire le vrai jeu dans Scratch",
     "url": "https://scratch.mit.edu/projects/editor"
-   }
+   },
+   "ordinateur": "Va sur scratch.mit.edu → Créer. Construis le programme du chat qui rebondit, puis clique sur le drapeau vert. Coche quand le chat rebondit : ☐",
+   "tablette": "Sur scratch.mit.edu (ou l'application ScratchJr) : fais avancer le chat dans une boucle qui se répète. Coche : ☐"
   },
   {
    "id": "e15",

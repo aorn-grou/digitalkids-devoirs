@@ -113,7 +113,9 @@
     ]
    },
    "corrige": "□ agrandir · □ encore = remettre en petit · — réduire · clic dans la barre = revenir · ✕ fermer : 4 points par étape.",
-   "papier": "Relie : □ → ………………… · — → ………………… · ✕ → ………………… (agrandir / réduire / fermer)"
+   "papier": "Relie : □ → ………………… · — → ………………… · ✕ → ………………… (agrandir / réduire / fermer)",
+   "ordinateur": "Ouvre une fenêtre (par exemple Documents). Clique □ pour l'agrandir, □ encore pour la remettre en petit, — pour la réduire, clique dans la barre du bas pour la faire revenir, puis ✕ pour la fermer. Coche quand c'est fait : ☐",
+   "tablette": "Ouvre une application, reviens à l'écran d'accueil, puis rouvre-la avec le bouton des applications ouvertes et ferme-la. Coche quand c'est fait : ☐"
   },
   {
    "id": "e5",
@@ -170,7 +172,9 @@
     ]
    },
    "corrige": "Bureau → Mon dossier → Textes → Nouveau dossier → Histoires.",
-   "papier": "Dessine l'arbre : Bureau → Mon dossier → Textes → Histoires (dessine un 📁 pour chaque dossier)."
+   "papier": "Dessine l'arbre : Bureau → Mon dossier → Textes → Histoires (dessine un 📁 pour chaque dossier).",
+   "ordinateur": "Sur le Bureau : clic droit → Nouveau → Dossier → « Mon dossier ». Dedans, crée « Textes », puis dans Textes crée « Histoires ». Coche : ☐",
+   "tablette": "Dans l'application Fichiers (ou Mes fichiers), crée un dossier « Textes », puis dedans un dossier « Histoires ». Coche : ☐"
   },
   {
    "id": "e7",
@@ -242,7 +246,9 @@
     ]
    },
    "corrige": "chat.png → Déplacer vers → Images · doc1.txt → Renommer → recette · Corbeille → poeme.txt → Restaurer.",
-   "papier": "Écris la bonne action : 1) chat.png va dans Images → ………………… 2) doc1 devient recette → ………………… 3) poeme revient de la Corbeille → …………………"
+   "papier": "Écris la bonne action : 1) chat.png va dans Images → ………………… 2) doc1 devient recette → ………………… 3) poeme revient de la Corbeille → …………………",
+   "ordinateur": "Dans Mon dossier : crée un fichier texte « doc1 », renomme-le « recette » (clic droit → Renommer), supprime-le, puis récupère-le dans la Corbeille (Restaurer). Coche : ☐",
+   "tablette": "Dans Fichiers : renomme une photo en « chat », déplace-la dans un dossier « Images », supprime-la puis récupère-la (Corbeille ou « Supprimés récemment »). Coche : ☐"
   },
   {
    "id": "e9",
@@ -293,7 +299,9 @@
     ]
    },
    "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
-   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte."
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte.",
+   "ordinateur": "Dans Writer : titre « MON ANIMAL PRÉFÉRÉ » taille 28, en gras, centré ; une image (Insertion → Image) ; une phrase courte. Enregistre-la sous le nom « affiche-animal ».",
+   "tablette": "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."
   },
   {
    "id": "e11",
@@ -309,7 +317,9 @@
     "mots_cible": 20
    },
    "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
-   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le soleil se lève sur la colline. Les poules picorent le riz dans la cour. »"
+   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le soleil se lève sur la colline. Les poules picorent le riz dans la cour. »",
+   "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte le plus de fois possible, sans regarder le clavier. Nombre de mots : ……",
+   "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……"
   }
  ]
 }
