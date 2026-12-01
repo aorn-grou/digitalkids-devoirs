@@ -203,7 +203,7 @@ def verifier_chemin(g):
 verifier_cadenas(); verifier_mastermind(); verifier_chemin(GRILLE5)
 
 for n, titre, ex in ((1, "Devoir niveau 1 · Clavier, souris, dossiers et Writer (n°2)", N1), (2, "Devoir niveau 2 · Logique, algorithmes et Scratch (n°2)", N2)):
-    d = {"id": f"n{n}-devoir-2", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "version": 1, "exercices": ex}
+    d = {"id": f"n{n}-devoir-2", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "version": 2, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-devoir-2.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : devoir 2 niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices ) · cadenas, mastermind et labyrinthe vérifiés")

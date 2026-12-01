@@ -467,4 +467,13 @@ ok({f"c{ia}-n1-devoir-2", f"c{ia}-n2-devoir-2", f"c{ib}-n1-devoir-2", f"c{ib}-n2
 c3.execute("DELETE FROM devoirs WHERE id=?", (f"c{ib}-n1-devoir-2",)); c3.commit(); A.init_db()
 ok(f"c{ib}-n1-devoir-2" not in {r[0] for r in c3.execute("SELECT id FROM devoirs")}, "un devoir supprimé par un animateur ne revient pas")
 ok(f"c{ia}-n1-devoir-2" in pa.get("/animateur/devoirs").get_data(as_text=True) or "(n°2)" in pa.get("/animateur/devoirs").get_data(as_text=True), "le devoir 2 apparaît dans la page Devoirs du prof")
+# ---- remplacement des versions déjà installées par la version validée
+c4 = _sq.connect(A.BASE)
+for rid, cont in c4.execute("SELECT id, contenu FROM devoirs").fetchall():
+    if A.id_base(rid) in ("n1-devoir-2", "n2-devoir-2"):
+        dd = json.loads(cont); dd["version"] = 1; dd["exercices"][0]["titre"] = "ANCIENNE VERSION"
+        c4.execute("UPDATE devoirs SET contenu=? WHERE id=?", (json.dumps(dd, ensure_ascii=False), rid))
+c4.commit(); A.init_db()
+restes = [rid for rid, cont in c4.execute("SELECT id, contenu FROM devoirs").fetchall() if "ANCIENNE VERSION" in cont]
+ok(not restes, "les anciennes versions du devoir 2 sont remplacées par la version validée")
 print("\nTOUS LES TESTS SONT PASSÉS")
