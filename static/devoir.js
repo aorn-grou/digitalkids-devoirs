@@ -219,8 +219,8 @@
   // ---------------------------------------------------------------- fenêtre
   T.fenetre = (zone, ex) => {
     const journal = []; let etat = "normale";
-    const noms = { agrandir: "1. Agrandir", reduire: "2. Réduire", restaurer: "3. Faire revenir", fermer: "4. Fermer" };
-    const etapes = el("div", { class: "etapes" }, ex.data.etapes.map(e => el("span", { "data-e": e, text: noms[e] || e })));
+    const noms = { agrandir: "Agrandir", retrecir: "Remettre en petit", reduire: "Réduire", restaurer: "Faire revenir", fermer: "Fermer" };
+    const etapes = el("div", { class: "etapes" }, ex.data.etapes.map((e, i) => el("span", { "data-e": e, text: (i + 1) + ". " + (noms[e] || e) })));
     const ecran = el("div", { class: "ecran" });
     const fen = el("div", { class: "fen" });
     const tache = el("div", { class: "tache-barre" });

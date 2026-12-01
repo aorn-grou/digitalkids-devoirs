@@ -1,0 +1,315 @@
+{
+ "id": "n1-devoir-2",
+ "niveau": 1,
+ "semaine": "Semaine du 1er décembre 2026",
+ "titre": "Devoir niveau 1 · Clavier, souris, dossiers et Writer (n°2)",
+ "intro": "Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Les doigts du milieu",
+   "lecon": "<p>Sur la rangée de repos : <b>auriculaires</b> sur Q et M, <b>annulaires</b> sur S et L, <b>majeurs</b> sur D et K, <b>index</b> sur F et J.</p>",
+   "consigne": "Pour chaque touche, choisis le doigt qui la tape.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "D",
+     "K",
+     "S",
+     "L"
+    ],
+    "droite": [
+     "majeur gauche",
+     "majeur droit",
+     "annulaire gauche",
+     "annulaire droit"
+    ]
+   },
+   "solution": {
+    "D": "majeur gauche",
+    "K": "majeur droit",
+    "S": "annulaire gauche",
+    "L": "annulaire droit"
+   },
+   "corrige": "D → majeur gauche · K → majeur droit · S → annulaire gauche · L → annulaire droit."
+  },
+  {
+   "id": "e2",
+   "titre": "Mes amis en majuscules",
+   "lecon": "<p>Un prénom commence toujours par une <b>majuscule</b> : je garde <kbd>Maj</kbd> appuyée et je tape la première lettre. <kbd>Entrée</kbd> pour aller à la ligne.</p>",
+   "consigne": "Écris les prénoms de 4 amis, un par ligne, chacun avec une majuscule au début.",
+   "type": "texte",
+   "data": {
+    "lignes": 5,
+    "placeholder": "Hery\nMialy\n…"
+   },
+   "solution": {
+    "regle": "majuscules",
+    "min": 4
+   },
+   "corrige": "4 prénoms qui commencent par une majuscule, un par ligne (Maj + première lettre) : 5 points par prénom.",
+   "papier": "Écris 4 prénoms d'amis, un par ligne, avec une majuscule au début."
+  },
+  {
+   "id": "e3",
+   "titre": "Les accents",
+   "lecon": "<p>Sur le clavier AZERTY, sans Maj : <b>é</b> = touche 2 · <b>è</b> = touche 7 · <b>ç</b> = touche 9 · <b>à</b> = touche 0.</p>",
+   "consigne": "Complète avec é, è, à ou ç, puis écris le bon chiffre.",
+   "type": "trous",
+   "data": {
+    "texte": "une []toile · une r[]gle · un gla[]on · il va [] l'école · mon p[]re<br>Pour taper é, j'appuie sur la touche [] · pour ç, sur la touche []"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "é"
+     ],
+     [
+      "è"
+     ],
+     [
+      "ç"
+     ],
+     [
+      "à"
+     ],
+     [
+      "è"
+     ],
+     [
+      "2"
+     ],
+     [
+      "9"
+     ]
+    ],
+    "strict": true
+   },
+   "corrige": "une étoile · une règle · un glaçon · il va à l'école · mon père · é = touche 2 · ç = touche 9."
+  },
+  {
+   "id": "e4",
+   "titre": "Je joue avec la fenêtre",
+   "lecon": "<p><b>□</b> agrandit la fenêtre (plein écran) et, si je clique encore, la remet en petit. <b>—</b> la réduit dans la barre du bas. <b>✕</b> la ferme.</p>",
+   "consigne": "Fais les 5 actions dans l'ordre : 1. agrandis · 2. remets-la en petit (□ encore) · 3. réduis-la · 4. fais-la revenir en cliquant en bas · 5. ferme-la.",
+   "type": "fenetre",
+   "data": {
+    "etapes": [
+     "agrandir",
+     "retrecir",
+     "reduire",
+     "restaurer",
+     "fermer"
+    ]
+   },
+   "solution": {
+    "etapes": [
+     "agrandir",
+     "retrecir",
+     "reduire",
+     "restaurer",
+     "fermer"
+    ]
+   },
+   "corrige": "□ agrandir · □ encore = remettre en petit · — réduire · clic dans la barre = revenir · ✕ fermer : 4 points par étape.",
+   "papier": "Relie : □ → ………………… · — → ………………… · ✕ → ………………… (agrandir / réduire / fermer)"
+  },
+  {
+   "id": "e5",
+   "titre": "Vrai ou faux ?",
+   "lecon": "<p><b>Ctrl + S</b> enregistre. La <b>Corbeille</b> garde les fichiers supprimés jusqu'à ce qu'on la vide. Un bon nom de fichier dit ce qu'il y a dedans.</p>",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "Le Bureau est l'écran de départ de l'ordinateur.",
+     "Si je vide la Corbeille, je peux encore récupérer mes fichiers.",
+     "Ctrl + Z annule ma dernière action.",
+     "Un double-clic sert à ouvrir un dossier.",
+     "« Document1 » est un très bon nom de fichier."
+    ]
+   },
+   "solution": [
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Faux (vidée = perdu) · Vrai · Vrai · Faux (le nom ne dit pas ce qu'il y a dedans)."
+  },
+  {
+   "id": "e6",
+   "titre": "Le dossier Histoires",
+   "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis <b>Nouveau dossier</b>, j'écris son nom.</p>",
+   "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Textes</b> et crée un dossier <b>Histoires</b>.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {
+        "chat.png": null
+       },
+       "Textes": {
+        "poeme.txt": null
+       },
+       "Exercices": {}
+      }
+     }
+    },
+    "corbeille": {}
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Textes/Histoires",
+      "dossier": true
+     }
+    ]
+   },
+   "corrige": "Bureau → Mon dossier → Textes → Nouveau dossier → Histoires.",
+   "papier": "Dessine l'arbre : Bureau → Mon dossier → Textes → Histoires (dessine un 📁 pour chaque dossier)."
+  },
+  {
+   "id": "e7",
+   "titre": "Le bon nom de fichier",
+   "lecon": "<p>Un bon nom est <b>court</b>, dit <b>ce qu'il y a dedans</b>, sans espace (on met un tiret) : <i>ma-recette</i>.</p>",
+   "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "poeme-noel",
+     "Sans titre 2",
+     "photo-classe",
+     "xxxxx",
+     "devoir-francais",
+     "mon fichier final ok"
+    ]
+   },
+   "solution": {
+    "poeme-noel": "Bon nom",
+    "Sans titre 2": "Mauvais nom",
+    "photo-classe": "Bon nom",
+    "xxxxx": "Mauvais nom",
+    "devoir-francais": "Bon nom",
+    "mon fichier final ok": "Mauvais nom"
+   },
+   "corrige": "Bons noms : poeme-noel, photo-classe, devoir-francais. Mauvais : Sans titre 2, xxxxx, mon fichier final ok (trop long, avec des espaces)."
+  },
+  {
+   "id": "e8",
+   "titre": "Je range et je répare",
+   "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+   "consigne": "1. Déplace <b>chat.png</b> de <b>Textes</b> vers <b>Images</b>. 2. Renomme <b>doc1.txt</b> en <b>recette.txt</b>. 3. Le fichier <b>poeme.txt</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {},
+       "Textes": {
+        "chat.png": null,
+        "doc1.txt": null
+       },
+       "Exercices": {}
+      }
+     }
+    },
+    "corbeille": {
+     "poeme.txt": "Bureau/Mon dossier/Textes"
+    }
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Images/chat.png"
+     },
+     {
+      "absent": "Bureau/Mon dossier/Textes/chat.png"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Textes/recette.txt"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Textes/poeme.txt"
+     }
+    ]
+   },
+   "corrige": "chat.png → Déplacer vers → Images · doc1.txt → Renommer → recette · Corbeille → poeme.txt → Restaurer.",
+   "papier": "Écris la bonne action : 1) chat.png va dans Images → ………………… 2) doc1 devient recette → ………………… 3) poeme revient de la Corbeille → …………………"
+  },
+  {
+   "id": "e9",
+   "titre": "Les raccourcis",
+   "lecon": "<p><kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>O</kbd> ouvrir · <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</p>",
+   "consigne": "Écris la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Ctrl + [] = ouvrir · Ctrl + [] = couper · Ctrl + [] = enregistrer<br>Ctrl + [] = annuler · Ctrl + [] = coller"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "o"
+     ],
+     [
+      "x"
+     ],
+     [
+      "s"
+     ],
+     [
+      "z"
+     ],
+     [
+      "v"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "O ouvrir · X couper · S enregistrer · Z annuler · V coller."
+  },
+  {
+   "id": "e10",
+   "titre": "Mon affiche « MON ANIMAL PRÉFÉRÉ »",
+   "lecon": "<p>Une bonne affiche se comprend en 3 secondes : un <b>grand titre</b> (taille 28 ou plus, en gras), une <b>image</b>, <b>peu de mots</b> et un titre <b>centré</b>.</p>",
+   "consigne": "Fabrique ton affiche « MON ANIMAL PRÉFÉRÉ » avec les boutons, puis valide. Regarde l'aperçu à droite.",
+   "type": "affiche",
+   "data": {
+    "titre": "MON ANIMAL PRÉFÉRÉ"
+   },
+   "solution": {
+    "regles": [
+     "grand_titre",
+     "image",
+     "peu_de_mots",
+     "centre"
+    ]
+   },
+   "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte."
+  },
+  {
+   "id": "e11",
+   "titre": "Test de vitesse (2 minutes)",
+   "lecon": "<p>On tape avec les <b>bons doigts</b>, <b>sans regarder</b> le clavier. D'abord bien taper, ensuite taper vite.</p>",
+   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes, sans faute.",
+   "type": "frappe",
+   "data": {
+    "texte": "Le soleil se lève sur la colline. Les poules picorent le riz dans la cour.",
+    "duree": 120
+   },
+   "solution": {
+    "mots_cible": 20
+   },
+   "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
+   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le soleil se lève sur la colline. Les poules picorent le riz dans la cour. »"
+  }
+ ]
+}

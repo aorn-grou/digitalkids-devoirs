@@ -109,7 +109,32 @@ def init_db():
         importer_dossier(con, None)
     installer_classes_digital_kids(con)
     mettre_a_jour_devoirs(con)
+    distribuer_nouveaux_devoirs(con)
     con.close()
+
+
+def distribuer_nouveaux_devoirs(con):
+    """Un nouveau fichier dans devoirs/ (ex. n1-devoir-2.json) est donné une seule fois à chaque classe.
+    Un devoir supprimé ensuite par un animateur ne revient pas."""
+    if not os.path.isdir(DOSSIER_DEVOIRS):
+        return
+    r = con.execute("SELECT valeur FROM reglages WHERE cle='devoirs_distribues'").fetchone()
+    deja = set(json.loads(r[0])) if r else set()
+    if r is None:  # première fois : les devoirs déjà présents comptent comme distribués
+        deja = {id_base(x[0]) for x in con.execute("SELECT id FROM devoirs")}
+    classes = [x[0] for x in con.execute("SELECT id FROM profs")] or [None]
+    for nom in sorted(os.listdir(DOSSIER_DEVOIRS)):
+        if not nom.endswith(".json"):
+            continue
+        with open(os.path.join(DOSSIER_DEVOIRS, nom), encoding="utf-8") as f:
+            d = json.load(f)
+        if verifier_devoir(d) is not None or d["id"] in deja:
+            continue
+        for cid in classes:
+            enregistrer_devoir(con, d, cid)
+        deja.add(d["id"])
+    con.execute("INSERT OR REPLACE INTO reglages VALUES ('devoirs_distribues', ?)", (json.dumps(sorted(deja)),))
+    con.commit()
 
 
 def mettre_a_jour_devoirs(con):

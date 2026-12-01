@@ -150,7 +150,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 2 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 2, "chaque classe reçoit ses propres devoirs niveau 1 et 2")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 4 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 4, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 et 2)")
 pa, pb = A.app.test_client(), A.app.test_client()
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "mauvais"}).status_code == 200, "mauvais mot de passe animateur refusé")
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "heryhery"}).status_code == 302, "Mr Hery se connecte")
@@ -433,4 +433,38 @@ ok("📊 Résultats" in c.get("/animateur/devoirs").get_data(as_text=True), "bou
 ok(pb.get(f"/animateur/devoir/c{ia}-n1-devoir-1/resultats").status_code == 404, "un prof ne voit pas les résultats d'une autre classe")
 ra = pa.get(f"/animateur/devoir/c{ia}-n1-devoir-1/resultats").get_data(as_text=True)
 ok("Pas encore commencé" in ra, "liste des élèves qui n'ont pas encore commencé")
+# ---- devoir n°2 (niveau 1 et 2) : chaque exercice juste = 20/20 ; distribution automatique sans doublon
+def bonne_dossiers(x):
+    arbre = json.loads(json.dumps(x["data"]["arbre"])); md = arbre["Bureau"]["Mon dossier"]
+    for b in x["solution"]["buts"]:
+        if "existe" in b:
+            parts = b["existe"].split("/")[2:]; n = md
+            for k, part in enumerate(parts):
+                n = n.setdefault(part, {} if (k < len(parts) - 1 or b.get("dossier")) else None)
+        if "absent" in b:
+            parts = b["absent"].split("/")[2:]; n = md
+            for part in parts[:-1]: n = n[part]
+            n.pop(parts[-1], None)
+    return {"arbre": arbre}
+for niv in (1, 2):
+    dd = json.load(open(os.path.join(RACINE, "devoirs", f"n{niv}-devoir-2.json"), encoding="utf-8"))
+    ok(A.verifier_devoir(dd) is None and dd["semaine"] == "Semaine du 1er décembre 2026", f"devoir 2 niveau {niv} valide")
+    for x in dd["exercices"]:
+        t = x["type"]
+        rep = (chemin_bfs(x["solution"]["grille"]) if t == "chemin" else bonne_dossiers(x) if t == "dossiers" else
+               x["solution"]["cases"][0] if t == "grille_clic" else {"texte": (x["data"]["texte"] + " ") * 3} if t == "frappe" else bonne_reponse(x))
+        assert corriger(x, rep) == 20.0, (niv, x["id"], t, corriger(x, rep))
+        assert corriger(x, None) < 20, (niv, x["id"], "vide")
+    ok(True, f"devoir 2 niveau {niv} : chaque exercice juste = 20/20, vide < 20")
+ex4 = json.load(open(os.path.join(RACINE, "devoirs", "n1-devoir-2.json"), encoding="utf-8"))["exercices"][3]
+ok(corriger(ex4, ["agrandir", "reduire", "restaurer", "fermer"]) < 20, "fenêtre : il faut aussi « remettre en petit »")
+# base déjà utilisée (devoir 1 seulement, pas encore de liste) → le devoir 2 arrive dans chaque classe, une seule fois
+c3 = _sq.connect(A.BASE)
+c3.execute("DELETE FROM devoirs WHERE id LIKE '%devoir-2'"); c3.execute("DELETE FROM reglages WHERE cle='devoirs_distribues'"); c3.commit()
+A.init_db()
+ids = {r[0] for r in c3.execute("SELECT id FROM devoirs")}
+ok({f"c{ia}-n1-devoir-2", f"c{ia}-n2-devoir-2", f"c{ib}-n1-devoir-2", f"c{ib}-n2-devoir-2"} <= ids, "mise à jour : le devoir 2 arrive tout seul dans chaque classe")
+c3.execute("DELETE FROM devoirs WHERE id=?", (f"c{ib}-n1-devoir-2",)); c3.commit(); A.init_db()
+ok(f"c{ib}-n1-devoir-2" not in {r[0] for r in c3.execute("SELECT id FROM devoirs")}, "un devoir supprimé par un animateur ne revient pas")
+ok(f"c{ia}-n1-devoir-2" in pa.get("/animateur/devoirs").get_data(as_text=True) or "(n°2)" in pa.get("/animateur/devoirs").get_data(as_text=True), "le devoir 2 apparaît dans la page Devoirs du prof")
 print("\nTOUS LES TESTS SONT PASSÉS")

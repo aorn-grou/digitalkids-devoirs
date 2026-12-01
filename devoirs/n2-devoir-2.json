@@ -1,0 +1,644 @@
+{
+ "id": "n2-devoir-2",
+ "niveau": 2,
+ "semaine": "Semaine du 1er décembre 2026",
+ "titre": "Devoir niveau 2 · Logique, algorithmes et Scratch (n°2)",
+ "intro": "Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Trouve la suite",
+   "lecon": "<p>Une <b>suite</b> suit une règle. Je regarde ce qui change d'un nombre à l'autre : +4, ×2, −5…</p>",
+   "consigne": "Trouve ce qui vient ensuite.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "4, 8, 12, 16, …"
+     },
+     {
+      "kind": "champ",
+      "q": "3, 6, 12, 24, …"
+     },
+     {
+      "kind": "champ",
+      "q": "50, 45, 40, …"
+     },
+     {
+      "kind": "choix",
+      "q": "■ ■ ● ■ ■ ● ■ … : qu'est-ce qui vient ensuite ?",
+      "options": [
+       "■",
+       "●",
+       "▲"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "20"
+     ],
+     [
+      "48"
+     ],
+     [
+      "35"
+     ],
+     0
+    ]
+   },
+   "corrige": "20 (+4) · 48 (×2) · 35 (−5) · ■ (après ■ vient encore ■, puis ●)."
+  },
+  {
+   "id": "e2",
+   "titre": "L'intrus",
+   "lecon": "<p>Un <b>intrus</b> n'a pas le même point commun que les autres. Je cherche d'abord la règle du groupe.</p>",
+   "consigne": "Trouve l'intrus.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "a) carotte · marteau · tomate · chou",
+      "options": [
+       "carotte",
+       "marteau",
+       "tomate",
+       "chou"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "b) 7 · 14 · 20 · 21",
+      "options": [
+       "7",
+       "14",
+       "20",
+       "21"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "c) clavier · souris · écran · cahier",
+      "options": [
+       "clavier",
+       "souris",
+       "écran",
+       "cahier"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1,
+     2,
+     3
+    ]
+   },
+   "corrige": "marteau (pas un légume) · 20 (pas dans la table de 7) · cahier (pas une partie de l'ordinateur)."
+  },
+  {
+   "id": "e3",
+   "titre": "Multiple de 5 ?",
+   "lecon": "<p>Un nombre est un <b>multiple de 5</b> s'il se termine par <b>0</b> ou par <b>5</b> : 10, 15, 20…</p>",
+   "consigne": "Range chaque nombre.",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Multiple de 5",
+     "Pas multiple de 5"
+    ],
+    "items": [
+     "15",
+     "22",
+     "40",
+     "33",
+     "10",
+     "8"
+    ]
+   },
+   "solution": {
+    "15": "Multiple de 5",
+    "22": "Pas multiple de 5",
+    "40": "Multiple de 5",
+    "33": "Pas multiple de 5",
+    "10": "Multiple de 5",
+    "8": "Pas multiple de 5"
+   },
+   "corrige": "Multiples de 5 : 15, 40, 10 (ils finissent par 0 ou 5). Pas multiples : 22, 33, 8."
+  },
+  {
+   "id": "e4",
+   "titre": "Mon affiche « MA FÊTE PRÉFÉRÉE »",
+   "lecon": "<p>Une bonne affiche : un <b>grand titre</b> (28 ou plus, en gras), une <b>image</b>, <b>peu de mots</b>, un titre <b>centré</b>.</p>",
+   "consigne": "Fabrique ton affiche « MA FÊTE PRÉFÉRÉE », puis valide.",
+   "type": "affiche",
+   "data": {
+    "titre": "MA FÊTE PRÉFÉRÉE"
+   },
+   "solution": {
+    "regles": [
+     "grand_titre",
+     "image",
+     "peu_de_mots",
+     "centre"
+    ]
+   },
+   "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte."
+  },
+  {
+   "id": "e5",
+   "titre": "Le grand labyrinthe",
+   "lecon": "<p>Le robot fait <b>exactement</b> ce qu'on lui dit, une flèche après l'autre. Je prépare tout le chemin avant de lancer.</p>",
+   "consigne": "Clique sur les flèches pour amener le robot R jusqu'au drapeau D sans toucher les murs, puis lance.",
+   "type": "chemin",
+   "data": {
+    "grille": [
+     [
+      "R",
+      "",
+      "#",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "solution": {
+    "grille": [
+     [
+      "R",
+      "",
+      "#",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "corrige": "Un chemin juste : → ↓ ↓ → → → ↓ ↓ (droite, bas, bas, droite ×3, bas, bas).",
+   "papier": "Dessine le chemin du robot R jusqu'au drapeau D avec des flèches (→ ↓ ← ↑), sans passer par les cases noires."
+  },
+  {
+   "id": "e6",
+   "titre": "Le cadenas",
+   "lecon": "<p>« <b>bien placé</b> » = bon chiffre à la bonne place · « <b>mal placé</b> » = le chiffre est dans le code, mais ailleurs · « <b>rien</b> » = ces chiffres ne sont pas dans le code.</p>",
+   "consigne": "Trouve le code du cadenas grâce aux indices.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>4 9 1</td><td>1 chiffre bien placé</td></tr><tr><td>5 3 8</td><td>rien n'est bon</td></tr><tr><td>7 4 6</td><td>2 chiffres bons mais mal placés</td></tr><tr><td>2 6 0</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>1 2 9</td><td>1 chiffre bien placé</td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Le code est :",
+      "placeholder": "3 chiffres"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "427"
+     ]
+    ]
+   },
+   "corrige": "4 2 7. 5, 3, 8 ne sont pas dans le code ; 4 est bien placé (4 9 1) ; 2 est bien placé au milieu (1 2 9) ; 7 et 4 sont mal placés dans 7 4 6, donc 7 est à la fin."
+  },
+  {
+   "id": "e7",
+   "titre": "Le Mastermind",
+   "lecon": "<p>● = bonne couleur <b>bien placée</b> · ○ = bonne couleur <b>mal placée</b>. On compare les essais pour éliminer des couleurs.</p>",
+   "consigne": "Code de 3 couleurs parmi Rouge, Bleu, Vert, Jaune (pas deux fois la même). Essai 1 : Vert – Rouge – Bleu → ● ○. Essai 2 : Vert – Jaune – Bleu → ● ●. Essai 3 : Jaune – Bleu – Rouge → ● ○. Choisis les 3 couleurs du code.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "1re couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "2e couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "3e couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     2,
+     3,
+     0
+    ]
+   },
+   "corrige": "Vert – Jaune – Rouge. Essai 3 : Rouge est bien placé à la fin, Jaune est dans le code mais pas au début. Essai 2 : Vert et Jaune sont bien placés (Bleu n'est pas dans le code)."
+  },
+  {
+   "id": "e8",
+   "titre": "Le Tangram",
+   "lecon": "<p>Le <b>Tangram</b> a <b>7 pièces</b> : 2 grands triangles, 1 moyen, 2 petits, 1 carré et 1 parallélogramme.</p>",
+   "consigne": "Réponds aux 3 questions.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Combien de pièces en tout ?",
+      "options": [
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Combien de petits triangles ?",
+      "options": [
+       "1",
+       "2",
+       "3"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Combien de carrés ?",
+      "options": [
+       "0",
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     2,
+     1,
+     1
+    ]
+   },
+   "corrige": "7 pièces · 2 petits triangles · 1 carré.",
+   "pratique": {
+    "texte": "S'entraîner au Tangram",
+    "url": "https://www.logicieleducatif.fr/jeu/tangram-en-ligne"
+   }
+  },
+  {
+   "id": "e9",
+   "titre": "Morpion : bloque !",
+   "lecon": "<p>Avant de jouer : <b>1) puis-je gagner ?</b> <b>2) dois-je bloquer ?</b> Si l'adversaire a déjà 2 pions alignés, je bloque la 3e case.</p>",
+   "consigne": "C'est à X de jouer. Les O vont gagner : clique sur la case qui les bloque.",
+   "type": "grille_clic",
+   "data": {
+    "plateau": [
+     [
+      "O",
+      "X",
+      ""
+     ],
+     [
+      "",
+      "O",
+      ""
+     ],
+     [
+      "X",
+      "",
+      ""
+     ]
+    ],
+    "cols": "ABC",
+    "rows": "123",
+    "pion": "X"
+   },
+   "solution": {
+    "cases": [
+     "C3"
+    ]
+   },
+   "corrige": "C3 : sinon les O gagnent avec la diagonale A1 – B2 – C3."
+  },
+  {
+   "id": "e10",
+   "titre": "Les coordonnées",
+   "lecon": "<p>Pour lire une case, on donne <b>la lettre de la colonne</b>, puis <b>le chiffre de la ligne</b> : B3, E1…</p>",
+   "consigne": "Écris la case de chaque étoile.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='gridtab'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td></td><td>★</td><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td></td><td>★</td><td></td></tr><tr><th>3</th><td>★</td><td></td><td></td><td></td><td></td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 1"
+     },
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 2"
+     },
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 3"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "b1"
+     ],
+     [
+      "d2"
+     ],
+     [
+      "a3"
+     ]
+    ]
+   },
+   "corrige": "B1 · D2 · A3."
+  },
+  {
+   "id": "e11",
+   "titre": "Remets dans l'ordre",
+   "lecon": "<p>Un <b>algorithme</b> est une suite d'instructions dans le <b>bon ordre</b>, comme une recette.</p>",
+   "consigne": "Remets les étapes pour planter une graine (1 = la première).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "arroser",
+     "creuser un petit trou",
+     "reboucher le trou",
+     "mettre la graine"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "creuser un petit trou",
+     "mettre la graine",
+     "reboucher le trou",
+     "arroser"
+    ]
+   },
+   "corrige": "1 creuser · 2 mettre la graine · 3 reboucher · 4 arroser."
+  },
+  {
+   "id": "e12",
+   "titre": "Calcule la boucle",
+   "lecon": "<p>Une <b>boucle</b> répète les blocs qui sont dedans : <span class=\"blk ct\">répéter 4 fois</span> <span class=\"blk mv\">avancer de 10 pas</span> = 4 × 10 = 40 pas.</p>",
+   "consigne": "Calcule.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "répéter 5 fois · avancer de 20 pas → combien de pas ?"
+     },
+     {
+      "kind": "champ",
+      "q": "répéter 3 fois · jouer le son Miaou → combien de « miaou » ?"
+     },
+     {
+      "kind": "choix",
+      "q": "répéter 4 fois · avancer de 100 pas · tourner de 90 degrés → le chat dessine…",
+      "options": [
+       "un carré",
+       "un triangle",
+       "un cercle"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "100"
+     ],
+     [
+      "3"
+     ],
+     0
+    ]
+   },
+   "corrige": "100 pas · 3 miaou · un carré."
+  },
+  {
+   "id": "e13",
+   "titre": "Si… alors… sinon",
+   "lecon": "<p>Un programme peut <b>choisir</b> : <b>SI</b> c'est vrai, <b>ALORS</b> il fait ceci, <b>SINON</b> il fait cela.</p>",
+   "consigne": "Réponds aux 2 questions.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "SI il fait nuit ALORS j'allume la lampe SINON je l'éteins. Il fait jour, je…",
+      "options": [
+       "allume la lampe",
+       "éteins la lampe",
+       "vais dormir"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "si touche Pomme ? alors ajouter 1 à score. Le score est 5 et le chat touche la pomme. Le score devient :",
+      "options": [
+       "5",
+       "6",
+       "4"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1,
+     1
+    ]
+   },
+   "corrige": "éteins la lampe (il fait jour : c'est le « sinon ») · 6 (5 + 1)."
+  },
+  {
+   "id": "e14",
+   "titre": "Le chat qui rebondit",
+   "lecon": "<p><span class=\"blk ct\">répéter indéfiniment</span> répète sans s'arrêter. <span class=\"blk mv\">rebondir si le bord est atteint</span> fait repartir le chat dans l'autre sens quand il touche le bord.</p>",
+   "consigne": "Programme le chat : <b>quand 🏁 est cliqué</b> → <b>s'orienter à 45</b> → <b>répéter indéfiniment</b> et, dedans : <b>avancer de 10 pas</b> puis <b>rebondir si le bord est atteint</b>. Change les nombres dans les blocs, puis clique sur 🏁 !",
+   "type": "scratch",
+   "data": {
+    "cible": "Chat",
+    "sprites": [
+     {
+      "nom": "Chat",
+      "emoji": "🐱",
+      "emoji2": "😺",
+      "x": 0,
+      "y": 0,
+      "taille": 100
+     }
+    ],
+    "palette": [
+     "drapeau",
+     "orienter",
+     "toujours",
+     "avancer",
+     "rebondir",
+     "tourner_d"
+    ],
+    "aide": "Pour changer un nombre, clique dans la case blanche du bloc et écris. ■ pour arrêter."
+   },
+   "solution": {
+    "programme": [
+     [
+      "drapeau",
+      0
+     ],
+     [
+      "orienter",
+      0,
+      [
+       "45"
+      ]
+     ],
+     [
+      "toujours",
+      0
+     ],
+     [
+      "avancer",
+      1,
+      [
+       "10"
+      ]
+     ],
+     [
+      "rebondir",
+      1
+     ]
+    ]
+   },
+   "corrige": "quand 🏁 est cliqué → s'orienter à 45 → répéter indéfiniment { avancer de 10 pas → rebondir si le bord est atteint }.",
+   "papier": "Numérote les blocs dans le bon ordre : ( ) avancer de 10 pas · ( ) quand 🏁 est cliqué · ( ) rebondir si le bord est atteint · ( ) s'orienter à 45 · ( ) répéter indéfiniment",
+   "pratique": {
+    "texte": "Faire le vrai jeu dans Scratch",
+    "url": "https://scratch.mit.edu/projects/editor"
+   }
+  },
+  {
+   "id": "e15",
+   "titre": "La famille des blocs",
+   "lecon": "<p>Chaque couleur est une famille : <b>jaune</b> = Événements · <b>orange</b> = Contrôle · <b>bleu</b> = Mouvement · <b>violet</b> = Apparence · <b>orange foncé</b> = Variables.</p>",
+   "consigne": "Pour chaque bloc, choisis sa famille.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "aller à x: 0 y: 0",
+     "dire Bonjour !",
+     "quand 🏁 est cliqué",
+     "si touche le bord ? alors",
+     "ajouter 1 à score"
+    ],
+    "droite": [
+     "Mouvement",
+     "Apparence",
+     "Événements",
+     "Contrôle",
+     "Variables"
+    ],
+    "couleurs": [
+     "mv",
+     "lk",
+     "ev",
+     "ct",
+     "vr"
+    ]
+   },
+   "solution": {
+    "aller à x: 0 y: 0": "Mouvement",
+    "dire Bonjour !": "Apparence",
+    "quand 🏁 est cliqué": "Événements",
+    "si touche le bord ? alors": "Contrôle",
+    "ajouter 1 à score": "Variables"
+   },
+   "corrige": "aller à → Mouvement · dire → Apparence · quand 🏁 → Événements · si … alors → Contrôle · ajouter à score → Variables."
+  }
+ ]
+}
