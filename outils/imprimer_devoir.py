@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 CSS = """
 @page { size: A4 landscape; margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 10.2pt/1.35 'DejaVu Sans', sans-serif; color: #000; -webkit-print-color-adjust: exact; }
+body { margin: 0; font: calc(10.2pt * var(--k, 1))/1.3 'DejaVu Sans', sans-serif; color: #000; -webkit-print-color-adjust: exact; }
 .feuille { width: 297mm; height: 210mm; display: grid; grid-template-columns: 1fr 1fr; page-break-after: always; overflow: hidden; }
 .page { height: 210mm; padding: 9mm 10mm 8mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .page + .page { border-left: 1px dashed #888; }
@@ -68,6 +68,7 @@ def esc(t):
     return html.escape(str(t))
 
 
+SERRE = {}
 ECRAN = {"affiche", "dossiers", "fenetre", "frappe", "scratch"}
 
 
@@ -117,7 +118,7 @@ def papier(ex, num):
             if it["kind"] == "champ":
                 h += f'<p>{esc(it["q"])} ……………</p>'
             else:
-                h += f'<p>{esc(it["q"])}<br>' + " &nbsp; ".join(f"☐ {esc(o)}" for o in it["options"]) + "</p>"
+                h += f'<p>{esc(it["q"])} &nbsp; ' + " &nbsp; ".join(f"☐&nbsp;{esc(o)}" for o in it["options"]) + "</p>"
         return h
     return ""
 
@@ -133,45 +134,68 @@ def bloc_lecon(ex, num):
     return f'<div class="lec"><h3>{num}. {esc(ex["titre"])}</h3>{nettoyer(ex.get("lecon", ""))}</div>'
 
 
-def page_gauche(d, k, total, lecons_html, premiere):
+def tableau_parents(d):
+    lignes = ["lire et suivre une consigne", "faire les exercices seul(e)", "utiliser le clavier et la souris" if d["niveau"] == 1 else "expliquer son programme"]
+    return ('<table class="parents" style="width:100%;margin-top:6px"><tr><th style="text-align:left">Pour les parents · mon enfant sait…</th><th>Seul</th><th>Avec aide</th><th>Pas encore</th></tr>'
+            + "".join(f"<tr><td>{x}</td><td>☐</td><td>☐</td><td>☐</td></tr>" for x in lignes) + "</table>")
+
+
+def page_gauche(d, k, total, lecons_html, premiere, derniere=False):
     ident = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
              '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon à gauche, puis fais les exercices à droite. '
              'Les exercices « <b>2 façons</b> » se font <b>sur le site Digital Kids</b> (ordinateur ou tablette) ou <b>sans écran</b>, sur la feuille. '
              'Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
     return (f'<div class="page"><div class="tete"><h1>{esc(d["titre"].split(" · ")[0])}<br><small style="font-size:10pt">{esc(" · ".join(d["titre"].split(" · ")[1:]))}</small></h1>'
             f'<div class="droite">Digital Kids Anjanahary<br>{esc(d["semaine"])}<br><span class="niv">Niveau {d["niveau"]}</span></div></div>'
-            f'{ident}<div class="corps">{lecons_html}</div>'
+            f'{ident}<div class="corps">{lecons_html}{tableau_parents(d) if derniere else ""}</div>'
             f'<div class="pied"><span>Devoir à la maison · Niveau {d["niveau"]}</span><span>Feuille {k}/{total} · leçons</span></div></div>')
 
 
 def page_droite(d, k, total, ex_html, derniere):
     parents = ""
-    if derniere:
-        lignes = ["lire et suivre une consigne", "faire les exercices seul(e)", "utiliser le clavier et la souris" if d["niveau"] == 1 else "expliquer son programme"]
-        parents = ('<table class="parents" style="width:100%;margin-top:4px"><tr><th style="text-align:left">Pour les parents · mon enfant sait…</th><th>Seul</th><th>Avec aide</th><th>Pas encore</th></tr>'
-                   + "".join(f"<tr><td>{x}</td><td>☐</td><td>☐</td><td>☐</td></tr>" for x in lignes) + "</table>")
     return (f'<div class="page"><div class="tete"><h1>Exercices · feuille {k}</h1><div class="droite">Niveau {d["niveau"]}<br>{esc(d["semaine"])}</div></div>'
             f'<div class="corps">{ex_html}{parents}</div>'
             f'<div class="pied"><span>Devoir à la maison · Niveau {d["niveau"]}</span><span>Feuille {k}/{total} · exercices</span></div></div>')
 
 
 def construire(d, paquets, essai=False):
-    """essai=True : une seule feuille de test (sans le tableau des parents, sauf si elle contient le dernier exercice)."""
+    """Une feuille A4 paysage = 2 colonnes : on écrit les petites leçons puis les exercices, et le texte
+    continue de la colonne de gauche à celle de droite (comme un journal)."""
     total = len(paquets)
     feuilles = []
+    titre1 = esc(d["titre"].split(" · ")[0]); titre2 = esc(" · ".join(d["titre"].split(" · ")[1:]))
     for k, (debut, fin) in enumerate(paquets, 1):
         exs = d["exercices"][debut:fin]
-        lec = "".join(bloc_lecon(e, debut + i + 1) for i, e in enumerate(exs))
-        exh = "".join(bloc_ex(e, debut + i + 1) for i, e in enumerate(exs))
         premiere = debut == 0 if essai else k == 1
         derniere = fin == len(d["exercices"]) if essai else k == total
-        feuilles.append(f'<div class="feuille">{page_gauche(d, k, total, lec, premiere)}{page_droite(d, k, total, exh, derniere)}</div>')
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(feuilles)}</body></html>"
+        intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
+                 '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon, puis fais l\'exercice. '
+                 'Les exercices « <b>2 façons</b> » se font <b>sur le site Digital Kids</b> (ordinateur ou tablette) ou <b>sans écran</b>, sur la feuille. '
+                 'Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
+        lec = '<h2 class="sec">Les petites leçons</h2>' + "".join(bloc_lecon(e, debut + i + 1) for i, e in enumerate(exs))
+        exh = '<h2 class="sec">Les exercices</h2>' + "".join(bloc_ex(e, debut + i + 1) for i, e in enumerate(exs))
+        feuilles.append(
+            f'<div class="feuille">'
+            f'<div class="tete tg"><h1>{titre1}<br><small style="font-size:10pt">{titre2}</small></h1><div class="droite">Digital Kids Anjanahary<br><span class="niv">Niveau {d["niveau"]}</span></div></div>'
+            f'<div class="tete td"><h1>Feuille {k} / {total}</h1><div class="droite">{esc(d["semaine"])}<br>Exercices {debut + 1} à {fin}</div></div>'
+            f'<div class="flux">{intro}{lec}{exh}{tableau_parents(d) if derniere else ""}</div>'
+            f'<div class="pied pg"><span>Devoir à la maison · Niveau {d["niveau"]}</span><span>Feuille {k}/{total}</span></div>'
+            f'<div class="pied pd"><span>Digital Kids Anjanahary</span><span>Feuille {k}/{total}</span></div></div>')
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}{CSS_FLUX}{SERRE.get('css', '')}</style></head><body>{''.join(feuilles)}</body></html>"
+
+
+CSS_FLUX = """
+.feuille { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 18mm; padding: 8mm 10mm 7mm; position: relative; }
+.feuille::after { content: ""; position: absolute; left: 50%; top: 6mm; bottom: 6mm; border-left: 1px dashed #888; }
+.flux { grid-column: 1 / 3; columns: 2; column-gap: 18mm; column-fill: auto; overflow: hidden; min-height: 0; }
+.sec { font-size: 11pt; margin: 2px 0 4px; text-transform: uppercase; letter-spacing: .5px; }
+.flux .cadre, .flux .ident, .flux .lec, .flux .ex, .flux table.parents { break-inside: avoid; }
+"""
 
 
 def deborde(page, h):
     page.set_content(h)
-    return page.evaluate("[...document.querySelectorAll('.corps')].some(c => c.scrollHeight > c.clientHeight + 1)")
+    return page.evaluate("[...document.querySelectorAll('.flux')].some(c => c.scrollWidth > c.clientWidth + 2)")
 
 
 def corrige_html(d):
@@ -181,26 +205,53 @@ def corrige_html(d):
             f'<div class="col">{items}</div></body></html>')
 
 
-def main(src, sortie, sortie_corrige):
+def main(src, sortie, sortie_corrige, cible=3):
     d = json.load(open(src, encoding="utf-8"))
     n = len(d["exercices"])
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
-        # on remplit chaque feuille avec le plus d'exercices possible sans déborder
-        paquets, debut = [], 0
-        while debut < n:
-            fin = debut + 1
-            while fin < n and not deborde(pg, construire(d, [(debut, fin + 1)], essai=True)):
-                fin += 1
-            paquets.append((debut, fin))
-            debut = fin
-        h = construire(d, paquets)
-        if deborde(pg, h):  # la dernière feuille a le tableau des parents : on la recoupe si besoin
-            a, z = paquets[-1]
-            if z - a > 1:
-                paquets[-1:] = [(a, z - 1), (z - 1, z)]
-                h = construire(d, paquets)
+        # on vise le même nombre de feuilles qu'avant (3) : on resserre un peu la mise en page si besoin
+        def emballer():
+            paquets, debut = [], 0
+            while debut < n:
+                fin = debut + 1
+                while fin < n and not deborde(pg, construire(d, [(debut, fin + 1)], essai=True)):
+                    fin += 1
+                paquets.append((debut, fin))
+                debut = fin
+            return paquets
+        for k in (1, 0.95, 0.9, 0.86, 0.82, 0.79):
+            SERRE["css"] = (f":root{{--k:{k}}} .feuille{{padding:{7 * k + 1:.1f}mm 10mm 6mm}} .ex{{margin-bottom:{4 * k:.1f}px;padding:{4 * k:.1f}px 7px}}"
+                            f" .ligne{{height:{5.5 * k:.1f}mm}} .affiche-cadre{{height:{20 * k:.0f}mm}} table.gridtab td,table.gridtab th,table.grille td{{width:{6.5 * k:.1f}mm;height:{6.5 * k:.1f}mm}}")
+            paquets = emballer()
+            h = construire(d, paquets)
+            if not deborde(pg, h) and len(paquets) <= int(cible):
+                # même nombre de feuilles, mais exercices mieux répartis (les plus équilibrées d'abord)
+                import itertools
+                nb = len(paquets)
+                options = []
+                for coupes in itertools.combinations(range(1, n), nb - 1):
+                    bornes = (0,) + coupes + (n,)
+                    tailles = [b - a for a, b in zip(bornes, bornes[1:])]
+                    options.append((max(tailles) - min(tailles), list(zip(bornes, bornes[1:]))))
+                for _, essai in sorted(options, key=lambda o: o[0]):
+                    if not deborde(pg, construire(d, essai)):
+                        paquets, h = essai, construire(d, essai)
+                        break
+                break
+            # sinon : on essaie toutes les façons de couper en « cible » feuilles
+            import itertools
+            trouve = None
+            for coupes in itertools.combinations(range(1, n), int(cible) - 1):
+                bornes = (0,) + coupes + (n,)
+                essai = list(zip(bornes, bornes[1:]))
+                if not deborde(pg, construire(d, essai)):
+                    trouve = essai
+                    break
+            if trouve:
+                paquets, h = trouve, construire(d, trouve)
+                break
         pg.set_content(h)
         pg.pdf(path=sortie, width="297mm", height="210mm", print_background=True)
         pg.set_content(corrige_html(d))
@@ -210,4 +261,4 @@ def main(src, sortie, sortie_corrige):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
