@@ -96,6 +96,8 @@ def init_db():
         con.execute("ALTER TABLE devoirs ADD COLUMN classe_id INTEGER")
     if "cree" not in colonnes(con, "creneaux"):
         con.execute("ALTER TABLE creneaux ADD COLUMN cree TEXT")
+    if "particulier" not in colonnes(con, "creneaux"):
+        con.execute("ALTER TABLE creneaux ADD COLUMN particulier INTEGER DEFAULT 0")
     if "creneau_id" not in colonnes(con, "eleves"):
         con.execute("ALTER TABLE eleves ADD COLUMN creneau_id INTEGER")
     if "oubli" not in colonnes(con, "profs"):
@@ -108,6 +110,7 @@ def init_db():
     if con.execute("SELECT COUNT(*) FROM devoirs").fetchone()[0] == 0:
         importer_dossier(con, None)
     installer_classes_digital_kids(con)
+    installer_cours_particulier(con)
     mettre_a_jour_devoirs(con)
     distribuer_nouveaux_devoirs(con)
     con.close()
@@ -183,6 +186,21 @@ def installer_classes_digital_kids(con):
             for jour, debut, fin in cours:
                 con.execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree) VALUES (?,?,?,?,?)", (pid, jour, debut, fin, maintenant()))
     con.execute("INSERT INTO reglages VALUES ('classes_dk', '1')")
+    con.commit()
+
+
+def installer_cours_particulier(con, forcer=False):
+    """Une seule fois : ajoute le cours particulier de Prof Toky, le vendredi de 16h à 17h."""
+    if os.environ.get("DK_SANS_CLASSES") == "1" and not forcer:
+        return
+    if con.execute("SELECT 1 FROM reglages WHERE cle='cours_particulier'").fetchone():
+        return
+    p = con.execute("SELECT id FROM profs WHERE identifiant='toky'").fetchone()
+    if not p:
+        return
+    if not con.execute("SELECT 1 FROM creneaux WHERE classe_id=? AND particulier=1", (p[0],)).fetchone():
+        con.execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree, particulier) VALUES (?,?,?,?,?,1)", (p[0], 4, "16:00", "17:00", maintenant()))
+    con.execute("INSERT INTO reglages VALUES ('cours_particulier', '1')")
     con.commit()
 
 
@@ -419,7 +437,7 @@ def tous_creneaux():
     for c in db().execute("""SELECT c.*, p.classe, p.nom FROM creneaux c JOIN profs p ON p.id = c.classe_id
                              ORDER BY p.classe, c.jour, c.debut"""):
         d = dict(c)
-        d["horaire"] = f"{JOURS[d['jour']]} {heure(d['debut'])}-{heure(d['fin'])}"
+        d["horaire"] = f"{JOURS[d['jour']]} {heure(d['debut'])}-{heure(d['fin'])}" + (" (cours particulier)" if d.get("particulier") else "")
         d["libelle"] = f"{d['classe']} · {d['horaire']}"
         out.append(d)
     return out
@@ -578,7 +596,7 @@ def inscription():
     if not inscriptions_ouvertes():
         return render_template("erreur.html", message="Les inscriptions sont fermées pour le moment. Demande à ton professeur.")
     crs = tous_creneaux()
-    jours = sorted({c["jour"] for c in crs})
+    jours = sorted({c["jour"] for c in crs if not c.get("particulier")}) + (["p"] if any(c.get("particulier") for c in crs) else [])
     erreur, valeurs = None, {}
     if request.method == "POST":
         nom_famille = re.sub(r"\s+", " ", request.form.get("nom", "")).strip()
@@ -939,7 +957,8 @@ def profs():
             elif db().execute("SELECT 1 FROM creneaux WHERE classe_id=? AND jour=? AND debut=?", (pid, jour, debut)).fetchone():
                 flash("Ce cours existe déjà.")
             else:
-                db().execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree) VALUES (?,?,?,?,?)", (int(pid), int(jour), debut, fin, maintenant()))
+                db().execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree, particulier) VALUES (?,?,?,?,?,?)",
+                             (int(pid), int(jour), debut, fin, maintenant(), 1 if request.form.get("particulier") else 0))
                 db().commit()
                 flash(f"Cours ajouté : {JOURS[int(jour)]} {heure(debut)}-{heure(fin)}.")
         elif action == "creneau_supprimer":

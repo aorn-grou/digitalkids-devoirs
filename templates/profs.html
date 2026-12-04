@@ -28,6 +28,7 @@
           <form method="post" class="ajout-cours"><input type="hidden" name="action" value="creneau"><input type="hidden" name="prof" value="{{ x.p.id }}">
             <select name="jour" aria-label="Jour">{% for j in jours %}<option value="{{ loop.index0 }}" {{ 'selected' if loop.index0 == 5 }}>{{ j }}</option>{% endfor %}</select>
             <input type="time" name="debut" value="14:00" step="900" aria-label="Début"> → <input type="time" name="fin" value="16:00" step="900" aria-label="Fin">
+            <label class="aide" style="white-space:nowrap"><input type="checkbox" name="particulier" value="1"> cours particulier</label>
             <button class="btn petit">+ Ajouter</button></form></td>
         <td style="white-space:nowrap">
           <form method="post" style="display:inline-flex;gap:6px;align-items:center"><input type="hidden" name="action" value="mdp"><input type="hidden" name="prof" value="{{ x.p.id }}">

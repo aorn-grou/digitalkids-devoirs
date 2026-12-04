@@ -408,7 +408,7 @@ ok("Exercice" in eleve_x.get("/mes-devoirs").get_data(as_text=True), "bouton « 
 nb_rep = con.execute("SELECT COUNT(*) FROM reponses").fetchone()[0]
 for niv in (1, 2):
     cont = json.load(open(os.path.join(RACINE, "exercices", f"niveau{niv}.json"), encoding="utf-8"))
-    ok(len(cont["lecons"]) == 8 and eleve_x.get(f"/exercices?niveau={niv}").status_code == 200, f"niveau {niv} : 8 leçons")
+    ok(len(cont["lecons"]) == (12 if niv == 1 else 8) and eleve_x.get(f"/exercices?niveau={niv}").status_code == 200, f"niveau {niv} : {len(cont['lecons'])} leçons")
     for l in cont["lecons"]:
         page = eleve_x.get(f"/exercices/{niv}/{l['id']}").get_data(as_text=True)
         assert "Correction" in page and "Toutes les corrections" in page and '"solution"' not in page.split("window.DEVOIR")[1].split("window.FAITS")[0], l["id"]
@@ -476,4 +476,18 @@ for rid, cont in c4.execute("SELECT id, contenu FROM devoirs").fetchall():
 c4.commit(); A.init_db()
 restes = [rid for rid, cont in c4.execute("SELECT id, contenu FROM devoirs").fetchall() if "ANCIENNE VERSION" in cont]
 ok(not restes, "les anciennes versions du devoir 2 sont remplacées par la version validée")
+# ---- cours particulier (vendredi 16h-17h, Prof Toky) : bouton à l'inscription, validation par le prof
+c5 = _sq.connect(A.BASE)
+c5.execute("INSERT INTO profs (nom, identifiant, mdp, classe, cree) VALUES ('Prof Toky','toky',?, 'Classe Toky','x')", (A.generate_password_hash("toky1234"),)); c5.commit()
+A.installer_cours_particulier(c5, forcer=True)
+cp = c5.execute("SELECT id, classe_id, jour, debut, fin FROM creneaux WHERE particulier=1").fetchall()
+ok(len(cp) == 1 and cp[0][2:] == (4, "16:00", "17:00"), "cours particulier créé : vendredi 16h-17h")
+A.installer_cours_particulier(c5, forcer=True)
+ok(c5.execute("SELECT COUNT(*) FROM creneaux WHERE particulier=1").fetchone()[0] == 1, "pas de doublon du cours particulier")
+pi = A.app.test_client().get("/inscription").get_data(as_text=True)
+ok("Cours particulier" in pi and 'value="p"' in pi and 'data-jour="p"' in pi, "bouton « ⭐ Cours particulier » à l'inscription")
+r = A.app.test_client().post("/inscription", data={"nom": "Rabe", "prenom": "Particulier", "code": "4321", "code2": "4321", "niveau": "2", "jour": "p", "creneau": str(cp[0][0])})
+ok(r.status_code == 302 and c5.execute("SELECT niveau FROM demandes WHERE nom='Rabe Particulier' AND creneau_id=?", (cp[0][0],)).fetchone()[0] == 2, "demande cours particulier envoyée (niveau 2 possible)")
+tk = A.app.test_client(); tk.post("/animateur", data={"identifiant": "toky", "mot_de_passe": "toky1234"})
+ok("Rabe Particulier" in tk.get("/animateur/demandes").get_data(as_text=True) and "cours particulier" in tk.get("/animateur/demandes").get_data(as_text=True), "Prof Toky reçoit la demande du cours particulier")
 print("\nTOUS LES TESTS SONT PASSÉS")

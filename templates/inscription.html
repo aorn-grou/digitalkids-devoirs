@@ -22,16 +22,17 @@
   </div>
 
 {% if creneaux %}
-  <div class="etape-ins"><span class="num">3</span><label>Ma classe : quel jour j'ai cours ?</label></div>
+  <div class="etape-ins"><span class="num">3</span><label>Ma classe : quel jour j'ai cours ? (ou cours particulier)</label></div>
   <div class="niveaux jours-choix">
-    {% for j in jours %}<label class="niv"><input type="radio" name="jour" value="{{ j }}" {{ 'checked' if v.jour == j|string }} required onchange="filtrerHeures()">
-      <span><b>{{ JOURS[j] }}</b><small>{{ creneaux|selectattr('jour', 'equalto', j)|list|length }} cours ce jour-là</small></span></label>{% endfor %}
+    {% for j in jours %}<label class="niv{{ ' particulier' if j == 'p' }}"><input type="radio" name="jour" value="{{ j }}" {{ 'checked' if v.jour == j|string }} required onchange="filtrerHeures()">
+      {% if j == 'p' %}<span><b>⭐ Cours particulier</b><small>{% for c in creneaux if c.particulier %}{{ JOURS[c.jour] }} {{ c.debut|heure }}–{{ c.fin|heure }}{{ ' · ' if not loop.last }}{% endfor %}</small></span>
+      {% else %}<span><b>{{ JOURS[j] }}</b><small>{{ creneaux|rejectattr('particulier')|selectattr('jour', 'equalto', j)|list|length }} cours ce jour-là</small></span>{% endif %}</label>{% endfor %}
   </div>
 
   <div class="etape-ins"><span class="num">4</span><label>L'heure de mon cours</label></div>
   <p class="aide" id="choisir-jour" style="margin:0">Choisis d'abord le jour (étape 3).</p>
   <div class="niveaux heures-choix">
-    {% for c in creneaux %}<label class="niv" data-jour="{{ c.jour }}"><input type="radio" name="creneau" value="{{ c.id }}" {{ 'checked' if v.creneau == c.id|string }} required>
+    {% for c in creneaux %}<label class="niv" data-jour="{{ 'p' if c.particulier else c.jour }}"><input type="radio" name="creneau" value="{{ c.id }}" {{ 'checked' if v.creneau == c.id|string }} required>
       <span><b>{{ c.debut|heure }} – {{ c.fin|heure }}</b><small>{{ JOURS[c.jour] }} · avec {{ c.nom }}</small></span></label>{% endfor %}
   </div>
 

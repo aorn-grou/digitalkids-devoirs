@@ -828,3 +828,5 @@ input.sc-val{min-width:0}
 .res-table td.res-tot b{font:800 18px var(--titre)}
 .res-table td.t20.ok b{color:#15803D}.res-table td.t20.moy b{color:#B45309}.res-table td.t20.ko b{color:#B91C1C}
 .res-table td.t20 b{font-size:22px}
+.niv.particulier{border-style:dashed;border-color:var(--orange2);background:linear-gradient(135deg,#fff,#FFF7EC)}
+.niv{padding-right:42px}

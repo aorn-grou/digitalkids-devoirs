@@ -118,6 +118,73 @@
       "mots_cible": 10
      },
      "corrige": "Il fallait 10 groupes justes. Garde les index sur F et J et regarde l'écran."
+    },
+    {
+     "id": "e5",
+     "titre": "La rangée de repos",
+     "consigne": "Complète : quelles touches sous les doigts ?",
+     "type": "trous",
+     "data": {
+      "texte": "Main gauche : Q S D [] · Main droite : [] K L M · Les petites bosses sont sur F et []"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "f"
+       ],
+       [
+        "j"
+       ],
+       [
+        "j"
+       ]
+      ]
+     },
+     "corrige": "Main gauche : Q S D F · main droite : J K L M · bosses sur F et J."
+    },
+    {
+     "id": "e6",
+     "titre": "Clic, double-clic ou clic droit ?",
+     "consigne": "Range chaque action.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "Clic",
+       "Double-clic",
+       "Clic droit"
+      ],
+      "items": [
+       "choisir une icône",
+       "ouvrir un dossier",
+       "voir le menu Renommer",
+       "ouvrir un fichier",
+       "appuyer sur un bouton",
+       "voir le menu Nouveau"
+      ]
+     },
+     "solution": {
+      "choisir une icône": "Clic",
+      "ouvrir un dossier": "Double-clic",
+      "voir le menu Renommer": "Clic droit",
+      "ouvrir un fichier": "Double-clic",
+      "appuyer sur un bouton": "Clic",
+      "voir le menu Nouveau": "Clic droit"
+     },
+     "corrige": "Clic : choisir, appuyer sur un bouton · Double-clic : ouvrir un dossier, ouvrir un fichier · Clic droit : les menus (Renommer, Nouveau)."
+    },
+    {
+     "id": "e7",
+     "titre": "Je tape les lettres de la main gauche",
+     "consigne": "Recopie le modèle le plus de fois possible en 1 minute.",
+     "type": "frappe",
+     "data": {
+      "texte": "sa fa da sad fad dada fasa",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 12
+     },
+     "corrige": "Il fallait 12 mots justes. Main gauche seulement : Q S D F."
     }
    ]
   },
@@ -217,6 +284,75 @@
       "min": 4
      },
      "corrige": "Chaque prénom commence par une majuscule : Maj + la première lettre. Exemple : Rivo, Lala, Hery, Mia."
+    },
+    {
+     "id": "e4",
+     "titre": "Effacer à gauche ou à droite ?",
+     "consigne": "Le curseur | est au milieu du mot « cha|t ». Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "J'appuie sur ⌫ (retour arrière). J'efface…",
+        "options": [
+         "la lettre a (à gauche)",
+         "la lettre t (à droite)"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "J'appuie sur Suppr. J'efface…",
+        "options": [
+         "la lettre a (à gauche)",
+         "la lettre t (à droite)"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       1
+      ]
+     },
+     "corrige": "⌫ efface à gauche (le a) · Suppr efface à droite (le t)."
+    },
+    {
+     "id": "e5",
+     "titre": "Majuscule ou pas ?",
+     "consigne": "Vrai ou faux ?",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Le nom d'une ville commence par une majuscule : Antananarivo.",
+       "Verr Maj écrit une seule majuscule.",
+       "Une phrase commence par une majuscule.",
+       "« madagascar » est bien écrit."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Faux (Verr Maj écrit TOUT en majuscules) · Vrai · Faux (Madagascar prend une majuscule)."
+    },
+    {
+     "id": "e6",
+     "titre": "Des villes avec une majuscule",
+     "consigne": "Écris 4 villes de Madagascar, une par ligne, chacune avec une majuscule.",
+     "type": "texte",
+     "data": {
+      "lignes": 5,
+      "placeholder": "Antananarivo\nToamasina\n…"
+     },
+     "solution": {
+      "regle": "majuscules",
+      "min": 4
+     },
+     "corrige": "Chaque ville commence par une majuscule : Antananarivo, Toamasina, Mahajanga, Fianarantsoa…"
     }
    ]
   },
@@ -331,6 +467,104 @@
       ]
      },
      "corrige": "Point = Maj + ; · une question finit par « ? » · une phrase commence par une majuscule."
+    },
+    {
+     "id": "e4",
+     "titre": "Encore des accents",
+     "consigne": "Complète avec é, è, à ou ç.",
+     "type": "trous",
+     "data": {
+      "texte": "un b[]b[] · la r[]ponse · le fran[]ais · la cr[]me · voil[]"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "é"
+       ],
+       [
+        "é"
+       ],
+       [
+        "é"
+       ],
+       [
+        "ç"
+       ],
+       [
+        "è"
+       ],
+       [
+        "à"
+       ]
+      ],
+      "strict": true
+     },
+     "corrige": "un bébé · la réponse · le français · la crème · voilà."
+    },
+    {
+     "id": "e5",
+     "titre": "Point ou point d'interrogation ?",
+     "consigne": "Choisis le bon signe à la fin de chaque phrase.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Comment tu t'appelles",
+        "options": [
+         ".",
+         "?"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Je m'appelle Rivo",
+        "options": [
+         ".",
+         "?"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Tu viens samedi",
+        "options": [
+         ".",
+         "?"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Il fait beau aujourd'hui",
+        "options": [
+         ".",
+         "?"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     "corrige": "Comment tu t'appelles ? · Je m'appelle Rivo. · Tu viens samedi ? · Il fait beau aujourd'hui."
+    },
+    {
+     "id": "e6",
+     "titre": "Je tape avec les accents",
+     "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+     "type": "frappe",
+     "data": {
+      "texte": "Le garçon va à l'école. Sa mère prépare le thé.",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 10
+     },
+     "corrige": "Il fallait 10 mots justes. ç = touche 9, à = 0, è = 7, é = 2."
     }
    ]
   },
@@ -415,6 +649,114 @@
       true
      ],
      "corrige": "Vrai · Faux · Vrai · Vrai."
+    },
+    {
+     "id": "e4",
+     "titre": "Ranger dans le bon dossier",
+     "consigne": "Range chaque fichier dans le bon dossier.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "📁 Images",
+       "📁 Musique",
+       "📁 Textes"
+      ],
+      "items": [
+       "soleil.png",
+       "chanson.mp3",
+       "poeme.odt",
+       "chat.jpg",
+       "lettre.txt",
+       "danse.mp3"
+      ]
+     },
+     "solution": {
+      "soleil.png": "📁 Images",
+      "chanson.mp3": "📁 Musique",
+      "poeme.odt": "📁 Textes",
+      "chat.jpg": "📁 Images",
+      "lettre.txt": "📁 Textes",
+      "danse.mp3": "📁 Musique"
+     },
+     "corrige": "Images : soleil.png, chat.jpg · Musique : chanson.mp3, danse.mp3 · Textes : poeme.odt, lettre.txt."
+    },
+    {
+     "id": "e5",
+     "titre": "Le dossier",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour entrer dans un dossier, je fais…",
+        "options": [
+         "un double-clic",
+         "un clic droit",
+         "Suppr"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour créer un dossier, je commence par…",
+        "options": [
+         "un clic droit sur le Bureau",
+         "éteindre l'écran",
+         "Ctrl + Z"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Un dossier ressemble à…",
+        "options": [
+         "une boîte qui range des fichiers",
+         "une imprimante",
+         "une souris"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "double-clic · clic droit sur le Bureau · une boîte qui range des fichiers."
+    },
+    {
+     "id": "e6",
+     "titre": "Le bon nom de dossier",
+     "consigne": "Écris un bon nom pour chaque dossier.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "champ",
+        "q": "Le dossier où je range mes dessins s'appelle souvent… (I…)"
+       },
+       {
+        "kind": "champ",
+        "q": "Le dossier où je range mes chansons : M…"
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       [
+        "Images",
+        "Dessins",
+        "Mes images"
+       ],
+       [
+        "Musique",
+        "Musiques",
+        "Ma musique"
+       ]
+      ]
+     },
+     "corrige": "Images (ou Dessins) · Musique."
     }
    ]
   },
@@ -520,6 +862,77 @@
       ]
      },
      "corrige": "L'endroit et le nom · gardé, car il était enregistré · double-clic sur le fichier."
+    },
+    {
+     "id": "e4",
+     "titre": "Enregistrer",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "cliquer sur Enregistrer",
+       "écrire le nom du fichier",
+       "appuyer sur Ctrl + S",
+       "choisir mon dossier"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "appuyer sur Ctrl + S",
+       "choisir mon dossier",
+       "écrire le nom du fichier",
+       "cliquer sur Enregistrer"
+      ]
+     },
+     "corrige": "1 Ctrl + S · 2 choisir mon dossier · 3 écrire le nom · 4 Enregistrer."
+    },
+    {
+     "id": "e5",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "J'enregistre souvent pour ne pas perdre mon travail.",
+       "Un bon nom de fichier est très long avec beaucoup d'espaces.",
+       "Ctrl + O sert à ouvrir un fichier.",
+       "Après Ctrl + S, mon travail est gardé même si le courant coupe."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "corrige": "Vrai · Faux (court, sans espace) · Vrai · Vrai."
+    },
+    {
+     "id": "e6",
+     "titre": "Le bon raccourci",
+     "consigne": "Relie chaque action à son raccourci.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Enregistrer",
+       "Ouvrir",
+       "Imprimer",
+       "Annuler"
+      ],
+      "droite": [
+       "Ctrl + S",
+       "Ctrl + O",
+       "Ctrl + P",
+       "Ctrl + Z"
+      ]
+     },
+     "solution": {
+      "Enregistrer": "Ctrl + S",
+      "Ouvrir": "Ctrl + O",
+      "Imprimer": "Ctrl + P",
+      "Annuler": "Ctrl + Z"
+     },
+     "corrige": "Enregistrer → Ctrl + S · Ouvrir → Ctrl + O · Imprimer → Ctrl + P · Annuler → Ctrl + Z."
     }
    ]
   },
@@ -609,6 +1022,91 @@
       ]
      },
      "corrige": "F2 pour renommer · Suppr pour supprimer."
+    },
+    {
+     "id": "e4",
+     "titre": "Récupérer un fichier",
+     "consigne": "Remets les étapes dans l'ordre pour récupérer un fichier supprimé.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "cliquer sur Restaurer",
+       "ouvrir la Corbeille",
+       "choisir le fichier"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "ouvrir la Corbeille",
+       "choisir le fichier",
+       "cliquer sur Restaurer"
+      ]
+     },
+     "corrige": "1 ouvrir la Corbeille · 2 choisir le fichier · 3 Restaurer."
+    },
+    {
+     "id": "e5",
+     "titre": "Renommer, déplacer ou supprimer ?",
+     "consigne": "Range chaque phrase.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "Renommer",
+       "Déplacer",
+       "Supprimer"
+      ],
+      "items": [
+       "changer le nom",
+       "glisser vers un dossier",
+       "touche Suppr",
+       "touche F2",
+       "mettre dans un autre dossier",
+       "envoyer à la Corbeille"
+      ]
+     },
+     "solution": {
+      "changer le nom": "Renommer",
+      "glisser vers un dossier": "Déplacer",
+      "touche Suppr": "Supprimer",
+      "touche F2": "Renommer",
+      "mettre dans un autre dossier": "Déplacer",
+      "envoyer à la Corbeille": "Supprimer"
+     },
+     "corrige": "Renommer : changer le nom, F2 · Déplacer : glisser, autre dossier · Supprimer : Suppr, Corbeille."
+    },
+    {
+     "id": "e6",
+     "titre": "Attention à la Corbeille",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "J'ai supprimé mon dessin par erreur. Je vais…",
+        "options": [
+         "dans la Corbeille et je restaure",
+         "pleurer, il est perdu",
+         "éteindre l'ordinateur"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Quand on vide la Corbeille, les fichiers…",
+        "options": [
+         "sont perdus pour toujours",
+         "reviennent sur le Bureau"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "Corbeille → Restaurer · perdus pour toujours."
     }
    ]
   },
@@ -713,6 +1211,97 @@
       ]
      },
      "corrige": "G = gras · Centrer · toujours sélectionner d'abord."
+    },
+    {
+     "id": "e4",
+     "titre": "Couper ou copier ?",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Je veux le même mot à deux endroits. J'utilise…",
+        "options": [
+         "Copier (Ctrl + C)",
+         "Couper (Ctrl + X)"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Je veux déplacer une phrase plus bas. J'utilise…",
+        "options": [
+         "Copier (Ctrl + C)",
+         "Couper (Ctrl + X)"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Je me suis trompé. Pour revenir en arrière…",
+        "options": [
+         "Ctrl + Z",
+         "Ctrl + V",
+         "Ctrl + S"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       1,
+       0
+      ]
+     },
+     "corrige": "Copier · Couper · Ctrl + Z."
+    },
+    {
+     "id": "e5",
+     "titre": "La mise en forme",
+     "consigne": "Relie chaque bouton à ce qu'il fait.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "G",
+       "I",
+       "S",
+       "Centrer"
+      ],
+      "droite": [
+       "gras",
+       "italique",
+       "souligné",
+       "au milieu de la ligne"
+      ]
+     },
+     "solution": {
+      "G": "gras",
+      "I": "italique",
+      "S": "souligné",
+      "Centrer": "au milieu de la ligne"
+     },
+     "corrige": "G gras · I italique · S souligné · Centrer au milieu."
+    },
+    {
+     "id": "e6",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Avant de mettre en gras, je sélectionne le texte.",
+       "Ctrl + V sert à copier.",
+       "Couper puis coller déplace le texte.",
+       "Un titre est souvent centré et plus grand."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "corrige": "Vrai · Faux (Ctrl + V colle) · Vrai · Vrai."
     }
    ]
   },
@@ -814,6 +1403,554 @@
       ]
      },
      "corrige": "Ctrl + S · double-clic · la Corbeille · touche 2."
+    },
+    {
+     "id": "e4",
+     "titre": "Ma vitesse (2)",
+     "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+     "type": "frappe",
+     "data": {
+      "texte": "Mon ordinateur a un clavier, une souris et un écran.",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 12
+     },
+     "corrige": "Il fallait 12 mots justes. Doigts sur la rangée de repos, yeux sur l'écran."
+    },
+    {
+     "id": "e5",
+     "titre": "L'image dans Writer",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Pour mettre une image, j'ouvre le menu…",
+        "options": [
+         "Insertion",
+         "Fichier",
+         "Aide"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour agrandir l'image, je tire…",
+        "options": [
+         "ses coins",
+         "le clavier",
+         "la souris par le fil"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "Insertion · ses coins."
+    },
+    {
+     "id": "e6",
+     "titre": "Grand bilan",
+     "consigne": "Relie chaque raccourci à son action.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Ctrl + S",
+       "Ctrl + C",
+       "Ctrl + V",
+       "Ctrl + Z",
+       "Ctrl + P"
+      ],
+      "droite": [
+       "enregistrer",
+       "copier",
+       "coller",
+       "annuler",
+       "imprimer"
+      ]
+     },
+     "solution": {
+      "Ctrl + S": "enregistrer",
+      "Ctrl + C": "copier",
+      "Ctrl + V": "coller",
+      "Ctrl + Z": "annuler",
+      "Ctrl + P": "imprimer"
+     },
+     "corrige": "S enregistrer · C copier · V coller · Z annuler · P imprimer."
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "partie": "Bonus",
+   "titre": "Les parties de l'ordinateur",
+   "icone": "🖥️",
+   "lecon": "<p>Un ordinateur a des <b>parties</b> : l'<b>écran</b> (je vois), le <b>clavier</b> (j'écris), la <b>souris</b> (je montre et je clique), l'<b>unité centrale</b> (le « cerveau », elle calcule et garde les fichiers), les <b>haut-parleurs</b> (j'entends) et l'<b>imprimante</b> (je sors une feuille).</p><p>Le clavier et la souris <b>font entrer</b> des informations ; l'écran, les haut-parleurs et l'imprimante les <b>font sortir</b>.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "À quoi ça sert ?",
+     "consigne": "Relie chaque partie à ce qu'elle fait.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "écran",
+       "clavier",
+       "souris",
+       "haut-parleurs",
+       "imprimante"
+      ],
+      "droite": [
+       "je vois",
+       "j'écris",
+       "je clique",
+       "j'entends",
+       "je sors une feuille"
+      ]
+     },
+     "solution": {
+      "écran": "je vois",
+      "clavier": "j'écris",
+      "souris": "je clique",
+      "haut-parleurs": "j'entends",
+      "imprimante": "je sors une feuille"
+     },
+     "corrige": "écran → je vois · clavier → j'écris · souris → je clique · haut-parleurs → j'entends · imprimante → feuille."
+    },
+    {
+     "id": "e2",
+     "titre": "Entrée ou sortie ?",
+     "consigne": "Range chaque partie.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "Fait entrer (entrée)",
+       "Fait sortir (sortie)"
+      ],
+      "items": [
+       "clavier",
+       "écran",
+       "souris",
+       "imprimante",
+       "micro",
+       "haut-parleurs"
+      ]
+     },
+     "solution": {
+      "clavier": "Fait entrer (entrée)",
+      "écran": "Fait sortir (sortie)",
+      "souris": "Fait entrer (entrée)",
+      "imprimante": "Fait sortir (sortie)",
+      "micro": "Fait entrer (entrée)",
+      "haut-parleurs": "Fait sortir (sortie)"
+     },
+     "corrige": "Entrée : clavier, souris, micro · Sortie : écran, imprimante, haut-parleurs."
+    },
+    {
+     "id": "e3",
+     "titre": "Le cerveau de l'ordinateur",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Quelle partie calcule et garde les fichiers ?",
+        "options": [
+         "l'unité centrale",
+         "la souris",
+         "le tapis de souris"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour écouter une chanson, j'ai besoin…",
+        "options": [
+         "des haut-parleurs",
+         "de l'imprimante",
+         "du clavier"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "l'unité centrale · les haut-parleurs."
+    },
+    {
+     "id": "e4",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "La souris sert à écrire des mots.",
+       "L'écran montre ce que fait l'ordinateur.",
+       "L'imprimante met mon texte sur une feuille.",
+       "Le clavier fait sortir le son."
+      ]
+     },
+     "solution": [
+      false,
+      true,
+      true,
+      false
+     ],
+     "corrige": "Faux (le clavier écrit) · Vrai · Vrai · Faux (ce sont les haut-parleurs)."
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "partie": "Bonus",
+   "titre": "Les touches spéciales",
+   "icone": "⌨️",
+   "lecon": "<p><kbd>Échap</kbd> annule ou ferme un petit menu. <kbd>Tab ↹</kbd> va à la case suivante. Les <b>flèches</b> <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> déplacent le curseur. <kbd>Ctrl</kbd> sert aux raccourcis (Ctrl + S…).</p><p><kbd>Verr Num</kbd> allume le <b>pavé numérique</b> (les chiffres à droite du clavier) : s'il est éteint, les chiffres ne s'écrivent pas !</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Quelle touche ?",
+     "consigne": "Relie chaque touche à ce qu'elle fait.",
+     "type": "relier",
+     "data": {
+      "gauche": [
+       "Échap",
+       "Tab",
+       "←",
+       "Verr Num",
+       "Ctrl"
+      ],
+      "droite": [
+       "annuler, fermer un menu",
+       "aller à la case suivante",
+       "déplacer le curseur à gauche",
+       "allumer les chiffres de droite",
+       "faire des raccourcis"
+      ]
+     },
+     "solution": {
+      "Échap": "annuler, fermer un menu",
+      "Tab": "aller à la case suivante",
+      "←": "déplacer le curseur à gauche",
+      "Verr Num": "allumer les chiffres de droite",
+      "Ctrl": "faire des raccourcis"
+     },
+     "corrige": "Échap → annuler · Tab → case suivante · ← → curseur à gauche · Verr Num → chiffres de droite · Ctrl → raccourcis."
+    },
+    {
+     "id": "e2",
+     "titre": "Les chiffres ne s'écrivent pas !",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Je tape 1904 avec les chiffres de droite et rien ne s'écrit. J'appuie sur…",
+        "options": [
+         "Verr Num",
+         "Échap",
+         "Entrée"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Un petit menu est ouvert et je veux le fermer. J'appuie sur…",
+        "options": [
+         "Échap",
+         "Maj",
+         "Espace"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0
+      ]
+     },
+     "corrige": "Verr Num · Échap."
+    },
+    {
+     "id": "e3",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Les flèches déplacent le curseur.",
+       "Tab efface tout le texte.",
+       "Ctrl + S enregistre.",
+       "Échap éteint l'ordinateur."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      false
+     ],
+     "corrige": "Vrai · Faux (Tab va à la case suivante) · Vrai · Faux (Échap annule ou ferme un menu)."
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "partie": "Bonus",
+   "titre": "Prendre soin de l'ordinateur",
+   "icone": "🧼",
+   "lecon": "<p>Pour <b>éteindre</b> : j'enregistre mon travail, je ferme les fenêtres, puis <b>Démarrer → Arrêter</b>. Je n'arrache jamais la prise !</p><p>Je ne <b>mange</b> pas et je ne <b>bois</b> pas près de l'ordinateur, j'ai les <b>mains propres</b>, et je tape <b>doucement</b> sur le clavier.</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Éteindre l'ordinateur",
+     "consigne": "Remets les étapes dans l'ordre.",
+     "type": "ordre",
+     "data": {
+      "items": [
+       "cliquer sur Arrêter",
+       "fermer les fenêtres",
+       "enregistrer mon travail",
+       "cliquer sur Démarrer"
+      ]
+     },
+     "solution": {
+      "ordre": [
+       "enregistrer mon travail",
+       "fermer les fenêtres",
+       "cliquer sur Démarrer",
+       "cliquer sur Arrêter"
+      ]
+     },
+     "corrige": "1 enregistrer · 2 fermer les fenêtres · 3 Démarrer · 4 Arrêter."
+    },
+    {
+     "id": "e2",
+     "titre": "Bien ou pas bien ?",
+     "consigne": "Range chaque action.",
+     "type": "classer",
+     "data": {
+      "categories": [
+       "👍 Bien",
+       "👎 Pas bien"
+      ],
+      "items": [
+       "boire un jus près du clavier",
+       "se laver les mains",
+       "taper doucement",
+       "arracher la prise",
+       "enregistrer avant d'éteindre",
+       "manger des chips sur le clavier"
+      ]
+     },
+     "solution": {
+      "boire un jus près du clavier": "👎 Pas bien",
+      "se laver les mains": "👍 Bien",
+      "taper doucement": "👍 Bien",
+      "arracher la prise": "👎 Pas bien",
+      "enregistrer avant d'éteindre": "👍 Bien",
+      "manger des chips sur le clavier": "👎 Pas bien"
+     },
+     "corrige": "Bien : mains propres, taper doucement, enregistrer avant d'éteindre · Pas bien : boire, manger, arracher la prise."
+    },
+    {
+     "id": "e3",
+     "titre": "Vrai ou faux ?",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Pour éteindre, j'arrache la prise.",
+       "J'enregistre avant d'éteindre.",
+       "Je peux poser mon verre d'eau sur l'unité centrale."
+      ]
+     },
+     "solution": [
+      false,
+      true,
+      false
+     ],
+     "corrige": "Faux (Démarrer → Arrêter) · Vrai · Faux (l'eau abîme l'ordinateur)."
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "partie": "Bonus",
+   "titre": "Grande révision du niveau 1",
+   "icone": "🏆",
+   "lecon": "<p>On révise tout : <b>doigts</b> sur Q S D F – J K L M, <b>majuscule</b> avec Maj, <b>accents</b> é (2) è (7) ç (9) à (0), <b>dossiers</b> (clic droit → Nouveau → Dossier), <b>enregistrer</b> (Ctrl + S), <b>Corbeille</b> (Restaurer), <b>copier-coller</b> (Ctrl + C, Ctrl + V) et <b>mise en forme</b> (G, I, S, Centrer).</p>",
+   "exercices": [
+    {
+     "id": "e1",
+     "titre": "Le grand quiz",
+     "consigne": "Choisis la bonne réponse.",
+     "type": "quiz",
+     "data": {
+      "items": [
+       {
+        "kind": "choix",
+        "q": "Les index se posent sur…",
+        "options": [
+         "F et J",
+         "A et P",
+         "G et H"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour écrire « è », j'appuie sur la touche…",
+        "options": [
+         "7",
+         "2",
+         "9"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour créer un dossier…",
+        "options": [
+         "clic droit → Nouveau → Dossier",
+         "Ctrl + Z",
+         "double-clic sur la Corbeille"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour coller…",
+        "options": [
+         "Ctrl + V",
+         "Ctrl + C",
+         "Ctrl + X"
+        ]
+       },
+       {
+        "kind": "choix",
+        "q": "Pour récupérer un fichier supprimé…",
+        "options": [
+         "Corbeille → Restaurer",
+         "Ctrl + S",
+         "Verr Maj"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "reponses": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "corrige": "F et J · 7 · clic droit → Nouveau → Dossier · Ctrl + V · Corbeille → Restaurer."
+    },
+    {
+     "id": "e2",
+     "titre": "Les accents (révision)",
+     "consigne": "Complète avec é, è, à ou ç.",
+     "type": "trous",
+     "data": {
+      "texte": "une le[]on · le march[] · la ri[]re · il est all[] [] Tana"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "ç"
+       ],
+       [
+        "é"
+       ],
+       [
+        "è"
+       ],
+       [
+        "é"
+       ],
+       [
+        "à"
+       ]
+      ],
+      "strict": true
+     },
+     "corrige": "une leçon · le marché · la rivière · il est allé à Tana."
+    },
+    {
+     "id": "e3",
+     "titre": "Les raccourcis (révision)",
+     "consigne": "Écris la bonne lettre.",
+     "type": "trous",
+     "data": {
+      "texte": "Ctrl + [] copier · Ctrl + [] coller · Ctrl + [] couper · Ctrl + [] enregistrer · Ctrl + [] annuler"
+     },
+     "solution": {
+      "reponses": [
+       [
+        "c"
+       ],
+       [
+        "v"
+       ],
+       [
+        "x"
+       ],
+       [
+        "s"
+       ],
+       [
+        "z"
+       ]
+      ]
+     },
+     "corrige": "C copier · V coller · X couper · S enregistrer · Z annuler."
+    },
+    {
+     "id": "e4",
+     "titre": "Ma meilleure vitesse",
+     "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+     "type": "frappe",
+     "data": {
+      "texte": "Digital Kids Anjanahary : j'apprends le clavier, la souris et les dossiers.",
+      "duree": 60
+     },
+     "solution": {
+      "mots_cible": 12
+     },
+     "corrige": "Il fallait 12 mots justes. Bravo pour tout le niveau 1 !"
+    },
+    {
+     "id": "e5",
+     "titre": "Vrai ou faux ? (révision)",
+     "consigne": "Lis chaque phrase.",
+     "type": "vraifaux",
+     "data": {
+      "items": [
+       "Un double-clic ouvre un dossier.",
+       "« Document1 » est un bon nom de fichier.",
+       "Le bouton G met en gras.",
+       "Verr Maj écrit tout en majuscules.",
+       "Le Bureau est l'écran de départ."
+      ]
+     },
+     "solution": [
+      true,
+      false,
+      true,
+      true,
+      true
+     ],
+     "corrige": "Vrai · Faux · Vrai · Vrai · Vrai."
     }
    ]
   }
