@@ -6,7 +6,16 @@ import sys, os, asyncio
 
 # ---------- petites aides de mise en page ----------
 def k(x): return f'<span class="k">{x}</span>'
-def b(x): return f'<span class="bl">{x}</span>'
+def famille(x):
+    t = x.lower()
+    if t.startswith('quand'): return 'ev'
+    if t.startswith(('si ', 'sinon', 'répéter', 'attendre', 'stop')): return 'ct'
+    if 'score' in t: return 'va'
+    if 'stylo' in t or 'effacer' in t: return 'pe'
+    if 'son' in t.split(): return 'so'
+    if t.startswith(('dire', 'penser', 'changer la taille', 'mettre la taille', 'costume')): return 'ap'
+    return 'mo'
+def b(x): return f'<span class="bl {famille(x)}">{x}</span>'
 def rec(*lignes): return '<div class="rec">' + ''.join(f'<div>{l}</div>' for l in lignes) + '</div>'
 def corr(t): return f'<p class="corr"><b>Corrigé :</b> {t}</p>'
 def etapes(*e): return '<ol class="et">' + ''.join(f'<li>{x}</li>' for x in e) + '</ol>'
@@ -379,6 +388,29 @@ N2 = dict(
 
 HEURES = ['0:08 – 0:20', '0:20 – 0:32', '0:32 – 0:44', '0:44 – 0:56', '1:06 – 1:18', '1:18 – 1:30', '1:30 – 1:42', '1:42 – 1:54']
 
+COULEUR = """
+h1 { color: #0B47C4; }
+.ph { border-bottom-color: #0d7a6e; } .ph h2 { color: #0d6e63; }
+.ph .hr { background: #e8501f; border-color: #e8501f; color: #fff; }
+.obj { background: #e3f3f0; border-left-color: #0d7a6e; }
+.boite { border-color: #9fb8d8; background: #fbfdff; } .boite h3 { color: #0d6e63; }
+.partie > .boite { border-color: #e8501f; background: #fff6f2; }
+.dire { background: #fff9db; border: 1px solid #f0c419; border-left: 5px solid #f0c419; }
+.sec { background: #0d7a6e; }
+.ex { border-color: #b9c6d6; }
+.ex .eh b { color: #0B2E6F; }
+.st { color: #e8501f; }
+.tag { background: #ece6ff; border-color: #ece6ff; color: #4a2fa0; }
+.t th { background: #dbe7f6; }
+.corr { color: #333; } .corr b { color: #0d6e63; }
+.rec { background: #eef3f8; }
+.verif { border-color: #0d7a6e; background: #f1faf8; }
+.g td.n { background: #1d2b3a; }
+.bl { color: #fff; border: none; padding: 1px 8px; font-weight: bold; }
+.bl.mo { background: #4C97FF; } .bl.ap { background: #9966FF; } .bl.so { background: #CF63CF; }
+.bl.ev { background: #E6A800; } .bl.ct { background: #FFAB19; } .bl.va { background: #FF8C1A; } .bl.pe { background: #0FBD8C; }
+"""
+
 CSS = """
 @page { size: A4; margin: 13mm 13mm 14mm 13mm; }
 * { box-sizing: border-box; }
@@ -421,9 +453,9 @@ h1 { font-size: 21pt; margin: 0 0 3px; letter-spacing: .3px; }
 .suivi td { height: 25px; white-space: normal !important; }
 """
 
-def html_niveau(N):
-    star = lambda s: '★' if s == 1 else '★★'
-    h = [f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>']
+def html_niveau(N, couleur=False):
+    star = lambda s: '<span class="st">' + ('★' if s == 1 else '★★') + '</span>'
+    h = [f'<html><head><meta charset="utf-8"><style>{CSS}{COULEUR if couleur else ""}</style></head><body>']
     h.append(f'<h1>{N["titre"]}</h1><p class="sous">{N["sous"]}</p>')
     h.append(f'<div class="boite"><h3>À quoi sert ce niveau ?</h3><p>{N["but"]}</p></div>')
     h.append('<div class="boite"><h3>Deux façons de l\'utiliser</h3><p>1. <b>En une séance de 2 heures</b> (déroulé ci-dessous) : toute la classe des élèves en retard fait les 8 parties d\'affilée, 12 minutes par partie.</p><p>2. <b>En 8 morceaux de 15 minutes</b> : une partie au début de chaque séance, pendant l\'accueil.</p></div>')
@@ -463,15 +495,15 @@ async def main(sortie):
     async with async_playwright() as pw:
         nav = await pw.chromium.launch()
         page = await nav.new_page()
-        for N in (N1, N2):
-            html = html_niveau(N)
-            open(os.path.join(sortie, N['fichier'].replace('.pdf', '.html')), 'w').write(html)
+        for N, couleur in ((N1, False), (N2, False), (N1, True), (N2, True)):
+            html = html_niveau(N, couleur)
+            nom = N['fichier'].replace('-v2.pdf', '-v2-couleur.pdf' if couleur else '-v2-noir-blanc.pdf')
             await page.set_viewport_size({'width': 698, 'height': 1000})
             await page.set_content(html)
             await page.evaluate('''() => { const H = 1000;
               document.querySelectorAll('section.partie').forEach(s => {
                 const h = s.getBoundingClientRect().height; if (h > H) s.style.zoom = (H / h).toFixed(3); }); }''')
-            await page.pdf(path=os.path.join(sortie, N['fichier']), format='A4', print_background=True,
+            await page.pdf(path=os.path.join(sortie, nom), format='A4', print_background=True,
                            display_header_footer=True, header_template='<span></span>',
                            footer_template='<div style="font-size:7.5pt;width:100%;text-align:center;font-family:DejaVu Sans">Digital Kids Anjanahary · ' + N['titre'] + ' · page <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
                            margin=dict(top='13mm', bottom='15mm', left='13mm', right='13mm'))
