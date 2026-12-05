@@ -45,6 +45,6 @@ window.MODE_EXERCICE = {niveau: {{ niveau }}, lecon: {{ l.id|tojson }}};
 window.CORRIGES = {{ corriges|tojson }};
 window.URL_VALIDER = "{{ url_for('verifier_exercice') }}";
 </script>
-<script src="{{ url_for('static', filename='scratch.js') }}?v=2"></script>
+<script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
 <script src="{{ url_for('static', filename='devoir.js') }}?v=5"></script>
 {% endblock %}

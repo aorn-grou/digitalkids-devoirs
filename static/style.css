@@ -830,3 +830,14 @@ input.sc-val{min-width:0}
 .res-table td.t20 b{font-size:22px}
 .niv.particulier{border-style:dashed;border-color:var(--orange2);background:linear-gradient(135deg,#fff,#FFF7EC)}
 .niv{padding-right:42px}
+
+/* Mini Scratch : glisser-déposer */
+.sc-glissable{touch-action:none;user-select:none;-webkit-user-select:none}
+.sc-prog .sc-fente{height:10px;width:100%;min-width:120px;border-radius:4px;cursor:pointer;transition:height .12s,background .12s}
+.sc-prog .sc-fente:hover{background:rgba(76,151,255,.25)}
+.sc-en-glisse .sc-prog .sc-fente{background:rgba(76,151,255,.12);outline:1px dashed rgba(76,151,255,.5)}
+.sc-en-glisse .sc-prog .sc-vise{background:#FFAB19!important;outline:2px solid #E08A00!important;box-shadow:0 0 0 3px rgba(255,171,25,.35)}
+.sc-prog .sc-fente-vide{cursor:pointer}
+.sc-en-glisse .sc-prog .sc-fente-vide{outline:2px dashed rgba(76,151,255,.6)}
+.sc-fantome{position:fixed;z-index:9999;pointer-events:none;opacity:.88;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.sc-parti{opacity:.35}

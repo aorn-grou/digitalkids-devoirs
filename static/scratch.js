@@ -185,10 +185,70 @@
         ids.forEach(id => {
           const l = { id, v: defauts(id), n: 0 };
           zonePalette.append(el("button", { type: "button", class: "sc-blk " + c + (BLOCS[id].genre === "chapeau" ? " chapeau" : "") + (BLOCS[id].genre === "c" ? " cbloc" : ""),
-            title: "Ajouter au programme", onclick: () => ajouter(id) }, etiquette(l, false)));
+            title: "Clique ou glisse dans le programme", onclick: () => { if (!glisse.vient) ajouter(id); } }, etiquette(l, false)));
+          if (BLOCS[id].genre !== "chapeau") glissable(zonePalette.lastChild, { id });
         });
       });
     };
+
+    // ---------------- glisser-déposer (souris et doigt) : palette → programme, ou déplacer un bloc
+    const glisse = { vient: false };
+    const cibles = () => [...zoneProg.querySelectorAll(".sc-fente, .sc-fente-vide, .sc-curseur")].map(e => {
+      const r = e.getBoundingClientRect();
+      const p = e.dataset.p !== undefined ? +e.dataset.p : curseur.p, k = e.dataset.k !== undefined ? +e.dataset.k : curseur.k;
+      return { e, p, k, x: r.left, y: r.top + r.height / 2 };
+    });
+    const plusProche = (x, y) => {
+      const zr = zoneProg.getBoundingClientRect();
+      if (x < zr.left - 40 || x > zr.right + 40 || y < zr.top - 40 || y > zr.bottom + 40) return null;
+      let best = null, bd = 1e9;
+      cibles().forEach(c => { const d = Math.abs(y - c.y) * 1.6 + Math.abs(x - (c.x + 20)) * 0.6; if (d < bd) { bd = d; best = c; } });
+      return best;
+    };
+    const deposer = (src, c) => {
+      const lignes = progs[cible];
+      if (src.id !== undefined) { curseur = { p: c.p, k: c.k }; ajouter(src.id); return; }
+      const i = src.de, fin = finSousArbre(lignes, i);
+      if (c.p > i && c.p <= fin) return;                    // pas dans lui-même
+      const bloc = lignes.splice(i, fin - i);
+      const delta = c.k - bloc[0].n;
+      bloc.forEach(l => { l.n += delta; });
+      const p = c.p > i ? c.p - bloc.length : c.p;
+      lignes.splice(p, 0, ...bloc);
+      curseur = { p: p + bloc.length, k: c.k };
+      dessinerProg(); changer(lignes);
+    };
+    function glissable(elem, src) {
+      elem.classList.add("sc-glissable");
+      elem.addEventListener("pointerdown", (ev) => {
+        if (ev.button > 0 || ev.target.closest("input, select, .sc-x")) return;
+        const x0 = ev.clientX, y0 = ev.clientY;
+        let fantome = null, vise = null;
+        const bouger = (e) => {
+          if (!fantome) {
+            if (Math.hypot(e.clientX - x0, e.clientY - y0) < 7) return;
+            fantome = elem.cloneNode(true); fantome.classList.add("sc-fantome");
+            fantome.querySelectorAll(".sc-x").forEach(b => b.remove());
+            document.body.append(fantome); racine.classList.add("sc-en-glisse");
+            if (src.de !== undefined) elem.closest(".sc-c, .sc-blk").classList.add("sc-parti");
+          }
+          e.preventDefault();
+          fantome.style.left = (e.clientX + 6) + "px"; fantome.style.top = (e.clientY - 14) + "px";
+          const c = plusProche(e.clientX, e.clientY);
+          if (vise) vise.e.classList.remove("sc-vise");
+          vise = c; if (c) c.e.classList.add("sc-vise");
+        };
+        const lacher = () => {
+          document.removeEventListener("pointermove", bouger); document.removeEventListener("pointerup", lacher); document.removeEventListener("pointercancel", lacher);
+          if (!fantome) return;
+          fantome.remove(); racine.classList.remove("sc-en-glisse");
+          glisse.vient = true; setTimeout(() => { glisse.vient = false; }, 50);
+          if (vise) deposer(src, vise); else dessinerProg();
+        };
+        document.addEventListener("pointermove", bouger, { passive: false });
+        document.addEventListener("pointerup", lacher); document.addEventListener("pointercancel", lacher);
+      });
+    }
 
     // ---------------- programme (blocs « C », curseur d'insertion)
     const changer = (lignes) => {
@@ -229,21 +289,30 @@
       curseur.k > 0 ? el("button", { type: "button", class: "sc-sortir", onclick: sortir, text: "⤶ sortir du bloc" }) : null);
     const rendre = (noeuds, prof, finPlage, lignes, editable, avecCurseur) => {
       const box = el("div", { class: "sc-liste" });
+      const fente = (p) => { const f = el("div", { class: "sc-fente", "data-p": p, "data-k": prof, title: "Mettre le prochain bloc ici" });
+        f.addEventListener("click", (e) => { e.stopPropagation(); curseur = { p, k: prof }; dessinerProg(); }); return f; };
       noeuds.forEach(nd => {
         if (avecCurseur && curseur.p === nd.i && curseur.k === prof) box.append(marque());
+        else if (editable) box.append(fente(nd.i));
         const def = BLOCS[nd.l.id];
         const tete = el("div", { class: "sc-blk " + def.c + (def.genre === "chapeau" ? " chapeau" : "") + (nd.l.n === undefined ? "" : ""), tabindex: editable ? "0" : "-1" },
           etiquette(nd.l, editable, lignes),
           editable ? el("button", { type: "button", class: "sc-x", title: "Enlever ce bloc", "aria-label": "Enlever ce bloc", onclick: (e) => { e.stopPropagation(); enlever(nd.i); } }, "✕") : null);
-        if (editable) { tete.addEventListener("click", () => placer(nd.i)); tete.addEventListener("keydown", e => { if (e.key === "Enter") placer(nd.i); if (e.key === "Delete") enlever(nd.i); }); }
+        if (editable && def.genre !== "chapeau") glissable(tete, { de: nd.i });
+        if (editable) { tete.addEventListener("click", () => { if (!glisse.vient) placer(nd.i); }); tete.addEventListener("keydown", e => { if (e.key === "Enter") placer(nd.i); if (e.key === "Delete") enlever(nd.i); }); }
         if (def.genre === "c") {
           const corps = rendre(nd.corps, prof + 1, nd.fin, lignes, editable, avecCurseur);
           corps.classList.add("sc-corps");
-          if (!nd.corps.length && !(avecCurseur && curseur.p === nd.fin && curseur.k === prof + 1)) corps.append(el("div", { class: "sc-vide", text: "…" }));
+          if (!nd.corps.length && !(avecCurseur && curseur.p === nd.fin && curseur.k === prof + 1)) {
+            const vide = el("div", { class: "sc-vide sc-fente-vide", "data-p": nd.fin, "data-k": prof + 1, text: editable ? "… mets des blocs ici" : "…" });
+            if (editable) vide.addEventListener("click", (e) => { e.stopPropagation(); curseur = { p: nd.fin, k: prof + 1 }; dessinerProg(); });
+            corps.append(vide);
+          }
           box.append(el("div", { class: "sc-c " + def.c + (nd.l.id === "toujours" ? " fin-cap" : "") }, tete, corps, el("div", { class: "sc-c-pied " + def.c })));
         } else box.append(tete);
       });
       if (avecCurseur && curseur.p === finPlage && curseur.k === prof) box.append(marque());
+      else if (editable && !(prof > 0 && !noeuds.length)) box.append(fente(finPlage));
       return box;
     };
     const dessinerProg = () => {
