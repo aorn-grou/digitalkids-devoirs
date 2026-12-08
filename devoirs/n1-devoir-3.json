@@ -1,0 +1,315 @@
+{
+ "id": "n1-devoir-3",
+ "niveau": 1,
+ "semaine": "Semaine du 8 décembre 2026",
+ "titre": "Devoir niveau 1 · Clavier, souris, dossiers et Writer (n°3)",
+ "intro": "Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Index et auriculaires",
+   "lecon": "<p>Sur la rangée de repos : <b>index</b> sur F et J (les touches à petite bosse), <b>auriculaires</b> sur Q et M, tout au bout.</p>",
+   "consigne": "Pour chaque touche, choisis le doigt qui la tape.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "J",
+     "Q",
+     "F",
+     "M"
+    ],
+    "droite": [
+     "index gauche",
+     "index droit",
+     "auriculaire gauche",
+     "auriculaire droit"
+    ]
+   },
+   "solution": {
+    "J": "index droit",
+    "Q": "auriculaire gauche",
+    "F": "index gauche",
+    "M": "auriculaire droit"
+   },
+   "corrige": "J → index droit · Q → auriculaire gauche · F → index gauche · M → auriculaire droit."
+  },
+  {
+   "id": "e2",
+   "titre": "Les villes en majuscules",
+   "lecon": "<p>Le nom d'une ville commence toujours par une <b>majuscule</b> : je garde <kbd>Maj</kbd> appuyée et je tape la première lettre. <kbd>Entrée</kbd> pour aller à la ligne.</p>",
+   "consigne": "Écris le nom de 4 villes de Madagascar, une par ligne, chacune avec une majuscule au début.",
+   "type": "texte",
+   "data": {
+    "lignes": 5,
+    "placeholder": "Toamasina\nMorondava\n…"
+   },
+   "solution": {
+    "regle": "majuscules",
+    "min": 4
+   },
+   "corrige": "4 villes qui commencent par une majuscule, une par ligne (Maj + première lettre) : 5 points par ville.",
+   "papier": "Écris 4 villes de Madagascar, une par ligne, avec une majuscule au début."
+  },
+  {
+   "id": "e3",
+   "titre": "Les accents",
+   "lecon": "<p>Sur le clavier AZERTY, sans Maj : <b>é</b> = touche 2 · <b>è</b> = touche 7 · <b>ç</b> = touche 9 · <b>à</b> = touche 0.</p>",
+   "consigne": "Complète avec é, è, à ou ç, puis écris le bon chiffre.",
+   "type": "trous",
+   "data": {
+    "texte": "un z[]bre · une fl[]che · un gar[]on · je vais [] la plage · un caf[]<br>Pour taper è, j'appuie sur la touche [] · pour à, sur la touche []"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "è"
+     ],
+     [
+      "è"
+     ],
+     [
+      "ç"
+     ],
+     [
+      "à"
+     ],
+     [
+      "é"
+     ],
+     [
+      "7"
+     ],
+     [
+      "0"
+     ]
+    ],
+    "strict": true
+   },
+   "corrige": "un zèbre · une flèche · un garçon · je vais à la plage · un café · è = touche 7 · à = touche 0."
+  },
+  {
+   "id": "e4",
+   "titre": "Je joue avec la fenêtre",
+   "lecon": "<p><b>—</b> réduit la fenêtre dans la barre du bas ; un clic sur son icône en bas la fait revenir. <b>□</b> l'agrandit, et un 2e clic sur □ la remet en petit. <b>✕</b> la ferme.</p>",
+   "consigne": "Fais les 5 actions dans l'ordre : 1. réduis · 2. fais-la revenir en cliquant en bas · 3. agrandis · 4. remets-la en petit (□ encore) · 5. ferme-la.",
+   "type": "fenetre",
+   "data": {
+    "etapes": [
+     "reduire",
+     "restaurer",
+     "agrandir",
+     "retrecir",
+     "fermer"
+    ]
+   },
+   "solution": {
+    "etapes": [
+     "reduire",
+     "restaurer",
+     "agrandir",
+     "retrecir",
+     "fermer"
+    ]
+   },
+   "corrige": "— réduire · clic dans la barre = revenir · □ agrandir · □ encore = remettre en petit · ✕ fermer : 4 points par étape.",
+   "papier": "Relie : ✕ → ………………… · □ → ………………… · — → ………………… (agrandir / réduire / fermer)"
+  },
+  {
+   "id": "e5",
+   "titre": "Vrai ou faux ?",
+   "lecon": "<p><b>Ctrl + C</b> copie. Un fichier supprimé va d'abord dans la <b>Corbeille</b>. On ouvre un dossier ou un fichier avec un <b>double-clic</b>.</p>",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "Ctrl + C sert à copier.",
+     "Un fichier supprimé va d'abord dans la Corbeille.",
+     "Pour ouvrir un fichier, un seul clic suffit.",
+     "Un dossier peut contenir d'autres dossiers.",
+     "Ctrl + S sert à imprimer."
+    ]
+   },
+   "solution": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Vrai · Faux (il faut un double-clic) · Vrai · Faux (Ctrl + S enregistre)."
+  },
+  {
+   "id": "e6",
+   "titre": "Le dossier Animaux",
+   "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis <b>Nouveau dossier</b>, j'écris son nom.</p>",
+   "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Images</b> et crée un dossier <b>Animaux</b>.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {
+        "soleil.png": null
+       },
+       "Textes": {
+        "lettre.txt": null
+       },
+       "Exercices": {}
+      }
+     }
+    },
+    "corbeille": {}
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Images/Animaux",
+      "dossier": true
+     }
+    ]
+   },
+   "corrige": "Bureau → Mon dossier → Images → Nouveau dossier → Animaux.",
+   "papier": "Dessine l'arbre : Bureau → Mon dossier → Images → Animaux (dessine un 📁 pour chaque dossier)."
+  },
+  {
+   "id": "e7",
+   "titre": "Le bon nom de fichier",
+   "lecon": "<p>Un bon nom est <b>court</b>, dit <b>ce qu'il y a dedans</b>, sans espace (on met un tiret) : <i>ma-recette</i>.</p>",
+   "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "recette-gateau",
+     "aaaa",
+     "carte-madagascar",
+     "Nouveau document 3",
+     "liste-courses",
+     "truc truc truc final"
+    ]
+   },
+   "solution": {
+    "recette-gateau": "Bon nom",
+    "aaaa": "Mauvais nom",
+    "carte-madagascar": "Bon nom",
+    "Nouveau document 3": "Mauvais nom",
+    "liste-courses": "Bon nom",
+    "truc truc truc final": "Mauvais nom"
+   },
+   "corrige": "Bons noms : recette-gateau, carte-madagascar, liste-courses. Mauvais : aaaa, Nouveau document 3, truc truc truc final (ne disent pas ce qu'il y a dedans, avec des espaces)."
+  },
+  {
+   "id": "e8",
+   "titre": "Je range et je répare",
+   "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+   "consigne": "1. Déplace <b>lion.png</b> de <b>Textes</b> vers <b>Images</b>. 2. Renomme <b>notes.txt</b> en <b>courses.txt</b>. 3. Le fichier <b>calcul.txt</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {},
+       "Textes": {
+        "lion.png": null,
+        "notes.txt": null
+       },
+       "Exercices": {}
+      }
+     }
+    },
+    "corbeille": {
+     "calcul.txt": "Bureau/Mon dossier/Exercices"
+    }
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Images/lion.png"
+     },
+     {
+      "absent": "Bureau/Mon dossier/Textes/lion.png"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Textes/courses.txt"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Exercices/calcul.txt"
+     }
+    ]
+   },
+   "corrige": "lion.png → Déplacer vers → Images · notes.txt → Renommer → courses · Corbeille → calcul.txt → Restaurer.",
+   "papier": "Écris la bonne action : 1) lion.png va dans Images → ………………… 2) notes devient courses → ………………… 3) calcul revient de la Corbeille → …………………"
+  },
+  {
+   "id": "e9",
+   "titre": "Les raccourcis",
+   "lecon": "<p><kbd>Ctrl</kbd>+<kbd>A</kbd> tout sélectionner · <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</p>",
+   "consigne": "Écris la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Ctrl + [] = copier · Ctrl + [] = tout sélectionner · Ctrl + [] = coller<br>Ctrl + [] = enregistrer · Ctrl + [] = couper"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "c"
+     ],
+     [
+      "a"
+     ],
+     [
+      "v"
+     ],
+     [
+      "s"
+     ],
+     [
+      "x"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "C copier · A tout sélectionner · V coller · S enregistrer · X couper."
+  },
+  {
+   "id": "e10",
+   "titre": "Mon affiche « MON ÉCOLE »",
+   "lecon": "<p>Une bonne affiche se comprend en 3 secondes : un <b>grand titre</b> (taille 28 ou plus, en gras), une <b>image</b>, <b>peu de mots</b> et un titre <b>centré</b>.</p>",
+   "consigne": "Fabrique ton affiche « MON ÉCOLE » avec les boutons, puis valide. Regarde l'aperçu à droite.",
+   "type": "affiche",
+   "data": {
+    "titre": "MON ÉCOLE"
+   },
+   "solution": {
+    "regles": [
+     "grand_titre",
+     "image",
+     "peu_de_mots",
+     "centre"
+    ]
+   },
+   "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte."
+  },
+  {
+   "id": "e11",
+   "titre": "Test de vitesse (2 minutes)",
+   "lecon": "<p>On tape avec les <b>bons doigts</b>, <b>sans regarder</b> le clavier. D'abord bien taper, ensuite taper vite.</p>",
+   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes, sans faute.",
+   "type": "frappe",
+   "data": {
+    "texte": "Le lémurien saute de branche en branche. Il mange des fruits dans la forêt.",
+    "duree": 120
+   },
+   "solution": {
+    "mots_cible": 20
+   },
+   "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
+   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le lémurien saute de branche en branche. Il mange des fruits dans la forêt. »"
+  }
+ ]
+}

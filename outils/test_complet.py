@@ -150,7 +150,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 4 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 4, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 et 2)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 6 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 6, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1, 2 et 3)")
 pa, pb = A.app.test_client(), A.app.test_client()
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "mauvais"}).status_code == 200, "mauvais mot de passe animateur refusé")
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "heryhery"}).status_code == 302, "Mr Hery se connecte")
@@ -446,16 +446,16 @@ def bonne_dossiers(x):
             for part in parts[:-1]: n = n[part]
             n.pop(parts[-1], None)
     return {"arbre": arbre}
-for niv in (1, 2):
-    dd = json.load(open(os.path.join(RACINE, "devoirs", f"n{niv}-devoir-2.json"), encoding="utf-8"))
-    ok(A.verifier_devoir(dd) is None and dd["semaine"] == "Semaine du 1er décembre 2026", f"devoir 2 niveau {niv} valide")
+for niv, num, sem in ((1, 2, "1er décembre"), (2, 2, "1er décembre"), (1, 3, "8 décembre"), (2, 3, "8 décembre")):
+    dd = json.load(open(os.path.join(RACINE, "devoirs", f"n{niv}-devoir-{num}.json"), encoding="utf-8"))
+    ok(A.verifier_devoir(dd) is None and dd["semaine"] == f"Semaine du {sem} 2026", f"devoir {num} niveau {niv} valide")
     for x in dd["exercices"]:
         t = x["type"]
         rep = (chemin_bfs(x["solution"]["grille"]) if t == "chemin" else bonne_dossiers(x) if t == "dossiers" else
                x["solution"]["cases"][0] if t == "grille_clic" else {"texte": (x["data"]["texte"] + " ") * 3} if t == "frappe" else bonne_reponse(x))
-        assert corriger(x, rep) == 20.0, (niv, x["id"], t, corriger(x, rep))
-        assert corriger(x, None) < 20, (niv, x["id"], "vide")
-    ok(True, f"devoir 2 niveau {niv} : chaque exercice juste = 20/20, vide < 20")
+        assert corriger(x, rep) == 20.0, (num, niv, x["id"], t, corriger(x, rep))
+        assert corriger(x, None) < 20, (num, niv, x["id"], "vide")
+    ok(True, f"devoir {num} niveau {niv} : chaque exercice juste = 20/20, vide < 20")
 ex4 = json.load(open(os.path.join(RACINE, "devoirs", "n1-devoir-2.json"), encoding="utf-8"))["exercices"][3]
 ok(corriger(ex4, ["agrandir", "reduire", "restaurer", "fermer"]) < 20, "fenêtre : il faut aussi « remettre en petit »")
 # base déjà utilisée (devoir 1 seulement, pas encore de liste) → le devoir 2 arrive dans chaque classe, une seule fois
