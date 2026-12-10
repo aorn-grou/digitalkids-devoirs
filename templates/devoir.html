@@ -2,7 +2,7 @@
 {% block titre %}{{ devoir.titre }} · Digital Kids{% endblock %}
 {% block qui %}
 {% if eleve %}<span>👋 {{ eleve.prenom }}</span><a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>
-{% else %}<span class="pastille">APERÇU ANIMATEUR</span><a class="btn-lien" href="{{ url_for('devoirs_admin') }}">Retour</a>{% endif %}
+{% else %}<span class="pastille">APERÇU ANIMATEUR</span>{% endif %}
 {% endblock %}
 {% block contenu %}
 <div class="entete-devoir">

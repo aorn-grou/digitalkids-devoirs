@@ -872,3 +872,8 @@ input.sc-val{min-width:0}
 .verrou .w-page{pointer-events:none}
 .verrou .w-barre,.verrou .w-images{pointer-events:none;opacity:.5}
 @media(max-width:640px){.w-page{padding:20px 18px}.w-fond{padding:8px}.w-menus{display:none}}
+
+/* Petit bouton « Retour » sur chaque page */
+.btn-retour{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:15px;color:var(--nuit,#062A78);background:#fff;border:2px solid #c9d6ee;border-radius:999px;padding:7px 16px;box-shadow:0 2px 6px rgba(6,42,120,.08);transition:transform .15s,border-color .15s;white-space:nowrap}
+.btn-retour:hover{border-color:#0B47C4;transform:translateX(-2px);color:#0B47C4}
+.retour-eleve{margin:4px 0 14px}
