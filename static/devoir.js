@@ -363,7 +363,8 @@
   const classeNote = n => n >= 14 ? "" : (n >= 10 ? " n-moy" : " n-faible");
   const montrerResultat = (id, note, corrige) => {
     const res = document.getElementById("res-" + id);
-    res.replaceChildren(el("span", { class: "note-ronde" + classeNote(note) }, String(note).replace(".", ","), el("small", { text: "/20" })),
+    if (D.examen) res.replaceChildren(el("div", { class: "corr enregistre" }, el("b", { text: "✓ RÉPONSE ENREGISTRÉE" }), el("span", { text: "Bien joué ! Passe à l'exercice suivant." })));
+    else res.replaceChildren(el("span", { class: "note-ronde" + classeNote(note) }, String(note).replace(".", ","), el("small", { text: "/20" })),
       el("div", { class: "corr" }, el("b", { text: "CORRIGÉ" }), el("span", { text: corrige || "" })));
     res.hidden = false;
     const sec = document.getElementById("exo-" + id);
@@ -373,8 +374,8 @@
   const majSuivi = (faits, total, moy) => {
     document.getElementById("suivi-txt").textContent = `${faits} / ${total} exercices validés`;
     document.getElementById("suivi-barre").style.width = Math.round(100 * faits / total) + "%";
-    document.getElementById("suivi-moy").textContent = moy == null ? "–" : String(moy).replace(".", ",");
-    if (faits === total) { const f = document.getElementById("fin"); f.hidden = false; document.getElementById("fin-moy").textContent = String(moy).replace(".", ","); }
+    const sm = document.getElementById("suivi-moy"); if (sm) sm.textContent = moy == null ? "–" : String(moy).replace(".", ",");
+    if (faits === total) { const f = document.getElementById("fin"); f.hidden = false; const fm = document.getElementById("fin-moy"); if (fm) fm.textContent = String(moy).replace(".", ","); }
   };
 
   D.exercices.forEach(ex => {

@@ -1,0 +1,325 @@
+{
+ "id": "n1-evaluation-1",
+ "niveau": 1,
+ "semaine": "Décembre 2026",
+ "titre": "Évaluation niveau 1 · Clavier, souris, dossiers et Writer",
+ "intro": "C'est ton évaluation : montre tout ce que tu as appris ! Lis bien le petit indice 💡 avant chaque exercice, réfléchis, puis clique sur <b>Valider</b>. Prends ton temps : tu ne peux pas changer ta réponse après « Valider ».",
+ "examen": true,
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Les doigts sur le clavier",
+   "indice": "Pose tes mains sur le clavier. Tu sens les petites bosses sous tes index ? Ce sont les maisons de tes index. Le majeur est juste à côté.",
+   "lecon": "",
+   "consigne": "Pour chaque touche, choisis le doigt qui la tape.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "F",
+     "K",
+     "J",
+     "D"
+    ],
+    "droite": [
+     "index gauche",
+     "index droit",
+     "majeur gauche",
+     "majeur droit"
+    ]
+   },
+   "solution": {
+    "F": "index gauche",
+    "K": "majeur droit",
+    "J": "index droit",
+    "D": "majeur gauche"
+   },
+   "corrige": "F → index gauche · K → majeur droit · J → index droit · D → majeur gauche."
+  },
+  {
+   "id": "e2",
+   "titre": "Prénoms en majuscules",
+   "indice": "Comment écris-tu ton prénom sur ton cahier ? La première lettre est plus grande. Au clavier, une touche t'aide à la faire grande.",
+   "lecon": "",
+   "consigne": "Écris ton prénom et les prénoms de 2 amis, un par ligne, avec une majuscule au début.",
+   "type": "texte",
+   "data": {
+    "lignes": 4,
+    "placeholder": "Ton prénom\nUn ami\nUne amie"
+   },
+   "solution": {
+    "regle": "majuscules",
+    "min": 3
+   },
+   "corrige": "3 prénoms qui commencent par une majuscule (Maj + première lettre), un par ligne.",
+   "papier": "Écris ton prénom et ceux de 2 amis, un par ligne, avec une majuscule."
+  },
+  {
+   "id": "e3",
+   "titre": "Les accents",
+   "indice": "Les accents se cachent en haut du clavier, sur les touches des chiffres. Dis le mot à voix basse : entends-tu « é » ou « è » ?",
+   "lecon": "",
+   "consigne": "Complète les mots avec é, è ou ç, puis écris le bon chiffre.",
+   "type": "trous",
+   "data": {
+    "texte": "l'[]cole · ma m[]re · un gar[]on<br>Pour taper é, j'appuie sur la touche []"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "é"
+     ],
+     [
+      "è"
+     ],
+     [
+      "ç"
+     ],
+     [
+      "2"
+     ]
+    ],
+    "strict": true
+   },
+   "corrige": "l'école · ma mère · un garçon · é = touche 2."
+  },
+  {
+   "id": "e4",
+   "titre": "Les boutons de la fenêtre",
+   "indice": "Souviens-toi de ce que tu fais quand tu as fini de travailler, et quand tu veux cacher une fenêtre sans la fermer.",
+   "lecon": "",
+   "consigne": "Choisis le bon bouton.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Pour FERMER la fenêtre, je clique sur…",
+      "options": [
+       "—",
+       "□",
+       "✕"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour RÉDUIRE la fenêtre en bas de l'écran, je clique sur…",
+      "options": [
+       "—",
+       "□",
+       "✕"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour AGRANDIR la fenêtre, je clique sur…",
+      "options": [
+       "—",
+       "□",
+       "✕"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     2,
+     0,
+     1
+    ]
+   },
+   "corrige": "✕ fermer · — réduire · □ agrandir."
+  },
+  {
+   "id": "e5",
+   "titre": "Vrai ou faux ?",
+   "indice": "Lis chaque phrase doucement. Demande-toi : « Est-ce que je l'ai déjà fait en classe ? Qu'est-ce qui s'est passé ? »",
+   "lecon": "",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "On ouvre un dossier avec un double-clic.",
+     "Un fichier supprimé va dans la Corbeille.",
+     "Ctrl + S sert à enregistrer.",
+     "Le clavier sert à dessiner l'écran."
+    ]
+   },
+   "solution": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Vrai · Vrai · Faux (le clavier sert à écrire)."
+  },
+  {
+   "id": "e6",
+   "titre": "Créer le dossier Jeux",
+   "indice": "Avant de créer un dossier, il faut entrer dans le bon dossier. Comment entre-t-on dans un dossier ?",
+   "lecon": "",
+   "consigne": "Va dans <b>Mon dossier</b> et crée un dossier <b>Jeux</b>.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {},
+       "Textes": {
+        "lettre.txt": null
+       }
+      }
+     }
+    },
+    "corbeille": {}
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Jeux",
+      "dossier": true
+     }
+    ]
+   },
+   "corrige": "Bureau → double-clic sur Mon dossier → Nouveau dossier → Jeux.",
+   "papier": "Dessine l'arbre : Bureau → Mon dossier → Jeux (un 📁 pour chaque dossier).",
+   "ordinateur": "Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
+   "tablette": "Dans l'application Fichiers, crée un dossier « Jeux ». Coche : ☐"
+  },
+  {
+   "id": "e7",
+   "titre": "Le bon nom de fichier",
+   "indice": "Imagine que tu cherches ton fichier dans un mois. Quel nom t'aide à savoir tout de suite ce qu'il y a dedans ?",
+   "lecon": "",
+   "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "dessin-maison",
+     "Document1",
+     "poeme-ecole",
+     "zzzz"
+    ]
+   },
+   "solution": {
+    "dessin-maison": "Bon nom",
+    "Document1": "Mauvais nom",
+    "poeme-ecole": "Bon nom",
+    "zzzz": "Mauvais nom"
+   },
+   "corrige": "Bons noms : dessin-maison, poeme-ecole. Mauvais : Document1, zzzz (ils ne disent pas ce qu'il y a dedans)."
+  },
+  {
+   "id": "e8",
+   "titre": "Je range et je répare",
+   "indice": "Un fichier supprimé n'est pas encore perdu : où attend-il ? Et pour changer un fichier de place, quel bouton utilises-tu ?",
+   "lecon": "",
+   "consigne": "1. Le fichier <b>poeme.txt</b> a été supprimé par erreur : récupère-le. 2. Déplace <b>dessin.png</b> de <b>Textes</b> vers <b>Images</b>.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {},
+       "Textes": {
+        "dessin.png": null
+       }
+      }
+     }
+    },
+    "corbeille": {
+     "poeme.txt": "Bureau/Mon dossier/Textes"
+    }
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Textes/poeme.txt"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Images/dessin.png"
+     },
+     {
+      "absent": "Bureau/Mon dossier/Textes/dessin.png"
+     }
+    ]
+   },
+   "corrige": "Corbeille → poeme.txt → Restaurer · dessin.png → Déplacer vers → Images.",
+   "papier": "Écris la bonne action : 1) poeme revient de la Corbeille → ………………… 2) dessin va dans Images → …………………",
+   "ordinateur": "Supprime un fichier, puis va dans la Corbeille → clic droit → Restaurer. Ensuite, glisse un fichier dans un autre dossier. Coche : ☐",
+   "tablette": "Dans Fichiers : supprime une photo puis récupère-la, et déplace-la dans un dossier. Coche : ☐"
+  },
+  {
+   "id": "e9",
+   "titre": "Les raccourcis",
+   "indice": "Pense au mot : <b>S</b> comme <b>S</b>auver, <b>C</b> comme <b>C</b>opier. Pour coller, c'est la lettre juste à côté de C.",
+   "lecon": "",
+   "consigne": "Écris la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Ctrl + [] = enregistrer · Ctrl + [] = copier · Ctrl + [] = coller"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "s"
+     ],
+     [
+      "c"
+     ],
+     [
+      "v"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "S enregistrer · C copier · V coller."
+  },
+  {
+   "id": "e10",
+   "titre": "Mon affiche « MA FAMILLE »",
+   "indice": "Une affiche se lit de loin, comme un panneau dans la rue. Qu'est-ce qui doit être en très grand ? Faut-il beaucoup de mots ?",
+   "lecon": "",
+   "consigne": "Fabrique ton affiche « MA FAMILLE » avec les boutons, puis valide.",
+   "type": "affiche",
+   "data": {
+    "titre": "MA FAMILLE"
+   },
+   "solution": {
+    "regles": [
+     "grand_titre",
+     "image",
+     "peu_de_mots",
+     "centre"
+    ]
+   },
+   "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré.",
+   "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte.",
+   "ordinateur": "Dans Writer : titre « MA FAMILLE » taille 28, en gras, centré ; une image ; une phrase courte. Enregistre-la « affiche-famille ».",
+   "tablette": "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."
+  },
+  {
+   "id": "e11",
+   "titre": "Test de vitesse (2 minutes)",
+   "indice": "D'abord les bons doigts et sans regarder le clavier. La vitesse viendra toute seule. Respire, ce n'est pas une course !",
+   "lecon": "",
+   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes.",
+   "type": "frappe",
+   "data": {
+    "texte": "Le zébu mange de l'herbe. Le chat dort au soleil.",
+    "duree": 120
+   },
+   "solution": {
+    "mots_cible": 15
+   },
+   "corrige": "15 mots justes ou plus en 2 minutes = 20/20.",
+   "papier": "Recopie la phrase 2 fois, proprement : « Le zébu mange de l'herbe. Le chat dort au soleil. »",
+   "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte. Nombre de mots : ……",
+   "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……"
+  }
+ ]
+}

@@ -21,12 +21,13 @@
   </a>
 {% for d in devoirs %}
   <a class="carte devoir-carte" href="{{ url_for('devoir', devoir_id=d.id) }}">
-    <span class="pastille" style="align-self:flex-start">{{ d.semaine or 'Devoir' }}</span>
+    <span class="pastille" style="align-self:flex-start">{% if d.examen %}📝 ÉVALUATION · {% endif %}{{ d.semaine or 'Devoir' }}</span>
     <h2>{{ d.titre }}</h2>
     <div class="barre"><i style="width:{{ (100 * d.faits / d.total)|round|int }}%"></i></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <span style="font-weight:800">{{ d.faits }} / {{ d.total }} exercices faits</span>
-      {% if d.moyenne is not none %}
+      {% if d.examen %}<span class="note-ronde n-vide">📝</span>
+      {% elif d.moyenne is not none %}
         <span class="note-ronde {{ 'n-faible' if d.moyenne < 10 else ('n-moy' if d.moyenne < 14 else '') }}">{{ d.moyenne }}<small>/20</small></span>
       {% else %}<span class="note-ronde n-vide">–<small>/20</small></span>{% endif %}
     </div>

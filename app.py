@@ -685,7 +685,7 @@ def mes_devoirs():
         d = json.loads(r["contenu"])
         notes = [x["note"] for x in db().execute("SELECT note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))]
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
-                        "faits": len(notes), "moyenne": moyenne(notes)})
+                        "faits": len(notes), "moyenne": None if d.get("examen") else moyenne(notes), "examen": bool(d.get("examen"))})
     return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs)
 
 
@@ -704,7 +704,8 @@ def devoir(devoir_id):
     for x in db().execute("SELECT * FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id)):
         ex = next((y for y in d["exercices"] if y["id"] == x["ex_id"]), None)
         if ex:
-            faits[x["ex_id"]] = {"note": x["note"], "corrige": ex.get("corrige", ""), "reponse": json.loads(x["reponse"])}
+            faits[x["ex_id"]] = ({"note": None, "corrige": "", "reponse": json.loads(x["reponse"])} if d.get("examen") else
+                                 {"note": x["note"], "corrige": ex.get("corrige", ""), "reponse": json.loads(x["reponse"])})
     return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits)
 
 
@@ -737,6 +738,8 @@ def valider():
         noter(e["id"], "exercice", f"{r['titre']} · {ex['titre']} : {note}/20")
         if len(notes) == len(d["exercices"]):
             noter(e["id"], "fini", f"{r['titre']} · moyenne {moyenne(notes)}/20")
+    if d.get("examen"):   # évaluation : ni note ni corrigé pour l'élève, le professeur les voit dans « Résultats »
+        return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]), moyenne=None)
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
 
 

@@ -150,7 +150,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 6 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 6, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1, 2 et 3)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 8 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 8, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1, 2, 3 et évaluation)")
 pa, pb = A.app.test_client(), A.app.test_client()
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "mauvais"}).status_code == 200, "mauvais mot de passe animateur refusé")
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "heryhery"}).status_code == 302, "Mr Hery se connecte")
@@ -446,9 +446,10 @@ def bonne_dossiers(x):
             for part in parts[:-1]: n = n[part]
             n.pop(parts[-1], None)
     return {"arbre": arbre}
-for niv, num, sem in ((1, 2, "1er décembre"), (2, 2, "1er décembre"), (1, 3, "8 décembre"), (2, 3, "8 décembre")):
-    dd = json.load(open(os.path.join(RACINE, "devoirs", f"n{niv}-devoir-{num}.json"), encoding="utf-8"))
-    ok(A.verifier_devoir(dd) is None and dd["semaine"] == f"Semaine du {sem} 2026", f"devoir {num} niveau {niv} valide")
+for niv, num, sem in ((1, 2, "Semaine du 1er décembre 2026"), (2, 2, "Semaine du 1er décembre 2026"), (1, 3, "Semaine du 8 décembre 2026"), (2, 3, "Semaine du 8 décembre 2026"), (1, "evaluation-1", "Décembre 2026"), (2, "evaluation-1", "Décembre 2026")):
+    nomf = f"n{niv}-evaluation-1.json" if num == "evaluation-1" else f"n{niv}-devoir-{num}.json"
+    dd = json.load(open(os.path.join(RACINE, "devoirs", nomf), encoding="utf-8"))
+    ok(A.verifier_devoir(dd) is None and dd["semaine"] == sem, f"devoir {num} niveau {niv} valide")
     for x in dd["exercices"]:
         t = x["type"]
         rep = (chemin_bfs(x["solution"]["grille"]) if t == "chemin" else bonne_dossiers(x) if t == "dossiers" else
@@ -490,4 +491,16 @@ r = A.app.test_client().post("/inscription", data={"nom": "Rabe", "prenom": "Par
 ok(r.status_code == 302 and c5.execute("SELECT niveau FROM demandes WHERE nom='Rabe Particulier' AND creneau_id=?", (cp[0][0],)).fetchone()[0] == 2, "demande cours particulier envoyée (niveau 2 possible)")
 tk = A.app.test_client(); tk.post("/animateur", data={"identifiant": "toky", "mot_de_passe": "toky1234"})
 ok("Rabe Particulier" in tk.get("/animateur/demandes").get_data(as_text=True) and "cours particulier" in tk.get("/animateur/demandes").get_data(as_text=True), "Prof Toky reçoit la demande du cours particulier")
+# ---- évaluation : l'élève ne voit ni la note ni le corrigé, le prof garde la note
+c6 = _sq.connect(A.BASE); c6.row_factory = _sq.Row
+ev = c6.execute("SELECT * FROM eleves WHERE niveau=1 AND classe_id IS NOT NULL").fetchone()
+evid = c6.execute("SELECT id FROM devoirs WHERE id LIKE ? ", (f"c{ev['classe_id']}-n1-evaluation-1",)).fetchone()[0]
+c6.execute("UPDATE devoirs SET actif=1 WHERE id=?", (evid,)); c6.commit()
+ce = A.app.test_client(); ce.post("/connexion", data={"identifiant": ev["identifiant"], "code": ev["code"]})
+pg = ce.get(f"/devoir/{evid}").get_data(as_text=True)
+ok("Pour t'aider à réfléchir" in pg and 'class="lecon"' not in pg, "évaluation : indice affiché, pas de leçon")
+dev = json.load(open(os.path.join(RACINE, "devoirs", "n1-evaluation-1.json"), encoding="utf-8"))
+j = ce.post("/api/valider", json={"devoir": evid, "ex": "e5", "reponse": [True, True, True, False]}).get_json()
+ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluation : pas de note ni de corrigé renvoyés à l'élève")
+ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 print("\nTOUS LES TESTS SONT PASSÉS")

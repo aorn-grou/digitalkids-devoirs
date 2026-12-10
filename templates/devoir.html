@@ -7,7 +7,7 @@
 {% block contenu %}
 <div class="entete-devoir">
   <div>
-    <span class="pastille">{{ devoir.semaine or 'Devoir' }} · Niveau {{ devoir.niveau }}</span>
+    <span class="pastille">{% if devoir.examen %}📝 ÉVALUATION · {% endif %}{{ devoir.semaine or 'Devoir' }} · Niveau {{ devoir.niveau }}</span>
     <h1 class="titre-page" style="margin-top:8px">{{ devoir.titre }}</h1>
     <p class="sous">{{ devoir.intro|safe }}</p>
   </div>
@@ -15,12 +15,13 @@
 <div class="suivi" id="suivi">
   <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices validés</b>
   <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>
-  <span>Moyenne : <b id="suivi-moy">–</b> /20</span>
+  {% if not devoir.examen %}<span>Moyenne : <b id="suivi-moy">–</b> /20</span>{% endif %}
 </div>
 {% for e in devoir.exercices %}
 <section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
   <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2></div>
-  <div class="lecon">{{ e.lecon|safe }}</div>
+  {% if devoir.examen %}{% if e.indice %}<div class="indice"><b>💡 Pour t'aider à réfléchir</b><span>{{ e.indice|safe }}</span></div>{% endif %}
+  {% else %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
   <p class="consigne">{{ e.consigne|safe }}</p>
   <div class="zone" id="zone-{{ e.id }}"></div>
   <div class="pied-exo">
@@ -31,8 +32,10 @@
 </section>
 {% endfor %}
 <div class="carte" id="fin" style="margin-top:24px;text-align:center" hidden>
-  <h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton devoir ! 🎉</h2>
-  <p style="font-size:20px;font-weight:800">Ta moyenne : <span id="fin-moy"></span> / 20</p>
+  {% if devoir.examen %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton évaluation ! 🎉</h2>
+  <p style="font-size:20px;font-weight:800">Ton professeur va regarder tes réponses et te donnera ta note.</p>
+  {% else %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton devoir ! 🎉</h2>
+  <p style="font-size:20px;font-weight:800">Ta moyenne : <span id="fin-moy"></span> / 20</p>{% endif %}
   {% if eleve %}<a class="btn bleu" href="{{ url_for('mes_devoirs') }}">Retour à mes devoirs</a>{% endif %}
 </div>
 {% endblock %}
@@ -45,5 +48,5 @@ window.CORRIGES = {{ (corriges or {})|tojson }};
 window.URL_VALIDER = "{{ url_for('valider') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=6"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=7"></script>
 {% endblock %}

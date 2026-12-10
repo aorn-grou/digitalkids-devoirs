@@ -1,0 +1,465 @@
+{
+ "id": "n2-evaluation-1",
+ "niveau": 2,
+ "semaine": "Décembre 2026",
+ "titre": "Évaluation niveau 2 · Logique, algorithmes et Scratch",
+ "intro": "C'est ton évaluation : montre tout ce que tu as appris ! Lis bien le petit indice 💡 avant chaque exercice, réfléchis, puis clique sur <b>Valider</b>. Prends ton temps : tu ne peux pas changer ta réponse après « Valider ».",
+ "examen": true,
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Trouve la suite",
+   "indice": "Regarde deux nombres qui se suivent : de combien on avance à chaque fois ? Pour les formes, cherche le petit motif qui se répète.",
+   "lecon": "",
+   "consigne": "Trouve ce qui vient ensuite.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "2, 4, 6, 8, …"
+     },
+     {
+      "kind": "champ",
+      "q": "10, 20, 30, …"
+     },
+     {
+      "kind": "choix",
+      "q": "● ■ ● ■ ● … : qu'est-ce qui vient ensuite ?",
+      "options": [
+       "●",
+       "■",
+       "▲"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "10"
+     ],
+     [
+      "40"
+     ],
+     1
+    ]
+   },
+   "corrige": "10 (+2) · 40 (+10) · ■ (● et ■ alternent)."
+  },
+  {
+   "id": "e2",
+   "titre": "L'intrus",
+   "indice": "Trouve d'abord ce que les autres ont en commun. Celui qui ne va pas avec le groupe, c'est l'intrus.",
+   "lecon": "",
+   "consigne": "Trouve l'intrus.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "a) chat · chien · vache · table",
+      "options": [
+       "chat",
+       "chien",
+       "vache",
+       "table"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "b) 2 · 4 · 6 · 7",
+      "options": [
+       "2",
+       "4",
+       "6",
+       "7"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     3,
+     3
+    ]
+   },
+   "corrige": "table (pas un animal) · 7 (pas un nombre pair)."
+  },
+  {
+   "id": "e3",
+   "titre": "Matériel ou logiciel ?",
+   "indice": "Le matériel, tu peux le toucher avec ta main. Le logiciel est un programme qui vit dans l'ordinateur : tu le vois sur l'écran.",
+   "lecon": "",
+   "consigne": "Range chaque mot.",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Matériel",
+     "Logiciel"
+    ],
+    "items": [
+     "souris",
+     "Scratch",
+     "écran",
+     "Paint",
+     "clavier",
+     "Writer"
+    ]
+   },
+   "solution": {
+    "souris": "Matériel",
+    "Scratch": "Logiciel",
+    "écran": "Matériel",
+    "Paint": "Logiciel",
+    "clavier": "Matériel",
+    "Writer": "Logiciel"
+   },
+   "corrige": "Matériel : souris, écran, clavier. Logiciel : Scratch, Paint, Writer."
+  },
+  {
+   "id": "e4",
+   "titre": "Le labyrinthe",
+   "indice": "Suis le chemin avec ton doigt avant de cliquer, et compte les cases. Le robot ne traverse jamais les murs noirs.",
+   "lecon": "",
+   "consigne": "Clique sur les flèches pour amener le robot R jusqu'au drapeau D, puis lance.",
+   "type": "chemin",
+   "data": {
+    "grille": [
+     [
+      "R",
+      "",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "solution": {
+    "grille": [
+     [
+      "R",
+      "",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "corrige": "Un chemin juste : → → ↓ ↓ → ↓.",
+   "papier": "Dessine le chemin du robot R jusqu'au drapeau D avec des flèches, sans passer par les cases noires."
+  },
+  {
+   "id": "e5",
+   "titre": "Le cadenas",
+   "indice": "Commence par la ligne « rien n'est bon » : ces chiffres ne sont PAS dans le code, barre-les dans ta tête. Ensuite, cherche les chiffres bien placés.",
+   "lecon": "",
+   "consigne": "Trouve le code du cadenas grâce aux indices.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>1 3 7</td><td>rien n'est bon</td></tr><tr><td>2 4 6</td><td>1 chiffre bien placé</td></tr><tr><td>9 5 0</td><td>1 chiffre bien placé</td></tr><tr><td>8 2 5</td><td>3 chiffres bons mais tous mal placés</td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Le code est :",
+      "placeholder": "3 chiffres"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "258"
+     ]
+    ]
+   },
+   "corrige": "2 5 8. Le code contient 8, 2 et 5 (dernière ligne). 2 est au début (2 4 6), 5 au milieu (9 5 0), donc 8 à la fin."
+  },
+  {
+   "id": "e6",
+   "titre": "Morpion : bloque !",
+   "indice": "Avant de jouer, regarde où l'adversaire a déjà 2 pions sur la même ligne. Où mettrait-il son 3e pion pour gagner ?",
+   "lecon": "",
+   "consigne": "C'est à X de jouer. Les O vont gagner : clique sur la case qui les bloque.",
+   "type": "grille_clic",
+   "data": {
+    "plateau": [
+     [
+      "O",
+      "",
+      "X"
+     ],
+     [
+      "O",
+      "X",
+      ""
+     ],
+     [
+      "",
+      "",
+      ""
+     ]
+    ],
+    "cols": "ABC",
+    "rows": "123",
+    "pion": "X"
+   },
+   "solution": {
+    "cases": [
+     "A3"
+    ]
+   },
+   "corrige": "A3 : sinon les O gagnent avec la colonne A1 – A2 – A3. (Et X gagne aussi avec la diagonale C1 – B2 – A3 !)"
+  },
+  {
+   "id": "e7",
+   "titre": "Les coordonnées",
+   "indice": "D'abord la lettre (la colonne, en haut), ensuite le chiffre (la ligne, à gauche). Comme une adresse : la rue, puis le numéro.",
+   "lecon": "",
+   "consigne": "Écris la case de chaque étoile.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='gridtab'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td></td><td></td><td>★</td><td></td></tr><tr><th>2</th><td></td><td></td><td></td><td></td></tr><tr><th>3</th><td>★</td><td></td><td></td><td></td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 1"
+     },
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 3"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "c1"
+     ],
+     [
+      "a3"
+     ]
+    ]
+   },
+   "corrige": "C1 · A3."
+  },
+  {
+   "id": "e8",
+   "titre": "Remets dans l'ordre",
+   "indice": "Ferme les yeux et imagine-toi devant le lavabo. Que fais-tu en premier ? Et à la fin ?",
+   "lecon": "",
+   "consigne": "Remets les étapes pour se laver les mains (1 = la première).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "frotter les mains",
+     "rincer les mains",
+     "mouiller les mains",
+     "mettre du savon"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "mouiller les mains",
+     "mettre du savon",
+     "frotter les mains",
+     "rincer les mains"
+    ]
+   },
+   "corrige": "1 mouiller · 2 savon · 3 frotter · 4 rincer."
+  },
+  {
+   "id": "e9",
+   "titre": "Calcule la boucle",
+   "indice": "Une boucle fait plusieurs fois la même chose. Si on avance 3 fois de 10 pas, c'est 10 + 10 + 10.",
+   "lecon": "",
+   "consigne": "Calcule.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "répéter 3 fois · avancer de 10 pas → combien de pas ?"
+     },
+     {
+      "kind": "choix",
+      "q": "répéter 4 fois · avancer de 100 pas · tourner de 90 degrés → le chat dessine…",
+      "options": [
+       "un carré",
+       "un triangle",
+       "un rond"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "30"
+     ],
+     0
+    ]
+   },
+   "corrige": "30 pas · un carré (4 côtés, 4 coins)."
+  },
+  {
+   "id": "e10",
+   "titre": "Si… alors… sinon",
+   "indice": "Pose-toi la question : est-ce que c'est vrai ? Si OUI, on fait ce qui est après ALORS. Si NON, on fait ce qui est après SINON.",
+   "lecon": "",
+   "consigne": "Réponds à la question.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "SI il fait froid ALORS je mets un pull SINON je mets un tee-shirt. Il fait chaud, je mets…",
+      "options": [
+       "un pull",
+       "un tee-shirt",
+       "un manteau"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1
+    ]
+   },
+   "corrige": "un tee-shirt (il ne fait pas froid : c'est le « sinon »)."
+  },
+  {
+   "id": "e11",
+   "titre": "Le chat qui avance",
+   "indice": "Le bloc jaune « quand 🏁 est cliqué » commence toujours le programme. Pour répéter « avancer », glisse-le À L'INTÉRIEUR du bloc « répéter ».",
+   "lecon": "",
+   "consigne": "Programme le chat : <b>quand 🏁 est cliqué</b> → <b>répéter 4 fois</b> et, dedans : <b>avancer de 20 pas</b> → après la boucle : <b>dire J'ai fini !</b>. Puis clique sur 🏁.",
+   "type": "scratch",
+   "data": {
+    "cible": "Chat",
+    "sprites": [
+     {
+      "nom": "Chat",
+      "emoji": "🐱",
+      "emoji2": "😺",
+      "x": -150,
+      "y": 0,
+      "taille": 100
+     }
+    ],
+    "palette": [
+     "drapeau",
+     "repeter",
+     "avancer",
+     "dire",
+     "tourner_d"
+    ],
+    "aide": "Clique dans la case blanche d'un bloc pour changer le nombre ou le mot. Glisse un bloc à l'intérieur de « répéter »."
+   },
+   "solution": {
+    "programme": [
+     [
+      "drapeau",
+      0
+     ],
+     [
+      "repeter",
+      0,
+      [
+       "4"
+      ]
+     ],
+     [
+      "avancer",
+      1,
+      [
+       "20"
+      ]
+     ],
+     [
+      "dire",
+      0,
+      [
+       "J'ai fini !"
+      ]
+     ]
+    ]
+   },
+   "corrige": "quand 🏁 est cliqué → répéter 4 fois { avancer de 20 pas } → dire J'ai fini !",
+   "papier": "Numérote les blocs dans le bon ordre : ( ) avancer de 20 pas · ( ) quand 🏁 est cliqué · ( ) dire J'ai fini ! · ( ) répéter 4 fois",
+   "ordinateur": "Sur scratch.mit.edu → Créer : construis le programme, puis clique sur le drapeau vert. Coche quand le chat avance puis parle : ☐",
+   "tablette": "Sur scratch.mit.edu (ou ScratchJr) : fais avancer le chat 4 fois avec une boucle. Coche : ☐"
+  },
+  {
+   "id": "e12",
+   "titre": "La famille des blocs",
+   "indice": "Regarde bien la couleur de chaque bloc : chaque famille a sa couleur, comme dans Scratch.",
+   "lecon": "",
+   "consigne": "Pour chaque bloc, choisis sa famille.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "dire Bonjour !",
+     "quand 🏁 est cliqué",
+     "avancer de 10 pas",
+     "répéter 10 fois"
+    ],
+    "droite": [
+     "Mouvement",
+     "Apparence",
+     "Événements",
+     "Contrôle"
+    ],
+    "couleurs": [
+     "lk",
+     "ev",
+     "mv",
+     "ct"
+    ]
+   },
+   "solution": {
+    "dire Bonjour !": "Apparence",
+    "quand 🏁 est cliqué": "Événements",
+    "avancer de 10 pas": "Mouvement",
+    "répéter 10 fois": "Contrôle"
+   },
+   "corrige": "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange)."
+  }
+ ]
+}
