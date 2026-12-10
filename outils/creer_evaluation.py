@@ -139,6 +139,23 @@ N2 = [
    "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange)."),
 ]
 
+# ---- petits rappels du niveau 1 dans l'évaluation du niveau 2
+N2 += [
+ E("e13", "🔁 Rappel niveau 1 · Les raccourcis", "Tu les as appris au niveau 1 ! <b>S</b> comme <b>S</b>auver, <b>C</b> comme <b>C</b>opier. Pour annuler une bêtise, c'est la lettre tout en bas à gauche du clavier.",
+   "Écris la bonne lettre.", "trous",
+   {"texte": "Ctrl + [] = enregistrer · Ctrl + [] = copier · Ctrl + [] = coller · Ctrl + [] = annuler"},
+   {"reponses": [["s"], ["c"], ["v"], ["z"]], "strict": False}, "S enregistrer · C copier · V coller · Z annuler."),
+ E("e14", "🔁 Rappel niveau 1 · Vrai ou faux ?", "Repense à tes premières séances : comment ouvrais-tu tes dossiers ? Où partaient les fichiers effacés ? Comment faisais-tu une grande lettre ?",
+   "Vrai ou faux ?", "vraifaux",
+   {"items": ["Pour ouvrir un dossier, on fait un double-clic.", "Un fichier supprimé est perdu tout de suite, pour toujours.", "Pour écrire une majuscule, on garde la touche Maj appuyée.", "La touche 2 du clavier donne la lettre é."]},
+   [True, False, True, True], "Vrai · Faux (il attend dans la Corbeille) · Vrai · Vrai."),
+ E("e15", "🔁 Rappel niveau 1 · Ranger ses fichiers", "Imagine ton dossier comme une boîte bien rangée. Si tu cherches ton dessin dans un mois, quel nom t'aide à le retrouver tout de suite ?",
+   "Range chaque nom : bon nom ou mauvais nom ?", "classer",
+   {"categories": ["Bon nom", "Mauvais nom"], "items": ["jeu-scratch-chat", "Sans titre 5", "affiche-sport", "aaaa bbbb"]},
+   {"jeu-scratch-chat": "Bon nom", "Sans titre 5": "Mauvais nom", "affiche-sport": "Bon nom", "aaaa bbbb": "Mauvais nom"},
+   "Bons noms : jeu-scratch-chat, affiche-sport. Mauvais : Sans titre 5, aaaa bbbb."),
+]
+
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
                 "Dans l'application Fichiers, crée un dossier « Jeux ». Coche : ☐"),

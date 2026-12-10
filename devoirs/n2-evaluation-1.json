@@ -460,6 +460,85 @@
     "répéter 10 fois": "Contrôle"
    },
    "corrige": "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange)."
+  },
+  {
+   "id": "e13",
+   "titre": "🔁 Rappel niveau 1 · Les raccourcis",
+   "indice": "Tu les as appris au niveau 1 ! <b>S</b> comme <b>S</b>auver, <b>C</b> comme <b>C</b>opier. Pour annuler une bêtise, c'est la lettre tout en bas à gauche du clavier.",
+   "lecon": "",
+   "consigne": "Écris la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Ctrl + [] = enregistrer · Ctrl + [] = copier · Ctrl + [] = coller · Ctrl + [] = annuler"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "s"
+     ],
+     [
+      "c"
+     ],
+     [
+      "v"
+     ],
+     [
+      "z"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "S enregistrer · C copier · V coller · Z annuler."
+  },
+  {
+   "id": "e14",
+   "titre": "🔁 Rappel niveau 1 · Vrai ou faux ?",
+   "indice": "Repense à tes premières séances : comment ouvrais-tu tes dossiers ? Où partaient les fichiers effacés ? Comment faisais-tu une grande lettre ?",
+   "lecon": "",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "Pour ouvrir un dossier, on fait un double-clic.",
+     "Un fichier supprimé est perdu tout de suite, pour toujours.",
+     "Pour écrire une majuscule, on garde la touche Maj appuyée.",
+     "La touche 2 du clavier donne la lettre é."
+    ]
+   },
+   "solution": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "corrige": "Vrai · Faux (il attend dans la Corbeille) · Vrai · Vrai."
+  },
+  {
+   "id": "e15",
+   "titre": "🔁 Rappel niveau 1 · Ranger ses fichiers",
+   "indice": "Imagine ton dossier comme une boîte bien rangée. Si tu cherches ton dessin dans un mois, quel nom t'aide à le retrouver tout de suite ?",
+   "lecon": "",
+   "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "jeu-scratch-chat",
+     "Sans titre 5",
+     "affiche-sport",
+     "aaaa bbbb"
+    ]
+   },
+   "solution": {
+    "jeu-scratch-chat": "Bon nom",
+    "Sans titre 5": "Mauvais nom",
+    "affiche-sport": "Bon nom",
+    "aaaa bbbb": "Mauvais nom"
+   },
+   "corrige": "Bons noms : jeu-scratch-chat, affiche-sport. Mauvais : Sans titre 5, aaaa bbbb."
   }
  ]
 }
