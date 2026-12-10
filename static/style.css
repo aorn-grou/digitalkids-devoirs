@@ -849,3 +849,26 @@ input.sc-val{min-width:0}
 .resultat .corr.enregistre{background:#E9F9EF;border-color:#38B26B}
 .resultat .corr.enregistre b{color:#1E7D46}
 @media(max-width:640px){.indice{flex-direction:column;gap:4px}}
+
+/* Mini traitement de texte (affiche) */
+.w-fenetre{border:1px solid #c9d3e3;border-radius:12px;overflow:hidden;background:#eef1f6;box-shadow:0 4px 14px rgba(6,42,120,.08)}
+.w-titre{background:#1E5AA8;color:#fff;font-weight:800;font-size:14px;padding:6px 12px}
+.w-menus{display:flex;gap:16px;padding:5px 12px;background:#f7f8fb;font-size:14px;color:#334;border-bottom:1px solid #dde3ec}
+.w-barre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;background:#fff;border-bottom:1px solid #dde3ec}
+.w-groupe{display:inline-flex;gap:4px;align-items:center;padding-right:8px;margin-right:2px;border-right:1px solid #e3e8f0}
+.w-groupe:last-child{border-right:none}
+.w-btn{min-width:34px;height:34px;border:1px solid transparent;border-radius:7px;background:#f3f5f9;font-size:17px;cursor:pointer;color:#1b2540;padding:0 8px}
+.w-btn:hover{background:#e3ebf8}
+.w-btn.on{background:#cfe0fb;border-color:#5b8de0}
+.w-lab{font-size:13px;color:#556;font-weight:700}
+.w-taille{height:34px;min-width:68px;border-radius:7px;border:1px solid #c9d3e3;padding:0 6px;font-size:15px;background:#fff}
+.w-images{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fffbe8;border-bottom:1px solid #f0e2a8}
+.w-images[hidden]{display:none}
+.w-fond{padding:18px;max-height:520px;overflow:auto}
+.w-regle{height:10px;max-width:640px;margin:0 auto 6px;background:repeating-linear-gradient(90deg,#c5cdda 0 1px,transparent 1px 20px);opacity:.7}
+.w-page{background:#fff;max-width:640px;min-height:340px;margin:0 auto;padding:36px 44px;box-shadow:0 2px 10px rgba(0,0,0,.15);outline:none;font-family:"Liberation Serif","Times New Roman",serif;font-size:16px;line-height:1.35;color:#000;cursor:text}
+.w-page p,.w-page div{margin:0 0 6px}
+.w-img{font-size:72px;line-height:1.1;display:inline-block;user-select:all}
+.verrou .w-page{pointer-events:none}
+.verrou .w-barre,.verrou .w-images{pointer-events:none;opacity:.5}
+@media(max-width:640px){.w-page{padding:20px 18px}.w-fond{padding:8px}.w-menus{display:none}}

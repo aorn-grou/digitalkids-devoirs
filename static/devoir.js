@@ -242,41 +242,107 @@
 
   // ---------------------------------------------------------------- affiche
   T.affiche = (zone, ex, prev) => {
-    const s = Object.assign({ titre: ex.data.titre || "", taille: 18, gras: false, couleur: "#062A78", align: "left", image: "", texte: "" }, prev || {});
-    const ap = el("div", { class: "apercu" });
-    const majApercu = () => {
-      ap.replaceChildren(
-        el("div", { class: "t", style: `font-size:${s.taille * 0.9}px;font-weight:${s.gras ? 800 : 500};color:${s.couleur};text-align:${s.align}`, text: s.titre || "Titre" }),
-        s.image ? el("div", { class: "img", style: `text-align:${s.align}`, text: s.image }) : el("div"),
-        el("div", { class: "p", style: `text-align:${s.align}`, text: s.texte }));
+    // Mini traitement de texte (comme Writer / Word) : on écrit sur la page, on sélectionne, puis on met en forme.
+    const IMAGES = ["🏫", "👨‍👩‍👧‍👦", "⚽", "🏀", "📚", "🐢", "🐱", "🌴", "🎨", "🏠", "🌞", "🎉", "🍚", "🚌"];
+    const COULEURS = ["#000000", "#062A78", "#0B47C4", "#FF7A00", "#E5392B", "#1FA34A", "#7B3FE4"];
+    const TAILLES = [12, 14, 16, 18, 24, 28, 36, 48, 60];
+    const page = el("div", { class: "w-page", contenteditable: "true", spellcheck: "false", "aria-label": "Page du document" });
+    const nettoyer = (html) => {   // on ne garde que la mise en forme simple
+      const doc = new DOMParser().parseFromString("<div>" + (html || "") + "</div>", "text/html");
+      const ok = new Set(["P", "DIV", "B", "STRONG", "I", "EM", "U", "SPAN", "BR", "FONT"]);
+      const propre = (n) => {
+        [...n.childNodes].forEach(c => {
+          if (c.nodeType === 3) return;
+          if (c.nodeType !== 1 || !ok.has(c.tagName)) { c.remove(); return; }
+          [...c.attributes].forEach(at => { if (!["style", "class", "color", "contenteditable"].includes(at.name)) c.removeAttribute(at.name); });
+          if (/url\s*\(|expression/i.test(c.getAttribute("style") || "")) c.removeAttribute("style");
+          propre(c);
+        });
+      };
+      propre(doc.body.firstChild);
+      return doc.body.firstChild.innerHTML;
     };
-    const titre = el("input", { type: "text", value: s.titre, maxlength: "40", "aria-label": "Titre" });
-    titre.addEventListener("input", () => { s.titre = titre.value; majApercu(); });
-    const taille = el("select", { "aria-label": "Taille du titre" }, [12, 18, 24, 28, 36, 48].map(t => el("option", { value: t, text: "Taille " + t })));
-    taille.value = String(s.taille); taille.addEventListener("change", () => { s.taille = +taille.value; majApercu(); });
-    const bG = el("button", { type: "button", class: "outil" + (s.gras ? " on" : ""), text: "G", style: "font-weight:900", onclick: () => { s.gras = !s.gras; bG.classList.toggle("on", s.gras); majApercu(); } });
-    const aligns = el("span", { class: "rang" }, [["left", "⇤ Gauche"], ["center", "≡ Centrer"], ["right", "Droite ⇥"]].map(([v, t]) => {
-      const b = el("button", { type: "button", class: "outil" + (s.align === v ? " on" : ""), text: t });
-      b.addEventListener("click", () => { s.align = v; aligns.querySelectorAll(".outil").forEach(x => x.classList.remove("on")); b.classList.add("on"); majApercu(); });
-      return b;
-    }));
-    const couls = el("span", { class: "rang" }, ["#062A78", "#0B47C4", "#FF7A00", "#E5392B", "#1FA34A", "#7B3FE4"].map(c => {
-      const b = el("button", { type: "button", class: "pastille-c" + (s.couleur === c ? " on" : ""), style: `background:${c}`, "aria-label": "couleur " + c });
-      b.addEventListener("click", () => { s.couleur = c; couls.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); majApercu(); });
-      return b;
-    }));
-    const imgs = el("span", { class: "rang" }, ["", "🏫", "⚽", "🏀", "📚", "🐢", "🌴", "🎨"].map(i => {
-      const b = el("button", { type: "button", class: "outil" + (s.image === i ? " on" : ""), text: i || "aucune" });
-      b.addEventListener("click", () => { s.image = i; imgs.querySelectorAll(".outil").forEach(x => x.classList.remove("on")); b.classList.add("on"); majApercu(); });
-      return b;
-    }));
-    const texte = el("textarea", { rows: 3, maxlength: "300", placeholder: "1 ou 2 phrases courtes", "aria-label": "Texte" });
-    texte.value = s.texte; texte.addEventListener("input", () => { s.texte = texte.value; majApercu(); });
-    zone.append(el("div", { class: "atelier" },
-      el("div", { class: "outils" }, el("label", { text: "Titre" }), titre, el("div", { class: "rang" }, taille, bG), el("label", { text: "Couleur du titre" }), couls, el("label", { text: "Alignement" }), aligns, el("label", { text: "Image" }), imgs, el("label", { text: "Texte" }), texte),
-      ap));
-    majApercu();
-    return { get: () => Object.assign({}, s) };
+    if (prev && prev.html) page.innerHTML = nettoyer(prev.html);
+    else if (prev && prev.titre) page.innerHTML = `<p style="font-size:${+prev.taille || 16}px;text-align:${prev.align || "left"}">${prev.gras ? "<b>" : ""}${String(prev.titre).replace(/[<>&]/g, "")}${prev.gras ? "</b>" : ""}</p>` + (prev.image ? `<p style="text-align:${prev.align || "left"}"><span class="w-img" contenteditable="false">${prev.image}</span></p>` : "") + `<p>${String(prev.texte || "").replace(/[<>&]/g, "")}</p>`;
+    else page.innerHTML = "<p><br></p>";
+    try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) {}
+
+    const blocs = () => [...page.children].filter(n => /^(P|DIV)$/.test(n.tagName));
+    const blocDe = (node) => { while (node && node.parentNode !== page) node = node.parentNode; return node && node.parentNode === page ? node : null; };
+    const blocsSelection = () => {
+      const sel = window.getSelection(); if (!sel.rangeCount || !page.contains(sel.anchorNode)) return [];
+      const r = sel.getRangeAt(0), a = blocDe(r.startContainer), z = blocDe(r.endContainer);
+      if (!a) return []; const tous = blocs(); const i = tous.indexOf(a); let j = tous.indexOf(z);
+      if (j > i && r.endOffset === 0) j--;   // triple-clic : la sélection touche le début de la ligne suivante
+      return tous.slice(i, (j < 0 ? i : j) + 1);
+    };
+    const garderSel = (b) => b.addEventListener("mousedown", e => e.preventDefault());
+    const cmd = (c, v) => { page.focus(); document.execCommand(c, false, v); majOutils(); };
+    const outil = (txt, titre, f, style) => { const b = el("button", { type: "button", class: "w-btn", title: titre, "aria-label": titre, text: txt, style: style || "" }); garderSel(b); b.addEventListener("click", f); return b; };
+
+    const selTaille = el("select", { class: "w-taille", title: "Taille du texte", "aria-label": "Taille du texte" }, TAILLES.map(t => el("option", { value: t, text: t })));
+    selTaille.addEventListener("change", () => {
+      let bs = blocsSelection(); if (!bs.length) bs = blocs().slice(0, 1);
+      bs.forEach(b => { b.style.fontSize = selTaille.value + "px"; b.querySelectorAll("[style*='font-size'], font[size]").forEach(x => { x.style.fontSize = ""; x.removeAttribute("size"); }); });
+      page.focus(); majOutils();
+    });
+    const bG = outil("G", "Gras (Ctrl + B)", () => cmd("bold"), "font-weight:900");
+    const bI = outil("I", "Italique (Ctrl + I)", () => cmd("italic"), "font-style:italic;font-family:serif");
+    const bS = outil("S", "Souligné (Ctrl + U)", () => cmd("underline"), "text-decoration:underline");
+    const couls = el("span", { class: "w-groupe" }, COULEURS.map(c => outil("", "Couleur du texte", () => cmd("foreColor", c), `background:${c};width:22px;height:22px;border-radius:50%;padding:0;min-width:0`)));
+    const bAg = outil("⇤", "Aligner à gauche", () => cmd("justifyLeft"));
+    const bAc = outil("≡", "Centrer", () => cmd("justifyCenter"));
+    const bAd = outil("⇥", "Aligner à droite", () => cmd("justifyRight"));
+    const choixImg = el("div", { class: "w-images", hidden: "" }, IMAGES.map(i => outil(i, "Insérer " + i, () => {
+      page.focus(); choixImg.hidden = true;
+      document.execCommand("insertHTML", false, `<span class="w-img" contenteditable="false">${i}</span>&nbsp;`); majOutils();
+    }, "font-size:24px")));
+    const bImg = outil("🖼 Image", "Insertion → Image", () => { choixImg.hidden = !choixImg.hidden; });
+    const bAnn = outil("↶", "Annuler (Ctrl + Z)", () => cmd("undo"));
+    const bRef = outil("↷", "Rétablir (Ctrl + Y)", () => cmd("redo"));
+    const barre = el("div", { class: "w-barre" },
+      el("span", { class: "w-groupe" }, bAnn, bRef), el("span", { class: "w-groupe" }, el("span", { class: "w-lab", text: "Taille" }), selTaille),
+      el("span", { class: "w-groupe" }, bG, bI, bS), couls, el("span", { class: "w-groupe" }, bAg, bAc, bAd), el("span", { class: "w-groupe" }, bImg));
+    const majOutils = () => {
+      const bs = blocsSelection(); const b = bs[0];
+      if (b) { const t = parseInt(b.style.fontSize) || 16; selTaille.value = TAILLES.includes(t) ? String(t) : "16"; }
+      try {
+        bG.classList.toggle("on", document.queryCommandState("bold")); bI.classList.toggle("on", document.queryCommandState("italic")); bS.classList.toggle("on", document.queryCommandState("underline"));
+        const al = b ? getComputedStyle(b).textAlign : "";
+        bAg.classList.toggle("on", /left|start/.test(al)); bAc.classList.toggle("on", /center/.test(al)); bAd.classList.toggle("on", /right|end/.test(al));
+      } catch (e) {}
+    };
+    document.addEventListener("selectionchange", () => { if (page.contains(document.getSelection().anchorNode)) majOutils(); });
+    page.addEventListener("input", () => {
+      [...page.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) { const p = document.createElement("p"); page.insertBefore(p, n); p.append(n); } });
+      if (!page.firstChild) page.innerHTML = "<p><br></p>";
+    });
+    page.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text")); });
+    const regle = el("div", { class: "w-regle" });
+    zone.append(el("div", { class: "w-fenetre" },
+      el("div", { class: "w-titre" }, el("span", { text: "📝 affiche – Traitement de texte" })),
+      el("div", { class: "w-menus" }, ["Fichier", "Édition", "Affichage", "Insertion", "Format"].map(m => el("span", { text: m }))),
+      barre, choixImg, el("div", { class: "w-fond" }, regle, page)),
+      el("p", { class: "aide", text: "Écris ton titre sur la 1re ligne, appuie sur Entrée, puis écris ta phrase. Pour mettre en forme : sélectionne d'abord le texte (glisse la souris dessus), puis clique sur un bouton." }));
+
+    const get = () => {
+      const bs = blocs().filter(b => b.textContent.replace(/ /g, " ").trim() || b.querySelector(".w-img"));
+      const avecTexte = bs.filter(b => b.cloneNode(true).textContent && [...b.childNodes].some(n => !(n.nodeType === 1 && n.classList.contains("w-img")) && n.textContent.replace(/ /g, " ").trim()));
+      const sansImg = (b) => { const c = b.cloneNode(true); c.querySelectorAll(".w-img").forEach(x => x.remove()); return c.textContent.replace(/ /g, " ").trim(); };
+      const tb = avecTexte[0];
+      let gras = false, taille = 16, align = "left", couleur = "";
+      if (tb) {
+        taille = parseInt(tb.style.fontSize) || 16;
+        align = /center/.test(getComputedStyle(tb).textAlign) ? "center" : (/right|end/.test(getComputedStyle(tb).textAlign) ? "right" : "left");
+        const w = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT); let n, tous = true, un = false;
+        while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; un = true; if (parseInt(getComputedStyle(n.parentElement).fontWeight) < 600) tous = false; couleur = couleur || getComputedStyle(n.parentElement).color; }
+        gras = un && tous;
+      }
+      const img = page.querySelector(".w-img");
+      return { titre: tb ? sansImg(tb) : "", taille, gras, align, couleur, image: img ? img.textContent : "",
+               texte: avecTexte.slice(1).map(sansImg).join(" "), html: page.innerHTML.slice(0, 15000) };
+    };
+    return { get };
   };
 
   // ---------------------------------------------------------------- frappe
