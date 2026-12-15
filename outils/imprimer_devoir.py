@@ -233,6 +233,17 @@ def corrige_html(d):
             f'<div class="col">{items}</div></body></html>')
 
 
+NOIR_BLANC_JS = r"""() => {
+  const re = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const ns = []; let n;
+  while ((n = w.nextNode())) { re.lastIndex = 0; if (re.test(n.textContent)) ns.push(n); }
+  ns.forEach(t => { re.lastIndex = 0; const sp = document.createElement('span'); sp.innerHTML = t.textContent.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re, '<span class="emo">$1</span>'); t.replaceWith(sp); });
+  const st = document.createElement('style');
+  st.textContent = '.emo{filter:grayscale(1) contrast(1.2)} *{color:#000 !important; border-color:#000 !important} *:not(.emo){-webkit-print-color-adjust:exact}';
+  document.head.appendChild(st);
+}"""
+
+
 def main(src, sortie, sortie_corrige, cible=3):
     d = json.load(open(src, encoding="utf-8"))
     n = len(d["exercices"])
@@ -281,8 +292,10 @@ def main(src, sortie, sortie_corrige, cible=3):
                 paquets, h = trouve, construire(d, trouve)
                 break
         pg.set_content(h)
+        pg.evaluate(NOIR_BLANC_JS)   # vrai noir et blanc : les émojis en gris, tout le texte en noir
         pg.pdf(path=sortie, width="297mm", height="210mm", print_background=True)
         pg.set_content(corrige_html(d))
+        pg.evaluate(NOIR_BLANC_JS)
         pg.pdf(path=sortie_corrige, format="A4", print_background=True, margin={"top": "12mm", "bottom": "12mm", "left": "12mm", "right": "12mm"})
         b.close()
     print(sortie, ":", len(paquets), "feuille(s)", paquets)
