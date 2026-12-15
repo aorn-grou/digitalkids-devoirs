@@ -137,18 +137,27 @@ def consigne_papier(ex):
     return nettoyer(c)
 
 
+def chap(ex):
+    return f'<div class="chap">📘 {esc(ex["chapitre"])}</div>' if ex.get("chapitre") else ""
+
+
 def bloc_ex(ex, num):
     tag = '<span class="tag">3 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
-    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>'
+    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}'
             f'<p class="consigne">{consigne_papier(ex)}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
-            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{papier(ex, num)}</div>')
+            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{papier(ex, num)}</div>')
 
 
 def bloc_lecon(ex, num):
+    if ex.get("indice"):   # évaluation : un petit indice au lieu de la leçon
+        return f'<div class="lec"><h3>{num}. {esc(ex["titre"])}</h3>{chap(ex)}<p>💡 {nettoyer(ex["indice"])}</p></div>'
     return f'<div class="lec"><h3>{num}. {esc(ex["titre"])}</h3>{nettoyer(ex.get("lecon", ""))}</div>'
 
 
 def tableau_parents(d):
+    if d.get("examen"):
+        return ('<table class="parents" style="width:100%;margin-top:6px"><tr><th style="text-align:left">Réservé à l\'animateur</th><th>Note</th></tr>'
+                '<tr><td>Total de l\'évaluation</td><td>……… / 20</td></tr><tr><td>Signature des parents</td><td></td></tr></table>')
     lignes = ["lire et suivre une consigne", "faire les exercices seul(e)", "utiliser le clavier et la souris" if d["niveau"] == 1 else "expliquer son programme"]
     return ('<table class="parents" style="width:100%;margin-top:6px"><tr><th style="text-align:left">Pour les parents · mon enfant sait…</th><th>Seul</th><th>Avec aide</th><th>Pas encore</th></tr>'
             + "".join(f"<tr><td>{x}</td><td>☐</td><td>☐</td><td>☐</td></tr>" for x in lignes) + "</table>")
@@ -183,22 +192,27 @@ def construire(d, paquets, essai=False):
         premiere = debut == 0 if essai else k == 1
         derniere = fin == len(d["exercices"]) if essai else k == total
         intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
+                 '<div class="cadre"><h3>Comment faire ton évaluation ?</h3><p>Lis le petit indice 💡, réfléchis, puis fais l\'exercice. '
+                 'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
+                 'Pas d\'écran ? Tout se fait sur la feuille. Montre tout ce que tu as appris !</p></div>') if premiere and d.get("examen") else (
+                 '<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
                  '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon, puis fais l\'exercice. '
                  'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
                  'Pas d\'écran ? Tout se fait sur la feuille. Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
-        lec = '<h2 class="sec">Les petites leçons</h2>' + "".join(bloc_lecon(e, debut + i + 1) for i, e in enumerate(exs))
+        lec = ('<h2 class="sec">Les petits indices</h2>' if d.get("examen") else '<h2 class="sec">Les petites leçons</h2>') + "".join(bloc_lecon(e, debut + i + 1) for i, e in enumerate(exs))
         exh = '<h2 class="sec">Les exercices</h2>' + "".join(bloc_ex(e, debut + i + 1) for i, e in enumerate(exs))
         feuilles.append(
             f'<div class="feuille">'
             f'<div class="tete tg"><h1>{titre1}<br><small style="font-size:10pt">{titre2}</small></h1><div class="droite">Digital Kids Anjanahary<br><span class="niv">Niveau {d["niveau"]}</span></div></div>'
             f'<div class="tete td"><h1>Feuille {k} / {total}</h1><div class="droite">{esc(d["semaine"])}<br>Exercices {debut + 1} à {fin}</div></div>'
             f'<div class="flux">{intro}{lec}{exh}{tableau_parents(d) if derniere else ""}</div>'
-            f'<div class="pied pg"><span>Devoir à la maison · Niveau {d["niveau"]}</span><span>Feuille {k}/{total}</span></div>'
+            f'<div class="pied pg"><span>{"Évaluation" if d.get("examen") else "Devoir à la maison"} · Niveau {d["niveau"]}</span><span>Feuille {k}/{total}</span></div>'
             f'<div class="pied pd"><span>Digital Kids Anjanahary</span><span>Feuille {k}/{total}</span></div></div>')
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}{CSS_FLUX}{SERRE.get('css', '')}</style></head><body>{''.join(feuilles)}</body></html>"
 
 
 CSS_FLUX = """
+.chap { font-size: 8pt; font-weight: bold; border: 1px solid #000; border-radius: 8px; display: inline-block; padding: 0 6px; margin: 1px 0 2px; }
 .feuille { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 18mm; padding: 8mm 10mm 7mm; position: relative; }
 .feuille::after { content: ""; position: absolute; left: 50%; top: 6mm; bottom: 6mm; border-left: 1px dashed #888; }
 .flux { grid-column: 1 / 3; columns: 2; column-gap: 18mm; column-fill: balance; overflow: hidden; min-height: 0; }
@@ -213,7 +227,7 @@ def deborde(page, h):
 
 
 def corrige_html(d):
-    items = "".join(f'<div class="ex"><h3><span>Exercice {i}. {esc(e["titre"])}</span></h3><p>{esc(e["corrige"])}</p></div>' for i, e in enumerate(d["exercices"], 1))
+    items = "".join(f'<div class="ex"><h3><span>Exercice {i}. {esc(e["titre"])}</span></h3>{chap(e)}<p>{esc(e["corrige"])}</p></div>' for i, e in enumerate(d["exercices"], 1))
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}@page{{size:A4 portrait;margin:12mm}} .col{{columns:2;column-gap:8mm}}</style></head><body>"
             f'<div class="tete"><h1>Corrigé · {esc(d["titre"])}</h1><div class="droite">Pour l\'animateur<br>{esc(d["semaine"])}</div></div>'
             f'<div class="col">{items}</div></body></html>')

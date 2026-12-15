@@ -886,3 +886,7 @@ input.sc-val{min-width:0}
 .leger .reveal,.leger [data-anim]{opacity:1!important;transform:none!important}
 .lien-leger{color:inherit;opacity:.75;font-size:13px;text-decoration:underline}
 .leger .lien-leger::after{content:" (activé – cliquer pour l'enlever)"}
+
+/* Chapitre (leçon) de chaque exercice */
+.chapitre{display:inline-block;font-size:14px;font-weight:800;color:#0B47C4;background:#EAF1FF;border:1px solid #c7d8fb;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+.res-chap{color:#0B47C4;font-weight:700}

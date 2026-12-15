@@ -503,4 +503,6 @@ dev = json.load(open(os.path.join(RACINE, "devoirs", "n1-evaluation-1.json"), en
 j = ce.post("/api/valider", json={"devoir": evid, "ex": "e5", "reponse": [True, True, True, False]}).get_json()
 ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluation : pas de note ni de corrigé renvoyés à l'élève")
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
+hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
+ok("Notes par chapitre" in hr and "Leçon 12 · Grande révision du niveau 1" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
 print("\nTOUS LES TESTS SONT PASSÉS")

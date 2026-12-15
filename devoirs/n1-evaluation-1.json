@@ -5,7 +5,7 @@
  "titre": "Évaluation niveau 1 · Clavier, souris, dossiers et Writer",
  "intro": "C'est ton évaluation : montre tout ce que tu as appris ! Lis bien le petit indice 💡 avant chaque exercice, réfléchis, puis clique sur <b>Valider</b>. Prends ton temps : tu ne peux pas changer ta réponse après « Valider ».",
  "examen": true,
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
@@ -34,7 +34,8 @@
     "J": "index droit",
     "D": "majeur gauche"
    },
-   "corrige": "F → index gauche · K → majeur droit · J → index droit · D → majeur gauche."
+   "corrige": "F → index gauche · K → majeur droit · J → index droit · D → majeur gauche.",
+   "chapitre": "Leçon 1 · Les doigts et la souris"
   },
   {
    "id": "e2",
@@ -52,7 +53,8 @@
     "min": 3
    },
    "corrige": "3 prénoms qui commencent par une majuscule (Maj + première lettre), un par ligne.",
-   "papier": "Écris ton prénom et ceux de 2 amis, un par ligne, avec une majuscule."
+   "papier": "Écris ton prénom et ceux de 2 amis, un par ligne, avec une majuscule.",
+   "chapitre": "Leçon 2 · Majuscules, espace, effacer"
   },
   {
    "id": "e3",
@@ -81,7 +83,8 @@
     ],
     "strict": true
    },
-   "corrige": "l'école · ma mère · un garçon · é = touche 2."
+   "corrige": "l'école · ma mère · un garçon · é = touche 2.",
+   "chapitre": "Leçon 3 · Accents et ponctuation"
   },
   {
    "id": "e4",
@@ -128,7 +131,8 @@
      1
     ]
    },
-   "corrige": "✕ fermer · — réduire · □ agrandir."
+   "corrige": "✕ fermer · — réduire · □ agrandir.",
+   "chapitre": "Leçon 1 · Les doigts et la souris"
   },
   {
    "id": "e5",
@@ -151,7 +155,8 @@
     true,
     false
    ],
-   "corrige": "Vrai · Vrai · Vrai · Faux (le clavier sert à écrire)."
+   "corrige": "Vrai · Vrai · Vrai · Faux (le clavier sert à écrire).",
+   "chapitre": "Leçon 12 · Grande révision du niveau 1"
   },
   {
    "id": "e6",
@@ -183,6 +188,7 @@
    },
    "corrige": "Bureau → double-clic sur Mon dossier → Nouveau dossier → Jeux.",
    "papier": "Dessine l'arbre : Bureau → Mon dossier → Jeux (un 📁 pour chaque dossier).",
+   "chapitre": "Leçon 4 · Mon dossier sur le Bureau",
    "ordinateur": "Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
    "tablette": "Dans l'application Fichiers, crée un dossier « Jeux ». Coche : ☐"
   },
@@ -211,7 +217,8 @@
     "poeme-ecole": "Bon nom",
     "zzzz": "Mauvais nom"
    },
-   "corrige": "Bons noms : dessin-maison, poeme-ecole. Mauvais : Document1, zzzz (ils ne disent pas ce qu'il y a dedans)."
+   "corrige": "Bons noms : dessin-maison, poeme-ecole. Mauvais : Document1, zzzz (ils ne disent pas ce qu'il y a dedans).",
+   "chapitre": "Leçon 5 · Enregistrer et rouvrir"
   },
   {
    "id": "e8",
@@ -250,6 +257,7 @@
    },
    "corrige": "Corbeille → poeme.txt → Restaurer · dessin.png → Déplacer vers → Images.",
    "papier": "Écris la bonne action : 1) poeme revient de la Corbeille → ………………… 2) dessin va dans Images → …………………",
+   "chapitre": "Leçon 6 · Renommer, déplacer, supprimer",
    "ordinateur": "Supprime un fichier, puis va dans la Corbeille → clic droit → Restaurer. Ensuite, glisse un fichier dans un autre dossier. Coche : ☐",
    "tablette": "Dans Fichiers : supprime une photo puis récupère-la, et déplace-la dans un dossier. Coche : ☐"
   },
@@ -277,7 +285,8 @@
     ],
     "strict": false
    },
-   "corrige": "S enregistrer · C copier · V coller."
+   "corrige": "S enregistrer · C copier · V coller.",
+   "chapitre": "Leçon 7 · Copier-coller et mise en forme"
   },
   {
    "id": "e10",
@@ -299,6 +308,7 @@
    },
    "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré.",
    "papier": "Dessine ton affiche dans le cadre : grand titre au milieu, un dessin, une phrase courte.",
+   "chapitre": "Leçon 8 · Image, vitesse et bilan",
    "ordinateur": "Dans Writer : titre « MA FAMILLE » taille 28, en gras, centré ; une image ; une phrase courte. Enregistre-la « affiche-famille ».",
    "tablette": "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image."
   },
@@ -318,6 +328,7 @@
    },
    "corrige": "15 mots justes ou plus en 2 minutes = 20/20.",
    "papier": "Recopie la phrase 2 fois, proprement : « Le zébu mange de l'herbe. Le chat dort au soleil. »",
+   "chapitre": "Leçon 8 · Image, vitesse et bilan",
    "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte. Nombre de mots : ……",
    "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……"
   }

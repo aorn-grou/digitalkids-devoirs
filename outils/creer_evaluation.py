@@ -156,6 +156,23 @@ N2 += [
    "Bons noms : jeu-scratch-chat, affiche-sport. Mauvais : Sans titre 5, aaaa bbbb."),
 ]
 
+# ---- chapitre (leçon) de chaque exercice : sert pour le bulletin
+L1 = {1: "Les doigts et la souris", 2: "Majuscules, espace, effacer", 3: "Accents et ponctuation", 4: "Mon dossier sur le Bureau",
+      5: "Enregistrer et rouvrir", 6: "Renommer, déplacer, supprimer", 7: "Copier-coller et mise en forme", 8: "Image, vitesse et bilan",
+      9: "Les parties de l'ordinateur", 12: "Grande révision du niveau 1"}
+L2 = {1: "Affiche créative et suites logiques", 2: "L'algorithme du robot", 3: "Code secret et Tangram", 4: "Morpion et coordonnées",
+      5: "Programme et bug", 6: "Scratch et les boucles", 7: "Si… alors… sinon", 8: "Labyrinthe et présentation"}
+ch1 = lambda n: f"Leçon {n} · {L1[n]}"
+ch2 = lambda n: f"Leçon {n} · {L2[n]}"
+CHAP = {
+ "N1": {"e1": ch1(1), "e2": ch1(2), "e3": ch1(3), "e4": ch1(1), "e5": ch1(12), "e6": ch1(4), "e7": ch1(5), "e8": ch1(6), "e9": ch1(7), "e10": ch1(8), "e11": ch1(8)},
+ "N2": {"e1": ch2(1), "e2": ch2(1), "e3": ch2(1), "e4": ch2(2), "e5": ch2(3), "e6": ch2(4), "e7": ch2(4), "e8": ch2(5), "e9": ch2(6), "e10": ch2(7),
+        "e11": ch2(6), "e12": ch2(6), "e13": "Rappel niveau 1 · " + ch1(7), "e14": "Rappel niveau 1 · " + ch1(12), "e15": "Rappel niveau 1 · " + ch1(5)},
+}
+for nom, liste in (("N1", N1), ("N2", N2)):
+    for e in liste:
+        e["chapitre"] = CHAP[nom][e["id"]]
+
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
                 "Dans l'application Fichiers, crée un dossier « Jeux ». Coche : ☐"),
@@ -189,10 +206,10 @@ def chemin_ok(g):
             if 0 <= a < len(g) and 0 <= b < len(g[0]) and g[a][b] != "#" and (a, b) not in vu: vu.add((a, b)); f.append((a, b))
     raise AssertionError("pas de chemin")
 chemin_ok(GRILLE4)
-assert all(e.get("indice") for e in N1 + N2)
+assert all(e.get("indice") and e.get("chapitre") for e in N1 + N2)
 
 for n, titre, ex in ((1, "Évaluation niveau 1 · Clavier, souris, dossiers et Writer", N1), (2, "Évaluation niveau 2 · Logique, algorithmes et Scratch", N2)):
-    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 1, "exercices": ex}
+    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 2, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-evaluation-1.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : évaluation niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices )")

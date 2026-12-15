@@ -5,7 +5,7 @@
  "titre": "Évaluation niveau 2 · Logique, algorithmes et Scratch",
  "intro": "C'est ton évaluation : montre tout ce que tu as appris ! Lis bien le petit indice 💡 avant chaque exercice, réfléchis, puis clique sur <b>Valider</b>. Prends ton temps : tu ne peux pas changer ta réponse après « Valider ».",
  "examen": true,
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
@@ -46,7 +46,8 @@
      1
     ]
    },
-   "corrige": "10 (+2) · 40 (+10) · ■ (● et ■ alternent)."
+   "corrige": "10 (+2) · 40 (+10) · ■ (● et ■ alternent).",
+   "chapitre": "Leçon 1 · Affiche créative et suites logiques"
   },
   {
    "id": "e2",
@@ -85,7 +86,8 @@
      3
     ]
    },
-   "corrige": "table (pas un animal) · 7 (pas un nombre pair)."
+   "corrige": "table (pas un animal) · 7 (pas un nombre pair).",
+   "chapitre": "Leçon 1 · Affiche créative et suites logiques"
   },
   {
    "id": "e3",
@@ -116,7 +118,8 @@
     "clavier": "Matériel",
     "Writer": "Logiciel"
    },
-   "corrige": "Matériel : souris, écran, clavier. Logiciel : Scratch, Paint, Writer."
+   "corrige": "Matériel : souris, écran, clavier. Logiciel : Scratch, Paint, Writer.",
+   "chapitre": "Leçon 1 · Affiche créative et suites logiques"
   },
   {
    "id": "e4",
@@ -182,7 +185,8 @@
     ]
    },
    "corrige": "Un chemin juste : → → ↓ ↓ → ↓.",
-   "papier": "Dessine le chemin du robot R jusqu'au drapeau D avec des flèches, sans passer par les cases noires."
+   "papier": "Dessine le chemin du robot R jusqu'au drapeau D avec des flèches, sans passer par les cases noires.",
+   "chapitre": "Leçon 2 · L'algorithme du robot"
   },
   {
    "id": "e5",
@@ -208,7 +212,8 @@
      ]
     ]
    },
-   "corrige": "2 5 8. Le code contient 8, 2 et 5 (dernière ligne). 2 est au début (2 4 6), 5 au milieu (9 5 0), donc 8 à la fin."
+   "corrige": "2 5 8. Le code contient 8, 2 et 5 (dernière ligne). 2 est au début (2 4 6), 5 au milieu (9 5 0), donc 8 à la fin.",
+   "chapitre": "Leçon 3 · Code secret et Tangram"
   },
   {
    "id": "e6",
@@ -244,7 +249,8 @@
      "A3"
     ]
    },
-   "corrige": "A3 : sinon les O gagnent avec la colonne A1 – A2 – A3. (Et X gagne aussi avec la diagonale C1 – B2 – A3 !)"
+   "corrige": "A3 : sinon les O gagnent avec la colonne A1 – A2 – A3. (Et X gagne aussi avec la diagonale C1 – B2 – A3 !)",
+   "chapitre": "Leçon 4 · Morpion et coordonnées"
   },
   {
    "id": "e7",
@@ -276,7 +282,8 @@
      ]
     ]
    },
-   "corrige": "C1 · A3."
+   "corrige": "C1 · A3.",
+   "chapitre": "Leçon 4 · Morpion et coordonnées"
   },
   {
    "id": "e8",
@@ -301,7 +308,8 @@
      "rincer les mains"
     ]
    },
-   "corrige": "1 mouiller · 2 savon · 3 frotter · 4 rincer."
+   "corrige": "1 mouiller · 2 savon · 3 frotter · 4 rincer.",
+   "chapitre": "Leçon 5 · Programme et bug"
   },
   {
    "id": "e9",
@@ -335,7 +343,8 @@
      0
     ]
    },
-   "corrige": "30 pas · un carré (4 côtés, 4 coins)."
+   "corrige": "30 pas · un carré (4 côtés, 4 coins).",
+   "chapitre": "Leçon 6 · Scratch et les boucles"
   },
   {
    "id": "e10",
@@ -362,7 +371,8 @@
      1
     ]
    },
-   "corrige": "un tee-shirt (il ne fait pas froid : c'est le « sinon »)."
+   "corrige": "un tee-shirt (il ne fait pas froid : c'est le « sinon »).",
+   "chapitre": "Leçon 7 · Si… alors… sinon"
   },
   {
    "id": "e11",
@@ -423,6 +433,7 @@
    },
    "corrige": "quand 🏁 est cliqué → répéter 4 fois { avancer de 20 pas } → dire J'ai fini !",
    "papier": "Numérote les blocs dans le bon ordre : ( ) avancer de 20 pas · ( ) quand 🏁 est cliqué · ( ) dire J'ai fini ! · ( ) répéter 4 fois",
+   "chapitre": "Leçon 6 · Scratch et les boucles",
    "ordinateur": "Sur scratch.mit.edu → Créer : construis le programme, puis clique sur le drapeau vert. Coche quand le chat avance puis parle : ☐",
    "tablette": "Sur scratch.mit.edu (ou ScratchJr) : fais avancer le chat 4 fois avec une boucle. Coche : ☐"
   },
@@ -459,7 +470,8 @@
     "avancer de 10 pas": "Mouvement",
     "répéter 10 fois": "Contrôle"
    },
-   "corrige": "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange)."
+   "corrige": "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange).",
+   "chapitre": "Leçon 6 · Scratch et les boucles"
   },
   {
    "id": "e13",
@@ -488,7 +500,8 @@
     ],
     "strict": false
    },
-   "corrige": "S enregistrer · C copier · V coller · Z annuler."
+   "corrige": "S enregistrer · C copier · V coller · Z annuler.",
+   "chapitre": "Rappel niveau 1 · Leçon 7 · Copier-coller et mise en forme"
   },
   {
    "id": "e14",
@@ -511,7 +524,8 @@
     true,
     true
    ],
-   "corrige": "Vrai · Faux (il attend dans la Corbeille) · Vrai · Vrai."
+   "corrige": "Vrai · Faux (il attend dans la Corbeille) · Vrai · Vrai.",
+   "chapitre": "Rappel niveau 1 · Leçon 12 · Grande révision du niveau 1"
   },
   {
    "id": "e15",
@@ -538,7 +552,8 @@
     "affiche-sport": "Bon nom",
     "aaaa bbbb": "Mauvais nom"
    },
-   "corrige": "Bons noms : jeu-scratch-chat, affiche-sport. Mauvais : Sans titre 5, aaaa bbbb."
+   "corrige": "Bons noms : jeu-scratch-chat, affiche-sport. Mauvais : Sans titre 5, aaaa bbbb.",
+   "chapitre": "Rappel niveau 1 · Leçon 5 · Enregistrer et rouvrir"
   }
  ]
 }

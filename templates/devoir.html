@@ -20,6 +20,7 @@
 {% for e in devoir.exercices %}
 <section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
   <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2></div>
+  {% if e.chapitre %}<div class="chapitre">📘 {{ e.chapitre }}</div>{% endif %}
   {% if devoir.examen %}{% if e.indice %}<div class="indice"><b>💡 Pour t'aider à réfléchir</b><span>{{ e.indice|safe }}</span></div>{% endif %}
   {% else %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
   <p class="consigne">{{ e.consigne|safe }}</p>

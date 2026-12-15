@@ -1283,8 +1283,18 @@ def resultats_devoir(devoir_id):
     participants.sort(key=lambda p: (-p["faits"], -(p["moyenne"] or 0), p["e"]["prenom"].lower()))
     moy_ex = {x["id"]: moyenne([p["notes"][x["id"]] for p in participants if x["id"] in p["notes"]]) for x in exos}
     finis = sum(1 for p in participants if p["faits"] == len(exos))
+    # bulletin : note /20 par chapitre (un exercice pas fait compte 0)
+    chapitres = []
+    for x in exos:
+        if x.get("chapitre") and x["chapitre"] not in chapitres:
+            chapitres.append(x["chapitre"])
+    for p in participants:
+        p["chap"] = {}
+        for c in chapitres:
+            ids = [x["id"] for x in exos if x.get("chapitre") == c]
+            p["chap"][c] = round(sum(p["notes"].get(i, 0) for i in ids) / len(ids), 1)
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents,
-                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]))
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)
 
 
 @app.route("/animateur/apercu/<devoir_id>")
