@@ -141,11 +141,15 @@ def chap(ex):
     return f'<div class="chap">📘 {esc(ex["chapitre"])}</div>' if ex.get("chapitre") else ""
 
 
+def dessin(ex):
+    return f'<div class="dess">{ex["dessin"]}</div>' if ex.get("dessin") else ""
+
+
 def bloc_ex(ex, num):
     tag = '<span class="tag">3 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
-    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}'
+    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}'
             f'<p class="consigne">{consigne_papier(ex)}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
-            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{papier(ex, num)}</div>')
+            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}{papier(ex, num)}</div>')
 
 
 def bloc_lecon(ex, num):
@@ -212,6 +216,7 @@ def construire(d, paquets, essai=False):
 
 
 CSS_FLUX = """
+.dess { float: right; width: 44mm; margin: 0 0 1mm 2mm; border: 1px solid #000; border-radius: 6px; padding: 1mm; background: #fff; } .dess svg { display: block; width: 100%; height: auto; } .ex::after { content: ""; display: block; clear: both; }
 .chap { font-size: 8pt; font-weight: bold; border: 1px solid #000; border-radius: 8px; display: inline-block; padding: 0 6px; margin: 1px 0 2px; }
 .feuille { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 18mm; padding: 8mm 10mm 7mm; position: relative; }
 .feuille::after { content: ""; position: absolute; left: 50%; top: 6mm; bottom: 6mm; border-left: 1px dashed #888; }
@@ -239,7 +244,7 @@ NOIR_BLANC_JS = r"""() => {
   while ((n = w.nextNode())) { re.lastIndex = 0; if (re.test(n.textContent)) ns.push(n); }
   ns.forEach(t => { re.lastIndex = 0; const sp = document.createElement('span'); sp.innerHTML = t.textContent.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re, '<span class="emo">$1</span>'); t.replaceWith(sp); });
   const st = document.createElement('style');
-  st.textContent = '.emo{filter:grayscale(1) contrast(1.2)} *{color:#000 !important; border-color:#000 !important} *:not(.emo){-webkit-print-color-adjust:exact}';
+  st.textContent = '.emo{filter:grayscale(1) contrast(1.2)} *:not(.emo){-webkit-print-color-adjust:exact}';
   document.head.appendChild(st);
 }"""
 

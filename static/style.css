@@ -890,3 +890,9 @@ input.sc-val{min-width:0}
 /* Chapitre (leçon) de chaque exercice */
 .chapitre{display:inline-block;font-size:14px;font-weight:800;color:#0B47C4;background:#EAF1FF;border:1px solid #c7d8fb;border-radius:999px;padding:3px 12px;margin:0 0 8px}
 .res-chap{color:#0B47C4;font-weight:700}
+
+/* Dessin de l'exercice (évaluation) */
+.dessin-ex{float:right;width:200px;margin:0 0 8px 14px;background:#fff;border:2px solid #e3e9f4;border-radius:14px;padding:6px}
+.dessin-ex svg{display:block;width:100%;height:auto}
+.consigne{overflow:visible}
+@media(max-width:640px){.dessin-ex{float:none;width:100%;max-width:260px;margin:0 auto 10px}}

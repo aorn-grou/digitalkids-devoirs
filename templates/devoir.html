@@ -23,6 +23,7 @@
   {% if e.chapitre %}<div class="chapitre">📘 {{ e.chapitre }}</div>{% endif %}
   {% if devoir.examen %}{% if e.indice %}<div class="indice"><b>💡 Pour t'aider à réfléchir</b><span>{{ e.indice|safe }}</span></div>{% endif %}
   {% else %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
+  {% if e.dessin %}<div class="dessin-ex">{{ e.dessin|safe }}</div>{% endif %}
   <p class="consigne">{{ e.consigne|safe }}</p>
   <div class="zone" id="zone-{{ e.id }}"></div>
   <div class="pied-exo">

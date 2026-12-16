@@ -169,9 +169,13 @@ CHAP = {
  "N2": {"e1": ch2(1), "e2": ch2(1), "e3": ch2(1), "e4": ch2(2), "e5": ch2(3), "e6": ch2(4), "e7": ch2(4), "e8": ch2(5), "e9": ch2(6), "e10": ch2(7),
         "e11": ch2(6), "e12": ch2(6), "e13": "Rappel niveau 1 · " + ch1(7), "e14": "Rappel niveau 1 · " + ch1(12), "e15": "Rappel niveau 1 · " + ch1(5)},
 }
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dessins_evaluation as DES
 for nom, liste in (("N1", N1), ("N2", N2)):
     for e in liste:
         e["chapitre"] = CHAP[nom][e["id"]]
+        e["dessin"] = getattr(DES, nom)[e["id"]]
 
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
@@ -209,7 +213,7 @@ chemin_ok(GRILLE4)
 assert all(e.get("indice") and e.get("chapitre") for e in N1 + N2)
 
 for n, titre, ex in ((1, "Évaluation niveau 1 · Clavier, souris, dossiers et Writer", N1), (2, "Évaluation niveau 2 · Logique, algorithmes et Scratch", N2)):
-    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 2, "exercices": ex}
+    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 3, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-evaluation-1.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : évaluation niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices )")
