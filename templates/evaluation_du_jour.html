@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titre %}Évaluation du jour · Digital Kids{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">📝 Évaluation du jour</h1>
+<form class="no-print" method="get" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px">
+  <label for="jour" style="font-weight:800">Jour :</label>
+  <input type="date" id="jour" name="jour" value="{{ jour }}" max="{{ aujourdhui }}">
+  {% if request.args.get('classe') %}<input type="hidden" name="classe" value="{{ request.args.get('classe') }}">{% endif %}
+  <button class="btn petit">Afficher</button>
+  {% if jour != aujourdhui %}<a class="btn petit gris" href="{{ url_for('evaluation_du_jour') }}">Aujourd'hui</a>{% endif %}
+  <button type="button" class="btn petit gris" onclick="window.print()">Imprimer</button>
+</form>
+<p class="sous">Les élèves qui ont fait l'évaluation le <b>{{ jour[8:10] }}/{{ jour[5:7] }}/{{ jour[:4] }}</b>, avec leur note sur 20.</p>
+{% for b in blocs %}
+<div class="carte" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2 style="color:var(--nuit);margin:0">{{ b.r.titre }}</h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      {% if b.classe %}<span class="pastille">{{ b.classe.nom }}</span>{% endif %}
+      <a class="btn petit no-print" href="{{ url_for('resultats_devoir', devoir_id=b.r.id) }}">📊 Tous les résultats</a>
+    </div>
+  </div>
+  {% if b.lignes %}
+  <div class="defile" style="margin-top:10px"><table class="tableau-notes res-table">
+    <thead><tr><th>N°</th><th class="res-nom">Nom et prénom</th><th>Cours</th><th>Exercices faits</th><th class="res-tot">Note /20</th><th>Heure</th></tr></thead>
+    <tbody>{% for l in b.lignes %}{% set n = l.sur20 %}<tr>
+      <td>{{ loop.index }}</td>
+      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a></td>
+      <td class="aide">{{ l.cr.horaire if l.cr else '—' }}</td>
+      <td>{{ l.faits }}/{{ l.total }}{% if l.faits == l.total %} ✅{% else %} <small class="aide">(pas fini)</small>{% endif %}</td>
+      <td class="res-tot t20 {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}"><b>{{ n|string|replace('.0','') }}</b><small> / 20</small></td>
+      <td class="aide" style="white-space:nowrap">{{ l.debut[11:16] }} → {{ l.fin[11:16] }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="aide" style="margin:8px 0 0">{{ b.lignes|length }} élève(s). Note /20 = toutes les notes additionnées puis divisées par {{ b.lignes[0].total }} exercices (un exercice pas fait compte 0).</p>
+  {% else %}<p class="vide" style="margin-top:10px">Aucun élève n'a fait cette évaluation ce jour-là.</p>{% endif %}
+</div>
+{% else %}<p class="vide">Aucune évaluation pour l'instant.</p>{% endfor %}
+{% endblock %}

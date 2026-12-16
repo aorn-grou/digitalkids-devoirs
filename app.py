@@ -685,7 +685,8 @@ def mes_devoirs():
         d = json.loads(r["contenu"])
         notes = [x["note"] for x in db().execute("SELECT note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))]
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
-                        "faits": len(notes), "moyenne": None if d.get("examen") else moyenne(notes), "examen": bool(d.get("examen"))})
+                        "faits": len(notes), "examen": bool(d.get("examen")),
+                        "moyenne": (note_sur20(notes, len(d["exercices"])) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
     return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs)
 
 
@@ -706,7 +707,15 @@ def devoir(devoir_id):
         if ex:
             faits[x["ex_id"]] = ({"note": None, "corrige": "", "reponse": json.loads(x["reponse"])} if d.get("examen") else
                                  {"note": x["note"], "corrige": ex.get("corrige", ""), "reponse": json.loads(x["reponse"])})
-    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits)
+    note_finale = None
+    if d.get("examen") and len(faits) == len(d["exercices"]):
+        note_finale = note_sur20([x["note"] for x in db().execute("SELECT note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id))], len(d["exercices"]))
+    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale)
+
+
+def note_sur20(notes, nb_exos):
+    """Note de l'évaluation sur 20 : toutes les notes additionnées / nombre d'exercices (un exercice pas fait = 0)."""
+    return round(sum(notes) / nb_exos, 1) if nb_exos else 0
 
 
 @app.route("/api/valider", methods=["POST"])
@@ -738,8 +747,10 @@ def valider():
         noter(e["id"], "exercice", f"{r['titre']} · {ex['titre']} : {note}/20")
         if len(notes) == len(d["exercices"]):
             noter(e["id"], "fini", f"{r['titre']} · moyenne {moyenne(notes)}/20")
-    if d.get("examen"):   # évaluation : ni note ni corrigé pour l'élève, le professeur les voit dans « Résultats »
-        return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]), moyenne=None)
+    if d.get("examen"):   # évaluation : pas de note par exercice ni de corrigé ; la note /20 s'affiche quand tout est fini
+        fini = len(notes) == len(d["exercices"])
+        return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]),
+                       moyenne=note_sur20(notes, len(d["exercices"])) if fini else None)
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
 
 
@@ -1256,6 +1267,37 @@ def devoirs_admin():
         liste.append({"r": r, "nb": len(d["exercices"]), "eleves": n,
                       "classe": (cls[r["classe_id"]]["classe"] if r["classe_id"] in cls else "Sans classe")})
     return render_template("devoirs_admin.html", devoirs=liste)
+
+
+@app.route("/animateur/evaluation-du-jour")
+@animateur_requis
+def evaluation_du_jour():
+    """Les élèves qui ont fait une évaluation tel jour (aujourd'hui par défaut), avec leur nom et leur note /20."""
+    jour = request.args.get("jour") or maintenant()[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour):
+        jour = maintenant()[:10]
+    noms_cr = {c["id"]: c for c in tous_creneaux()}
+    eleves = {e["id"]: e for e in db().execute("SELECT * FROM eleves")}
+    blocs = []
+    for r in db().execute("SELECT * FROM devoirs ORDER BY niveau, id"):
+        d = json.loads(r["contenu"])
+        if not d.get("examen") or not visible(r["classe_id"]):
+            continue
+        nb = len(d["exercices"])
+        par_eleve = {}
+        for x in db().execute("SELECT eleve_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
+            par_eleve.setdefault(x["eleve_id"], []).append(x)
+        lignes = []
+        for eid, reps in par_eleve.items():
+            dates = sorted(x["date"] for x in reps)
+            if not any(dt.startswith(jour) for dt in dates) or eid not in eleves:
+                continue
+            e = eleves[eid]
+            lignes.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "faits": len(reps), "total": nb,
+                           "sur20": note_sur20([x["note"] for x in reps], nb), "debut": dates[0], "fin": dates[-1]})
+        lignes.sort(key=lambda l: l["e"]["prenom"].lower())
+        blocs.append({"r": r, "lignes": lignes, "classe": nom_classes().get(r["classe_id"])})
+    return render_template("evaluation_du_jour.html", jour=jour, blocs=blocs, aujourdhui=maintenant()[:10])
 
 
 @app.route("/animateur/devoir/<devoir_id>/resultats")

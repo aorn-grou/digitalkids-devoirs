@@ -505,4 +505,14 @@ ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluati
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
 ok("Notes par chapitre" in hr and "Leçon 12 · Grande révision du niveau 1" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
+hj = c.get("/animateur/evaluation-du-jour").get_data(as_text=True)
+ok(ev["prenom"] in hj and "/ 20" in hj, "évaluation du jour : nom de l'élève et note /20 affichés pour le prof")
+# l'élève finit toute l'évaluation : il voit sa note /20 à la fin et dans « Mes devoirs »
+for x in dev["exercices"]:
+    j = ce.post("/api/valider", json={"devoir": evid, "ex": x["id"], "reponse": None}).get_json()
+ok(j["faits"] == len(dev["exercices"]) and j["moyenne"] is not None and j["note"] is None, "évaluation finie : l'élève reçoit sa note /20 (pas de note par exercice)")
+pg = ce.get(f"/devoir/{evid}").get_data(as_text=True)
+ok("Ta note :" in pg and "window.NOTE_FINALE = " + json.dumps(j["moyenne"]) in pg, "évaluation finie : la note s'affiche sur la page de l'élève")
+md = ce.get("/mes-devoirs").get_data(as_text=True)
+ok(str(j["moyenne"]) in md, "évaluation finie : la note s'affiche dans Mes devoirs")
 print("\nTOUS LES TESTS SONT PASSÉS")

@@ -35,7 +35,7 @@
 {% endfor %}
 <div class="carte" id="fin" style="margin-top:24px;text-align:center" hidden>
   {% if devoir.examen %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton évaluation ! 🎉</h2>
-  <p style="font-size:20px;font-weight:800">Ton professeur va regarder tes réponses et te donnera ta note.</p>
+  <p style="font-size:24px;font-weight:900">Ta note : <span id="fin-moy">{{ (note_finale|string|replace('.', ',')) if note_finale is defined and note_finale is not none else '' }}</span> / 20</p>
   {% else %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton devoir ! 🎉</h2>
   <p style="font-size:20px;font-weight:800">Ta moyenne : <span id="fin-moy"></span> / 20</p>{% endif %}
   {% if eleve %}<a class="btn bleu" href="{{ url_for('mes_devoirs') }}">Retour à mes devoirs</a>{% endif %}
@@ -45,10 +45,11 @@
 <script>
 window.DEVOIR = {{ devoir|tojson }};
 window.FAITS = {{ faits|tojson }};
+window.NOTE_FINALE = {{ (note_finale if note_finale is defined else none)|tojson }};
 window.APERCU = {{ 'true' if apercu else 'false' }};
 window.CORRIGES = {{ (corriges or {})|tojson }};
 window.URL_VALIDER = "{{ url_for('valider') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=8"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=9"></script>
 {% endblock %}
