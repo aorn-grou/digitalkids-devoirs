@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titre %}Notes des devoirs · Digital Kids{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">📚 Notes des devoirs à la maison</h1>
+<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px">
+  <input type="search" id="nq" placeholder="Rechercher un élève…" aria-label="Rechercher un élève" style="min-width:240px">
+  <button class="btn petit gris" onclick="window.print()">Imprimer</button>
+</div>
+<p class="sous">Pour chaque devoir : le nom et prénom de l'élève, sa note sur 20, le jour et l'heure où il l'a fini.</p>
+{% for b in blocs %}
+<div class="carte bloc-notes" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <div><h2 style="color:var(--nuit);margin:0">{{ b.r.titre }}</h2><span class="aide">Niveau {{ b.r.niveau }} · {{ b.r.semaine or '' }} · {{ b.nb }} exercices</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      {% if b.classe %}<span class="pastille">{{ b.classe.nom }}</span>{% endif %}
+      <a class="btn petit no-print" href="{{ url_for('resultats_devoir', devoir_id=b.r.id) }}">📊 Détail par exercice</a>
+    </div>
+  </div>
+  {% if b.lignes %}
+  <div class="defile" style="margin-top:10px"><table class="tableau-notes res-table">
+    <thead><tr><th>N°</th><th class="res-nom">Nom et prénom</th><th>Cours</th><th>Exercices</th><th class="res-tot">Note /20</th><th>Jour</th><th>Heure de fin</th></tr></thead>
+    <tbody>{% for l in b.lignes %}{% set n = l.sur20 %}<tr data-nom="{{ l.e.prenom|lower }}">
+      <td>{{ loop.index }}</td>
+      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a></td>
+      <td class="aide">{{ l.cr.horaire if l.cr else '—' }}</td>
+      <td>{{ l.faits }}/{{ l.total }}{% if l.fini %} ✅{% endif %}</td>
+      <td class="res-tot t20 {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}"><b>{{ n|string|replace('.0','') }}</b><small> / 20</small></td>
+      <td style="white-space:nowrap">{{ l.fin[8:10] }}/{{ l.fin[5:7] }}/{{ l.fin[:4] }}</td>
+      <td style="white-space:nowrap">{% if l.fini %}<b>{{ l.fin[11:16] }}</b>{% else %}<span class="aide">pas fini</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="aide" style="margin:8px 0 0">{{ b.lignes|length }} élève(s) · Note /20 = toutes les notes additionnées puis divisées par {{ b.nb }} exercices (un exercice pas fait compte 0) · « pas fini » : jour de la dernière réponse.</p>
+  {% else %}<p class="vide" style="margin-top:10px">Aucun élève n'a encore fait ce devoir.</p>{% endif %}
+</div>
+{% else %}<p class="vide">Aucun devoir pour l'instant.</p>{% endfor %}
+<script>
+document.getElementById("nq").addEventListener("input", function () {
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll(".bloc-notes tbody tr").forEach(function (tr) { tr.hidden = q && tr.dataset.nom.indexOf(q) === -1; });
+});
+</script>
+{% endblock %}

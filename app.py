@@ -1300,6 +1300,34 @@ def evaluation_du_jour():
     return render_template("evaluation_du_jour.html", jour=jour, blocs=blocs, aujourdhui=maintenant()[:10])
 
 
+@app.route("/animateur/notes-des-devoirs")
+@animateur_requis
+def notes_des_devoirs():
+    """Toutes les notes des devoirs à la maison : nom et prénom, note /20, jour et heure où l'élève a fini."""
+    noms_cr = {c["id"]: c for c in tous_creneaux()}
+    eleves = {e["id"]: e for e in db().execute("SELECT * FROM eleves")}
+    blocs = []
+    for r in db().execute("SELECT * FROM devoirs ORDER BY niveau, cree DESC, id"):
+        d = json.loads(r["contenu"])
+        if d.get("examen") or not visible(r["classe_id"]):
+            continue
+        nb = len(d["exercices"])
+        par_eleve = {}
+        for x in db().execute("SELECT eleve_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
+            par_eleve.setdefault(x["eleve_id"], []).append(x)
+        lignes = []
+        for eid, reps in par_eleve.items():
+            if eid not in eleves:
+                continue
+            dates = sorted(x["date"] for x in reps)
+            e = eleves[eid]
+            lignes.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "faits": len(reps), "total": nb, "fini": len(reps) == nb,
+                           "sur20": note_sur20([x["note"] for x in reps], nb), "debut": dates[0], "fin": dates[-1]})
+        lignes.sort(key=lambda l: l["fin"], reverse=True)
+        blocs.append({"r": r, "lignes": lignes, "classe": nom_classes().get(r["classe_id"]), "nb": nb})
+    return render_template("notes_des_devoirs.html", blocs=blocs)
+
+
 @app.route("/animateur/devoir/<devoir_id>/resultats")
 @animateur_requis
 def resultats_devoir(devoir_id):
