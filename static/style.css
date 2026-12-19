@@ -896,3 +896,8 @@ input.sc-val{min-width:0}
 .dessin-ex svg{display:block;width:100%;height:auto}
 .consigne{overflow:visible}
 @media(max-width:640px){.dessin-ex{float:none;width:100%;max-width:260px;margin:0 auto 10px}}
+
+/* Tableau de bord : notes par groupe de cours */
+.groupe-titre{margin:18px 0 6px;color:#fff;background:linear-gradient(90deg,#0B47C4,#2F7BFF);padding:7px 14px;border-radius:10px;font-size:16px}
+.groupe-titre small{font-weight:600;opacity:.9}
+.bul th.th-eval,.bul td.t20{background:#FFF8E1}

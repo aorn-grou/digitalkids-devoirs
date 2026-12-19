@@ -1536,7 +1536,65 @@ def tableau_de_bord():
     sans_cours = sum(1 for e in eleves_ if not e["creneau_id"])
     return render_template("tableau_de_bord.html", a_secours=a_code_secours(), mois=mois, nb_eleves=len(eleves_), taux_mois=taux(tp, ta), du_jour=du_jour,
                            absents=absents[:10], en_retard=en_retard, stats_classes=classes, finis=finis, moyenne_mois=moyenne(notes),
-                           recents=recents, sans_cours=sans_cours, nb_cours=len(crs), aujourdhui=auj)
+                           recents=recents, sans_cours=sans_cours, nb_cours=len(crs), aujourdhui=auj, bulletin=notes_par_groupe(eleves_))
+
+
+def notes_par_groupe(eleves_):
+    """Tableau de bord : toutes les notes des devoirs et de l'évaluation, élève par élève,
+    rangées par groupe de cours (mercredi, samedi, cours particulier)."""
+    cr = {c["id"]: c for c in tous_creneaux()}
+    classes = nom_classes()
+    devoirs, colonnes = {}, []
+    for r in db().execute("SELECT id, classe_id, niveau, contenu FROM devoirs"):
+        d = json.loads(r["contenu"])
+        base = re.sub(r"^c\d+-", "", r["id"])
+        base = re.sub(r"^n\d+-", "", base)
+        if not d.get("examen") and base not in colonnes:
+            colonnes.append(base)
+        devoirs[(r["classe_id"], r["niveau"], base)] = {"id": r["id"], "nb": len(d["exercices"]), "examen": bool(d.get("examen"))}
+    def num(b):
+        m = re.search(r"(\d+)$", b)
+        return int(m.group(1)) if m else 0
+    colonnes.sort(key=lambda b: (b.startswith("evaluation"), num(b)))
+    reps = {}
+    for x in db().execute("SELECT eleve_id, devoir_id, note, date FROM reponses"):
+        reps.setdefault((x["eleve_id"], x["devoir_id"]), []).append(x)
+    groupes = {}
+    for e in eleves_:
+        c = cr.get(e["creneau_id"])
+        if c and c.get("particulier"):
+            nom, ordre = "Cours particulier · " + c["horaire"].replace(" (cours particulier)", ""), 9
+        elif c:
+            nom, ordre = JOURS[c["jour"]], c["jour"]
+        else:
+            nom, ordre = "Sans jour de cours", 99
+        cl = classes.get(e["classe_id"])
+        if est_admin() and cl:
+            nom = f"{cl['nom']} · {nom}"
+        g = groupes.setdefault(nom, {"nom": nom, "ordre": (cl["nom"] if cl else "", ordre), "lignes": []})
+        ligne = {"e": e, "cours": c["horaire"] if c else "—", "devoirs": {}, "eval": None}
+        notes_dev = []
+        for b in colonnes:
+            dv = devoirs.get((e["classe_id"], e["niveau"], b))
+            rr = reps.get((e["id"], dv["id"])) if dv else None
+            if rr:
+                n = note_sur20([x["note"] for x in rr], dv["nb"])
+                ligne["devoirs"][b] = {"n": n, "fini": len(rr) == dv["nb"]}
+                notes_dev.append(n)
+        ligne["moy_dev"] = round(sum(notes_dev) / len(notes_dev), 1) if notes_dev else None
+        for (cid, niv, b), dv in devoirs.items():
+            if dv["examen"] and cid == e["classe_id"] and niv == e["niveau"] and reps.get((e["id"], dv["id"])):
+                rr = reps[(e["id"], dv["id"])]
+                ligne["eval"] = {"n": note_sur20([x["note"] for x in rr], dv["nb"]), "fini": len(rr) == dv["nb"],
+                                 "faits": len(rr), "total": dv["nb"], "fin": max(x["date"] for x in rr)}
+        g["lignes"].append(ligne)
+    out = sorted(groupes.values(), key=lambda g: g["ordre"])
+    for g in out:
+        g["lignes"].sort(key=lambda l: (l["e"]["niveau"], l["e"]["prenom"].lower()))
+        evs = [l["eval"]["n"] for l in g["lignes"] if l["eval"]]
+        g["moy_eval"] = round(sum(evs) / len(evs), 1) if evs else None
+        g["nb_eval"] = len(evs)
+    return {"groupes": out, "colonnes": [{"b": b, "titre": "Devoir " + str(num(b))} for b in colonnes]}
 
 
 # ------------------------------------------------------------------ fiche de présence

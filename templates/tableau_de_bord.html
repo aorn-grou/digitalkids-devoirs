@@ -64,4 +64,36 @@
     {% else %}<p class="aide">Aucune activité.</p>{% endfor %}
   </div>
 </div>
+<div class="carte" style="margin-top:18px" id="bulletin">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2 style="color:var(--nuit);margin:0">📊 Les notes de mes élèves · devoirs et évaluation</h2>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="search" id="bq" placeholder="Rechercher un élève…" aria-label="Rechercher un élève" style="min-width:220px">
+      <a class="btn petit gris" href="{{ url_for('notes_des_devoirs') }}">Détail des devoirs</a>
+      <a class="btn petit gris" href="{{ url_for('evaluation_du_jour') }}">Évaluation du jour</a>
+    </div>
+  </div>
+  <p class="aide" style="margin:6px 0 0">Note /20 de chaque devoir et de l'évaluation, par groupe de cours. « — » = pas encore fait · ⏳ = commencé mais pas fini.</p>
+  {% for g in bulletin.groupes %}
+  <h3 class="groupe-titre">{{ g.nom }} <small>· {{ g.lignes|length }} élève(s){% if g.moy_eval is not none %} · évaluation : {{ g.nb_eval }} élève(s), moyenne {{ g.moy_eval|string|replace('.0','') }}/20{% endif %}</small></h3>
+  <div class="defile"><table class="tableau-notes res-table bul">
+    <thead><tr><th class="res-nom">Nom et prénom</th><th>Niv.</th>
+      {% for c in bulletin.colonnes %}<th>{{ c.titre }}</th>{% endfor %}<th>Moyenne devoirs</th><th class="th-eval">📝 Évaluation /20</th><th>Évaluation faite le</th></tr></thead>
+    <tbody>{% for l in g.lignes %}<tr data-nom="{{ l.e.prenom|lower }}">
+      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a></td>
+      <td>{{ l.e.niveau }}</td>
+      {% for c in bulletin.colonnes %}{% set x = l.devoirs.get(c.b) %}
+        <td class="res-n {{ 'res-vide' if not x else ('ok' if x.n >= 14 else ('moy' if x.n >= 10 else 'ko')) }}">{% if x %}{{ x.n|string|replace('.0','') }}{% if not x.fini %} ⏳{% endif %}{% else %}—{% endif %}</td>{% endfor %}
+      {% set m = l.moy_dev %}<td class="res-tot {{ '' if m is none else ('ok' if m >= 14 else ('moy' if m >= 10 else 'ko')) }}"><b>{{ m|string|replace('.0','') if m is not none else '—' }}</b></td>
+      {% set v = l.eval %}<td class="res-tot t20 {{ 'res-vide' if not v else ('ok' if v.n >= 14 else ('moy' if v.n >= 10 else 'ko')) }}">{% if v %}<b>{{ v.n|string|replace('.0','') }}</b><small> / 20</small>{% if not v.fini %} ⏳ <small>({{ v.faits }}/{{ v.total }})</small>{% endif %}{% else %}—{% endif %}</td>
+      <td class="aide" style="white-space:nowrap">{% if v %}{{ v.fin[8:10] }}/{{ v.fin[5:7] }} à {{ v.fin[11:16] }}{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="vide">Aucun élève.</p>{% endfor %}
+</div>
+<script>
+(function () { var q = document.getElementById("bq"); if (!q) return;
+  q.addEventListener("input", function () { var v = q.value.trim().toLowerCase();
+    document.querySelectorAll("#bulletin tbody tr").forEach(function (tr) { tr.hidden = v && tr.dataset.nom.indexOf(v) === -1; }); }); })();
+</script>
 {% endblock %}
