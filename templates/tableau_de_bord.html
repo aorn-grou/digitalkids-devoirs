@@ -73,7 +73,7 @@
       <a class="btn petit gris" href="{{ url_for('evaluation_du_jour') }}">Évaluation du jour</a>
     </div>
   </div>
-  <p class="aide" style="margin:6px 0 0">Note /20 de chaque devoir et de l'évaluation, par groupe de cours. « — » = pas encore fait · ⏳ = commencé mais pas fini.</p>
+  <p class="aide" style="margin:6px 0 0">Note /20 de chaque devoir et de l'évaluation, par groupe de cours. « — » = pas encore fait · ⏳ = commencé mais pas fini. Les notes se mettent à jour toutes seules chaque minute <span id="maj-notes"></span>.</p>
   {% for g in bulletin.groupes %}
   <h3 class="groupe-titre">{{ g.nom }} <small>· {{ g.lignes|length }} élève(s){% if g.moy_eval is not none %} · évaluation : {{ g.nb_eval }} élève(s), moyenne {{ g.moy_eval|string|replace('.0','') }}/20{% endif %}</small></h3>
   <div class="defile"><table class="tableau-notes res-table bul">
@@ -93,7 +93,24 @@
 </div>
 <script>
 (function () { var q = document.getElementById("bq"); if (!q) return;
-  q.addEventListener("input", function () { var v = q.value.trim().toLowerCase();
-    document.querySelectorAll("#bulletin tbody tr").forEach(function (tr) { tr.hidden = v && tr.dataset.nom.indexOf(v) === -1; }); }); })();
+  function filtrer() { var v = q.value.trim().toLowerCase();
+    document.querySelectorAll("#bulletin tbody tr").forEach(function (tr) { tr.hidden = v && tr.dataset.nom.indexOf(v) === -1; }); }
+  q.addEventListener("input", filtrer);
+  /* Les notes se mettent à jour toutes seules : chaque minute, on recharge seulement les tableaux de notes. */
+  setInterval(function () {
+    if (document.hidden) return;
+    fetch(location.href, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
+      if (!html) return;
+      var neuf = new DOMParser().parseFromString(html, "text/html").querySelectorAll("#bulletin .groupe-titre, #bulletin .defile, #bulletin > .vide");
+      var vieux = document.querySelectorAll("#bulletin .groupe-titre, #bulletin .defile, #bulletin > .vide");
+      if (!neuf.length) return;
+      var parent = document.getElementById("bulletin");
+      vieux.forEach(function (n) { n.remove(); });
+      neuf.forEach(function (n) { parent.appendChild(document.importNode(n, true)); });
+      filtrer();
+      var m = document.getElementById("maj-notes"); if (m) { var d = new Date(); m.textContent = "mis à jour à " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+    }).catch(function () {});
+  }, 60000);
+})();
 </script>
 {% endblock %}
