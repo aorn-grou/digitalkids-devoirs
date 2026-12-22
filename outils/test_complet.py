@@ -150,7 +150,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 8 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 8, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1, 2, 3 et évaluation)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 10 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 10, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 à 4 et évaluation)")
 pa, pb = A.app.test_client(), A.app.test_client()
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "mauvais"}).status_code == 200, "mauvais mot de passe animateur refusé")
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "heryhery"}).status_code == 302, "Mr Hery se connecte")
