@@ -169,6 +169,24 @@ CHAP = {
  "N2": {"e1": ch2(1), "e2": ch2(1), "e3": ch2(1), "e4": ch2(2), "e5": ch2(3), "e6": ch2(4), "e7": ch2(4), "e8": ch2(5), "e9": ch2(6), "e10": ch2(7),
         "e11": ch2(6), "e12": ch2(6), "e13": "Rappel niveau 1 · " + ch1(7), "e14": "Rappel niveau 1 · " + ch1(12), "e15": "Rappel niveau 1 · " + ch1(5)},
 }
+# ---- nom court pour le bulletin des parents (domaine · ce qui est noté) ; même nom = une seule note
+BUL = {
+ "N1": {"e1": "⌨️ Clavier et souris · Les bons doigts, la souris, les fenêtres", "e4": "⌨️ Clavier et souris · Les bons doigts, la souris, les fenêtres",
+        "e2": "✍️ Écrire · Majuscules et accents", "e3": "✍️ Écrire · Majuscules et accents",
+        "e5": "💻 Bases de l'ordinateur · Vrai ou faux",
+        "e6": "📁 Ranger ses fichiers · Dossiers, noms, Corbeille", "e7": "📁 Ranger ses fichiers · Dossiers, noms, Corbeille", "e8": "📁 Ranger ses fichiers · Dossiers, noms, Corbeille",
+        "e9": "⌨️ Raccourcis clavier · Copier, coller, enregistrer",
+        "e10": "🖼️ Writer · Faire une affiche", "e11": "⌨️ Vitesse de frappe · Taper sans regarder"},
+ "N2": {"e1": "🧩 Logique · Observer et trouver la règle", "e2": "🧩 Logique · Observer et trouver la règle", "e3": "🧩 Logique · Observer et trouver la règle",
+        "e4": "🤖 Algorithmes · Guider un robot pas à pas",
+        "e5": "🔐 Logique · Résoudre une énigme avec des indices",
+        "e6": "♟️ Stratégie · Réfléchir avant de jouer, lire une grille", "e7": "♟️ Stratégie · Réfléchir avant de jouer, lire une grille",
+        "e8": "🐞 Algorithmes · Mettre les étapes dans le bon ordre",
+        "e9": "🐱 Programmation Scratch · Les boucles (répéter)", "e11": "🐱 Programmation Scratch · Les boucles (répéter)", "e12": "🐱 Programmation Scratch · Les boucles (répéter)",
+        "e10": "🐱 Programmation Scratch · Les conditions (si… alors… sinon)",
+        "e13": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases", "e14": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases", "e15": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases"},
+}
+
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dessins_evaluation as DES
@@ -176,6 +194,7 @@ for nom, liste in (("N1", N1), ("N2", N2)):
     for e in liste:
         e["chapitre"] = CHAP[nom][e["id"]]
         e["dessin"] = getattr(DES, nom)[e["id"]]
+        e["bulletin"] = BUL[nom][e["id"]]
 
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
@@ -213,7 +232,7 @@ chemin_ok(GRILLE4)
 assert all(e.get("indice") and e.get("chapitre") for e in N1 + N2)
 
 for n, titre, ex in ((1, "Évaluation niveau 1 · Clavier, souris, dossiers et Writer", N1), (2, "Évaluation niveau 2 · Logique, algorithmes et Scratch", N2)):
-    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 3, "exercices": ex}
+    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 4, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-evaluation-1.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : évaluation niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices )")

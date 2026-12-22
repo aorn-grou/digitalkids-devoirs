@@ -24,7 +24,7 @@
   {% if chap_info %}
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table">
     <thead><tr><th class="res-nom">Élève</th><th>Faits</th>
-      {% for g in chap_info %}<th class="th-lecon-seule" title="Exercices {{ g.nums|join(', ') }} : {{ g.titres|join(' · ') }}"><span class="lc">{{ g.c }}</span><small class="res-ex">ex. {{ g.nums|join(', ') }}</small></th>{% endfor %}
+      {% for g in chap_info %}<th class="th-lecon-seule" title="Exercices {{ g.nums|join(', ') }} : {{ g.titres|join(' · ') }}">{% if g.dom %}<span class="dom">{{ g.dom }}</span>{% endif %}<span class="lc">{{ g.quoi }}</span><small class="res-ex">{{ g.lecons|join(' + ') }} · ex. {{ g.nums|join(', ') }}</small></th>{% endfor %}
       <th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
       <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
@@ -36,7 +36,7 @@
     <tfoot><tr><td class="res-nom"><b>Moyenne de la classe</b></td><td></td>
       {% for g in chap_info %}<td class="res-n"><b>{{ g.moy|string|replace('.0','') if g.moy is not none else '·' }}</b></td>{% endfor %}<td></td><td></td></tr></tfoot>
   </table></div>
-  <p class="aide" style="margin:8px 0 0"><b>Une colonne par leçon</b> : la note /20 d'une leçon est la moyenne de ses exercices (un exercice pas fait compte 0). C'est la note à mettre sur le bulletin. <b>Total /20</b> = toutes les notes / {{ exos|length }} exercices.</p>
+  <p class="aide" style="margin:8px 0 0"><b>Une colonne par ligne du bulletin</b> : la note /20 est la moyenne des exercices de cette ligne (un exercice pas fait compte 0). Sous chaque titre : la leçon et les numéros d'exercices. <b>Total /20</b> = toutes les notes / {{ exos|length }} exercices.</p>
   <details class="detail-ex no-print" style="margin-top:14px"><summary><b>Voir le détail exercice par exercice</b></summary>
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table-ex">
     <thead>{% if chapitres %}<tr class="ligne-lecons"><th class="res-nom"></th><th></th><th></th>{% for g in groupes_lecon %}<th colspan="{{ g.n }}" class="th-lecon">{{ g.c or '—' }}</th>{% endfor %}<th></th><th></th></tr>{% endif %}

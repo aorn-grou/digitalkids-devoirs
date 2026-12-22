@@ -1354,14 +1354,15 @@ def resultats_devoir(devoir_id):
     moy_ex = {x["id"]: moyenne([p["notes"][x["id"]] for p in participants if x["id"] in p["notes"]]) for x in exos}
     finis = sum(1 for p in participants if p["faits"] == len(exos))
     # bulletin : note /20 par chapitre (un exercice pas fait compte 0)
+    cle = lambda x: x.get("bulletin") or x.get("chapitre")   # nom court du bulletin, sinon la leçon
     chapitres = []
     for x in exos:
-        if x.get("chapitre") and x["chapitre"] not in chapitres:
-            chapitres.append(x["chapitre"])
+        if cle(x) and cle(x) not in chapitres:
+            chapitres.append(cle(x))
     for p in participants:
         p["chap"] = {}
         for c in chapitres:
-            ids = [x["id"] for x in exos if x.get("chapitre") == c]
+            ids = [x["id"] for x in exos if cle(x) == c]
             p["chap"][c] = round(sum(p["notes"].get(i, 0) for i in ids) / len(ids), 1)
     # entête : la leçon au-dessus de ses exercices (exercices qui se suivent dans la même leçon = une seule case)
     groupes_lecon = []
@@ -1373,9 +1374,15 @@ def resultats_devoir(devoir_id):
             groupes_lecon.append({"c": c, "n": 1})
     chap_info = []
     for c in chapitres:
-        nums = [i for i, x in enumerate(exos, 1) if x.get("chapitre") == c]
+        nums = [i for i, x in enumerate(exos, 1) if cle(x) == c]
         vals = [p["chap"][c] for p in participants]
-        chap_info.append({"c": c, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
+        lecons = []
+        for i in nums:
+            l = (exos[i - 1].get("chapitre") or "").replace("Rappel niveau 1 · ", "N1 ")
+            if l and l not in lecons:
+                lecons.append(l)
+        dom, _, quoi = c.partition(" · ")
+        chap_info.append({"c": c, "dom": dom if quoi else "", "quoi": quoi or c, "lecons": lecons, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
                           "moy": round(sum(vals) / len(vals), 1) if vals else None})
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)

@@ -912,3 +912,5 @@ input.sc-val{min-width:0}
 .tableau-notes th.th-lecon-seule{min-width:120px;max-width:160px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;vertical-align:bottom;text-align:center}
 .th-lecon-seule .lc{display:block;white-space:normal!important;overflow:visible;color:#0B47C4;font-weight:800;font-size:12.5px;line-height:1.25;text-transform:none;letter-spacing:0}
 .detail-ex summary{cursor:pointer;color:#0B47C4;padding:6px 0}
+
+.th-lecon-seule .dom{display:block;font-size:11px;font-weight:800;color:#5b6b8c;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;white-space:normal}
