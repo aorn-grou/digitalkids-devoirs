@@ -1363,7 +1363,15 @@ def resultats_devoir(devoir_id):
         for c in chapitres:
             ids = [x["id"] for x in exos if x.get("chapitre") == c]
             p["chap"][c] = round(sum(p["notes"].get(i, 0) for i in ids) / len(ids), 1)
-    return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents,
+    # entête : la leçon au-dessus de ses exercices (exercices qui se suivent dans la même leçon = une seule case)
+    groupes_lecon = []
+    for x in exos:
+        c = x.get("chapitre") or ""
+        if groupes_lecon and groupes_lecon[-1]["c"] == c:
+            groupes_lecon[-1]["n"] += 1
+        else:
+            groupes_lecon.append({"c": c, "n": 1})
+    return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)
 
 

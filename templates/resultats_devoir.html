@@ -22,8 +22,9 @@
   </div>
   {% if participants %}
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table">
-    <thead><tr><th class="res-nom">Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
-      {% for x in exos %}<th title="{{ x.titre }}{% if x.chapitre %} — {{ x.chapitre }}{% endif %}">{{ loop.index }}<br><small>{{ x.titre|truncate(14, true, '…') }}</small>{% if x.chapitre %}<br><small class="res-chap">{{ x.chapitre.split(' · ')[-1]|truncate(16, true, '…') }}</small>{% endif %}</th>{% endfor %}<th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
+    <thead>{% if chapitres %}<tr class="ligne-lecons"><th class="res-nom"></th><th></th><th></th>{% for g in groupes_lecon %}<th colspan="{{ g.n }}" class="th-lecon">{{ g.c or '—' }}</th>{% endfor %}<th></th><th></th></tr>{% endif %}
+    <tr><th class="res-nom">Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
+      {% for x in exos %}<th title="{{ x.titre }}{% if x.chapitre %} — {{ x.chapitre }}{% endif %}">{{ loop.index }}<br><small class="res-ex">{{ x.titre }}</small></th>{% endfor %}<th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
       <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
       {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>

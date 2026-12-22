@@ -901,3 +901,10 @@ input.sc-val{min-width:0}
 .groupe-titre{margin:18px 0 6px;color:#fff;background:linear-gradient(90deg,#0B47C4,#2F7BFF);padding:7px 14px;border-radius:10px;font-size:16px}
 .groupe-titre small{font-weight:600;opacity:.9}
 .bul th.th-eval,.bul td.t20{background:#FFF8E1}
+
+/* Résultats : la leçon au-dessus de ses exercices */
+.ligne-lecons th{background:#EAF1FF;color:#0B47C4;font-size:12px;font-weight:800;text-transform:none;letter-spacing:0;border-left:3px solid #fff;border-right:3px solid #fff;white-space:normal;line-height:1.25;padding:6px 8px}
+.ligne-lecons th:empty{background:transparent}
+.th-lecon{border-bottom:3px solid #0B47C4!important;min-width:90px}
+.res-ex{display:block;white-space:normal;min-width:80px;max-width:120px;margin:0 auto;line-height:1.2}
+@media print{.ligne-lecons th{background:#eee!important;color:#000!important}}
