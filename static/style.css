@@ -908,3 +908,7 @@ input.sc-val{min-width:0}
 .th-lecon{border-bottom:3px solid #0B47C4!important;min-width:90px}
 .res-ex{display:block;white-space:normal;min-width:80px;max-width:120px;margin:0 auto;line-height:1.2}
 @media print{.ligne-lecons th{background:#eee!important;color:#000!important}}
+
+.tableau-notes th.th-lecon-seule{min-width:120px;max-width:160px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;vertical-align:bottom;text-align:center}
+.th-lecon-seule .lc{display:block;white-space:normal!important;overflow:visible;color:#0B47C4;font-weight:800;font-size:12.5px;line-height:1.25;text-transform:none;letter-spacing:0}
+.detail-ex summary{cursor:pointer;color:#0B47C4;padding:6px 0}

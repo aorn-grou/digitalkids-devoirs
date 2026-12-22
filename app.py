@@ -1371,7 +1371,13 @@ def resultats_devoir(devoir_id):
             groupes_lecon[-1]["n"] += 1
         else:
             groupes_lecon.append({"c": c, "n": 1})
-    return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon,
+    chap_info = []
+    for c in chapitres:
+        nums = [i for i, x in enumerate(exos, 1) if x.get("chapitre") == c]
+        vals = [p["chap"][c] for p in participants]
+        chap_info.append({"c": c, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
+                          "moy": round(sum(vals) / len(vals), 1) if vals else None})
+    return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)
 
 

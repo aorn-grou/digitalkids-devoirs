@@ -504,7 +504,7 @@ j = ce.post("/api/valider", json={"devoir": evid, "ex": "e5", "reponse": [True, 
 ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluation : pas de note ni de corrigé renvoyés à l'élève")
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
-ok("Notes par chapitre" in hr and "Leçon 12 · Grande révision du niveau 1" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
+ok("Une colonne par leçon" in hr and "Leçon 12 · Grande révision du niveau 1" in hr and "Voir le détail exercice par exercice" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
 hj = c.get("/animateur/evaluation-du-jour").get_data(as_text=True)
 ok(ev["prenom"] in hj and "/ 20" in hj, "évaluation du jour : nom de l'élève et note /20 affichés pour le prof")
 # l'élève finit toute l'évaluation : il voit sa note /20 à la fin et dans « Mes devoirs »
