@@ -33,7 +33,7 @@
       <td class="aide" style="white-space:nowrap">{{ l.debut[11:16] }} → {{ l.fin[11:16] }}</td>
     </tr>{% endfor %}</tbody>
   </table></div>
-  <p class="aide" style="margin:8px 0 0">{{ b.lignes|length }} élève(s). Note /20 = toutes les notes additionnées puis divisées par {{ b.lignes[0].total }} exercices (un exercice pas fait compte 0).</p>
+  <p class="aide" style="margin:8px 0 0">{{ b.lignes|length }} élève(s). Note /20 = moyenne des matières du bulletin (chaque matière = moyenne de ses exercices ; un exercice pas fait compte 0).</p>
   {% else %}<p class="vide" style="margin-top:10px">Aucun élève n'a fait cette évaluation ce jour-là.</p>{% endif %}
 </div>
 {% else %}<p class="vide">Aucune évaluation pour l'instant.</p>{% endfor %}

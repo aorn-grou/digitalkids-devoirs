@@ -683,10 +683,11 @@ def mes_devoirs():
     devoirs = []
     for r in devoirs_de(e):
         d = json.loads(r["contenu"])
-        notes = [x["note"] for x in db().execute("SELECT note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))]
+        nd = {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}
+        notes = list(nd.values())
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
                         "faits": len(notes), "examen": bool(d.get("examen")),
-                        "moyenne": (note_sur20(notes, len(d["exercices"])) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
+                        "moyenne": (note_eval(d, nd) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
     return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs)
 
 
@@ -709,8 +710,24 @@ def devoir(devoir_id):
                                  {"note": x["note"], "corrige": ex.get("corrige", ""), "reponse": json.loads(x["reponse"])})
     note_finale = None
     if d.get("examen") and len(faits) == len(d["exercices"]):
-        note_finale = note_sur20([x["note"] for x in db().execute("SELECT note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id))], len(d["exercices"]))
+        note_finale = note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id))})
     return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale)
+
+
+def note_eval(d, notes):
+    """Note /20 d'un devoir ou d'une évaluation. notes = {id exercice: note}.
+    Évaluation avec lignes de bulletin : moyenne des lignes du bulletin (chaque ligne = moyenne de ses exercices,
+    un exercice pas fait compte 0). Sinon : toutes les notes / nombre d'exercices."""
+    exos = d["exercices"]
+    if not exos:
+        return 0
+    cle = lambda x: x.get("bulletin") or x.get("chapitre")
+    if d.get("examen") and all(cle(x) for x in exos):
+        groupes = {}
+        for x in exos:
+            groupes.setdefault(cle(x), []).append(notes.get(x["id"], 0) or 0)
+        return round(sum(sum(v) / len(v) for v in groupes.values()) / len(groupes), 1)
+    return round(sum(v or 0 for v in notes.values()) / len(exos), 1)
 
 
 def note_sur20(notes, nb_exos):
@@ -750,7 +767,7 @@ def valider():
     if d.get("examen"):   # évaluation : pas de note par exercice ni de corrigé ; la note /20 s'affiche quand tout est fini
         fini = len(notes) == len(d["exercices"])
         return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]),
-                       moyenne=note_sur20(notes, len(d["exercices"])) if fini else None)
+                       moyenne=note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}) if fini else None)
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
 
 
@@ -1285,7 +1302,7 @@ def evaluation_du_jour():
             continue
         nb = len(d["exercices"])
         par_eleve = {}
-        for x in db().execute("SELECT eleve_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
+        for x in db().execute("SELECT eleve_id, ex_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
             par_eleve.setdefault(x["eleve_id"], []).append(x)
         lignes = []
         for eid, reps in par_eleve.items():
@@ -1294,7 +1311,7 @@ def evaluation_du_jour():
                 continue
             e = eleves[eid]
             lignes.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "faits": len(reps), "total": nb,
-                           "sur20": note_sur20([x["note"] for x in reps], nb), "debut": dates[0], "fin": dates[-1]})
+                           "sur20": note_eval(d, {x["ex_id"]: x["note"] for x in reps}), "debut": dates[0], "fin": dates[-1]})
         lignes.sort(key=lambda l: l["e"]["prenom"].lower())
         blocs.append({"r": r, "lignes": lignes, "classe": nom_classes().get(r["classe_id"])})
     return render_template("evaluation_du_jour.html", jour=jour, blocs=blocs, aujourdhui=maintenant()[:10])
@@ -1313,7 +1330,7 @@ def notes_des_devoirs():
             continue
         nb = len(d["exercices"])
         par_eleve = {}
-        for x in db().execute("SELECT eleve_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
+        for x in db().execute("SELECT eleve_id, ex_id, note, date FROM reponses WHERE devoir_id=?", (r["id"],)):
             par_eleve.setdefault(x["eleve_id"], []).append(x)
         lignes = []
         for eid, reps in par_eleve.items():
@@ -1322,7 +1339,7 @@ def notes_des_devoirs():
             dates = sorted(x["date"] for x in reps)
             e = eleves[eid]
             lignes.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "faits": len(reps), "total": nb, "fini": len(reps) == nb,
-                           "sur20": note_sur20([x["note"] for x in reps], nb), "debut": dates[0], "fin": dates[-1]})
+                           "sur20": note_eval(d, {x["ex_id"]: x["note"] for x in reps}), "debut": dates[0], "fin": dates[-1]})
         lignes.sort(key=lambda l: l["fin"], reverse=True)
         blocs.append({"r": r, "lignes": lignes, "classe": nom_classes().get(r["classe_id"]), "nb": nb})
     return render_template("notes_des_devoirs.html", blocs=blocs)
@@ -1347,7 +1364,7 @@ def resultats_devoir(devoir_id):
             dates = [v["date"] for v in reps[e["id"]].values()]
             participants.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "notes": notes, "faits": len(notes),
                                  "moyenne": moyenne(list(notes.values())), "debut": min(dates), "fin": max(dates),
-                                 "total": round(sum(notes.values()), 1), "sur20": round(sum(notes.values()) / len(exos), 1) if exos else 0})
+                                 "total": round(sum(notes.values()), 1), "sur20": note_eval(d, notes)})
         elif meme_classe(e["classe_id"], r["classe_id"]) and e["niveau"] == r["niveau"]:
             absents.append({"e": e, "cr": noms_cr.get(e["creneau_id"])})
     participants.sort(key=lambda p: (-p["faits"], -(p["moyenne"] or 0), p["e"]["prenom"].lower()))
@@ -1572,13 +1589,13 @@ def notes_par_groupe(eleves_):
         base = re.sub(r"^n\d+-", "", base)
         if not d.get("examen") and base not in colonnes:
             colonnes.append(base)
-        devoirs[(r["classe_id"], r["niveau"], base)] = {"id": r["id"], "nb": len(d["exercices"]), "examen": bool(d.get("examen"))}
+        devoirs[(r["classe_id"], r["niveau"], base)] = {"id": r["id"], "nb": len(d["exercices"]), "examen": bool(d.get("examen")), "d": d}
     def num(b):
         m = re.search(r"(\d+)$", b)
         return int(m.group(1)) if m else 0
     colonnes.sort(key=lambda b: (b.startswith("evaluation"), num(b)))
     reps = {}
-    for x in db().execute("SELECT eleve_id, devoir_id, note, date FROM reponses"):
+    for x in db().execute("SELECT eleve_id, devoir_id, ex_id, note, date FROM reponses"):
         reps.setdefault((x["eleve_id"], x["devoir_id"]), []).append(x)
     groupes = {}
     for e in eleves_:
@@ -1599,14 +1616,14 @@ def notes_par_groupe(eleves_):
             dv = devoirs.get((e["classe_id"], e["niveau"], b))
             rr = reps.get((e["id"], dv["id"])) if dv else None
             if rr:
-                n = note_sur20([x["note"] for x in rr], dv["nb"])
+                n = note_eval(dv["d"], {x["ex_id"]: x["note"] for x in rr})
                 ligne["devoirs"][b] = {"n": n, "fini": len(rr) == dv["nb"]}
                 notes_dev.append(n)
         ligne["moy_dev"] = round(sum(notes_dev) / len(notes_dev), 1) if notes_dev else None
         for (cid, niv, b), dv in devoirs.items():
             if dv["examen"] and cid == e["classe_id"] and niv == e["niveau"] and reps.get((e["id"], dv["id"])):
                 rr = reps[(e["id"], dv["id"])]
-                ligne["eval"] = {"n": note_sur20([x["note"] for x in rr], dv["nb"]), "fini": len(rr) == dv["nb"],
+                ligne["eval"] = {"n": note_eval(dv["d"], {x["ex_id"]: x["note"] for x in rr}), "fini": len(rr) == dv["nb"],
                                  "faits": len(rr), "total": dv["nb"], "fin": max(x["date"] for x in rr)}
         g["lignes"].append(ligne)
     out = sorted(groupes.values(), key=lambda g: g["ordre"])
