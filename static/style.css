@@ -914,3 +914,5 @@ input.sc-val{min-width:0}
 .detail-ex summary{cursor:pointer;color:#0B47C4;padding:6px 0}
 
 .th-lecon-seule .dom{display:block;font-size:11px;font-weight:800;color:#5b6b8c;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;white-space:normal}
+
+.th-lecon-seule .bareme{display:inline-block;margin-top:4px;background:#0B47C4;color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;text-transform:none}

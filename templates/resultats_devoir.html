@@ -24,20 +24,19 @@
   {% if chap_info %}
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table">
     <thead><tr><th class="res-nom">Élève</th><th>Faits</th>
-      {% for g in chap_info %}<th class="th-lecon-seule" title="Exercices {{ g.nums|join(', ') }} : {{ g.titres|join(' · ') }}">{% if g.dom %}<span class="dom">{{ g.dom }}</span>{% endif %}<span class="lc">{{ g.quoi }}</span><small class="res-ex">{{ g.lecons|join(' + ') }} · ex. {{ g.nums|join(', ') }}</small></th>{% endfor %}
+      {% for g in chap_info %}<th class="th-lecon-seule" title="Exercices {{ g.nums|join(', ') }} : {{ g.titres|join(' · ') }}">{% if g.dom %}<span class="dom">{{ g.dom }}</span>{% endif %}<span class="lc">{{ g.quoi }}</span><small class="res-ex">{{ g.lecons|join(' + ') }} · ex. {{ g.nums|join(', ') }}</small>{% if g.bar %}<span class="bareme">sur {{ g.bar }} pts</span>{% endif %}</th>{% endfor %}
       <th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
       <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
       <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
-      {% for g in chap_info %}{% set n = p.chap[g.c] %}<td class="res-n {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}">{{ n|string|replace('.0','') }}</td>{% endfor %}
-      {% set somme = p.chap.values()|sum %}
-      {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small><br><small class="aide">{{ somme|round(1)|string|replace('.0','') }} / {{ chap_info|length * 20 }}</small></td>
+      {% for g in chap_info %}{% set n = p.chap[g.c] %}<td class="res-n {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}">{% if g.bar %}<b>{{ p.pts[g.c]|string|replace('.0','') }}</b><small> / {{ g.bar }}</small>{% else %}{{ n|string|replace('.0','') }}{% endif %}</td>{% endfor %}
+      {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
       <td class="aide" style="white-space:nowrap">{{ p.fin[8:10] }}/{{ p.fin[5:7] }} à {{ p.fin[11:16] }}</td>
     </tr>{% endfor %}</tbody>
     <tfoot><tr><td class="res-nom"><b>Moyenne de la classe</b></td><td></td>
-      {% for g in chap_info %}<td class="res-n"><b>{{ g.moy|string|replace('.0','') if g.moy is not none else '·' }}</b></td>{% endfor %}<td></td><td></td></tr></tfoot>
+      {% for g in chap_info %}<td class="res-n"><b>{% if g.bar %}{{ g.moy_pts|string|replace('.0','') if g.moy_pts is not none else '·' }}</b><small> / {{ g.bar }}</small>{% else %}{{ g.moy|string|replace('.0','') if g.moy is not none else '·' }}</b>{% endif %}</td>{% endfor %}<td class="res-tot"><b>{{ (moy_gen|string|replace('.0','')) if moy_gen is not none else '·' }}</b><small> / 20</small></td><td></td></tr></tfoot>
   </table></div>
-  <p class="aide" style="margin:8px 0 0"><b>Une colonne par ligne du bulletin</b> : la note /20 est la moyenne des exercices de cette ligne (un exercice pas fait compte 0). Sous chaque titre : la leçon et les numéros d'exercices. <b>Total /20</b> = les {{ chap_info|length }} notes additionnées (sur {{ chap_info|length * 20 }}) puis divisées par {{ chap_info|length }}.</p>
+  <p class="aide" style="margin:8px 0 0">{% if chap_info[0].bar %}<b>Chaque matière a ses points</b> (sous le titre : « sur 4 pts », « sur 2 pts »…). Le <b>Total /20</b> = tous les points additionnés : {{ chap_info|map(attribute='bar')|join(' + ') }} = 20. Un exercice pas fait compte 0.{% else %}<b>Une colonne par ligne du bulletin</b> : la note /20 est la moyenne des exercices de cette ligne. <b>Total /20</b> = moyenne des lignes.{% endif %}</p>
   <details class="detail-ex no-print" style="margin-top:14px" data-note="le Total /20 est calculé avec les lignes du bulletin"><summary><b>Voir le détail exercice par exercice</b></summary>
   <div class="defile" style="margin-top:12px"><table class="tableau-notes res-table" id="res-table-ex">
     <thead>{% if chapitres %}<tr class="ligne-lecons"><th class="res-nom"></th><th></th><th></th>{% for g in groupes_lecon %}<th colspan="{{ g.n }}" class="th-lecon">{{ g.c or '—' }}</th>{% endfor %}<th></th><th></th></tr>{% endif %}

@@ -722,12 +722,25 @@ def note_eval(d, notes):
     if not exos:
         return 0
     cle = lambda x: x.get("bulletin") or x.get("chapitre")
+    if d.get("examen") and all(cle(x) and x.get("bareme") for x in exos):
+        return round(sum(points_lignes(d, notes).values()), 1)
     if d.get("examen") and all(cle(x) for x in exos):
         groupes = {}
         for x in exos:
             groupes.setdefault(cle(x), []).append(notes.get(x["id"], 0) or 0)
         return round(sum(sum(v) / len(v) for v in groupes.values()) / len(groupes), 1)
     return round(sum(v or 0 for v in notes.values()) / len(exos), 1)
+
+
+def points_lignes(d, notes):
+    """Évaluation avec barème : les points de chaque ligne du bulletin (ex. 3.5 sur 4).
+    Points = moyenne des exercices de la ligne (sur 20) ramenée au barème de la ligne, arrondie à 0,1."""
+    groupes, bar = {}, {}
+    for x in d["exercices"]:
+        c = x.get("bulletin") or x.get("chapitre")
+        groupes.setdefault(c, []).append(notes.get(x["id"], 0) or 0)
+        bar[c] = x["bareme"]
+    return {c: round(sum(v) / len(v) / 20 * bar[c], 1) for c, v in groupes.items()}
 
 
 def note_sur20(notes, nb_exos):
@@ -1376,7 +1389,9 @@ def resultats_devoir(devoir_id):
     for x in exos:
         if cle(x) and cle(x) not in chapitres:
             chapitres.append(cle(x))
+    avec_bareme = d.get("examen") and exos and all(cle(x) and x.get("bareme") for x in exos)
     for p in participants:
+        p["pts"] = points_lignes(d, p["notes"]) if avec_bareme else {}
         p["chap"] = {}
         for c in chapitres:
             ids = [x["id"] for x in exos if cle(x) == c]
@@ -1399,7 +1414,9 @@ def resultats_devoir(devoir_id):
             if l and l not in lecons:
                 lecons.append(l)
         dom, _, quoi = c.partition(" · ")
-        chap_info.append({"c": c, "dom": dom if quoi else "", "quoi": quoi or c, "lecons": lecons, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
+        bar = next((x.get("bareme") for x in exos if cle(x) == c), None) if avec_bareme else None
+        moy_pts = round(sum(p["pts"][c] for p in participants) / len(participants), 1) if bar and participants else None
+        chap_info.append({"c": c, "bar": bar, "moy_pts": moy_pts, "dom": dom if quoi else "", "quoi": quoi or c, "lecons": lecons, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
                           "moy": round(sum(vals) / len(vals), 1) if vals else None})
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)

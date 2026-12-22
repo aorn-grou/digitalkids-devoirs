@@ -187,6 +187,20 @@ BUL = {
         "e13": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases", "e14": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases", "e15": "💻 Révision du niveau 1 · Raccourcis, fichiers, bases"},
 }
 
+# ---- barème : combien de points vaut chaque ligne du bulletin (le total fait 20)
+BAREME = {
+ "N1": {"⌨️ Clavier et souris · Les bons doigts, la souris, les fenêtres": 3, "✍️ Écrire · Majuscules et accents": 3,
+        "💻 Bases de l'ordinateur · Vrai ou faux": 2, "📁 Ranger ses fichiers · Dossiers, noms, Corbeille": 4,
+        "⌨️ Raccourcis clavier · Copier, coller, enregistrer": 2, "🖼️ Writer · Faire une affiche": 3, "⌨️ Vitesse de frappe · Taper sans regarder": 3},
+ "N2": {"🧩 Logique · Observer et trouver la règle": 4, "🤖 Algorithmes · Guider un robot pas à pas": 2,
+        "🔐 Logique · Résoudre une énigme avec des indices": 2, "♟️ Stratégie · Réfléchir avant de jouer, lire une grille": 3,
+        "🐞 Algorithmes · Mettre les étapes dans le bon ordre": 2, "🐱 Programmation Scratch · Les boucles (répéter)": 3,
+        "🐱 Programmation Scratch · Les conditions (si… alors… sinon)": 2, "💻 Révision du niveau 1 · Raccourcis, fichiers, bases": 2},
+}
+for _n, _b in BAREME.items():
+    assert sum(_b.values()) == 20, (_n, sum(_b.values()))
+    assert set(_b) == set(BUL[_n].values()), _n
+
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dessins_evaluation as DES
@@ -195,6 +209,7 @@ for nom, liste in (("N1", N1), ("N2", N2)):
         e["chapitre"] = CHAP[nom][e["id"]]
         e["dessin"] = getattr(DES, nom)[e["id"]]
         e["bulletin"] = BUL[nom][e["id"]]
+        e["bareme"] = BAREME[nom][e["bulletin"]]
 
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
@@ -232,7 +247,7 @@ chemin_ok(GRILLE4)
 assert all(e.get("indice") and e.get("chapitre") for e in N1 + N2)
 
 for n, titre, ex in ((1, "Évaluation niveau 1 · Clavier, souris, dossiers et Writer", N1), (2, "Évaluation niveau 2 · Logique, algorithmes et Scratch", N2)):
-    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 4, "exercices": ex}
+    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 5, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-evaluation-1.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : évaluation niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices )")
