@@ -507,6 +507,7 @@ ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluati
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
 ok("Résultats de l'examen d'évaluation" in hr and "Résultats du devoir à la maison" in rr, "titre : examen d'évaluation / devoir à la maison bien distingués")
+ok( "🎓 Évaluation" in hr and "📝 Devoir 4" in hr and 'onglet-res exam' in hr, "résultats : titre « évaluation » et boutons Devoir 1…4 / Évaluation")
 ok("Chaque matière a ses points" in hr and "Ranger ses fichiers" in hr and "Voir le détail exercice par exercice" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
 ok(s.count('class="th-lecon-seule"') == 3 if (s := hr) else False, "résultats de l'évaluation : 3 grandes colonnes seulement")
 ok("Ordinateur et fichiers" in hr and "sur 9 pts" in hr and "sur 8 pts" in hr and "9 + 8 + 3 = 20" in hr, "résultats : 3 colonnes 9 + 8 + 3 = 20 pts")

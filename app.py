@@ -1496,8 +1496,19 @@ def resultats_devoir(devoir_id):
                      "moy_chap": {g["c"]: moy_grp([q["chap"].get(g["c"]) for q in v]) for g in chap_info},
                      "moy_ex": {x["id"]: moyenne([q["notes"][x["id"]] for q in v if x["id"] in q["notes"]]) for x in exos},
                      "moy_gen": moyenne([q["sur20"] for q in v])} for k, v in sorted(groupes_part.items(), key=lambda kv: kv[0])]
+    # boutons pour passer d'un devoir à l'autre et à l'évaluation (même classe, niveaux 1 et 2)
+    onglets = {}
+    for x in db().execute("SELECT id, niveau, contenu FROM devoirs WHERE classe_id IS ?", (r["classe_id"],)):
+        if not peut_voir(r["classe_id"]):
+            break
+        ex = json.loads(x["contenu"]).get("examen")
+        m = re.search(r"-(devoir|evaluation)-(\d+)$", x["id"])
+        num = int(m.group(2)) if m else 0
+        nom = ("🎓 Évaluation" + (f" {num}" if num > 1 else "")) if ex else f"📝 Devoir {num}"
+        onglets.setdefault(x["niveau"], []).append({"id": x["id"], "nom": nom, "ordre": (1 if ex else 0, num), "actif": x["id"] == devoir_id, "examen": bool(ex)})
+    onglets = [(n, sorted(v, key=lambda o: o["ordre"])) for n, v in sorted(onglets.items())]
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
-                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part, examen=bool(d.get("examen")))
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part, examen=bool(d.get("examen")), onglets=onglets)
 
 
 @app.route("/animateur/apercu/<devoir_id>")

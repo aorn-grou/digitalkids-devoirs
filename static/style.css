@@ -917,3 +917,10 @@ input.sc-val{min-width:0}
 
 .th-lecon-seule .bareme{display:inline-block;margin-top:4px;background:#0B47C4;color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;text-transform:none}
 .grp-titre{margin:18px 0 0;font-size:1.05rem;color:var(--nuit);border-left:5px solid var(--bleu,#1d4ed8);padding:4px 10px;background:#F7F9FD;border-radius:6px}
+.onglets-res{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.onglets-ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.onglets-niv{font-weight:800;color:var(--nuit);min-width:72px}
+.onglet-res{border:2px solid var(--gris-200,#e2e8f0);background:#fff;color:var(--nuit);border-radius:99px;padding:7px 14px;font-weight:700;text-decoration:none;font-size:14px}
+.onglet-res.exam{border-color:#7c3aed;color:#6d28d9}
+.onglet-res.actif{background:var(--nuit,#0b1f4d);border-color:var(--nuit,#0b1f4d);color:#fff}
+.onglet-res.exam.actif{background:#6d28d9;border-color:#6d28d9}
