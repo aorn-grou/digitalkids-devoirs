@@ -4,7 +4,7 @@
 {% block qui %}{% include '_qui.html' %}{% endblock %}
 {% block contenu %}
 <a class="aide no-print" href="{{ url_for('devoirs_admin') }}">← Tous les devoirs</a>
-<h1 class="titre-page">Résultats du devoir</h1>
+<h1 class="titre-page">{% if examen %}📝 Résultats de l'examen d'évaluation{% else %}📘 Résultats du devoir à la maison{% endif %}</h1>
 <p class="sous"><b>{{ r.titre }}</b> · niveau {{ r.niveau }} · {{ r.semaine }}</p>
 <div class="kpis">
   <div class="kpi"><span class="v">{{ participants|length }}</span><span class="l">élève(s) ont participé</span></div>

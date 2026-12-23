@@ -1497,7 +1497,7 @@ def resultats_devoir(devoir_id):
                      "moy_ex": {x["id"]: moyenne([q["notes"][x["id"]] for q in v if x["id"] in q["notes"]]) for x in exos},
                      "moy_gen": moyenne([q["sur20"] for q in v])} for k, v in sorted(groupes_part.items(), key=lambda kv: kv[0])]
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
-                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part)
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part, examen=bool(d.get("examen")))
 
 
 @app.route("/animateur/apercu/<devoir_id>")
