@@ -714,6 +714,27 @@ def devoir(devoir_id):
     return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale)
 
 
+# devoirs à la maison : 3 grandes colonnes (mêmes exercices dans tous les devoirs d'un niveau).
+# Le total /20 ne change pas (moyenne des exercices) : chaque exercice vaut 20 / nombre d'exercices points.
+GROUPES_DEVOIR = {
+    1: [("⌨️ Clavier et écriture", ["e1", "e2", "e3", "e11"], "Bons doigts + majuscules + accents + vitesse"),
+        ("📁 Ordinateur et fichiers", ["e4", "e5", "e6", "e7", "e8", "e9"], "Fenêtres + vrai/faux + dossiers + noms + raccourcis"),
+        ("🖼️ Writer", ["e10"], "Faire une affiche")],
+    2: [("🧩 Logique et stratégie", ["e1", "e2", "e3", "e6", "e7", "e8", "e9", "e10"], "Suites + intrus + pair/impair + cadenas + Mastermind + Tangram + morpion + coordonnées"),
+        ("🐱 Algorithmes et Scratch", ["e5", "e11", "e12", "e13", "e14", "e15"], "Labyrinthe + ordre + boucles + si/sinon + Scratch + familles de blocs"),
+        ("🖼️ Writer", ["e4"], "Faire une affiche")],
+}
+
+
+def groupes_devoir(d, niveau):
+    """Les 3 colonnes d'un devoir à la maison, ou None si ce devoir n'a pas la forme habituelle."""
+    g = GROUPES_DEVOIR.get(niveau)
+    if d.get("examen") or not g:
+        return None
+    ids = sorted(x["id"] for x in d["exercices"])
+    return g if sorted(i for _, l, _ in g for i in l) == ids else None
+
+
 def note_eval(d, notes):
     """Note /20 d'un devoir ou d'une évaluation. notes = {id exercice: note}.
     Évaluation avec lignes de bulletin : moyenne des lignes du bulletin (chaque ligne = moyenne de ses exercices,
@@ -1443,8 +1464,22 @@ def resultats_devoir(devoir_id):
             G["moy_pts"] = round(sum(p["pts"][G["c"]] for p in participants) / len(participants), 1) if participants else None
             G["moy"] = None
         chap_info = grands
+    devoir_3col = False
+    gd = groupes_devoir(d, r["niveau"]) if not chap_info else None
+    if gd and exos:
+        devoir_3col, nb, rang = True, len(exos), {x["id"]: i for i, x in enumerate(exos, 1)}
+        chap_info = []
+        for nom, ids, detail in gd:
+            G = {"c": nom, "bar": round(20 * len(ids) / nb, 1), "dom": "", "quoi": nom, "lecons": [detail],
+                 "nums": sorted(rang[i] for i in ids), "titres": [exos[rang[i] - 1]["titre"] for i in ids], "lignes": ids, "moy": None}
+            for p in participants:
+                p.setdefault("pts", {}); p.setdefault("chap", {})
+                p["pts"][nom] = round(sum(p["notes"].get(i, 0) or 0 for i in ids) / nb, 1)
+                p["chap"][nom] = round(sum(p["notes"].get(i, 0) or 0 for i in ids) / len(ids), 1)
+            G["moy_pts"] = round(sum(p["pts"][nom] for p in participants) / len(participants), 1) if participants else None
+            chap_info.append(G)
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
-                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col)
 
 
 @app.route("/animateur/apercu/<devoir_id>")
