@@ -505,6 +505,8 @@ ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluati
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
 ok("Chaque matière a ses points" in hr and "Ranger ses fichiers" in hr and "Voir le détail exercice par exercice" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")
+ok(s.count('class="th-lecon-seule"') == 3 if (s := hr) else False, "résultats de l'évaluation : 3 grandes colonnes seulement")
+ok("Ordinateur et fichiers" in hr and "sur 9 pts" in hr and "sur 8 pts" in hr and "9 + 8 + 3 = 20" in hr, "résultats : 3 colonnes 9 + 8 + 3 = 20 pts")
 hj = c.get("/animateur/evaluation-du-jour").get_data(as_text=True)
 ok(ev["prenom"] in hj and "/ 20" in hj, "évaluation du jour : nom de l'élève et note /20 affichés pour le prof")
 # l'élève finit toute l'évaluation : il voit sa note /20 à la fin et dans « Mes devoirs »

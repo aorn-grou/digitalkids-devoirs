@@ -1418,6 +1418,31 @@ def resultats_devoir(devoir_id):
         moy_pts = round(sum(p["pts"][c] for p in participants) / len(participants), 1) if bar and participants else None
         chap_info.append({"c": c, "bar": bar, "moy_pts": moy_pts, "dom": dom if quoi else "", "quoi": quoi or c, "lecons": lecons, "nums": nums, "titres": [exos[i - 1]["titre"] for i in nums],
                           "moy": round(sum(vals) / len(vals), 1) if vals else None})
+    # 3 grandes colonnes : on additionne les points des lignes du même groupe (le calcul du total ne change pas)
+    if avec_bareme and all(x.get("groupe") for x in exos):
+        grands = []
+        for g in chap_info:
+            gr = next(x["groupe"] for x in exos if cle(x) == g["c"])
+            if not grands or grands[-1]["c"] != gr:
+                if any(G["c"] == gr for G in grands):
+                    G = next(G for G in grands if G["c"] == gr)
+                else:
+                    G = {"c": gr, "bar": 0, "dom": "", "quoi": gr, "lecons": [], "nums": [], "titres": [], "lignes": []}
+                    grands.append(G)
+            else:
+                G = grands[-1]
+            G["bar"] += g["bar"]; G["lignes"].append(g["c"]); G["nums"] += g["nums"]; G["titres"] += g["titres"]
+            nom_court = (g["dom"] or g["quoi"]).split(" ", 1)[-1]
+            if nom_court not in G["lecons"]:
+                G["lecons"].append(nom_court)
+        for G in grands:
+            G["nums"].sort()
+            for p in participants:
+                p["pts"][G["c"]] = round(sum(p["pts"][c] for c in G["lignes"]), 1)
+                p["chap"][G["c"]] = round(p["pts"][G["c"]] / G["bar"] * 20, 1)
+            G["moy_pts"] = round(sum(p["pts"][G["c"]] for p in participants) / len(participants), 1) if participants else None
+            G["moy"] = None
+        chap_info = grands
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres)
 

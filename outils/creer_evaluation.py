@@ -197,6 +197,20 @@ BAREME = {
         "🐞 Algorithmes · Mettre les étapes dans le bon ordre": 2, "🐱 Programmation Scratch · Les boucles (répéter)": 3,
         "🐱 Programmation Scratch · Les conditions (si… alors… sinon)": 2, "💻 Révision du niveau 1 · Raccourcis, fichiers, bases": 2},
 }
+# ---- 3 grandes colonnes pour le tableau des notes (les points des lignes s'additionnent, le total reste 20)
+GROUPE = {
+ "N1": {"⌨️ Clavier et souris · Les bons doigts, la souris, les fenêtres": "⌨️ Clavier et écriture", "✍️ Écrire · Majuscules et accents": "⌨️ Clavier et écriture",
+        "⌨️ Vitesse de frappe · Taper sans regarder": "⌨️ Clavier et écriture",
+        "💻 Bases de l'ordinateur · Vrai ou faux": "📁 Ordinateur et fichiers", "📁 Ranger ses fichiers · Dossiers, noms, Corbeille": "📁 Ordinateur et fichiers",
+        "⌨️ Raccourcis clavier · Copier, coller, enregistrer": "📁 Ordinateur et fichiers", "🖼️ Writer · Faire une affiche": "🖼️ Writer"},
+ "N2": {"🧩 Logique · Observer et trouver la règle": "🧩 Logique et stratégie", "🔐 Logique · Résoudre une énigme avec des indices": "🧩 Logique et stratégie",
+        "♟️ Stratégie · Réfléchir avant de jouer, lire une grille": "🧩 Logique et stratégie",
+        "🤖 Algorithmes · Guider un robot pas à pas": "🐱 Algorithmes et Scratch", "🐞 Algorithmes · Mettre les étapes dans le bon ordre": "🐱 Algorithmes et Scratch",
+        "🐱 Programmation Scratch · Les boucles (répéter)": "🐱 Algorithmes et Scratch", "🐱 Programmation Scratch · Les conditions (si… alors… sinon)": "🐱 Algorithmes et Scratch",
+        "💻 Révision du niveau 1 · Raccourcis, fichiers, bases": "💻 Révision niveau 1"},
+}
+for _n in GROUPE:
+    assert set(GROUPE[_n]) == set(BAREME[_n]) and len(set(GROUPE[_n].values())) == 3, _n
 for _n, _b in BAREME.items():
     assert sum(_b.values()) == 20, (_n, sum(_b.values()))
     assert set(_b) == set(BUL[_n].values()), _n
@@ -210,6 +224,7 @@ for nom, liste in (("N1", N1), ("N2", N2)):
         e["dessin"] = getattr(DES, nom)[e["id"]]
         e["bulletin"] = BUL[nom][e["id"]]
         e["bareme"] = BAREME[nom][e["bulletin"]]
+        e["groupe"] = GROUPE[nom][e["bulletin"]]
 
 FACONS = {
  ("N1", "e6"): ("Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
@@ -247,7 +262,7 @@ chemin_ok(GRILLE4)
 assert all(e.get("indice") and e.get("chapitre") for e in N1 + N2)
 
 for n, titre, ex in ((1, "Évaluation niveau 1 · Clavier, souris, dossiers et Writer", N1), (2, "Évaluation niveau 2 · Logique, algorithmes et Scratch", N2)):
-    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 5, "exercices": ex}
+    d = {"id": f"n{n}-evaluation-1", "niveau": n, "semaine": SEMAINE, "titre": titre, "intro": INTRO, "examen": True, "version": 6, "exercices": ex}
     with open(os.path.join(ICI, "devoirs", f"n{n}-evaluation-1.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 print("ok : évaluation niveau 1 (", len(N1), "exercices ) et niveau 2 (", len(N2), "exercices )")
