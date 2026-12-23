@@ -429,6 +429,7 @@ ok(c.get("/exercices?niveau=2").status_code == 200, "les profs voient aussi les 
 # ---- résultats d'un devoir : notes de chaque élève + qui n'a pas commencé
 rr = c.get("/animateur/devoir/n1-devoir-1/resultats").get_data(as_text=True)
 ok("Rivo" in rr and "Les notes de chaque élève" in rr and "20/20" in rr and "Moyenne par exercice" in rr and "<b>20</b><small> / 20" in rr, "page Résultats : chaque élève, chaque exercice, sa moyenne")
+ok('class="grp-titre"' in rr and "Moyenne du groupe" in rr, "résultats : un tableau par groupe de cours (mercredi / samedi pas mélangés)")
 ok(rr.count('class="th-lecon-seule"') == 3 and "Ordinateur et fichiers" in rr and "7.3 + 10.9 + 1.8 = 20" in rr, "résultats d'un devoir : 3 grandes colonnes, total /20 inchangé")
 ok("📊 Résultats" in c.get("/animateur/devoirs").get_data(as_text=True), "bouton « Résultats » sur la page Devoirs")
 ok(pb.get(f"/animateur/devoir/c{ia}-n1-devoir-1/resultats").status_code == 404, "un prof ne voit pas les résultats d'une autre classe")

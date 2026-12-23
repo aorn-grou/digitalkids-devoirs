@@ -916,3 +916,4 @@ input.sc-val{min-width:0}
 .th-lecon-seule .dom{display:block;font-size:11px;font-weight:800;color:#5b6b8c;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;white-space:normal}
 
 .th-lecon-seule .bareme{display:inline-block;margin-top:4px;background:#0B47C4;color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;text-transform:none}
+.grp-titre{margin:18px 0 0;font-size:1.05rem;color:var(--nuit);border-left:5px solid var(--bleu,#1d4ed8);padding:4px 10px;background:#F7F9FD;border-radius:6px}

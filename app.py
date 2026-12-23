@@ -1478,8 +1478,26 @@ def resultats_devoir(devoir_id):
                 p["chap"][nom] = round(sum(p["notes"].get(i, 0) or 0 for i in ids) / len(ids), 1)
             G["moy_pts"] = round(sum(p["pts"][nom] for p in participants) / len(participants), 1) if participants else None
             chap_info.append(G)
+    # un tableau par groupe de cours : on ne mélange pas mercredi, samedi et cours particulier
+    def nom_groupe(cr):
+        if not cr:
+            return (9, 0, "Sans cours")
+        if cr.get("particulier"):
+            return (8, cr["jour"], "Cours particulier")
+        return (cr["jour"], 0, cr["horaire"])
+    groupes_part = {}
+    for p in participants:
+        groupes_part.setdefault(nom_groupe(p["cr"]), []).append(p)
+    def moy_grp(vals):
+        vals = [v for v in vals if v is not None]
+        return round(sum(vals) / len(vals), 1) if vals else None
+    groupes_part = [{"nom": k[2], "parts": v,
+                     "moy_pts": {g["c"]: moy_grp([q["pts"].get(g["c"]) for q in v]) for g in chap_info},
+                     "moy_chap": {g["c"]: moy_grp([q["chap"].get(g["c"]) for q in v]) for g in chap_info},
+                     "moy_ex": {x["id"]: moyenne([q["notes"][x["id"]] for q in v if x["id"] in q["notes"]]) for x in exos},
+                     "moy_gen": moyenne([q["sur20"] for q in v])} for k, v in sorted(groupes_part.items(), key=lambda kv: kv[0])]
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
-                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col)
+                           moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part)
 
 
 @app.route("/animateur/apercu/<devoir_id>")
