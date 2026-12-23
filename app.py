@@ -1,6 +1,7 @@
 """Digital Kids Anjanahary · Devoirs en ligne
 Application Flask : élèves (compte, devoirs notés sur 20), animateurs (une classe chacun),
 administrateur (voit tout). Installable comme une application (PWA)."""
+import math
 import calendar
 import csv
 import io
@@ -257,7 +258,9 @@ def charger_devoir(devoir_id):
     r = db().execute("SELECT * FROM devoirs WHERE id=?", (devoir_id,)).fetchone()
     if not r:
         return None, None
-    return r, json.loads(r["contenu"])
+    d = json.loads(r["contenu"])
+    d.setdefault("niveau", r["niveau"])
+    return r, d
 
 
 def version_eleve(d):
@@ -743,8 +746,11 @@ def note_eval(d, notes):
     if not exos:
         return 0
     cle = lambda x: x.get("bulletin") or x.get("chapitre")
+    cols = points_colonnes(d, notes)
+    if cols is not None:   # 3 colonnes arrondies au demi-point : le total = leur somme
+        return round(sum(cols.values()), 1)
     if d.get("examen") and all(cle(x) and x.get("bareme") for x in exos):
-        return round(sum(points_lignes(d, notes).values()), 1)
+        return round(sum(demi(v) for v in points_lignes(d, notes).values()), 1)
     if d.get("examen") and all(cle(x) for x in exos):
         groupes = {}
         for x in exos:
@@ -761,7 +767,68 @@ def points_lignes(d, notes):
         c = x.get("bulletin") or x.get("chapitre")
         groupes.setdefault(c, []).append(notes.get(x["id"], 0) or 0)
         bar[c] = x["bareme"]
-    return {c: round(sum(v) / len(v) / 20 * bar[c], 1) for c, v in groupes.items()}
+    return {c: round(sum(v) / len(v) / 20 * bar[c], 3) for c, v in groupes.items()}
+
+
+def demi(v):
+    """Arrondi au demi-point le plus proche : 6.2 → 6 · 6.3 → 6.5 · 6.7 → 6.5 · 6.8 → 7 (6.25 et 6.75 : vers le haut)."""
+    return math.floor(v * 2 + 0.5 + 1e-9) / 2
+
+
+def repartir(exacts, bars, total):
+    """Arrondit des points au demi-point pour que leur somme fasse exactement « total » (déjà au demi-point),
+    sans dépasser le barème de la colonne : on arrondit vers le bas, puis on donne les demi-points qui manquent
+    aux colonnes les plus proches du demi-point supérieur."""
+    out = {c: math.floor(v * 2 + 1e-9) / 2 for c, v in exacts.items()}
+    manque = int(round((total - sum(out.values())) * 2))
+    ordre = sorted(exacts, key=lambda c: -(exacts[c] - out[c]))
+    for c in ordre + ordre:
+        if manque <= 0:
+            break
+        if out[c] + 0.5 <= bars[c] + 1e-9:
+            out[c] += 0.5
+            manque -= 1
+    return out
+
+
+def bareme_colonnes(d):
+    """Barème (au demi-point) des 3 grandes colonnes, ou None."""
+    exos = d["exercices"]
+    if d.get("examen"):
+        if not exos or not all((x.get("bulletin") or x.get("chapitre")) and x.get("bareme") and x.get("groupe") for x in exos):
+            return None
+        out, vu = {}, set()
+        for x in exos:
+            c = x.get("bulletin") or x.get("chapitre")
+            if c not in vu:
+                vu.add(c)
+                out[x["groupe"]] = out.get(x["groupe"], 0) + x["bareme"]
+        return out
+    gd = groupes_devoir(d, d.get("niveau"))
+    if not gd:
+        return None
+    nb = len(exos)
+    exacts = {nom: 20 * len(ids) / nb for nom, ids, _ in gd}
+    return repartir(exacts, {c: 20 for c in exacts}, 20)
+
+
+def points_colonnes(d, notes):
+    """Les points des 3 grandes colonnes, arrondis au demi-point, ou None si le devoir n'a pas ces colonnes.
+    Le total (somme des colonnes) = la note exacte arrondie au demi-point le plus proche.
+    Évaluation : points des lignes du bulletin du même groupe. Devoir à la maison : chaque exercice vaut 20 / nb."""
+    bars = bareme_colonnes(d)
+    if bars is None:
+        return None
+    exos = d["exercices"]
+    if d.get("examen"):
+        lignes, cs = points_lignes(d, notes), {}
+        for x in exos:
+            cs.setdefault(x["groupe"], set()).add(x.get("bulletin") or x.get("chapitre"))
+        exacts = {g: sum(lignes[c] for c in v) for g, v in cs.items()}
+    else:
+        nb = len(exos)
+        exacts = {nom: sum(notes.get(i, 0) or 0 for i in ids) / nb for nom, ids, _ in groupes_devoir(d, d.get("niveau"))}
+    return repartir(exacts, bars, demi(sum(exacts.values())))
 
 
 def note_sur20(notes, nb_exos):
@@ -1459,7 +1526,7 @@ def resultats_devoir(devoir_id):
         for G in grands:
             G["nums"].sort()
             for p in participants:
-                p["pts"][G["c"]] = round(sum(p["pts"][c] for c in G["lignes"]), 1)
+                p["pts"][G["c"]] = points_colonnes(d, p["notes"])[G["c"]]
                 p["chap"][G["c"]] = round(p["pts"][G["c"]] / G["bar"] * 20, 1)
             G["moy_pts"] = round(sum(p["pts"][G["c"]] for p in participants) / len(participants), 1) if participants else None
             G["moy"] = None
@@ -1470,11 +1537,11 @@ def resultats_devoir(devoir_id):
         devoir_3col, nb, rang = True, len(exos), {x["id"]: i for i, x in enumerate(exos, 1)}
         chap_info = []
         for nom, ids, detail in gd:
-            G = {"c": nom, "bar": round(20 * len(ids) / nb, 1), "dom": "", "quoi": nom, "lecons": [detail],
+            G = {"c": nom, "bar": bareme_colonnes(d)[nom], "dom": "", "quoi": nom, "lecons": [detail],
                  "nums": sorted(rang[i] for i in ids), "titres": [exos[rang[i] - 1]["titre"] for i in ids], "lignes": ids, "moy": None}
             for p in participants:
                 p.setdefault("pts", {}); p.setdefault("chap", {})
-                p["pts"][nom] = round(sum(p["notes"].get(i, 0) or 0 for i in ids) / nb, 1)
+                p["pts"][nom] = points_colonnes(d, p["notes"])[nom]
                 p["chap"][nom] = round(sum(p["notes"].get(i, 0) or 0 for i in ids) / len(ids), 1)
             G["moy_pts"] = round(sum(p["pts"][nom] for p in participants) / len(participants), 1) if participants else None
             chap_info.append(G)
