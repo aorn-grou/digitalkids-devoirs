@@ -115,11 +115,18 @@ def lignes_scratch(prog):
     return out
 
 
+def texte_simple(x):
+    """Pour comparer un texte d'enfant : sans majuscules, sans espaces ni ponctuation, apostrophes unifiées.
+    « J'ai fini! », « j’ai fini ! » et « J'ai fini » sont donc le même texte."""
+    x = str(x).lower().replace("’", "'").replace("‘", "'").replace("`", "'")
+    return re.sub(r"[\s!?.,;:«»\"…-]+", "", x)
+
+
 def meme_valeur(a, b):
     try:
         return float(a) == float(b)
     except (TypeError, ValueError):
-        return str(a).strip().lower() == str(b).strip().lower()
+        return texte_simple(a) == texte_simple(b)
 
 
 def c_scratch(data, sol, rep):
