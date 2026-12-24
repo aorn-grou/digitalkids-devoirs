@@ -1013,6 +1013,44 @@ def animateur_connexion():
     return render_template("animateur_connexion.html", premier=not hache, erreur=erreur)
 
 
+# ------------------------------------------------------------------ « Mes jours de cours » : chaque prof crée et change librement ses cours
+@app.route("/animateur/mes-cours", methods=["GET", "POST"])
+@animateur_requis
+def mes_cours():
+    if est_admin():
+        return redirect(url_for("profs"))
+    pid = session["prof_id"]
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "ajouter":
+            jour, debut, fin = request.form.get("jour", ""), request.form.get("debut", ""), request.form.get("fin", "")
+            if not (jour.isdigit() and 0 <= int(jour) <= 6 and re.fullmatch(r"\d{2}:\d{2}", debut) and re.fullmatch(r"\d{2}:\d{2}", fin) and debut < fin):
+                flash("Choisissez le jour, l'heure de début et l'heure de fin (la fin après le début).")
+            elif db().execute("SELECT 1 FROM creneaux WHERE classe_id=? AND jour=? AND debut=?", (pid, jour, debut)).fetchone():
+                flash("Ce cours existe déjà.")
+            else:
+                db().execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree, particulier) VALUES (?,?,?,?,?,?)",
+                             (pid, int(jour), debut, fin, maintenant(), 1 if request.form.get("particulier") else 0))
+                db().commit()
+                flash(f"✅ Cours ajouté : {JOURS[int(jour)]} {heure(debut)}-{heure(fin)}. Les élèves peuvent le choisir à l'inscription.")
+        elif action == "supprimer":
+            c = db().execute("SELECT * FROM creneaux WHERE id=? AND classe_id=?", (request.form.get("creneau", ""), pid)).fetchone()
+            if not c:
+                pass
+            elif db().execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=?", (c["id"],)).fetchone()[0]:
+                flash("Ce cours a encore des élèves : changez-les de cours d'abord (Élèves par cours).")
+            else:
+                db().execute("DELETE FROM creneaux WHERE id=?", (c["id"],))
+                db().execute("DELETE FROM seances WHERE creneau_id=?", (c["id"],))
+                db().execute("DELETE FROM presences WHERE creneau_id=?", (c["id"],))
+                db().commit()
+                flash("Cours supprimé.")
+        return redirect(url_for("mes_cours"))
+    crs = [dict(c, eleves=db().execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=?", (c["id"],)).fetchone()[0])
+           for c in tous_creneaux() if c["classe_id"] == pid]
+    return render_template("mes_cours.html", cours=crs, jours=JOURS)
+
+
 # ------------------------------------------------------------------ invitation d'un nouveau prof (code à usage unique)
 def nouvelle_invitation(con, matiere):
     lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
