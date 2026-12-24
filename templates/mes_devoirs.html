@@ -9,7 +9,7 @@
   <span class="hero-txt"><b>Exercice</b><small>Des petites leçons et des exercices pour t'entraîner, avec la correction. Pas de note !</small></span>
   <span class="hero-fleche">→</span>
 </a>
-{% if not devoirs %}
+{% if not devoirs and not pdfs %}
 <div class="carte" style="margin-top:20px"><h2>Pas encore de devoir</h2><p>Ton animateur n'a pas encore mis de devoir pour le niveau {{ eleve.niveau }}. Reviens bientôt !</p></div>
 {% endif %}
 <div class="grille-devoirs">
@@ -32,6 +32,19 @@
       {% else %}<span class="note-ronde n-vide">–<small>/20</small></span>{% endif %}
     </div>
     <span class="btn petit" style="align-self:flex-start">{{ 'Continuer' if d.faits else 'Commencer' }} ➜</span>
+  </a>
+{% endfor %}
+{% for x in pdfs %}
+  <a class="carte devoir-carte" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">
+    <span class="pastille" style="align-self:flex-start">{% if x.examen %}📝 ÉVALUATION · {% endif %}📄 SUR PAPIER</span>
+    <h2>{{ x.titre }}</h2>
+    <p class="aide" style="margin:0">Ouvre le devoir, fais-le sur ta feuille et donne-la à ton animateur.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span style="font-weight:800">{{ x.n.remarque if x.n and x.n.remarque else ('Corrigé par ton animateur' if x.n and x.n.note is not none else 'Pas encore corrigé') }}</span>
+      {% if x.n and x.n.note is not none %}<span class="note-ronde {{ 'n-faible' if x.n.note < 10 else ('n-moy' if x.n.note < 14 else '') }}">{{ x.n.note|string|replace('.0','') }}<small>/20</small></span>
+      {% else %}<span class="note-ronde n-vide">–<small>/20</small></span>{% endif %}
+    </div>
+    <span class="btn petit" style="align-self:flex-start">📄 Ouvrir le devoir ➜</span>
   </a>
 {% endfor %}
 </div>

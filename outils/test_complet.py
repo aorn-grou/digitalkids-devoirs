@@ -533,4 +533,27 @@ hn = c.get("/animateur/notes-des-devoirs").get_data(as_text=True)
 ok("Notes des devoirs" in hn and "Heure de fin" in hn and "Évaluation niveau" not in hn, "notes des devoirs : page des notes (sans les évaluations)")
 tb = c.get("/animateur/accueil").get_data(as_text=True)
 ok("Les notes de mes élèves" in tb and ev["prenom"] in tb and "Évaluation /20" in tb, "tableau de bord : notes des devoirs et de l'évaluation par groupe de cours")
+# ---- devoir en PDF (fait sur papier, noté par le prof)
+import io as _io
+el_pdf = con.execute("SELECT * FROM eleves WHERE classe_id IS NOT NULL ORDER BY id LIMIT 1").fetchone()
+faux = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+r = c.post("/animateur/devoirs", data={"action": "pdf", "cible": str(el_pdf["classe_id"]), "titre": "Anglais n°1 · Les couleurs", "niveau": str(el_pdf["niveau"]),
+           "fichier_pdf": (_io.BytesIO(faux), "devoir.pdf"), "corrige_pdf": (_io.BytesIO(faux), "corrige.pdf")}, content_type="multipart/form-data", follow_redirects=True)
+ok("ajouté en PDF" in r.get_data(as_text=True) and "Anglais n°1" in r.get_data(as_text=True), "le prof ajoute son devoir en PDF")
+r = c.post("/animateur/devoirs", data={"action": "pdf", "titre": "Pas un PDF", "niveau": "1", "fichier_pdf": (_io.BytesIO(b"bonjour"), "x.pdf")}, content_type="multipart/form-data", follow_redirects=True)
+ok("vrai PDF" in r.get_data(as_text=True), "un faux PDF est refusé")
+pid = con.execute("SELECT id FROM pdf_devoirs WHERE titre LIKE 'Anglais%'").fetchone()[0]
+ok(c.get(f"/pdf/{pid}/corrige").data.startswith(b"%PDF"), "le prof ouvre le corrigé PDF")
+cl = A.app.test_client()
+with cl.session_transaction() as ss:
+    ss["eleve_id"] = el_pdf["id"]
+hm = cl.get("/mes-devoirs").get_data(as_text=True)
+ok("Anglais n°1" in hm and "SUR PAPIER" in hm, "l'élève voit le devoir PDF dans Mes devoirs")
+ok(cl.get(f"/pdf/{pid}/sujet").data.startswith(b"%PDF") and cl.get(f"/pdf/{pid}/corrige").status_code == 404, "l'élève ouvre le sujet, pas le corrigé")
+autre = A.app.test_client()
+ok(autre.get(f"/pdf/{pid}/sujet").status_code == 404, "sans connexion, pas de PDF")
+r = c.post(f"/animateur/pdf/{pid}", data={"action": "notes", f"note_{el_pdf['id']}": "17,5", f"rem_{el_pdf['id']}": "Très bien !"}, follow_redirects=True)
+ok("Notes enregistrées" in r.get_data(as_text=True) and con.execute("SELECT note FROM pdf_notes WHERE pdf_id=?", (pid,)).fetchone()[0] == 17.5, "le prof écrit la note 17,5")
+hm = cl.get("/mes-devoirs").get_data(as_text=True)
+ok("17.5" in hm and "Très bien" in hm, "l'élève voit sa note et le petit mot")
 print("\nTOUS LES TESTS SONT PASSÉS")

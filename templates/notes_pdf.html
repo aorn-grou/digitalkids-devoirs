@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titre %}Notes · {{ x.titre }} · Digital Kids{% endblock %}
+{% block ruban %}{% set actif = 'devoirs_admin' %}{% include '_nav.html' %}{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<a href="{{ url_for('devoirs_admin') }}" class="aide no-print">← Tous les devoirs</a>
+<h1 class="titre-page">✏️ {{ "🎓 " if x.examen }}{{ x.titre }}</h1>
+<p class="sous">Devoir en PDF · niveau {{ x.niveau }} · {{ nb }} note(s) écrite(s){% if moy is not none %} · moyenne {{ moy }}/20{% endif %}</p>
+<div class="carte no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Ouvrir le devoir</a>
+  {% if x.corrige %}<a class="btn petit vert" href="{{ url_for('fichier_pdf', pid=x.id, quoi='corrige') }}" target="_blank">📖 Ouvrir le corrigé</a>{% endif %}
+  <form method="post" style="display:inline"><input type="hidden" name="action" value="actif"><button class="btn petit bleu">{{ 'Retirer (les élèves ne le voient plus)' if x.actif else 'Remettre en ligne' }}</button></form>
+  <form method="post" style="display:inline" onsubmit="return this.querySelector('input[name=ok]').checked"><input type="hidden" name="action" value="supprimer"><label class="aide"><input type="checkbox" name="ok" value="1"> sûr</label> <button class="btn petit rouge">Supprimer</button></form>
+  <button class="btn petit gris" type="button" onclick="window.print()">Imprimer</button>
+</div>
+<form method="post" class="carte" style="margin-top:14px">
+  <input type="hidden" name="action" value="notes">
+  <p class="aide" style="margin:0 0 6px">Écrivez la note sur 20 de chaque élève (ex. 15 ou 17,5) et, si vous voulez, un petit mot. Laissez vide si l'élève ne l'a pas rendu.</p>
+  {% for nom, liste in groupes %}
+  <h3 class="grp-titre">📅 {{ nom }} · {{ liste|length }} élève(s)</h3>
+  <div class="defile"><table class="tableau-notes">
+    <tr><th>Élève</th><th>Note /20</th><th>Petit mot pour l'élève</th></tr>
+    {% for l in liste %}<tr><td><b>{{ l.e.prenom }}</b></td>
+      <td><input name="note_{{ l.e.id }}" inputmode="decimal" style="width:90px" value="{{ (l.n.note|string|replace('.0','')) if l.n and l.n.note is not none else '' }}" aria-label="Note de {{ l.e.prenom }}"></td>
+      <td><input name="rem_{{ l.e.id }}" maxlength="200" style="min-width:260px" value="{{ l.n.remarque if l.n and l.n.remarque else '' }}" placeholder="ex. Très bien ! Revois les couleurs." aria-label="Petit mot pour {{ l.e.prenom }}"></td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p>Aucun élève du niveau {{ x.niveau }} dans cette classe pour l'instant.</p>{% endfor %}
+  {% if groupes %}<button class="btn" style="margin-top:12px">💾 Enregistrer les notes</button>{% endif %}
+</form>
+{% endblock %}

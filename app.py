@@ -44,7 +44,7 @@ def cle_secrete():
 
 app = Flask(__name__)
 app.config.update(SECRET_KEY=cle_secrete(), SESSION_COOKIE_SAMESITE="Lax",
-                  MAX_CONTENT_LENGTH=2 * 1024 * 1024, PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30)
+                  MAX_CONTENT_LENGTH=21 * 1024 * 1024, PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30)
 
 
 # ------------------------------------------------------------------ base de données
@@ -85,6 +85,10 @@ def init_db():
     CREATE TABLE IF NOT EXISTS demandes (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT NOT NULL, code TEXT NOT NULL,
         niveau INTEGER NOT NULL, creneau_id INTEGER, classe_id INTEGER, cree TEXT, statut TEXT DEFAULT 'attente',
         traite_par TEXT, traite_le TEXT, eleve_id INTEGER);
+    CREATE TABLE IF NOT EXISTS pdf_devoirs (id INTEGER PRIMARY KEY AUTOINCREMENT, classe_id INTEGER, niveau INTEGER NOT NULL,
+        titre TEXT NOT NULL, fichier TEXT NOT NULL, corrige TEXT, examen INTEGER DEFAULT 0, actif INTEGER DEFAULT 1, cree TEXT);
+    CREATE TABLE IF NOT EXISTS pdf_notes (pdf_id INTEGER, eleve_id INTEGER, note REAL, remarque TEXT, date TEXT,
+        PRIMARY KEY (pdf_id, eleve_id));
     CREATE TABLE IF NOT EXISTS seances (creneau_id INTEGER, date TEXT, saisi_par TEXT, saisi_le TEXT,
         PRIMARY KEY (creneau_id, date));
     CREATE TABLE IF NOT EXISTS presences (eleve_id INTEGER, creneau_id INTEGER, date TEXT, statut TEXT,
@@ -707,7 +711,10 @@ def mes_devoirs():
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
                         "faits": len(notes), "examen": bool(d.get("examen")),
                         "moyenne": (note_eval(d, nd) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
-    return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs)
+    pdfs = [dict(x, n=db().execute("SELECT * FROM pdf_notes WHERE pdf_id=? AND eleve_id=?", (x["id"], e["id"])).fetchone())
+            for x in db().execute("SELECT * FROM pdf_devoirs WHERE niveau=? AND actif=1 AND classe_id IS ? ORDER BY cree DESC",
+                                  (e["niveau"], e["classe_id"]))]
+    return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs, pdfs=pdfs)
 
 
 def devoir_autorise(r, e):
@@ -1385,6 +1392,9 @@ def devoirs_admin():
                     enregistrer_devoir(db(), d, cid)
                 db().commit()
                 flash(f"Devoir « {d['titre']} » ajouté pour le niveau {d['niveau']} ({len(cibles)} classe(s)).")
+        elif action == "pdf":
+            msg = ajouter_pdf(cibles)
+            flash(msg)
         elif action == "importer":
             n = sum(importer_dossier(db(), cid) for cid in cibles)
             flash(f"{n} devoir(s) importé(s) depuis le dossier devoirs/.")
@@ -1408,7 +1418,129 @@ def devoirs_admin():
         n = db().execute("SELECT COUNT(DISTINCT eleve_id) FROM reponses WHERE devoir_id=?", (r["id"],)).fetchone()[0]
         liste.append({"r": r, "nb": len(d["exercices"]), "eleves": n,
                       "classe": (cls[r["classe_id"]]["classe"] if r["classe_id"] in cls else "Sans classe")})
-    return render_template("devoirs_admin.html", devoirs=liste)
+    pdfs = [dict(x, classe=(cls[x["classe_id"]]["classe"] if x["classe_id"] in cls else "Sans classe"),
+                 notes=db().execute("SELECT COUNT(*) FROM pdf_notes WHERE pdf_id=? AND note IS NOT NULL", (x["id"],)).fetchone()[0])
+            for x in db().execute("SELECT * FROM pdf_devoirs ORDER BY cree DESC") if visible(x["classe_id"])]
+    return render_template("devoirs_admin.html", devoirs=liste, pdfs=pdfs)
+
+
+# ------------------------------------------------------------------ devoirs et examens en PDF (faits sur papier, notés par le prof)
+def dossier_pdf():
+    d = os.path.join(os.path.dirname(BASE), "pdf")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def lire_pdf(champ):
+    """Le fichier PDF envoyé dans ce champ du formulaire, ou None. Vérifie que c'est bien un PDF (au plus 10 Mo)."""
+    f = request.files.get(champ)
+    if not f or not f.filename:
+        return None
+    donnees = f.read(10 * 1024 * 1024 + 1)
+    if len(donnees) > 10 * 1024 * 1024 or not donnees.startswith(b"%PDF"):
+        return False
+    return donnees
+
+
+def ajouter_pdf(cibles):
+    titre = request.form.get("titre", "").strip()[:120]
+    niveau = request.form.get("niveau", "")
+    sujet, corr = lire_pdf("fichier_pdf"), lire_pdf("corrige_pdf")
+    if not titre or not niveau.isdigit():
+        return "Écrivez le titre et choisissez le niveau."
+    if not sujet:
+        return "Choisissez le fichier PDF du devoir (un vrai PDF de 10 Mo au plus)."
+    if corr is False:
+        return "Le corrigé doit être un fichier PDF de 10 Mo au plus."
+    for cid in cibles:
+        nom = f"{secrets.token_hex(8)}.pdf"
+        with open(os.path.join(dossier_pdf(), nom), "wb") as out:
+            out.write(sujet)
+        nom_c = None
+        if corr:
+            nom_c = f"{secrets.token_hex(8)}.pdf"
+            with open(os.path.join(dossier_pdf(), nom_c), "wb") as out:
+                out.write(corr)
+        db().execute("INSERT INTO pdf_devoirs (classe_id, niveau, titre, fichier, corrige, examen, cree) VALUES (?,?,?,?,?,?,?)",
+                     (cid, int(niveau), titre, nom, nom_c, 1 if request.form.get("examen") else 0, maintenant()))
+    db().commit()
+    return f"📄 « {titre} » ajouté en PDF pour le niveau {niveau}. Les élèves le voient dans « Mes devoirs ». Après la correction sur papier, cliquez sur « ✏️ Notes » pour écrire leurs notes."
+
+
+def pdf_devoir(pid):
+    return db().execute("SELECT * FROM pdf_devoirs WHERE id=?", (pid,)).fetchone()
+
+
+@app.route("/animateur/pdf/<int:pid>", methods=["GET", "POST"])
+@animateur_requis
+def notes_pdf(pid):
+    x = pdf_devoir(pid)
+    if not x or not peut_voir(x["classe_id"]):
+        abort(404)
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "actif":
+            db().execute("UPDATE pdf_devoirs SET actif = 1 - actif WHERE id=?", (pid,))
+        elif action == "supprimer" and request.form.get("ok"):
+            for f in (x["fichier"], x["corrige"]):
+                if f and os.path.exists(os.path.join(dossier_pdf(), f)):
+                    os.remove(os.path.join(dossier_pdf(), f))
+            db().execute("DELETE FROM pdf_notes WHERE pdf_id=?", (pid,))
+            db().execute("DELETE FROM pdf_devoirs WHERE id=?", (pid,))
+            db().commit()
+            flash("Devoir PDF supprimé.")
+            return redirect(url_for("devoirs_admin"))
+        elif action == "notes":
+            n = 0
+            for k, v in request.form.items():
+                if not k.startswith("note_") or not k[5:].isdigit():
+                    continue
+                eid = int(k[5:])
+                v = v.strip().replace(",", ".")
+                rem = request.form.get(f"rem_{eid}", "").strip()[:200]
+                if v == "" and not rem:
+                    db().execute("DELETE FROM pdf_notes WHERE pdf_id=? AND eleve_id=?", (pid, eid))
+                    continue
+                try:
+                    note = None if v == "" else max(0.0, min(20.0, float(v)))
+                except ValueError:
+                    continue
+                db().execute("INSERT OR REPLACE INTO pdf_notes VALUES (?,?,?,?,?)", (pid, eid, note, rem, maintenant()))
+                n += 1
+            flash(f"✅ Notes enregistrées ({n} élève(s)). Les élèves voient leur note dans « Mes devoirs ».")
+        db().commit()
+        return redirect(url_for("notes_pdf", pid=pid))
+    x = pdf_devoir(pid)
+    notes = {r["eleve_id"]: r for r in db().execute("SELECT * FROM pdf_notes WHERE pdf_id=?", (pid,))}
+    crs = {c["id"]: c for c in tous_creneaux()}
+    groupes = {}
+    for e in db().execute("SELECT * FROM eleves WHERE niveau=? AND classe_id IS ? ORDER BY prenom", (x["niveau"], x["classe_id"])):
+        cr = crs.get(e["creneau_id"])
+        cle = (9, 0, "Sans cours") if not cr else ((8, cr["jour"], "Cours particulier") if cr.get("particulier") else (cr["jour"], 0, cr["horaire"]))
+        groupes.setdefault(cle, []).append({"e": e, "n": notes.get(e["id"])})
+    groupes = [(k[2], v) for k, v in sorted(groupes.items(), key=lambda kv: kv[0])]
+    vals = [r["note"] for r in notes.values() if r["note"] is not None]
+    return render_template("notes_pdf.html", x=x, groupes=groupes, moy=moyenne(vals) if vals else None, nb=len(vals))
+
+
+@app.route("/pdf/<int:pid>/<quoi>")
+def fichier_pdf(pid, quoi):
+    """Le sujet (élèves de la classe et du niveau, ou le prof) ou le corrigé (prof seulement)."""
+    x = pdf_devoir(pid)
+    if not x or quoi not in ("sujet", "corrige"):
+        abort(404)
+    prof = session.get("role") in ("admin", "prof") and peut_voir(x["classe_id"])
+    if not prof:
+        if quoi != "sujet" or not session.get("eleve_id"):
+            abort(404)
+        e = eleve_courant()
+        if not e or not x["actif"] or e["niveau"] != x["niveau"] or not meme_classe(e["classe_id"], x["classe_id"]):
+            abort(404)
+    nom = x["fichier"] if quoi == "sujet" else x["corrige"]
+    if not nom:
+        abort(404)
+    return send_from_directory(dossier_pdf(), nom, mimetype="application/pdf",
+                               download_name=f"{slug(x['titre'], 60) or 'devoir'}{'-corrige' if quoi == 'corrige' else ''}.pdf")
 
 
 @app.route("/animateur/evaluation-du-jour")

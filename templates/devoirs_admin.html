@@ -15,6 +15,19 @@
     <input type="file" name="fichier" accept=".json,application/json" required aria-label="Fichier du devoir">
     <button class="btn">Ajouter le devoir</button>
   </form>
+  <form class="carte" method="post" enctype="multipart/form-data" style="display:grid;gap:10px;align-content:start">
+    <h2 style="color:var(--nuit)">📄 Ajouter mon devoir ou examen en PDF</h2>
+    <p class="aide" style="margin:0">Pour un devoir que <b>vous avez déjà en PDF</b> : les élèves l'ouvrent dans « Mes devoirs » et le font sur papier. Après votre correction, vous écrivez leur note /20 dans « ✏️ Notes ».</p>
+    <input type="hidden" name="action" value="pdf">
+    {% if role == 'admin' %}<label>Pour quelle classe ?</label><select name="cible" aria-label="Classe">{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if classe_choisie == c.id|string }}>{{ c.classe }} · {{ c.nom }}</option>{% endfor %}{% if not classes %}<option value="">Sans classe</option>{% endif %}</select>{% endif %}
+    <input type="hidden" name="classe_filtre" value="{{ classe_choisie }}">
+    <label for="pdf-titre">Titre</label><input id="pdf-titre" name="titre" required maxlength="120" placeholder="ex. Devoir d'anglais n°1 · Les couleurs">
+    <label for="pdf-niv">Niveau</label><select id="pdf-niv" name="niveau"><option value="1">Niveau 1</option><option value="2">Niveau 2</option></select>
+    <label><input type="checkbox" name="examen" value="1"> C'est un examen (évaluation)</label>
+    <label>Le devoir (PDF)</label><input type="file" name="fichier_pdf" accept=".pdf,application/pdf" required aria-label="PDF du devoir">
+    <label>Le corrigé (PDF, pour vous seulement · facultatif)</label><input type="file" name="corrige_pdf" accept=".pdf,application/pdf" aria-label="PDF du corrigé">
+    <button class="btn">Ajouter le PDF</button>
+  </form>
   <form class="carte" method="post" style="display:grid;gap:10px;align-content:start">
     <h2 style="color:var(--nuit)">Depuis GitHub</h2>
     <p class="aide" style="margin:0">Si le devoir a été ajouté dans le dossier <code>devoirs/</code> du projet (après la mise à jour), cliquez ici pour l'importer.</p>
@@ -36,4 +49,19 @@
       <form method="post" style="display:inline" onsubmit="return this.querySelector('input[name=ok]').checked"><input type="hidden" name="action" value="supprimer"><input type="hidden" name="devoir" value="{{ x.r.id }}"><input type="hidden" name="classe_filtre" value="{{ classe_choisie }}"><label class="aide"><input type="checkbox" name="ok"> sûr</label> <button class="btn petit rouge">Supprimer</button></form>
     </td></tr>{% endfor %}
 </table></div>
+{% if pdfs %}
+<h2 style="color:var(--nuit);margin-top:24px">📄 Devoirs et examens en PDF</h2>
+<div class="defile" style="margin-top:10px"><table class="tableau-notes">
+  <tr>{% if role == 'admin' %}<th>Classe</th>{% endif %}<th>Niveau</th><th>Devoir</th><th>Notes écrites</th><th>État</th><th></th></tr>
+  {% for x in pdfs %}<tr>
+    {% if role == 'admin' %}<td>{{ x.classe }}</td>{% endif %}<td>{{ x.niveau }}</td><td><b>{% if x.examen %}🎓 {% endif %}{{ x.titre }}</b><br><span class="aide">PDF · ajouté le {{ x.cree[:10] }}</span></td>
+    <td>{{ x.notes }} élève(s)</td>
+    <td>{% if x.actif %}<span class="chip vert">en ligne</span>{% else %}<span class="chip gris">retiré</span>{% endif %}</td>
+    <td style="white-space:nowrap">
+      <a class="btn petit" href="{{ url_for('notes_pdf', pid=x.id) }}">✏️ Notes</a>
+      <a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Devoir</a>
+      {% if x.corrige %}<a class="btn petit vert" href="{{ url_for('fichier_pdf', pid=x.id, quoi='corrige') }}" target="_blank">📖 Corrigé</a>{% endif %}
+    </td></tr>{% endfor %}
+</table></div>
+{% endif %}
 {% endblock %}
