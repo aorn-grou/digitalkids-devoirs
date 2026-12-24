@@ -14,7 +14,7 @@
   {% endif %}
   {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
   {% if not premier %}<label for="identifiant">Identifiant</label>
-  <input type="text" id="identifiant" name="identifiant" required autocapitalize="none" spellcheck="false" placeholder="ex. admin">{% endif %}
+  <input type="text" id="identifiant" name="identifiant" required autocapitalize="none" spellcheck="false" placeholder="ex. mrsantatra, ou votre nom">{% endif %}
   <label for="mot_de_passe">Mot de passe</label>
   <input type="password" id="mot_de_passe" name="mot_de_passe" required>
   {% if premier %}<label for="confirmation">Écrivez-le une 2e fois</label><input type="password" id="confirmation" name="confirmation" required>{% endif %}

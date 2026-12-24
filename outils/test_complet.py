@@ -548,6 +548,8 @@ ok(pr is not None and pr["matiere"] == "anglais" and "Bienvenue Mr Rakoto" in r.
 ok(con.execute("SELECT COUNT(*) FROM creneaux WHERE classe_id=?", (pr["id"],)).fetchone()[0] == 2 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (pr["id"],)).fetchone()[0] == 0, "ses 2 jours de cours sont créés, pas de devoirs d'informatique")
 ok("déjà été utilisé" in A.app.test_client().post("/animateur/invitation", data={"code": code, "nom": "Y", "mot_de_passe": "abcdef", "confirmation": "abcdef", "jour1": "2", "debut1": "14:00", "fin1": "16:00"}).get_data(as_text=True), "un code ne marche qu'une fois")
 ok(A.app.test_client().post("/animateur", data={"identifiant": "mrrakoto", "mot_de_passe": "anglais1"}).status_code == 302, "le prof se connecte ensuite avec son identifiant")
+ok(A.app.test_client().post("/animateur", data={"identifiant": "Mr Rakoto", "mot_de_passe": "anglais1"}).status_code == 302, "le prof peut aussi écrire son nom (Mr Rakoto) au lieu de son identifiant")
+ok(A.app.test_client().post("/animateur", data={"identifiant": "Mr Rakoto", "mot_de_passe": "mauvais"}).status_code == 200, "avec son nom, un mauvais mot de passe est refusé")
 np_.post("/animateur/mes-cours", data={"action": "ajouter", "jour": "5", "debut": "08:00", "fin": "10:00"})
 np_.post("/animateur/mes-cours", data={"action": "ajouter", "jour": "5", "debut": "10:00", "fin": "12:00"})
 hmc = np_.get("/animateur/mes-cours").get_data(as_text=True)

@@ -1009,6 +1009,9 @@ def animateur_connexion():
             erreur = "Identifiant ou mot de passe incorrect."
         else:
             p = db().execute("SELECT * FROM profs WHERE identifiant=?", (ident,)).fetchone()
+            if not p:  # le prof a écrit son nom (« Mr Santatra ») au lieu de son identifiant (« mrsantatra »)
+                p = (db().execute("SELECT * FROM profs WHERE identifiant=?", (slug(ident, 20),)).fetchone()
+                     or db().execute("SELECT * FROM profs WHERE lower(nom)=?", (ident,)).fetchone())
             if p and not p["mdp"]:
                 erreur = "Le mot de passe de cet animateur n'est pas encore choisi. L'administrateur doit le choisir dans « Animateurs & cours »."
             elif p and check_password_hash(p["mdp"], mdp):
