@@ -112,6 +112,10 @@ def init_db():
         con.execute("ALTER TABLE profs ADD COLUMN secours TEXT")
     if "matiere" not in colonnes(con, "profs"):
         con.execute("ALTER TABLE profs ADD COLUMN matiere TEXT DEFAULT 'info'")
+    # classes créées par invitation : « Informatique · Mr X » + « Mr X » affichait le nom 2 fois
+    for pid, cl, nom in con.execute("SELECT id, classe, nom FROM profs").fetchall():
+        if cl and nom and cl.endswith(" · " + nom):
+            con.execute("UPDATE profs SET classe=? WHERE id=?", (cl[:-len(" · " + nom)], pid))
     if "lu_admin" not in colonnes(con, "journal"):
         con.execute("ALTER TABLE journal ADD COLUMN lu_admin INTEGER DEFAULT 0")
     con.commit()
@@ -1097,7 +1101,7 @@ def invitation():
             erreur = f"L'identifiant « {ident} » est déjà pris. Écrivez un autre identifiant."
         else:
             nom = v["nom"][:60]
-            classe = f"{MATIERES[inv['matiere']].split(' ', 1)[1]} · {nom}"
+            classe = MATIERES[inv['matiere']].split(' ', 1)[1]
             cur = db().execute("INSERT INTO profs (nom, identifiant, mdp, classe, cree, matiere) VALUES (?,?,?,?,?,?)",
                                (nom, ident, generate_password_hash(mdp), classe[:60], maintenant(), inv["matiere"]))
             pid = cur.lastrowid

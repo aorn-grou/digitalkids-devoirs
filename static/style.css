@@ -882,7 +882,8 @@ input.sc-val{min-width:0}
 .leger *,.leger *::before,.leger *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .leger .carte,.leger .exo,.leger .btn,.leger .kpi,.leger .w-page{box-shadow:none!important}
 .leger .topbar{background:#f4f7fd!important}
-.leger body,.leger .bandeau,.leger .sidebar{background-image:none!important}
+.leger body{background-image:none!important}
+.leger .bandeau,.leger .sidebar{background:var(--nuit,#062A78)!important}
 .leger .reveal,.leger [data-anim]{opacity:1!important;transform:none!important}
 .lien-leger{color:inherit;opacity:.75;font-size:13px;text-decoration:underline}
 .leger .lien-leger::after{content:" (activé – cliquer pour l'enlever)"}
