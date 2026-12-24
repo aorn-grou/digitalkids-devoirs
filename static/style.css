@@ -868,7 +868,7 @@ input.sc-val{min-width:0}
 .w-regle{height:10px;max-width:640px;margin:0 auto 6px;background:repeating-linear-gradient(90deg,#c5cdda 0 1px,transparent 1px 20px);opacity:.7}
 .w-page{background:#fff;max-width:640px;min-height:340px;margin:0 auto;padding:36px 44px;box-shadow:0 2px 10px rgba(0,0,0,.15);outline:none;font-family:"Liberation Serif","Times New Roman",serif;font-size:16px;line-height:1.35;color:#000;cursor:text}
 .w-page p,.w-page div{margin:0 0 6px}
-.w-img{font-size:72px;line-height:1.1;display:inline-block;user-select:all}
+.w-img{font-size:72px;line-height:1.1;display:inline-block;-webkit-user-select:all;user-select:all}
 .verrou .w-page{pointer-events:none}
 .verrou .w-barre,.verrou .w-images{pointer-events:none;opacity:.5}
 @media(max-width:640px){.w-page{padding:20px 18px}.w-fond{padding:8px}.w-menus{display:none}}
