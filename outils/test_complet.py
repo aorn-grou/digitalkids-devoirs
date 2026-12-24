@@ -90,6 +90,7 @@ ok(csvtxt.count("\n") == 1 + 11 + 15 + 11, "export CSV : une ligne par exercice 
 lid = els["Lala"]["id"]
 c.post(f"/animateur/eleve/{lid}", data={"action": "reset", "devoir": "n1-devoir-1"})
 ok(con.execute("SELECT COUNT(*) FROM reponses WHERE eleve_id=?", (lid,)).fetchone()[0] == 0, "remise à zéro d'un devoir pour un élève")
+ok(A.app.test_client().post("/connexion", data={"identifiant": "rivo", "code": "12é4"}).status_code == 200, "un code avec un accent ne fait plus planter la connexion")
 r = A.app.test_client().post("/connexion", data={"identifiant": "rivo00", "code": "0000"})
 ok("incorrect" in r.get_data(as_text=True), "mauvais code refusé")
 # ---- inscription par l'élève (demande → validation par le professeur), connexion par prénom, rapport
@@ -578,4 +579,12 @@ r = c.post(f"/animateur/pdf/{pid}", data={"action": "notes", f"note_{el_pdf['id'
 ok("Notes enregistrées" in r.get_data(as_text=True) and con.execute("SELECT note FROM pdf_notes WHERE pdf_id=?", (pid,)).fetchone()[0] == 17.5, "le prof écrit la note 17,5")
 hm = cl.get("/mes-devoirs").get_data(as_text=True)
 ok("17.5" in hm and "Très bien" in hm, "l'élève voit sa note et le petit mot")
+nb_el = con.execute("SELECT COUNT(*) FROM eleves WHERE niveau=? AND classe_id IS ?", (el_pdf["niveau"], el_pdf["classe_id"])).fetchone()[0]
+autres = {f"note_{r[0]}": "12" for r in con.execute("SELECT id FROM eleves WHERE niveau=? AND classe_id IS ?", (el_pdf["niveau"], el_pdf["classe_id"]))}
+fich = con.execute("SELECT fichier FROM pdf_devoirs WHERE id=?", (pid,)).fetchone()[0]
+ok(os.path.exists(os.path.join(A.dossier_pdf(), fich)), "le PDF est sur le serveur tant que tout n'est pas noté")
+r = c.post(f"/animateur/pdf/{pid}", data={"action": "notes", **autres}, follow_redirects=True)
+ok("PDF a été effacé" in r.get_data(as_text=True) and not os.path.exists(os.path.join(A.dossier_pdf(), fich)) and con.execute("SELECT fichier FROM pdf_devoirs WHERE id=?", (pid,)).fetchone()[0] == "", "tous notés : le PDF est effacé tout seul")
+ok(con.execute("SELECT COUNT(*) FROM pdf_notes WHERE pdf_id=?", (pid,)).fetchone()[0] == nb_el and cl.get(f"/pdf/{pid}/sujet").status_code == 404, "les notes restent, le PDF n'est plus servi")
+ok("12" in cl.get("/mes-devoirs").get_data(as_text=True), "l'élève voit toujours sa note")
 print("\nTOUS LES TESTS SONT PASSÉS")

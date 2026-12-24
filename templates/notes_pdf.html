@@ -7,7 +7,7 @@
 <h1 class="titre-page">✏️ {{ "🎓 " if x.examen }}{{ x.titre }}</h1>
 <p class="sous">Devoir en PDF · niveau {{ x.niveau }} · {{ nb }} note(s) écrite(s){% if moy is not none %} · moyenne {{ moy }}/20{% endif %}</p>
 <div class="carte no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-  <a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Ouvrir le devoir</a>
+  {% if x.fichier %}<a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Ouvrir le devoir</a>{% else %}<span class="chip gris">PDF effacé du serveur (tous les élèves ont leur note) · les notes restent</span>{% endif %}
   {% if x.corrige %}<a class="btn petit vert" href="{{ url_for('fichier_pdf', pid=x.id, quoi='corrige') }}" target="_blank">📖 Ouvrir le corrigé</a>{% endif %}
   <form method="post" style="display:inline"><input type="hidden" name="action" value="actif"><button class="btn petit bleu">{{ 'Retirer (les élèves ne le voient plus)' if x.actif else 'Remettre en ligne' }}</button></form>
   <form method="post" style="display:inline" onsubmit="return this.querySelector('input[name=ok]').checked"><input type="hidden" name="action" value="supprimer"><label class="aide"><input type="checkbox" name="ok" value="1"> sûr</label> <button class="btn petit rouge">Supprimer</button></form>

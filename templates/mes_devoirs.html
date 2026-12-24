@@ -35,7 +35,7 @@
   </a>
 {% endfor %}
 {% for x in pdfs %}
-  <a class="carte devoir-carte" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">
+  <a class="carte devoir-carte" {% if x.fichier %}href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank"{% endif %}>
     <span class="pastille" style="align-self:flex-start">{% if x.examen %}📝 ÉVALUATION · {% endif %}📄 SUR PAPIER</span>
     <h2>{{ x.titre }}</h2>
     <p class="aide" style="margin:0">Ouvre le devoir, fais-le sur ta feuille et donne-la à ton animateur.</p>
@@ -44,7 +44,7 @@
       {% if x.n and x.n.note is not none %}<span class="note-ronde {{ 'n-faible' if x.n.note < 10 else ('n-moy' if x.n.note < 14 else '') }}">{{ x.n.note|string|replace('.0','') }}<small>/20</small></span>
       {% else %}<span class="note-ronde n-vide">–<small>/20</small></span>{% endif %}
     </div>
-    <span class="btn petit" style="align-self:flex-start">📄 Ouvrir le devoir ➜</span>
+    {% if x.fichier %}<span class="btn petit" style="align-self:flex-start">📄 Ouvrir le devoir ➜</span>{% endif %}
   </a>
 {% endfor %}
 </div>

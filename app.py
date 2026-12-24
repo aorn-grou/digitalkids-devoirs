@@ -121,6 +121,11 @@ def init_db():
     installer_cours_particulier(con)
     mettre_a_jour_devoirs(con)
     distribuer_nouveaux_devoirs(con)
+    try:
+        con.row_factory = sqlite3.Row
+        menage_pdfs(con)
+    except Exception:
+        pass
     con.close()
 
 
@@ -594,7 +599,7 @@ def connexion():
             erreur = "Trop d'essais. Demande de l'aide à l'animateur."
         else:
             cands = db().execute("SELECT * FROM eleves WHERE identifiant=? OR lower(prenom)=?", (nom.lower(), nom.lower())).fetchall()
-            bons = [e for e in cands if secrets.compare_digest(e["code"], code)]
+            bons = [e for e in cands if secrets.compare_digest(str(e["code"]).encode(), code.encode())]
             if len(bons) == 1:
                 e = bons[0]
                 session.clear()
@@ -1522,6 +1527,7 @@ def devoirs_admin():
         n = db().execute("SELECT COUNT(DISTINCT eleve_id) FROM reponses WHERE devoir_id=?", (r["id"],)).fetchone()[0]
         liste.append({"r": r, "nb": len(d["exercices"]), "eleves": n,
                       "classe": (cls[r["classe_id"]]["classe"] if r["classe_id"] in cls else "Sans classe")})
+    menage_pdfs(db())
     pdfs = [dict(x, classe=(cls[x["classe_id"]]["classe"] if x["classe_id"] in cls else "Sans classe"),
                  notes=db().execute("SELECT COUNT(*) FROM pdf_notes WHERE pdf_id=? AND note IS NOT NULL", (x["id"],)).fetchone()[0])
             for x in db().execute("SELECT * FROM pdf_devoirs ORDER BY cree DESC") if visible(x["classe_id"])]
@@ -1571,6 +1577,32 @@ def ajouter_pdf(cibles):
     return f"📄 « {titre} » ajouté en PDF pour le niveau {niveau}. Les élèves le voient dans « Mes devoirs ». Après la correction sur papier, cliquez sur « ✏️ Notes » pour écrire leurs notes."
 
 
+JOURS_GARDE_PDF = 30
+
+
+def effacer_fichiers_pdf(con, x):
+    for f in (x["fichier"], x["corrige"]):
+        if f and os.path.exists(os.path.join(dossier_pdf(), f)):
+            os.remove(os.path.join(dossier_pdf(), f))
+    con.execute("UPDATE pdf_devoirs SET fichier='', corrige=NULL WHERE id=?", (x["id"],))
+
+
+def menage_pdfs(con):
+    """Pour ne pas alourdir le serveur, les fichiers PDF sont effacés tout seuls (les notes restent) :
+    dès que le prof a écrit la note de tous ses élèves de ce niveau, ou au plus tard 30 jours après l'ajout."""
+    limite = (datetime.now() - timedelta(days=JOURS_GARDE_PDF)).strftime("%Y-%m-%d %H:%M:%S")
+    n = 0
+    for x in con.execute("SELECT * FROM pdf_devoirs WHERE fichier != ''").fetchall():
+        eleves = con.execute("SELECT COUNT(*) FROM eleves WHERE niveau=? AND classe_id IS ?", (x["niveau"], x["classe_id"])).fetchone()[0]
+        notes = con.execute("SELECT COUNT(*) FROM pdf_notes WHERE pdf_id=? AND note IS NOT NULL", (x["id"],)).fetchone()[0]
+        if (x["cree"] or "") < limite or (eleves and notes >= eleves):
+            effacer_fichiers_pdf(con, x)
+            n += 1
+    if n:
+        con.commit()
+    return n
+
+
 def pdf_devoir(pid):
     return db().execute("SELECT * FROM pdf_devoirs WHERE id=?", (pid,)).fetchone()
 
@@ -1586,9 +1618,7 @@ def notes_pdf(pid):
         if action == "actif":
             db().execute("UPDATE pdf_devoirs SET actif = 1 - actif WHERE id=?", (pid,))
         elif action == "supprimer" and request.form.get("ok"):
-            for f in (x["fichier"], x["corrige"]):
-                if f and os.path.exists(os.path.join(dossier_pdf(), f)):
-                    os.remove(os.path.join(dossier_pdf(), f))
+            effacer_fichiers_pdf(db(), x)
             db().execute("DELETE FROM pdf_notes WHERE pdf_id=?", (pid,))
             db().execute("DELETE FROM pdf_devoirs WHERE id=?", (pid,))
             db().commit()
@@ -1611,7 +1641,10 @@ def notes_pdf(pid):
                     continue
                 db().execute("INSERT OR REPLACE INTO pdf_notes VALUES (?,?,?,?,?)", (pid, eid, note, rem, maintenant()))
                 n += 1
-            flash(f"✅ Notes enregistrées ({n} élève(s)). Les élèves voient leur note dans « Mes devoirs ».")
+            db().commit()
+            fini = menage_pdfs(db())
+            flash(f"✅ Notes enregistrées ({n} élève(s)). Les élèves voient leur note dans « Mes devoirs »."
+                  + (" Tous les élèves ont leur note : le PDF a été effacé du serveur pour gagner de la place (les notes restent)." if fini and not pdf_devoir(pid)["fichier"] else ""))
         db().commit()
         return redirect(url_for("notes_pdf", pid=pid))
     x = pdf_devoir(pid)

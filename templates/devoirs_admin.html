@@ -17,7 +17,7 @@
   </form>
   <form class="carte" method="post" enctype="multipart/form-data" style="display:grid;gap:10px;align-content:start">
     <h2 style="color:var(--nuit)">📄 Ajouter mon devoir ou examen en PDF</h2>
-    <p class="aide" style="margin:0">Pour un devoir que <b>vous avez déjà en PDF</b> : les élèves l'ouvrent dans « Mes devoirs » et le font sur papier. Après votre correction, vous écrivez leur note /20 dans « ✏️ Notes ».</p>
+    <p class="aide" style="margin:0">Pour un devoir que <b>vous avez déjà en PDF</b> : les élèves l'ouvrent dans « Mes devoirs » et le font sur papier. Après votre correction, vous écrivez leur note /20 dans « ✏️ Notes ». Pour ne pas alourdir le logiciel, le PDF s'efface tout seul quand tous les élèves ont leur note (ou après 30 jours) ; les notes restent.</p>
     <input type="hidden" name="action" value="pdf">
     {% if role == 'admin' %}<label>Pour quelle classe ?</label><select name="cible" aria-label="Classe">{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if classe_choisie == c.id|string }}>{{ c.classe }} · {{ c.nom }}</option>{% endfor %}{% if not classes %}<option value="">Sans classe</option>{% endif %}</select>{% endif %}
     <input type="hidden" name="classe_filtre" value="{{ classe_choisie }}">
@@ -59,7 +59,7 @@
     <td>{% if x.actif %}<span class="chip vert">en ligne</span>{% else %}<span class="chip gris">retiré</span>{% endif %}</td>
     <td style="white-space:nowrap">
       <a class="btn petit" href="{{ url_for('notes_pdf', pid=x.id) }}">✏️ Notes</a>
-      <a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Devoir</a>
+      {% if x.fichier %}<a class="btn petit gris" href="{{ url_for('fichier_pdf', pid=x.id, quoi='sujet') }}" target="_blank">📄 Devoir</a>{% else %}<span class="chip gris" title="Effacé tout seul pour gagner de la place. Les notes restent.">PDF effacé · notes gardées</span>{% endif %}
       {% if x.corrige %}<a class="btn petit vert" href="{{ url_for('fichier_pdf', pid=x.id, quoi='corrige') }}" target="_blank">📖 Corrigé</a>{% endif %}
     </td></tr>{% endfor %}
 </table></div>
