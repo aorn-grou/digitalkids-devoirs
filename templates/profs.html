@@ -6,6 +6,18 @@
 <h1 class="titre-page">Animateurs & cours</h1>
 <p class="sous">Chaque animateur a sa classe, avec ses jours et heures de cours, son propre niveau 1, son propre niveau 2 et ses propres devoirs. L'animateur voit seulement sa classe ; l'administrateur voit tout.</p>
 <div class="grille-admin" style="margin-top:16px;align-items:start;grid-template-columns:1fr">
+  <div class="carte" style="display:grid;gap:10px;max-width:720px">
+    <h2 style="color:var(--nuit)">✉️ Inviter un prof (le plus simple)</h2>
+    <p class="aide" style="margin:0">Créez un code, puis envoyez au prof sur WhatsApp <b>le lien</b> et <b>son code</b>. Il écrit son nom, ses jours de cours et choisit son mot de passe : son compte et sa classe sont créés tout seuls. Un code ne marche qu'une fois.</p>
+    <form method="post" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="hidden" name="action" value="inviter">
+      <select name="matiere" aria-label="Matière">{% for k, v in matieres.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+      <button class="btn petit">+ Créer un code d'invitation</button></form>
+    <p style="margin:0">Lien à envoyer : <b><code>{{ lien_invitation }}</code></b></p>
+    {% if invits %}<div class="defile"><table class="tableau-notes"><tr><th>Code</th><th>Matière</th><th>État</th></tr>
+      {% for i in invits %}<tr><td><code style="font-size:16px;font-weight:800">{{ i.code }}</code></td><td>{{ matieres[i.matiere] }}</td>
+        <td>{% if i.prof_id %}<span class="chip vert">utilisé par {{ i.prof_nom }} (identifiant {{ i.prof_ident }})</span>{% else %}<span class="chip orange">pas encore utilisé</span>{% endif %}</td></tr>{% endfor %}
+    </table></div>{% endif %}
+  </div>
   <form class="carte" method="post" style="display:grid;gap:10px;max-width:520px" autocomplete="off">
     <h2 style="color:var(--nuit)">Ajouter un animateur</h2>
     <input type="hidden" name="action" value="ajouter">

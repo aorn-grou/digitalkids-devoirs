@@ -89,6 +89,7 @@ def init_db():
         titre TEXT NOT NULL, fichier TEXT NOT NULL, corrige TEXT, examen INTEGER DEFAULT 0, actif INTEGER DEFAULT 1, cree TEXT);
     CREATE TABLE IF NOT EXISTS pdf_notes (pdf_id INTEGER, eleve_id INTEGER, note REAL, remarque TEXT, date TEXT,
         PRIMARY KEY (pdf_id, eleve_id));
+    CREATE TABLE IF NOT EXISTS invitations (code TEXT PRIMARY KEY, matiere TEXT NOT NULL, cree TEXT, prof_id INTEGER, utilise_le TEXT);
     CREATE TABLE IF NOT EXISTS seances (creneau_id INTEGER, date TEXT, saisi_par TEXT, saisi_le TEXT,
         PRIMARY KEY (creneau_id, date));
     CREATE TABLE IF NOT EXISTS presences (eleve_id INTEGER, creneau_id INTEGER, date TEXT, statut TEXT,
@@ -1012,6 +1013,65 @@ def animateur_connexion():
     return render_template("animateur_connexion.html", premier=not hache, erreur=erreur)
 
 
+# ------------------------------------------------------------------ invitation d'un nouveau prof (code à usage unique)
+def nouvelle_invitation(con, matiere):
+    lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    while True:
+        code = ("ANG-" if matiere == "anglais" else "INFO-") + "".join(secrets.choice(lettres) for _ in range(5))
+        if not con.execute("SELECT 1 FROM invitations WHERE code=?", (code,)).fetchone():
+            break
+    con.execute("INSERT INTO invitations (code, matiere, cree) VALUES (?,?,?)", (code, matiere, maintenant()))
+    con.commit()
+    return code
+
+
+@app.route("/animateur/invitation", methods=["GET", "POST"])
+def invitation():
+    """Le prof invité écrit son code, son nom, ses jours de cours et choisit son mot de passe : son compte est créé."""
+    erreur, v = None, {"code": request.args.get("code", "").strip().upper()}
+    if request.method == "POST":
+        v = {k: request.form.get(k, "").strip() for k in ("code", "nom", "identifiant")}
+        v["code"] = v["code"].upper()
+        inv = db().execute("SELECT * FROM invitations WHERE code=?", (v["code"],)).fetchone()
+        mdp = request.form.get("mot_de_passe", "")
+        ident = slug(v["identifiant"] or v["nom"], 20)
+        cours = []
+        for i in range(1, 4):
+            j, deb, fin = request.form.get(f"jour{i}", ""), request.form.get(f"debut{i}", ""), request.form.get(f"fin{i}", "")
+            if j.isdigit() and 0 <= int(j) <= 6 and re.fullmatch(r"\d{2}:\d{2}", deb) and re.fullmatch(r"\d{2}:\d{2}", fin) and deb < fin:
+                cours.append((int(j), deb, fin))
+        if not inv:
+            erreur = "Ce code d'invitation n'existe pas. Vérifiez-le (ex. ANG-7K2PQ)."
+        elif inv["prof_id"]:
+            erreur = "Ce code a déjà été utilisé. Connectez-vous avec votre identifiant, ou demandez un nouveau code à l'administrateur."
+        elif len(v["nom"]) < 2:
+            erreur = "Écrivez votre nom."
+        elif len(mdp) < 6 or mdp != request.form.get("confirmation", ""):
+            erreur = "Le mot de passe doit avoir au moins 6 caractères, écrit 2 fois pareil."
+        elif not cours:
+            erreur = "Choisissez au moins un jour de cours, avec l'heure de début et l'heure de fin."
+        elif ident == ADMIN or db().execute("SELECT 1 FROM profs WHERE identifiant=?", (ident,)).fetchone():
+            erreur = f"L'identifiant « {ident} » est déjà pris. Écrivez un autre identifiant."
+        else:
+            nom = v["nom"][:60]
+            classe = f"{MATIERES[inv['matiere']].split(' ', 1)[1]} · {nom}"
+            cur = db().execute("INSERT INTO profs (nom, identifiant, mdp, classe, cree, matiere) VALUES (?,?,?,?,?,?)",
+                               (nom, ident, generate_password_hash(mdp), classe[:60], maintenant(), inv["matiere"]))
+            pid = cur.lastrowid
+            for j, deb, fin in cours:
+                db().execute("INSERT INTO creneaux (classe_id, jour, debut, fin, cree, particulier) VALUES (?,?,?,?,?,0)", (pid, j, deb, fin, maintenant()))
+            db().execute("UPDATE invitations SET prof_id=?, utilise_le=? WHERE code=?", (pid, maintenant(), inv["code"]))
+            importer_dossier(db(), pid)
+            db().commit()
+            session.clear()
+            session.permanent = True
+            session["role"] = "prof"
+            session["prof_id"] = pid
+            flash(f"🎉 Bienvenue {nom} ! Votre compte est créé. Votre identifiant : « {ident} » (notez-le avec votre mot de passe).")
+            return redirect(url_for("tableau_de_bord"))
+    return render_template("invitation.html", erreur=erreur, v=v, jours=JOURS)
+
+
 @app.route("/animateur/oubli", methods=["GET", "POST"])
 def mot_de_passe_oublie():
     """Mot de passe oublié : identifiant + code de secours + nouveau mot de passe."""
@@ -1098,6 +1158,10 @@ def profs():
                 n = importer_dossier(db(), cur.lastrowid)
                 db().commit()
                 flash(f"Animateur « {nom} » ({MATIERES[mat]}) créé (identifiant : {ident}). Sa classe a reçu {n} devoir(s). Ajoutez maintenant ses jours et heures de cours.")
+        elif action == "inviter":
+            mat = request.form.get("matiere", "info")
+            code = nouvelle_invitation(db(), mat if mat in MATIERES else "info")
+            flash(f"Code d'invitation créé : {code}. Envoyez au prof le lien et ce code.")
         elif action == "matiere":
             mat = request.form.get("matiere", "")
             if mat in MATIERES and request.form.get("prof", "").isdigit():
@@ -1158,7 +1222,9 @@ def profs():
                       "creneaux": [dict(c, eleves=db().execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=?", (c["id"],)).fetchone()[0])
                                    for c in crs if c["classe_id"] == p["id"]]})
     sans = db().execute("SELECT COUNT(*) FROM eleves WHERE classe_id IS NULL").fetchone()[0]
-    return render_template("profs.html", profs=liste, sans_classe=sans, jours=JOURS, matieres=MATIERES)
+    invits = db().execute("SELECT i.*, p.nom AS prof_nom, p.identifiant AS prof_ident FROM invitations i LEFT JOIN profs p ON p.id = i.prof_id ORDER BY i.cree DESC").fetchall()
+    return render_template("profs.html", profs=liste, sans_classe=sans, jours=JOURS, matieres=MATIERES, invits=invits,
+                           lien_invitation=url_for("invitation", _external=True))
 
 
 # ------------------------------------------------------------------ élèves (animateur)
