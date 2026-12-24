@@ -33,7 +33,7 @@
   <p class="aide" id="choisir-jour" style="margin:0">Choisis d'abord le jour (étape 3).</p>
   <div class="niveaux heures-choix">
     {% for c in creneaux %}<label class="niv" data-jour="{{ 'p' if c.particulier else c.jour }}"><input type="radio" name="creneau" value="{{ c.id }}" {{ 'checked' if v.creneau == c.id|string }} required>
-      <span><b>{{ c.debut|heure }} – {{ c.fin|heure }}</b><small>{{ JOURS[c.jour] }} · avec {{ c.nom }}</small></span></label>{% endfor %}
+      <span><b>{{ c.debut|heure }} – {{ c.fin|heure }}</b><small>{{ JOURS[c.jour] }} · {{ c.matiere_nom }} · avec {{ c.nom }}</small></span></label>{% endfor %}
   </div>
 
 {% elif classes %}

@@ -5,6 +5,7 @@
 {% block contenu %}
 <a class="aide no-print" href="{{ url_for('devoirs_admin') }}">← Tous les devoirs</a>
 <h1 class="titre-page">{% if examen %}📝 Résultats de l'examen d'évaluation{% else %}📘 Résultats du devoir à la maison{% endif %}</h1>
+<p class="no-print" style="margin:6px 0"><a class="btn petit vert" href="{{ url_for('corrige_devoir', devoir_id=r.id) }}">📖 Voir le corrigé pour l'expliquer aux élèves</a></p>
 <div class="onglets-res no-print">{% for niv, liste in onglets %}<div class="onglets-ligne"><span class="onglets-niv">Niveau {{ niv }}</span>{% for o in liste %}<a class="onglet-res{{ ' actif' if o.actif }}{{ ' exam' if o.examen }}" href="{{ url_for('resultats_devoir', devoir_id=o.id) }}">{{ o.nom }}</a>{% endfor %}</div>{% endfor %}</div>
 <p class="sous"><b>{{ r.titre }}</b> · niveau {{ r.niveau }} · {{ r.semaine }}</p>
 <div class="kpis">

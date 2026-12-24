@@ -105,6 +105,8 @@ def init_db():
         con.execute("ALTER TABLE profs ADD COLUMN oubli TEXT")
     if "secours" not in colonnes(con, "profs"):
         con.execute("ALTER TABLE profs ADD COLUMN secours TEXT")
+    if "matiere" not in colonnes(con, "profs"):
+        con.execute("ALTER TABLE profs ADD COLUMN matiere TEXT DEFAULT 'info'")
     if "lu_admin" not in colonnes(con, "journal"):
         con.execute("ALTER TABLE journal ADD COLUMN lu_admin INTEGER DEFAULT 0")
     con.commit()
@@ -126,7 +128,7 @@ def distribuer_nouveaux_devoirs(con):
     deja = set(json.loads(r[0])) if r else set()
     if r is None:  # première fois : les devoirs déjà présents comptent comme distribués
         deja = {id_base(x[0]) for x in con.execute("SELECT id FROM devoirs")}
-    classes = [x[0] for x in con.execute("SELECT id FROM profs")] or [None]
+    classes = [(x[0], x[1] or "info") for x in con.execute("SELECT id, matiere FROM profs")] or [(None, "info")]
     for nom in sorted(os.listdir(DOSSIER_DEVOIRS)):
         if not nom.endswith(".json"):
             continue
@@ -134,8 +136,9 @@ def distribuer_nouveaux_devoirs(con):
             d = json.load(f)
         if verifier_devoir(d) is not None or d["id"] in deja:
             continue
-        for cid in classes:
-            enregistrer_devoir(con, d, cid)
+        for cid, mat in classes:
+            if mat == d.get("matiere", "info"):
+                enregistrer_devoir(con, d, cid)
         deja.add(d["id"])
     con.execute("INSERT OR REPLACE INTO reglages VALUES ('devoirs_distribues', ?)", (json.dumps(sorted(deja)),))
     con.commit()
@@ -240,14 +243,26 @@ def enregistrer_devoir(con, d, classe_id):
     return d["id"]
 
 
+MATIERES = {"info": "💻 Informatique", "anglais": "🇬🇧 Anglais"}
+
+
+def matiere_classe(con, classe_id):
+    if classe_id is None:
+        return "info"
+    r = con.execute("SELECT matiere FROM profs WHERE id=?", (classe_id,)).fetchone()
+    return (r[0] if r else None) or "info"
+
+
 def importer_dossier(con, classe_id):
+    """Donne à une classe les devoirs du dossier devoirs/ de SA matière (informatique ou anglais)."""
     n = 0
+    mat = matiere_classe(con, classe_id)
     if os.path.isdir(DOSSIER_DEVOIRS):
         for nom in sorted(os.listdir(DOSSIER_DEVOIRS)):
             if nom.endswith(".json"):
                 with open(os.path.join(DOSSIER_DEVOIRS, nom), encoding="utf-8") as f:
                     d = json.load(f)
-                if verifier_devoir(d) is None:
+                if verifier_devoir(d) is None and d.get("matiere", "info") == mat:
                     enregistrer_devoir(con, d, classe_id)
                     n += 1
     con.commit()
@@ -437,11 +452,12 @@ def aujourdhui():
 
 def tous_creneaux():
     out = []
-    for c in db().execute("""SELECT c.*, p.classe, p.nom FROM creneaux c JOIN profs p ON p.id = c.classe_id
+    for c in db().execute("""SELECT c.*, p.classe, p.nom, p.matiere FROM creneaux c JOIN profs p ON p.id = c.classe_id
                              ORDER BY p.classe, c.jour, c.debut"""):
         d = dict(c)
         d["horaire"] = f"{JOURS[d['jour']]} {heure(d['debut'])}-{heure(d['fin'])}" + (" (cours particulier)" if d.get("particulier") else "")
         d["libelle"] = f"{d['classe']} · {d['horaire']}"
+        d["matiere_nom"] = MATIERES.get(d.get("matiere") or "info", "")
         out.append(d)
     return out
 
@@ -1068,11 +1084,19 @@ def profs():
             elif ident == ADMIN or db().execute("SELECT 1 FROM profs WHERE identifiant=?", (ident,)).fetchone():
                 flash(f"L'identifiant « {ident} » existe déjà. Choisissez-en un autre.")
             else:
-                cur = db().execute("INSERT INTO profs (nom, identifiant, mdp, classe, cree) VALUES (?,?,?,?,?)",
-                                   (nom, ident, generate_password_hash(mdp), classe, maintenant()))
+                mat = request.form.get("matiere", "info")
+                mat = mat if mat in MATIERES else "info"
+                cur = db().execute("INSERT INTO profs (nom, identifiant, mdp, classe, cree, matiere) VALUES (?,?,?,?,?,?)",
+                                   (nom, ident, generate_password_hash(mdp), classe, maintenant(), mat))
                 n = importer_dossier(db(), cur.lastrowid)
                 db().commit()
-                flash(f"Animateur « {nom} » créé (identifiant : {ident}). Sa classe a reçu {n} devoir(s). Ajoutez maintenant ses jours et heures de cours.")
+                flash(f"Animateur « {nom} » ({MATIERES[mat]}) créé (identifiant : {ident}). Sa classe a reçu {n} devoir(s). Ajoutez maintenant ses jours et heures de cours.")
+        elif action == "matiere":
+            mat = request.form.get("matiere", "")
+            if mat in MATIERES and request.form.get("prof", "").isdigit():
+                db().execute("UPDATE profs SET matiere=? WHERE id=?", (mat, int(request.form["prof"])))
+                db().commit()
+                flash(f"Matière changée : {MATIERES[mat]}. Les nouveaux devoirs de cette matière iront à cette classe.")
         elif action == "mdp":
             mdp = request.form.get("mot_de_passe", "")
             if len(mdp) < 6:
@@ -1127,7 +1151,7 @@ def profs():
                       "creneaux": [dict(c, eleves=db().execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=?", (c["id"],)).fetchone()[0])
                                    for c in crs if c["classe_id"] == p["id"]]})
     sans = db().execute("SELECT COUNT(*) FROM eleves WHERE classe_id IS NULL").fetchone()[0]
-    return render_template("profs.html", profs=liste, sans_classe=sans, jours=JOURS)
+    return render_template("profs.html", profs=liste, sans_classe=sans, jours=JOURS, matieres=MATIERES)
 
 
 # ------------------------------------------------------------------ élèves (animateur)
@@ -1576,6 +1600,16 @@ def resultats_devoir(devoir_id):
     onglets = [(n, sorted(v, key=lambda o: o["ordre"])) for n, v in sorted(onglets.items())]
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part, examen=bool(d.get("examen")), onglets=onglets)
+
+
+@app.route("/animateur/devoir/<devoir_id>/corrige")
+@animateur_requis
+def corrige_devoir(devoir_id):
+    """Le corrigé complet pour le prof : la réponse juste et l'explication de chaque exercice, à expliquer aux élèves."""
+    r, d = charger_devoir(devoir_id)
+    if not r or not peut_voir(r["classe_id"]):
+        abort(404)
+    return render_template("corrige_devoir.html", r=r, d=d, examen=bool(d.get("examen")))
 
 
 @app.route("/animateur/apercu/<devoir_id>")

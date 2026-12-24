@@ -10,19 +10,20 @@
     <h2 style="color:var(--nuit)">Ajouter un animateur</h2>
     <input type="hidden" name="action" value="ajouter">
     <label for="nom">Nom de l'animateur</label><input id="nom" name="nom" required placeholder="ex. Mr Hery">
+    <label for="matiere">Sa matière</label><select id="matiere" name="matiere">{% for k, v in matieres.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
     <label for="classe">Nom de sa classe</label><input id="classe" name="classe" required placeholder="ex. Classe A (samedi matin)">
     <label for="ident">Identifiant de connexion</label><input id="ident" name="identifiant" placeholder="laisser vide = créé avec le nom" autocapitalize="none" spellcheck="false">
     <label for="mdp">Mot de passe de départ (6 caractères ou plus)</label><input id="mdp" name="mot_de_passe" type="text" required minlength="6">
-    <p class="aide" style="margin:0">Sa classe reçoit tout de suite les devoirs niveau 1 et niveau 2. Donnez-lui son identifiant et son mot de passe ; il pourra le changer.</p>
+    <p class="aide" style="margin:0">Une classe d'informatique reçoit tout de suite les devoirs niveau 1 et niveau 2 d'informatique ; une classe d'anglais reçoit seulement les devoirs d'anglais. Donnez-lui son identifiant et son mot de passe ; il pourra le changer.</p>
     <button class="btn">Créer l'animateur</button>
   </form>
   <div class="carte" style="grid-column:1/-1;min-width:0">
     <h2 style="color:var(--nuit)">{{ profs|length }} classe(s)</h2>
     {% if not profs %}<p>Aucun animateur pour l'instant. Créez les 2 animateurs à gauche.</p>{% endif %}
     <div class="defile" style="margin-top:10px"><table class="tableau-notes">
-      <tr><th>Classe</th><th>Animateur</th><th>Identifiant</th><th>Élèves</th><th>Jours et heures de cours</th><th></th></tr>
+      <tr><th>Classe</th><th>Matière</th><th>Animateur</th><th>Identifiant</th><th>Élèves</th><th>Jours et heures de cours</th><th></th></tr>
       {% for x in profs %}<tr>
-        <td><a href="{{ url_for('tableau', classe=x.p.id) }}"><b>{{ x.p.classe }}</b></a></td><td>{{ x.p.nom }}</td><td><code>{{ x.p.identifiant }}</code>{% if not x.p.mdp %}<br><span class="chip orange">mot de passe à choisir</span>{% endif %}</td><td>{{ x.eleves }}</td>
+        <td><a href="{{ url_for('tableau', classe=x.p.id) }}"><b>{{ x.p.classe }}</b></a></td><td><form method="post"><input type="hidden" name="action" value="matiere"><input type="hidden" name="prof" value="{{ x.p.id }}"><select name="matiere" onchange="this.form.submit()" aria-label="Matière">{% for k, v in matieres.items() %}<option value="{{ k }}" {{ 'selected' if (x.p.matiere or 'info') == k }}>{{ v }}</option>{% endfor %}</select></form></td><td>{{ x.p.nom }}</td><td><code>{{ x.p.identifiant }}</code>{% if not x.p.mdp %}<br><span class="chip orange">mot de passe à choisir</span>{% endif %}</td><td>{{ x.eleves }}</td>
         <td>{% for c in x.creneaux %}<div class="cours-ligne"><b>{{ c.horaire }}</b> <span class="aide">{{ c.eleves }} élève(s)</span>
             <form method="post" style="display:inline" onsubmit="return confirm('Supprimer ce cours ?')"><input type="hidden" name="action" value="creneau_supprimer"><input type="hidden" name="creneau" value="{{ c.id }}"><button class="lien-x" title="Supprimer ce cours">✕</button></form></div>{% else %}<span class="aide">aucun</span>{% endfor %}
           <form method="post" class="ajout-cours"><input type="hidden" name="action" value="creneau"><input type="hidden" name="prof" value="{{ x.p.id }}">

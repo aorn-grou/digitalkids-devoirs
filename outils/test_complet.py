@@ -151,6 +151,11 @@ c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
 ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 12 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 12, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 à 5 et évaluation)")
+r = c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mr Smith", "classe": "Anglais", "matiere": "anglais", "mot_de_passe": "smithsmith"}, follow_redirects=True)
+ism = con.execute("SELECT id FROM profs WHERE nom='Mr Smith'").fetchone()[0]
+ok("Anglais" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ism,)).fetchone()[0] == 0, "une classe d'anglais ne reçoit pas les devoirs d'informatique")
+c.post("/animateur/profs", data={"action": "supprimer", "prof": str(ism), "ok": "1"})
+ok(con.execute("SELECT COUNT(*) FROM profs WHERE nom='Mr Smith'").fetchone()[0] == 0, "classe d'anglais de test supprimée")
 pa, pb = A.app.test_client(), A.app.test_client()
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "mauvais"}).status_code == 200, "mauvais mot de passe animateur refusé")
 ok(pa.post("/animateur", data={"identifiant": "mrhery", "mot_de_passe": "heryhery"}).status_code == 302, "Mr Hery se connecte")
@@ -506,6 +511,9 @@ j = ce.post("/api/valider", json={"devoir": evid, "ex": "e5", "reponse": [True, 
 ok(j["note"] is None and j["corrige"] == "" and j["moyenne"] is None, "évaluation : pas de note ni de corrigé renvoyés à l'élève")
 ok(c6.execute("SELECT note FROM reponses WHERE devoir_id=? AND ex_id='e5'", (evid,)).fetchone()[0] == 20.0, "évaluation : la note est bien enregistrée pour le prof")
 hr = c.get(f"/animateur/devoir/{evid}/resultats").get_data(as_text=True)
+hc = c.get(f"/animateur/devoir/{evid}/corrige").get_data(as_text=True)
+ok("Corrigé de l" in hc and "examen" in hc and "Réponse et explication" in hc and hc.count("cor-ex") >= 11, "page Corrigé de l'évaluation pour le prof")
+ok("📖 Voir le corrigé" in hr, "bouton Corrigé sur la page des résultats")
 ok("Résultats de l'examen d'évaluation" in hr and "Résultats du devoir à la maison" in rr, "titre : examen d'évaluation / devoir à la maison bien distingués")
 ok( "🎓 Évaluation" in hr and "📝 Devoir 4" in hr and 'onglet-res exam' in hr, "résultats : titre « évaluation » et boutons Devoir 1…4 / Évaluation")
 ok("Chaque matière a ses points" in hr and "Ranger ses fichiers" in hr and "Voir le détail exercice par exercice" in hr, "résultats de l'évaluation : notes par chapitre pour le bulletin")

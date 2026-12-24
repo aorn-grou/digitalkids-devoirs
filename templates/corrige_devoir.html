@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Corrigé · {{ r.titre }} · Digital Kids{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<a href="{{ url_for('resultats_devoir', devoir_id=r.id) }}" class="aide no-print">← Résultats de ce {{ "examen" if examen else "devoir" }}</a>
+<h1 class="titre-page">📖 Corrigé {{ "de l'examen d'évaluation" if examen else "du devoir" }}</h1>
+<p class="sous"><b>{{ r.titre }}</b> · niveau {{ r.niveau }}{% if r.semaine %} · {{ r.semaine }}{% endif %}</p>
+<div class="carte no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <span>👩‍🏫 Pour le prof : la bonne réponse et l'explication de chaque exercice, à expliquer aux élèves en classe.{% if examen %} Les élèves ne voient pas ce corrigé pendant l'examen.{% endif %}</span>
+  <button class="btn petit gris" onclick="window.print()">Imprimer</button>
+</div>
+{% for e in d.exercices %}
+<div class="carte cor-ex">
+  <h3>Exercice {{ loop.index }} · {{ e.titre }}</h3>
+  {% if e.chapitre or e.bulletin %}<p class="aide" style="margin:0">{{ e.bulletin or e.chapitre }}</p>{% endif %}
+  <p style="margin:8px 0 0">{{ e.consigne|safe }}</p>
+  {% if e.data and e.data.html %}<div style="margin-top:8px">{{ e.data.html|safe }}</div>{% endif %}
+  {% if e.data and e.data['items'] and e.type == 'quiz' %}<ol class="cor-items">{% for it in e.data['items'] %}<li>{{ it.q|safe if it.q is defined else it }}</li>{% endfor %}</ol>{% endif %}
+  {% if e.dessin %}<div class="cor-dessin" style="margin-top:8px">{{ e.dessin|safe }}</div>{% endif %}
+  {% if e.indice %}<p class="aide" style="margin:8px 0 0">💡 Petit indice donné à l'élève : {{ e.indice }}</p>{% endif %}
+  <div class="cor-rep"><b>✅ Réponse et explication :</b> {{ e.corrige|safe if e.corrige else "—" }}</div>
+</div>
+{% endfor %}
+{% endblock %}

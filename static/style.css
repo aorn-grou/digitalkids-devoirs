@@ -924,3 +924,10 @@ input.sc-val{min-width:0}
 .onglet-res.exam{border-color:#7c3aed;color:#6d28d9}
 .onglet-res.actif{background:var(--nuit,#0b1f4d);border-color:var(--nuit,#0b1f4d);color:#fff}
 .onglet-res.exam.actif{background:#6d28d9;border-color:#6d28d9}
+.btn.vert{--fond-btn:linear-gradient(135deg,#22c55e,#15803d);--ombre-btn:0 8px 20px -8px rgba(21,128,61,.55)}
+.cor-ex{margin-top:14px;break-inside:avoid}
+.cor-ex h3{margin:0 0 4px;color:var(--nuit)}
+.cor-rep{margin-top:10px;background:#ecfdf3;border:2px solid #22c55e;border-radius:12px;padding:10px 14px;font-size:16px}
+.cor-rep b:first-child{color:#15803d}
+.cor-items{margin:6px 0 0 18px;padding:0}
+.cor-dessin svg{max-width:260px;height:auto}
