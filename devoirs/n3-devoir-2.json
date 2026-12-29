@@ -4,7 +4,7 @@
  "semaine": "Semaine du 13 janvier 2027",
  "titre": "Devoir niveau 3 · Python : calculs et conditions (séance 14)",
  "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
@@ -41,7 +41,8 @@
      ]
     ]
    },
-   "corrige": "6 + 8 = 14 (la multiplication d'abord) · 10 × 2 = 20 (les parenthèses d'abord) · 9 − 6 = 3."
+   "corrige": "6 + 8 = 14 (la multiplication d'abord) · 10 × 2 = 20 (les parenthèses d'abord) · 9 − 6 = 3.",
+   "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>"
   },
   {
    "id": "e2",
@@ -62,7 +63,8 @@
    "corrige": "print(3 * 24) → 72 · print(5 * 2) → 10.",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 360 170\" width=\"360\" role=\"img\" aria-label=\"Les problèmes\"><rect x=\"2\" y=\"2\" width=\"356\" height=\"166\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">⏰</text><text x=\"200\" y=\"75\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">3 jours × 24 h</text><text x=\"70\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐔</text><text x=\"200\" y=\"145\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">5 poules × 2 pattes</text></svg>"
   },
   {
    "id": "e3",
@@ -96,7 +98,8 @@
      1
     ]
    },
-   "corrige": "14 est plus grand que 10 : « Réussi » · 3 n'est pas égal à 5 : « non »."
+   "corrige": "14 est plus grand que 10 : « Réussi » · 3 n'est pas égal à 5 : « non ».",
+   "dessin": "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
   },
   {
    "id": "e4",
@@ -121,7 +124,8 @@
     ],
     "strict": false
    },
-   "corrige": "if age >= 12: · else:"
+   "corrige": "if age >= 12: · else:",
+   "dessin": "<svg viewBox=\"0 0 440 150\" width=\"440\" role=\"img\" aria-label=\"Les deux-points et le décalage\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"20\" y=\"45\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"18\" fill=\"#0b1f4d\">if mdp == \"banane\"<tspan fill=\"#dc2626\" font-weight=\"700\">:</tspan></text><rect x=\"20\" y=\"62\" width=\"48\" height=\"26\" rx=\"6\" fill=\"#FDE68A\"/><text x=\"72\" y=\"82\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"18\" fill=\"#0b1f4d\">print(\"Bienvenue !\")</text><text x=\"44\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">4 espaces</text><text x=\"255\" y=\"42\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">← les deux-points !</text><text x=\"220\" y=\"138\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">les lignes « dedans » sont décalées</text></svg>"
   },
   {
    "id": "e5",
@@ -144,7 +148,8 @@
    "corrige": "n = int(input(\"Combien de cahiers ? \")) · print(\"Prix :\", n * 1500, \"Ar\").",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 360 150\" width=\"360\" role=\"img\" aria-label=\"Le prix des cahiers\"><rect x=\"2\" y=\"2\" width=\"356\" height=\"146\" rx=\"18\" fill=\"#FFFBEB\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📒</text><text x=\"130\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">× 3</text><text x=\"250\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">= 4500 Ar</text></svg>"
   },
   {
    "id": "e6",
@@ -166,7 +171,8 @@
    "corrige": "nombre = 42 · if nombre > 50: print(\"grand\") · else: print(\"petit\") → petit.",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Grand ou petit\"><rect x=\"2\" y=\"2\" width=\"336\" height=\"146\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"80\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">42</text><text x=\"160\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">&lt;</text><text x=\"240\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">50</text><text x=\"170\" y=\"135\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">→ petit</text></svg>"
   }
  ]
 }

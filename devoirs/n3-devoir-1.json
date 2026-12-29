@@ -4,7 +4,7 @@
  "semaine": "Semaine du 6 janvier 2027",
  "titre": "Devoir niveau 3 · Python : print et variables (séance 13)",
  "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
@@ -46,7 +46,8 @@
      1
     ]
    },
-   "corrige": "15 (sans guillemets, Python calcule) · « 10 + 5 » (avec guillemets, c'est du texte) · print(\"Bonjour\") : print en minuscules et le texte entre guillemets."
+   "corrige": "15 (sans guillemets, Python calcule) · « 10 + 5 » (avec guillemets, c'est du texte) · print(\"Bonjour\") : print en minuscules et le texte entre guillemets.",
+   "dessin": "<svg viewBox=\"0 0 440 170\" width=\"440\" role=\"img\" aria-label=\"Avec ou sans guillemets\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"166\" rx=\"18\" fill=\"#FAFAFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"32.0\" y=\"38\" width=\"156\" height=\"32\" rx=\"10\" fill=\"#7c3aed\"/><text x=\"110\" y=\"60\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(&quot;5 + 3&quot;)</text><defs><marker id=\"pf20054\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#7c3aed\"/></marker></defs><path d=\"M200 54 L250 54\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf20054)\"/><text x=\"330\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#7c3aed\" text-anchor=\"middle\">5 + 3</text><rect x=\"42.0\" y=\"108\" width=\"136\" height=\"32\" rx=\"10\" fill=\"#059669\"/><text x=\"110\" y=\"130\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(5 + 3)</text><defs><marker id=\"pf200124\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#059669\"/></marker></defs><path d=\"M200 124 L250 124\" stroke=\"#059669\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf200124)\"/><text x=\"330\" y=\"134\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#059669\" text-anchor=\"middle\">8</text><text x=\"395\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7c3aed\" text-anchor=\"middle\">texte</text><text x=\"395\" y=\"134\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#059669\" text-anchor=\"middle\">calcul</text></svg>"
   },
   {
    "id": "e2",
@@ -71,7 +72,8 @@
     ],
     "strict": false
    },
-   "corrige": "age = 11 (le signe = remplit la boîte) · print(\"Je m'appelle\", nom) · print(\"J'ai\", age, \"ans\")."
+   "corrige": "age = 11 (le signe = remplit la boîte) · print(\"Je m'appelle\", nom) · print(\"J'ai\", age, \"ans\").",
+   "dessin": "<svg viewBox=\"0 0 500 175\" width=\"500\" role=\"img\" aria-label=\"Des variables comme des boîtes\"><rect x=\"2\" y=\"2\" width=\"496\" height=\"171\" rx=\"18\" fill=\"#FFFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><path d=\"M20 70 l20 -20 h100 l20 20z\" fill=\"#FFB703\" opacity=\".7\"/><rect x=\"20\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#FFB703\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"90\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom</text><text x=\"90\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Hery&quot;</text><path d=\"M180 70 l20 -20 h100 l20 20z\" fill=\"#8ECAE6\" opacity=\".7\"/><rect x=\"180\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#8ECAE6\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"198\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"250\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">age</text><text x=\"250\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">10</text><path d=\"M340 70 l20 -20 h100 l20 20z\" fill=\"#90BE6D\" opacity=\".7\"/><rect x=\"340\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#90BE6D\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"358\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"410\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">ville</text><text x=\"410\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Tana&quot;</text></svg>"
   },
   {
    "id": "e3",
@@ -92,7 +94,8 @@
    "corrige": "print(\"Je m'appelle Fara\") · print(\"Mon plat préféré : le romazava\") · print(\"Mon animal préféré : le zébu\").",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"print affiche un message\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"22.0\" y=\"83\" width=\"196\" height=\"32\" rx=\"10\" fill=\"#1d3a8a\"/><text x=\"120\" y=\"105\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(&quot;Bonjour !&quot;)</text><defs><marker id=\"pf21598\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#ff7a00\"/></marker></defs><path d=\"M215 98 L262 98\" stroke=\"#ff7a00\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf21598)\"/><text x=\"345\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"62\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐍</text><rect x=\"282\" y=\"22\" width=\"150\" height=\"52\" rx=\"14\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M304 74 l-10 16 l26 -16z\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"294\" y=\"71\" width=\"30\" height=\"6\" fill=\"#FFF3B0\"/><text x=\"357.0\" y=\"55.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Bonjour !</text><text x=\"120\" y=\"165\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">j&#x27;écris l&#x27;ordre…</text><text x=\"345\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">…Python l&#x27;affiche</text></svg>"
   },
   {
    "id": "e4",
@@ -115,7 +118,8 @@
    "corrige": "animal = \"chat\" · couleur = \"gris\" · print(\"Mon animal est\", animal) · print(\"Il est\", couleur).",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 340 175\" width=\"340\" role=\"img\" aria-label=\"Des variables comme des boîtes\"><rect x=\"2\" y=\"2\" width=\"336\" height=\"171\" rx=\"18\" fill=\"#FFFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><path d=\"M20 70 l20 -20 h100 l20 20z\" fill=\"#FFB703\" opacity=\".7\"/><rect x=\"20\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#FFB703\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"90\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">animal</text><text x=\"90\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;chat&quot;</text><path d=\"M180 70 l20 -20 h100 l20 20z\" fill=\"#8ECAE6\" opacity=\".7\"/><rect x=\"180\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#8ECAE6\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"198\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"250\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">couleur</text><text x=\"250\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;gris&quot;</text></svg>"
   },
   {
    "id": "e5",
@@ -137,7 +141,8 @@
      "print(\"Au revoir !\")"
     ]
    },
-   "corrige": "1. ville = input(\"Ta ville ? \") · 2. print(\"Tu habites à\", ville) · 3. print(\"Au revoir !\")."
+   "corrige": "1. ville = input(\"Ta ville ? \") · 2. print(\"Tu habites à\", ville) · 3. print(\"Au revoir !\").",
+   "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"input pose une question\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐍</text><rect x=\"110\" y=\"24\" width=\"210\" height=\"52\" rx=\"14\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M132 76 l-10 16 l26 -16z\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"122\" y=\"73\" width=\"30\" height=\"6\" fill=\"#E0F2FE\"/><text x=\"215.0\" y=\"57.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Ton prénom ?</text><text x=\"380\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><rect x=\"250\" y=\"110\" width=\"150\" height=\"46\" rx=\"14\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M272 156 l-10 16 l26 -16z\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"262\" y=\"153\" width=\"30\" height=\"6\" fill=\"#FFF3B0\"/><text x=\"325.0\" y=\"140.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Hery</text><rect x=\"57.0\" y=\"160\" width=\"326\" height=\"32\" rx=\"10\" fill=\"#0369a1\"/><text x=\"220\" y=\"182\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom = input(&quot;Ton prénom ? &quot;)</text></svg>"
   },
   {
    "id": "e6",
@@ -155,7 +160,8 @@
    "corrige": "Ligne 1 : il manque le guillemet de fin → print(\"Bonjour\") · Ligne 3 : la variable s'appelle nom, pas Nom → print(nom).",
    "papier": "Trouve les 2 erreurs dans le programme ci-dessous, puis recopie-le corrigé sur les lignes.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 300 150\" width=\"300\" role=\"img\" aria-label=\"Chasse aux erreurs\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"146\" rx=\"18\" fill=\"#FFF1F2\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"80\" y=\"100\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐞</text><text x=\"170\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔍</text><text x=\"220\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">je lis le message</text><text x=\"220\" y=\"140\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">et je corrige</text></svg>"
   }
  ]
 }

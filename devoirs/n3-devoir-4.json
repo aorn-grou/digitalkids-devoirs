@@ -4,7 +4,7 @@
  "semaine": "Semaine du 27 janvier 2027",
  "titre": "Devoir niveau 3 · Python : quiz et mini-projet (séance 16)",
  "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
@@ -34,7 +34,8 @@
      ]
     ]
    },
-   "corrige": "0 + 1 + 1 + 1 = 3 · 10 − 2 = 8."
+   "corrige": "0 + 1 + 1 + 1 = 3 · 10 − 2 = 8.",
+   "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>"
   },
   {
    "id": "e2",
@@ -62,7 +63,8 @@
     "une condition": "if score == 3:",
     "une boucle": "for i in range(5):"
    },
-   "corrige": "variable : prenom = \"Lova\" · calcul : score = score + 1 · condition : if score == 3: · boucle : for i in range(5):"
+   "corrige": "variable : prenom = \"Lova\" · calcul : score = score + 1 · condition : if score == 3: · boucle : for i in range(5):",
+   "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>"
   },
   {
    "id": "e3",
@@ -87,7 +89,8 @@
    "corrige": "score = 0 · r = input(\"Capitale de Madagascar ? \") · if r == \"Antananarivo\": score = score + 1 · (2e question pareil) · print(\"Score :\", score, \"/ 2\").",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Mon mini-quiz\"><rect x=\"2\" y=\"2\" width=\"336\" height=\"146\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🇲🇬</text><text x=\"210\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Capitale ? Antananarivo ✔</text><text x=\"210\" y=\"125\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">🏆 score : 2 / 2</text></svg>"
   },
   {
    "id": "e4",
@@ -112,7 +115,8 @@
    "corrige": "secret = 4 · essai = 0 · while essai != secret: essai = int(input(\"? \")) puis if essai < secret: print(\"Plus grand !\") · elif essai > secret: print(\"Plus petit !\") · print(\"Gagné !\").",
    "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
-   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
+   "dessin": "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>"
   },
   {
    "id": "e5",
@@ -136,7 +140,8 @@
     true,
     false
    ],
-   "corrige": "Vrai · Vrai · Faux (if … : avec les deux-points) · Vrai · Faux (= remplit une boîte ; == compare)."
+   "corrige": "Vrai · Vrai · Faux (if … : avec les deux-points) · Vrai · Faux (= remplit une boîte ; == compare).",
+   "dessin": "<svg viewBox=\"0 0 300 130\" width=\"300\" role=\"img\" aria-label=\"Vrai ou faux\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"126\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"90\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">✔️</text><text x=\"210\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">❌</text></svg>"
   }
  ]
 }

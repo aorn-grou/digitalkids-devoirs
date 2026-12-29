@@ -1,9 +1,35 @@
 """Crée devoirs/n3-devoir-1.json … n3-devoir-4.json : un devoir par séance du niveau 3 (Python, les bases).
 S13 print et variables · S14 calculs et conditions · S15 boucles · S16 quiz et mini-projet.
 Les exercices « python » se font dans la fenêtre Python du site ; le champ « papier » sert à la version imprimée."""
-import html, json, os
+import html, json, os, sys
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ICI, "outils"))
+import images_python as IP  # noqa: E402
+from images_python import cadre, t  # noqa: E402
+
+
+def scene(w, h, fond, *morceaux, titre=""):
+    return cadre(w, h, "".join(morceaux), fond, titre)
+
+
+IMG = {
+ "animal": IP.boites_c([("animal", '"chat"'), ("couleur", '"gris"')]),
+ "heures": scene(360, 170, "#F0F9FF", t(70, 80, 50, "⏰"), t(200, 75, 22, "3 jours × 24 h", "#0369a1"), t(70, 150, 40, "🐔"), t(200, 145, 22, "5 poules × 2 pattes", "#b45309"), titre="Les problèmes"),
+ "cahiers": scene(360, 150, "#FFFBEB", t(60, 95, 50, "📒"), t(130, 95, 30, "× 3", "#b45309"), t(250, 95, 30, "= 4500 Ar", "#16a34a"), titre="Le prix des cahiers"),
+ "grand": scene(340, 150, "#F7FFF7", t(80, 95, 44, "42", "#0b1f4d"), t(160, 95, 34, "<", "#dc2626"), t(240, 95, 44, "50", "#0b1f4d"), t(170, 135, 18, "→ petit", "#16a34a"), titre="Grand ou petit"),
+ "table5": scene(240, 160, "#ECFDF5", *[t(120, 34 + 24 * k, 17, f"5 x {k + 1} = {5 * (k + 1)}", "#065f46", 700, "middle", IP.M) for k in range(5)], t(120, 152, 15, "…jusqu'à 5 x 10 = 50", "#047857"), titre="La table de 5"),
+ "annee": scene(340, 150, "#FFF7ED", *[t(40 + 45 * k, 60, 30, str(5 - k), "#ea580c") for k in range(5)], t(170, 125, 30, "🎆 Bonne année !", "#dc2626"), titre="Bonne année"),
+ "pairs": scene(340, 130, "#F5F3FF", *[f'<circle cx="{45 + 62 * k}" cy="65" r="26" fill="#7c3aed"/>' + t(45 + 62 * k, 74, 22, str(2 * (k + 1)), "#fff") for k in range(5)], t(170, 118, 14, "de 2 en 2", "#5b21b6"), titre="Les nombres pairs"),
+ "quiz": scene(340, 150, "#F0FDF4", t(60, 95, 50, "🇲🇬"), t(210, 65, 18, "Capitale ? Antananarivo ✔", "#16a34a"), t(210, 125, 22, "🏆 score : 2 / 2", "#b45309"), titre="Mon mini-quiz"),
+ "vrai": scene(300, 130, "#FFFFFF", t(90, 85, 50, "✔️"), t(210, 85, 50, "❌"), titre="Vrai ou faux"),
+}
+DESSINS = {
+ 1: {"e1": IP.GUILLEMETS, "e2": IP.VARIABLES, "e3": IP.PRINT, "e4": IMG["animal"], "e5": IP.INPUT, "e6": IP.BUG},
+ 2: {"e1": IP.CALCULS, "e2": IMG["heures"], "e3": IP.SI_SINON, "e4": IP.DECALAGE, "e5": IMG["cahiers"], "e6": IMG["grand"]},
+ 3: {"e1": IP.FOR, "e2": IP.FOR, "e3": IMG["table5"], "e4": IP.FUSEE, "e5": IMG["annee"], "e6": IMG["pairs"]},
+ 4: {"e1": IP.SCORE, "e2": IP.OUTILS4, "e3": IMG["quiz"], "e4": IP.DEVINETTE, "e5": IMG["vrai"]},
+}
 INTRO = ("Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, "
          "puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.")
 C = lambda t: f"<code>{html.escape(t)}</code>"
@@ -133,7 +159,9 @@ DEVOIRS = [
 
 if __name__ == "__main__":
     for k, titre, semaine, ex in DEVOIRS:
-        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO, "version": 1, "exercices": ex}
+        for x in ex:
+            x["dessin"] = DESSINS[k][x["id"]]
+        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO, "version": 2, "exercices": ex}
         with open(os.path.join(ICI, "devoirs", f"n3-devoir-{k}.json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
         print(d["id"], len(ex), "exercices")

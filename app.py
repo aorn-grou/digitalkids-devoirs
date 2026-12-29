@@ -1606,6 +1606,55 @@ def devoirs_admin():
     return render_template("devoirs_admin.html", devoirs=liste, pdfs=pdfs)
 
 
+# ------------------------------------------------------------------ « Tous les devoirs » : la bibliothèque par niveau, déjà faits / pas encore faits
+MOIS_FR = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "août": 8, "aout": 8,
+           "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12}
+
+
+def date_semaine(txt):
+    """« Semaine du 22 décembre 2026 » → date(2026, 12, 22) ; « Décembre 2026 » → le 1er du mois ; sinon None."""
+    t = (txt or "").lower()
+    m = re.search(r"(\d{1,2})\s+([a-zéèûô]+)\s+(\d{4})", t)
+    try:
+        if m and m.group(2) in MOIS_FR:
+            return datetime(int(m.group(3)), MOIS_FR[m.group(2)], int(m.group(1))).date()
+        m = re.search(r"([a-zéèûô]+)\s+(\d{4})", t)
+        if m and m.group(1) in MOIS_FR:
+            return datetime(int(m.group(2)), MOIS_FR[m.group(1)], 1).date()
+    except ValueError:
+        pass
+    return None
+
+
+@app.route("/animateur/tous-les-devoirs")
+@animateur_requis
+def tous_devoirs():
+    niveaux = (1, 2, 3, 4)
+    n = request.args.get("niveau", "1")
+    niveau = int(n) if n.isdigit() and int(n) in niveaux else 1
+    classes = [p for p in toutes_classes() if visible(p["id"])]
+    if est_admin():
+        c = request.args.get("classe", "")
+        nb = lambda p: db().execute("SELECT COUNT(*) FROM eleves WHERE classe_id=?", (p["id"],)).fetchone()[0]
+        cid = int(c) if c.isdigit() else (max(classes, key=nb)["id"] if classes else None)
+    else:
+        cid = session.get("prof_id")
+    aujourdhui = datetime.now().date()
+    liste = []
+    for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND classe_id IS ?", (niveau, cid)):
+        d = json.loads(r["contenu"])
+        m = re.search(r"-(devoir|evaluation)-(\d+)$", r["id"])
+        num = int(m.group(2)) if m else 0
+        quand = date_semaine(r["semaine"])
+        n_el = db().execute("SELECT COUNT(DISTINCT eleve_id) FROM reponses WHERE devoir_id=?", (r["id"],)).fetchone()[0]
+        fait = (quand <= aujourdhui) if quand else n_el > 0
+        liste.append({"r": r, "d": d, "num": num, "examen": bool(d.get("examen")), "quand": quand, "fait": fait, "eleves": n_el,
+                      "nb": len(d["exercices"]), "ordre": (quand or datetime(2100, 1, 1).date(), 1 if d.get("examen") else 0, num)})
+    liste.sort(key=lambda x: x["ordre"])
+    return render_template("tous_devoirs.html", liste=liste, niveau=niveau, niveaux=niveaux, classes=classes, cid=cid,
+                           nb_faits=sum(x["fait"] for x in liste))
+
+
 # ------------------------------------------------------------------ devoirs et examens en PDF (faits sur papier, notés par le prof)
 def dossier_pdf():
     d = os.path.join(os.path.dirname(BASE), "pdf")

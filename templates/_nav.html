@@ -6,6 +6,7 @@
  'rapports': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  'eleves': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
  'devoirs_admin': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ 'tous_devoirs': '<path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/>',
  'notes_des_devoirs': '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
  'evaluation_du_jour': '<path d="M9 3h6v3H9zM6 5h3M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>',
  'cours': '<path d="M3 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3z"/><path d="M21 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/><path d="M6 8h3M6 11h3M15 8h3"/>',
@@ -21,7 +22,7 @@
 } %}
 {% set groupes = [
  ('Pilotage', [('tableau_de_bord','Tableau de bord'),('rapport_presence','Rapport de présence'),('rapports','Activité en ligne')]),
- ('Ma classe', [('demandes','Demandes d\'inscription')] + ([('inserer','Insérer des élèves')] if role == 'admin' else []) + [('eleves','Élèves par cours'),('presence','Fiche de présence (appel)'),('tableau','Notes'),('devoirs_admin','Devoirs'),('notes_des_devoirs','Notes des devoirs'),('evaluation_du_jour','Évaluation du jour'),('fiches','Fiches de connexion'),('cours','Mes séances de cours'),('exercices','Exercices (entraînement)'),('atelier','Atelier Scratch')]),
+ ('Ma classe', [('demandes','Demandes d\'inscription')] + ([('inserer','Insérer des élèves')] if role == 'admin' else []) + [('eleves','Élèves par cours'),('presence','Fiche de présence (appel)'),('tableau','Notes'),('devoirs_admin','Devoirs'),('tous_devoirs','Tous les devoirs'),('notes_des_devoirs','Notes des devoirs'),('evaluation_du_jour','Évaluation du jour'),('fiches','Fiches de connexion'),('cours','Mes séances de cours'),('exercices','Exercices (entraînement)'),('atelier','Atelier Scratch')]),
  ('Données', [('excel','Import / Export Excel')]),
  ('Réglages', ([('profs','Animateurs & cours')] if role == 'admin' else [('mes_cours','Mes jours de cours')]) + [('mot_de_passe','Mot de passe')])
 ] %}

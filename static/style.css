@@ -964,3 +964,11 @@ input.sc-val{min-width:0}
 .corr .corr-sous{display:block;text-transform:none;letter-spacing:0;font-size:14px;color:var(--nuit)}
 .dessin-ex.dessin-cours{width:330px}
 @media(max-width:640px){.dessin-ex.dessin-cours{width:100%;max-width:340px}}
+.biblio{display:grid;gap:12px;margin-top:12px}
+.biblio-carte{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:7px solid #22c55e}
+.biblio-carte.avenir{border-left-color:#f59e0b;background:#FFFBF2}
+.biblio-tete{display:flex;gap:14px;align-items:center;flex:1 1 420px}
+.biblio-tete h2{margin:4px 0 0;font-size:18px;color:var(--nuit)}
+.biblio-num{min-width:46px;height:46px;border-radius:14px;background:var(--nuit,#0b1f4d);color:#fff;font:800 20px/46px var(--titre,inherit);text-align:center}
+.biblio-carte.avenir .biblio-num{background:#f59e0b}
+.biblio-boutons{display:flex;gap:8px;flex-wrap:wrap}

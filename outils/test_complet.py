@@ -579,6 +579,11 @@ if cr3:
     ok(r.get_json().get("note") == 20, "devoir Python : le bon programme est noté 20/20")
     con.execute("UPDATE eleves SET niveau=2 WHERE creneau_id=? AND niveau=3", (cr3[0],)); con.commit()
 ok('value="3"' in A.app.test_client().get("/inscription").get_data(as_text=True), "inscription : on peut choisir le niveau 3")
+ht = c.get("/animateur/tous-les-devoirs?niveau=1").get_data(as_text=True)
+ok("Tous les devoirs" in ht and "Niveau 4" in ht and "Déjà fait" in ht, "Tous les devoirs : niveaux, déjà faits et pas encore faits")
+ht3 = c.get("/animateur/tous-les-devoirs?niveau=3").get_data(as_text=True)
+ok(ht3.count("biblio-carte ") == 4 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3, "Tous les devoirs : les 4 devoirs du niveau 3")
+ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)
 code = con.execute("SELECT code FROM invitations WHERE matiere='anglais' AND prof_id IS NULL").fetchone()[0]
