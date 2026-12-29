@@ -536,7 +536,7 @@ tb = c.get("/animateur/accueil").get_data(as_text=True)
 ok("Les notes de mes élèves" in tb and ev["prenom"] in tb and "Évaluation /20" in tb, "tableau de bord : notes des devoirs et de l'évaluation par groupe de cours")
 # ---- mes séances de cours (niveaux 1 à 4)
 hc = c.get("/cours?niveau=3").get_data(as_text=True)
-ok(all(f"Niveau {n}" in hc for n in (1, 2, 3, 4)) and "Le score" in hc and "6 janvier 2027" in hc, "Mes séances de cours : 4 boutons de niveau, séances du niveau 3 avec les dates")
+ok(all(f"Niveau {n}" in hc for n in (1, 2, 3, 4)) and "Découverte de Python" in hc and "6 janvier 2027" in hc, "Mes séances de cours : 4 boutons de niveau, niveau 3 = Python (S13 Découverte de Python et variables)")
 ok("arrivent bientôt" in c.get("/cours?niveau=4").get_data(as_text=True), "niveau 4 : vide pour l'instant")
 import json as _json
 tous_ok = True
@@ -555,9 +555,11 @@ ce = A.app.test_client()
 with ce.session_transaction() as ss:
     ss["eleve_id"] = el_c
 ok("Mes séances de cours" in ce.get("/mes-devoirs").get_data(as_text=True) and ce.get("/cours/3/s13").status_code == 200, "l'élève a le bouton Mes séances de cours et ouvre la séance 13")
-r = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a2", "reponse": ["4", "7", "5"]})
-r2 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "b2", "reponse": [True, True, False, False, False, False]})
-ok(r.get_json()["note"] == 20 and abs(r2.get_json()["note"] - 20 * 2 / 6) <= 0.5, "Vérifier : calcul du score 20/20, étapes cochées 2/6")
+r = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a2", "reponse": ["8", 1, 1]})
+r2 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s16", "source": "cours", "ex": "h3", "reponse": [True, True, False, False, False]})
+r3 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a3", "reponse": {"code": "print('Bonjour')\nprint('Salut')\nprint('Au revoir')", "sortie": "Bonjour\nSalut\nAu revoir\n"}})
+r4 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a3", "reponse": {"code": "Print('Bonjour')", "sortie": "❌ NameError: name 'Print' is not defined"}})
+ok(r.get_json()["note"] == 20 and r2.get_json()["note"] == 8 and r3.get_json()["note"] == 20 and r4.get_json()["note"] == 0, "Vérifier : quiz 20/20, étapes 2/5 = 8, code Python juste 20/20, code avec erreur 0")
 ok(con.execute("SELECT COUNT(*) FROM reponses WHERE devoir_id LIKE 'cours%'").fetchone()[0] == 0, "les exercices des séances ne sont pas notés dans les devoirs")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

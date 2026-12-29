@@ -936,7 +936,7 @@ input.sc-val{min-width:0}
 .lecon-cours-corps{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
 @media (max-width:800px){.lecon-cours-corps{grid-template-columns:1fr}}
 .lecon-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.lecon-image svg{max-width:360px;width:100%;height:auto;display:block}
+.lecon-image svg{max-width:470px;width:100%;height:auto;display:block}
 .lecon-cours{margin-top:22px;border-left:6px solid var(--orange,#ff7a00)}
 .indice-cours{margin:8px 0 0;background:#FFF8E6;border-radius:10px;padding:6px 10px}
 .corr-riche ol{margin:6px 0 0 18px;padding:0}.corr-riche li{margin:4px 0}
@@ -949,3 +949,11 @@ input.sc-val{min-width:0}
 .etapes input{width:20px;height:20px;flex:none}
 .blk.cp{background:#5CB1D6}.blk.vr{background:#FF8C1A}
 .corr .corr-pourquoi b,.corr-riche li b{display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit;margin:0}
+.py{border:2px solid #1d3a8a;border-radius:14px;overflow:hidden;background:#fff}
+.py-tete{display:flex;justify-content:space-between;align-items:center;background:#1d3a8a;color:#fff;padding:6px 10px;font-weight:800;font-size:14px}
+.py-code{width:100%;box-sizing:border-box;border:0;padding:10px 12px;font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,monospace;background:#F7F9FF;color:#0b1f4d;resize:vertical;min-height:110px;tab-size:4}
+.py-code:focus{outline:3px solid #ffbf00;outline-offset:-3px}
+.py-sortie{margin:0;padding:10px 12px;min-height:60px;background:#0b1220;color:#e5f0ff;font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,monospace;white-space:pre-wrap}
+.py-sortie.py-erreur{color:#ffd5d5}
+.py-input{font:inherit;background:#1f2a44;color:#fff;border:1px solid #6b7fb3;border-radius:6px;padding:0 6px;min-width:120px}
+.code-cours{background:#0b1220;color:#e5f0ff;padding:8px 12px;border-radius:10px;font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,monospace;margin:6px 0}

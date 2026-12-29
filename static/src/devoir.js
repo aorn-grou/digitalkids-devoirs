@@ -175,6 +175,66 @@
     return { get: () => ex.data.etapes.map((_, i) => !!coches[i]) };
   };
 
+  // ---------------------------------------------------------------- vrai code Python (exécuté dans le navigateur avec Skulpt)
+  let skulptPret = null;
+  const chargerSkulpt = () => skulptPret || (skulptPret = new Promise((ok, ko) => {
+    const base = (window.STATIC_URL || "/static/") + "skulpt/";
+    const s1 = document.createElement("script");
+    s1.src = base + "skulpt.min.js"; s1.onerror = ko;
+    s1.onload = () => { const s2 = document.createElement("script"); s2.src = base + "skulpt-stdlib.js"; s2.onload = ok; s2.onerror = ko; document.head.append(s2); };
+    document.head.append(s1);
+  }));
+  T.python = (zone, ex, prev) => {
+    const p = prev || {};
+    const code = el("textarea", { class: "py-code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(ex.data.lignes || 6), "aria-label": "Ton code Python" });
+    code.value = p.code !== undefined ? p.code : (ex.data.depart || "");
+    code.addEventListener("keydown", (e) => {   // Tab = 4 espaces ; Entrée garde le décalage (et +4 après « : »)
+      if (e.key === "Tab") { e.preventDefault(); code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end"); }
+      if (e.key === "Enter") {
+        const avant = code.value.slice(0, code.selectionStart), ligne = avant.slice(avant.lastIndexOf("\n") + 1);
+        let dec = (ligne.match(/^ */) || [""])[0];
+        if (/:\s*$/.test(ligne)) dec += "    ";
+        e.preventDefault(); code.setRangeText("\n" + dec, code.selectionStart, code.selectionEnd, "end");
+      }
+    });
+    const sortie = el("pre", { class: "py-sortie", "aria-live": "polite" });
+    let texteSortie = p.sortie || "";
+    sortie.textContent = texteSortie || "Le résultat s'affichera ici.";
+    const lancer = el("button", { type: "button", class: "btn petit bleu", text: "▶ Exécuter" });
+    lancer.addEventListener("click", async () => {
+      lancer.disabled = true; lancer.textContent = "…"; texteSortie = ""; sortie.textContent = ""; sortie.classList.remove("py-erreur");
+      try {
+        await chargerSkulpt();
+        Sk.configure({
+          output: (t) => { if (texteSortie.length > 4000) return; texteSortie += t; sortie.textContent = texteSortie; },
+          read: (f) => { if (!Sk.builtinFiles || !Sk.builtinFiles.files[f]) throw new Error("Module introuvable : " + f); return Sk.builtinFiles.files[f]; },
+          inputfunTakesPrompt: true, execLimit: 6000, yieldLimit: 200, __future__: Sk.python3,
+          inputfun: (q) => new Promise((ok) => {
+            texteSortie += q; sortie.textContent = texteSortie;
+            const champ = el("input", { class: "py-input", "aria-label": "Réponse" });
+            sortie.append(champ); champ.focus();
+            champ.addEventListener("keydown", (e) => { if (e.key === "Enter") { const v = champ.value; champ.remove(); texteSortie += v + "\n"; sortie.textContent = texteSortie; ok(v); } });
+          }),
+        });
+        await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code.value, true));
+        if (!texteSortie) { sortie.textContent = "(le programme n'a rien affiché)"; }
+      } catch (err) {
+        let m = String(err && err.toString ? err.toString() : err);
+        const aide = [["NameError", "Python ne connaît pas ce mot : vérifie l'orthographe (print en minuscules, nom de variable)."],
+          ["SyntaxError", "La phrase est mal écrite : un guillemet, une parenthèse ou un deux-points « : » oublié ?"],
+          ["IndentationError", "Le décalage n'est pas bon : décale de 4 espaces les lignes sous if, else, for, while."],
+          ["TypeError", "Tu mélanges du texte et un nombre : mets int( ) autour de input( )."],
+          ["TimeLimitError", "Le programme tourne trop longtemps : une boucle qui ne s'arrête jamais ?"]].find(([k]) => m.indexOf(k) !== -1);
+        texteSortie += (texteSortie ? "\n" : "") + "❌ " + m;
+        sortie.textContent = texteSortie + (aide ? "\n💡 " + aide[1] : "");
+        sortie.classList.add("py-erreur");
+      }
+      lancer.disabled = false; lancer.textContent = "▶ Exécuter";
+    });
+    zone.append(el("div", { class: "py" }, el("div", { class: "py-tete" }, el("span", { text: "🐍 main.py" }), lancer), code, el("div", { class: "py-tete" }, el("span", { text: "Résultat" })), sortie));
+    return { get: () => ({ code: code.value, sortie: texteSortie }) };
+  };
+
   T.grille_clic = (zone, ex, prev) => {
     let rep = prev || "";
     const { plateau, cols, rows, pion } = ex.data;

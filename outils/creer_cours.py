@@ -2,7 +2,7 @@
 Chaque séance = des parties ; chaque partie = une petite leçon avec des images + des exercices pratiques
 (faits directement sur le logiciel) + pour chaque exercice une correction expliquée point par point.
 Niveau 1 et 2 : les leçons d'entraînement + les exercices de l'évaluation (avec leurs dessins) et du devoir n°1.
-Niveau 3 : Scratch, créer ses propres jeux (4 séances, janvier 2027). Niveau 4 : vide pour l'instant."""
+Niveau 3 : Python, les bases (Mois 4 · séances 13 à 16, janvier 2027). Niveau 4 : vide pour l'instant."""
 import copy, html, json, os, re, sys
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,18 +89,27 @@ def scene(contenu, titre=""):
 
 
 T = lambda x, y, s, t, w=700: f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{s}" font-weight="{w}" text-anchor="middle">{t}</text>'
-IMG_FRUITS = scene(T(70, 85, 40, "🍎") + T(190, 110, 40, "🍌") + T(160, 182, 46, "🧺") + T(250, 30, 15, "score : 3") + T(60, 30, 15, "temps : 25")
-                   + '<path d="M70 97v30M190 122v30" stroke="#1d3a8a" stroke-width="2" stroke-dasharray="4 4"/>', "Le jeu Attrape les fruits")
-IMG_DIALOGUE = scene(T(80, 150, 60, "🐱") + T(240, 150, 60, "🐶")
-                     + '<rect x="20" y="20" width="130" height="44" rx="12" fill="#fff" stroke="#333"/><rect x="170" y="70" width="130" height="44" rx="12" fill="#fff" stroke="#333"/>'
-                     + T(85, 48, 15, "Bonjour !") + T(235, 98, 15, "Salut !"), "Deux lutins qui se parlent")
-IMG_MESSAGE = scene(T(60, 110, 54, "🐱") + T(260, 110, 54, "🐶") + '<path d="M100 95h110" stroke="#FFBF00" stroke-width="5" marker-end="url(#f)"/>'
-                    + '<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFBF00"/></marker></defs>'
-                    + T(155, 80, 14, "message « à toi »") + T(160, 175, 14, "le chat envoie, le chien reçoit et répond", 400), "Un message entre lutins")
-IMG_CLONES = scene(T(160, 182, 40, "🚀") + T(60, 40, 30, "☄️") + T(150, 75, 30, "☄️") + T(250, 50, 30, "☄️") + T(110, 130, 30, "☄️")
-                   + T(60, 22, 14, "vies : ❤️❤️❤️", 700) + T(255, 22, 14, "niveau 2", 700), "La fusée et les météorites")
-IMG_JEU = scene(T(160, 60, 22, "MON JEU") + T(160, 95, 15, "✔ 2 lutins   ✔ un score", 400) + T(160, 120, 15, "✔ un chrono ou des vies", 400)
-                + T(160, 145, 15, "✔ 2 niveaux   ✔ un écran de fin", 400) + T(160, 180, 26, "🎮"), "Le cahier des charges de mon jeu")
+def editeur(code, sortie, titre="main.py"):
+    """Dessin d'un éditeur Python : le code à gauche, le résultat à droite (comme Programiz)."""
+    h = 54 + 22 * max(len(code), len(sortie))
+    c = "".join(f'<text x="16" y="{62 + 22 * k}" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="14" fill="#0b1f4d" xml:space="preserve">{html.escape(l)}</text>' for k, l in enumerate(code))
+    o = "".join(f'<text x="350" y="{62 + 22 * k}" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="14" fill="#e5f0ff" xml:space="preserve">{html.escape(l)}</text>' for k, l in enumerate(sortie))
+    return (f'<svg viewBox="0 0 560 {h}" width="560" role="img" aria-label="Le code et son résultat">'
+            f'<rect x="1" y="1" width="558" height="{h - 2}" rx="12" fill="#F7F9FF" stroke="#1d3a8a" stroke-width="2"/>'
+            f'<rect x="1" y="1" width="558" height="30" rx="12" fill="#1d3a8a"/><rect x="1" y="18" width="558" height="13" fill="#1d3a8a"/>'
+            f'<text x="16" y="21" font-family="Arial" font-size="13" font-weight="700" fill="#fff">🐍 {titre}</text>'
+            f'<rect x="440" y="7" width="60" height="18" rx="5" fill="#22c55e"/><text x="470" y="20" font-family="Arial" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">▶ Run</text>'
+            f'<text x="350" y="21" font-family="Arial" font-size="13" font-weight="700" fill="#fff">Résultat</text>'
+            f'<rect x="336" y="32" width="222" height="{h - 34}" fill="#0b1220"/>{c}{o}</svg>')
+
+
+def boites(paires):
+    """Des variables dessinées comme des boîtes avec une étiquette."""
+    w = 150 * len(paires) + 10
+    b = "".join(f'<g transform="translate({10 + 150 * k},10)"><rect width="135" height="70" rx="10" fill="#FFF3D6" stroke="#b7791f" stroke-width="2"/>'
+                f'<rect x="20" y="-8" width="95" height="22" rx="6" fill="#1d3a8a"/><text x="67" y="8" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#fff" text-anchor="middle">{html.escape(n)}</text>'
+                f'<text x="67" y="50" font-family="Arial" font-size="20" font-weight="700" fill="#0b1f4d" text-anchor="middle">{html.escape(v)}</text></g>' for k, (n, v) in enumerate(paires))
+    return f'<svg viewBox="0 0 {w} 95" width="{w}" role="img" aria-label="Des variables comme des boîtes">{b}</svg>'
 
 
 def ex(i, titre, type_, consigne, data, solution, correction, lecon=""):
@@ -112,198 +121,196 @@ def pts(*l, pourquoi=""):
     return "<ol>" + "".join(f"<li>{x}</li>" for x in l) + "</ol>" + (f'<p class="corr-pourquoi">💡 <b>Pour comprendre :</b> {pourquoi}</p>' if pourquoi else "")
 
 
-LIEN = "https://scratch.mit.edu/projects/editor/"
-SPR_FRUIT = [{"nom": "Pomme", "emoji": "🍎", "x": 0, "y": 150, "taille": 50}, {"nom": "Panier", "emoji": "🧺", "x": 0, "y": -140, "taille": 60}]
+def py(i, titre, consigne, depart, sol, correction, lignes=6):
+    return ex(i, titre, "python", consigne + " Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+              {"depart": depart, "lignes": lignes}, sol, correction)
+
+
+C = lambda t: f"<code>{html.escape(t)}</code>"
+CODE = lambda *l: "<pre class='code-cours'>" + html.escape("\n".join(l)) + "</pre>"
+CH, CX = (lambda q: {"kind": "champ", "q": q}), (lambda q, o: {"kind": "choix", "q": q, "options": o})
 
 N3_SEANCES = [
- {"id": "s13", "num": 13, "titre": "Le score : le jeu « Attrape les fruits »", "icone": "🍎",
+ {"id": "s13", "num": 13, "titre": "Découverte de Python et variables", "icone": "🐍",
   "dates": "Mercredi 6 janvier 2027 · Samedi 9 janvier 2027",
   "parties": [
-   {"titre": "Leçon 1 · Une variable pour compter les points", "icone": "🔢",
-    "lecon": "<p>Une <b>variable</b>, c'est une <b>boîte avec un nom</b> qui garde un nombre : le <b>score</b>, le <b>temps</b>, les <b>vies</b>.</p>"
-             "<p>Au début du jeu on la met à 0, et à chaque point gagné on ajoute 1.</p>",
-    "images": [pile([("ev", "quand 🏁 est cliqué", 0, ""), ("vr", "mettre score à 0", 0, ""), ("ct", "répéter indéfiniment", 0, "c"),
-                     ("ct", "si touche Panier ? alors", 1, "c"), ("vr", "ajouter 1 à score", 2, ""), ("mv", "aller à position aléatoire", 2, ""),
-                     ("ct", "", 1, "fin"), ("ct", "", 0, "fin")]), IMG_FRUITS],
+   {"titre": "Leçon 1 · Python et print()", "icone": "👋",
+    "lecon": "<p>Avec Scratch, on emboîtait des blocs. En <b>Python</b>, on <b>écrit</b> ses ordres au clavier, ligne par ligne, de haut en bas.</p>"
+             f"<p>{C('print(\"Bonjour !\")')} <b>affiche</b> un message (comme le bloc « dire »). Les règles : <b>print</b> en minuscules · le texte <b>entre guillemets</b> · des <b>parenthèses</b> autour. Un nombre sans guillemets est calculé : {C('print(5 + 3)')} affiche 8.</p>"
+             "<p>Sur le clavier AZERTY : <kbd>(</kbd> = touche 5 · <kbd>)</kbd> = touche ° · <kbd>\"</kbd> = touche 3.</p>",
+    "images": [editeur(['print("Bonjour !")', 'print("Je m\'appelle Rivo")', 'print(5 + 3)'], ["Bonjour !", "Je m'appelle Rivo", "8"])],
     "exercices": [
-     ex("a1", "À quoi sert une variable ?", "quiz", "Choisis la bonne réponse.",
-        {"items": [{"kind": "choix", "q": "Une variable « score », c'est…", "options": ["une boîte qui garde un nombre", "un nouveau lutin", "un décor"]},
-                   {"kind": "choix", "q": "Au début du jeu, le score doit être à…", "options": ["10", "0", "100"]}]},
-        {"reponses": [0, 1]},
-        pts("Une variable est <b>une boîte avec un nom</b> qui garde un nombre.", "Au début, on met le score à <b>0</b> avec <span class='blk vr'>mettre score à 0</span>.",
-            pourquoi="sinon le joueur commence avec les points de la partie d'avant !")),
-     ex("a2", "Calcule le score", "quiz", "Le score part de 0. Calcule.",
-        {"items": [{"kind": "champ", "q": "Le panier attrape 4 pommes (+1 chaque fois). Score ?"},
-                   {"kind": "champ", "q": "Puis il attrape encore 3 pommes. Score ?"},
-                   {"kind": "champ", "q": "Une pomme pourrie enlève 2 points. Score après la pomme pourrie ?"}]},
-        {"reponses": [["4"], ["7"], ["5"]]},
-        pts("0 + 4 = <b>4</b>.", "4 + 3 = <b>7</b>.", "7 − 2 = <b>5</b> (on ajoute -2 au score).",
-            pourquoi="« ajouter 1 à score » fait +1 ; « ajouter -2 à score » fait −2.")),
-     ex("a3", "Remets le programme dans l'ordre", "ordre", "Remets les blocs de la pomme dans l'ordre (1 = en haut).",
-        {"items": ["ajouter 1 à score", "quand 🏁 est cliqué", "si touche Panier ? alors", "mettre score à 0"]},
-        {"ordre": ["quand 🏁 est cliqué", "mettre score à 0", "si touche Panier ? alors", "ajouter 1 à score"]},
-        pts("<span class='blk ev'>quand 🏁 est cliqué</span> : le programme commence.", "<span class='blk vr'>mettre score à 0</span> : on remet le score à zéro.",
-            "<span class='blk ct'>si touche Panier ? alors</span> : on regarde si la pomme touche le panier.", "<span class='blk vr'>ajouter 1 à score</span> : un point de plus.",
-            pourquoi="le score est mis à 0 une seule fois, au départ, puis on ajoute des points pendant le jeu.")),
-     ex("a4", "Programme la pomme", "scratch",
-        "Programme la <b>pomme</b> : <b>quand 🏁 est cliqué</b> → <b>mettre score à 0</b> → <b>répéter indéfiniment</b> et dedans : <b>ajouter -5 à y</b> (elle tombe), puis <b>si touche Panier ? alors</b> → dedans : <b>ajouter 1 à score</b> et <b>aller à position aléatoire</b>. Clique sur 🏁 !",
-        {"cible": "Pomme", "sprites": SPR_FRUIT, "palette": ["drapeau", "score_mettre", "toujours", "ajouter_y", "si_touche", "score_ajouter", "aller_hasard"],
-         "aide": "Glisse les blocs dans « répéter indéfiniment ». Dans « ajouter … à y », écris -5. Dans « si touche … », écris Panier."},
-        {"programme": [["drapeau", 0], ["score_mettre", 0, ["0"]], ["toujours", 0], ["ajouter_y", 1, ["-5"]], ["si_touche", 1, ["Panier"]], ["score_ajouter", 2, ["1"]], ["aller_hasard", 2]]},
-        pts("<span class='blk ev'>quand 🏁 est cliqué</span> puis <span class='blk vr'>mettre score à 0</span>.",
-            "<span class='blk ct'>répéter indéfiniment</span> : la pomme tombe tout le temps.",
-            "Dedans : <span class='blk mv'>ajouter -5 à y</span> : -5 fait <b>descendre</b> la pomme.",
-            "Dedans aussi : <span class='blk ct'>si touche Panier ? alors</span> → <span class='blk vr'>ajouter 1 à score</span> et <span class='blk mv'>aller à position aléatoire</span>.",
-            pourquoi="y négatif = vers le bas. Quand la pomme est attrapée, elle repart ailleurs pour retomber.")),
+     py("a1", "Mes 3 premières lignes", "Écris 3 lignes avec <b>print</b> : <i>Bonjour !</i>, puis <i>Je m'appelle …</i> (ton prénom), puis <i>J'habite à …</i> (ta ville).",
+        'print("Bonjour !")\n', {"lignes_min": 3, "code_contient": ["print("]},
+        pts(f"{C('print(\"Bonjour !\")')}", f"{C('print(\"Je m’appelle Rivo\")')} avec ton prénom", f"{C('print(\"J’habite à Antananarivo\")')} avec ta ville",
+            pourquoi="chaque print affiche une ligne ; Python lit les lignes de haut en bas.")),
+     ex("a2", "print juste ou faux ?", "quiz", "Choisis ou écris la bonne réponse.",
+        {"items": [CH("Que va afficher print(5 + 3) ?"), CX("Quelle ligne est juste ?", ['Print("Salut")', 'print("Salut")', 'print(Salut)']),
+                   CX('Que va afficher print("5 + 3") ?', ["8", "5 + 3"])]},
+        {"reponses": [["8"], 1, 1]},
+        pts("<b>8</b> : sans guillemets, Python calcule.", f"{C('print(\"Salut\")')} : print en minuscules et le texte entre guillemets.",
+            "<b>5 + 3</b> : avec des guillemets, c'est du texte, Python l'affiche tel quel.", pourquoi="guillemets = texte ; sans guillemets = calcul (ou variable).")),
+     py("a3", "Chasse aux erreurs", "Ce programme a <b>3 erreurs</b>. Corrige-le pour qu'il affiche <i>Bonjour</i>, <i>Salut</i> et <i>Au revoir</i>.",
+        'Print("Bonjour")\nprint("Salut)\nprint "Au revoir"\n', {"sortie": "Bonjour\nSalut\nAu revoir"},
+        pts(f"Ligne 1 : {C('Print')} → {C('print')} en minuscules.", f"Ligne 2 : il manque le guillemet de fin : {C('print(\"Salut\")')}.",
+            f"Ligne 3 : il manque les parenthèses : {C('print(\"Au revoir\")')}.", pourquoi="le message rouge dit où est l'erreur : on la corrige et on relance.")),
+     py("a4", "Le dessin en étoiles", "Avec 4 print, dessine ce triangle :" + CODE("*", "**", "***", "****"),
+        "", {"sortie": "*\n**\n***\n****"},
+        pts(f"{C('print(\"*\")')}", f"{C('print(\"**\")')}", f"{C('print(\"***\")')}", f"{C('print(\"****\")')}", pourquoi="un print par ligne du dessin.")),
     ]},
-   {"titre": "Leçon 2 · Le chronomètre et le vrai jeu", "icone": "⏱️",
-    "lecon": "<p>Le <b>chronomètre</b> est une autre variable, « temps », qui commence à 30.</p>"
-             "<p>Chaque seconde, on enlève 1 : <span class='blk ct'>répéter jusqu'à temps = 0</span> { <span class='blk ct'>attendre 1 seconde</span> + <span class='blk vr'>ajouter -1 à temps</span> }. À 0 : <b>fin du jeu</b>.</p>",
-    "images": [pile([("ev", "quand 🏁 est cliqué", 0, ""), ("vr", "mettre temps à 30", 0, ""), ("ct", "répéter jusqu'à temps = 0", 0, "c"),
-                     ("ct", "attendre 1 secondes", 1, ""), ("vr", "ajouter -1 à temps", 1, ""), ("ct", "", 0, "fin"), ("lk", "dire Fin du jeu !", 0, ""), ("ct", "stop tout", 0, "")])],
+   {"titre": "Leçon 2 · Les variables : ma carte d'identité", "icone": "🪪",
+    "lecon": "<p>Une <b>variable</b> est une <b>boîte avec un nom</b> qui garde une information : {0} ou {1}.</p>"
+             "<p>{2} affiche ce qu'il y a dans la boîte. Pour poser une question : {3}.</p>".format(C('prenom = "Hery"'), C("age = 10"), C('print("Je suis", prenom)'), C('prenom = input("Ton prénom ? ")')),
+    "images": [boites([("prenom", '"Hery"'), ("age", "10"), ("ville", '"Tana"')]),
+               editeur(['prenom = "Hery"', "age = 10", 'print("Je suis", prenom)', 'print("J\'ai", age, "ans")'], ["Je suis Hery", "J'ai 10 ans"])],
     "exercices": [
-     ex("b1", "Le chrono", "quiz", "Le temps commence à 30 et on enlève 1 chaque seconde.",
-        {"items": [{"kind": "champ", "q": "Après 10 secondes, il reste combien de secondes ?"},
-                   {"kind": "choix", "q": "Quel bloc enlève 1 au temps ?", "options": ["ajouter 1 à temps", "ajouter -1 à temps", "mettre temps à 0"]},
-                   {"kind": "choix", "q": "Le jeu s'arrête quand…", "options": ["temps = 0", "score = 0", "on clique sur le chat"]}]},
-        {"reponses": [["20"], 1, 0]},
-        pts("30 − 10 = <b>20</b> secondes.", "<span class='blk vr'>ajouter -1 à temps</span> : -1 enlève une seconde.", "À <b>temps = 0</b>, la boucle s'arrête : fin du jeu.",
-            pourquoi="le chrono compte à l'envers : 30, 29, 28 … 0.")),
-     ex("b2", "Dans le vrai Scratch : mon jeu « Attrape les fruits »", "etapes", "Ouvre Scratch et fabrique le jeu complet. Coche chaque étape réussie.",
-        {"lien": LIEN, "lien_texte": "🐱 Ouvrir Scratch",
-         "etapes": ["Choisis le lutin <b>Pomme</b> (Apple) et le lutin <b>Panier</b> (Bowl).", "Crée la variable <b>score</b> (Variables → Créer une variable).",
-                    "Le panier bouge avec les flèches : <b>quand flèche droite est pressée → ajouter 10 à x</b> (et -10 pour la gauche).",
-                    "La pomme tombe et donne +1 point quand elle touche le panier.", "Crée la variable <b>temps</b> et le chronomètre de 30 secondes.",
-                    "À 0 : le panier dit « Fin du jeu ! » et tout s'arrête. Joue 1 partie et note ton score !"]},
-        {},
-        pts("Lutins : Pomme + Panier ; 2 variables : <b>score</b> et <b>temps</b>.", "Panier : <span class='blk ev'>quand flèche droite est pressée</span> → <span class='blk mv'>ajouter 10 à x</span> ; gauche : -10.",
-            "Pomme : comme l'exercice « Programme la pomme ».", "Chrono : <span class='blk vr'>mettre temps à 30</span> → <span class='blk ct'>répéter jusqu'à temps = 0</span> { attendre 1, ajouter -1 à temps } → <span class='blk ct'>stop tout</span>.",
-            pourquoi="chaque lutin a son programme ; les 2 variables se voient en haut de la scène.")),
+     ex("b1", "Dans la boîte", "quiz", "Que va afficher le programme ?",
+        {"items": [CH('prenom = "Lova" puis print(prenom)'), CH("age = 9, puis age = 10, puis print(age)"), CX('print("prenom") affiche…', ["le mot prenom", "le prénom qui est dans la boîte"])]},
+        {"reponses": [["Lova"], ["10"], 0]},
+        pts("<b>Lova</b> : print(prenom) affiche ce qu'il y a dans la boîte.", "<b>10</b> : la boîte garde la dernière valeur donnée.",
+            "<b>le mot prenom</b> : avec des guillemets, c'est du texte.", pourquoi="sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.")),
+     py("b2", "Ma carte d'identité numérique", "Crée 3 variables <b>prenom</b>, <b>age</b> et <b>ville</b> avec tes informations, puis affiche une phrase pour chacune.",
+        'prenom = "Rivo"\nage = 10\n', {"code_contient": ["prenom =", "age =", "ville ="], "lignes_min": 3},
+        pts(f"{C('prenom = \"Rivo\"')} · {C('age = 10')} · {C('ville = \"Antananarivo\"')}", f"{C('print(\"Je m’appelle\", prenom)')}",
+            f"{C('print(\"J’ai\", age, \"ans\")')}", f"{C('print(\"J’habite à\", ville)')}", pourquoi="la virgule dans print colle le texte et la variable avec un espace.")),
+     py("b3", "Bonjour toi !", f"Le programme demande le prénom avec {C('input')} puis répond <i>Bonjour …, bienvenue !</i>",
+        'prenom = input("Ton prénom ? ")\n', {"code_contient": ["input(", "print("], "contient": ["bonjour"]},
+        pts(f"{C('prenom = input(\"Ton prénom ? \")')} : la réponse tapée va dans la boîte prenom.", f"{C('print(\"Bonjour\", prenom, \", bienvenue !\")')}",
+            pourquoi="input pose la question et attend la réponse ; on tape dans le Résultat puis Entrée.")),
+     ex("b4", "Remets le programme dans l'ordre", "ordre", "Le programme demande l'âge et l'affiche. Remets les lignes dans l'ordre (1 = en haut).",
+        {"items": ['print("Tu as", age, "ans")', 'print("Bonjour !")', 'age = input("Ton âge ? ")']},
+        {"ordre": ['print("Bonjour !")', 'age = input("Ton âge ? ")', 'print("Tu as", age, "ans")']},
+        pts(f"{C('print(\"Bonjour !\")')}", f"{C('age = input(\"Ton âge ? \")')} : on remplit la boîte…", f"{C('print(\"Tu as\", age, \"ans\")')} : …avant de l'utiliser.",
+            pourquoi="on ne peut pas afficher une boîte vide : d'abord on la remplit, ensuite on l'utilise.")),
     ]},
   ]},
- {"id": "s14", "num": 14, "titre": "Les personnages qui se parlent", "icone": "💬",
+ {"id": "s14", "num": 14, "titre": "Calculs et conditions", "icone": "🧮",
   "dates": "Mercredi 13 janvier 2027 · Samedi 16 janvier 2027",
   "parties": [
-   {"titre": "Leçon 1 · Le dialogue", "icone": "🗨️",
-    "lecon": "<p>Pour un dialogue, chaque lutin parle <b>à son tour</b>. Le plus simple : le 2e lutin <b>attend</b> que le 1er ait fini.</p>"
-             "<p><span class='blk lk'>dire Bonjour ! pendant 2 secondes</span> → l'autre lutin : <span class='blk ct'>attendre 2 secondes</span> puis répond.</p>",
-    "images": [IMG_DIALOGUE, pile([("ev", "quand 🏁 est cliqué", 0, ""), ("ct", "attendre 2 secondes", 0, ""), ("lk", "dire Salut ! pendant 2 secondes", 0, "")])],
+   {"titre": "Leçon 3 · Les calculs et le calcul magique", "icone": "✨",
+    "lecon": f"<p>Python calcule : {C('+')} addition · {C('-')} soustraction · {C('*')} multiplication · {C('/')} division · {C('//')} division sans virgule · {C('%')} le reste.</p>"
+             f"<p>Comme en maths, <b>* et / passent avant + et -</b>, sauf avec des parenthèses. Pour calculer avec un nombre tapé : {C('n = int(input(\"Un nombre ? \"))')} (int = « transforme en nombre »).</p>",
+    "images": [editeur(["print(7 + 3)", "print(7 * 3)", "print(7 / 2)", "print(7 // 2)", "print(7 % 2)"], ["10", "21", "3.5", "3", "1"])],
     "exercices": [
-     ex("c1", "Qui parle quand ?", "ordre", "Remets la conversation du chat et du chien dans l'ordre.",
-        {"items": ["Chien : Oui, allons au parc !", "Chat : Bonjour !", "Chat : On va jouer ?", "Chien : Salut le chat !"]},
-        {"ordre": ["Chat : Bonjour !", "Chien : Salut le chat !", "Chat : On va jouer ?", "Chien : Oui, allons au parc !"]},
-        pts("Le chat dit <b>Bonjour !</b>", "Le chien répond <b>Salut le chat !</b>", "Le chat demande <b>On va jouer ?</b>", "Le chien répond <b>Oui, allons au parc !</b>",
-            pourquoi="dans un dialogue, on parle chacun son tour : question → réponse.")),
-     ex("c2", "Programme le chat qui dit bonjour", "scratch",
-        "Le chat dit <b>Bonjour !</b> pendant 2 secondes, puis <b>On va jouer ?</b> pendant 2 secondes. Programme-le et clique sur 🏁.",
-        {"cible": "Chat", "sprites": [{"nom": "Chat", "emoji": "🐱", "emoji2": "😺", "x": -80, "y": 0, "taille": 70}], "palette": ["drapeau", "dire_temps", "attendre", "dire"]},
-        {"programme": [["drapeau", 0], ["dire_temps", 0, ["Bonjour !", "2"]], ["dire_temps", 0, ["On va jouer ?", "2"]]]},
-        pts("<span class='blk ev'>quand 🏁 est cliqué</span>.", "<span class='blk lk'>dire Bonjour ! pendant 2 secondes</span>.", "<span class='blk lk'>dire On va jouer ? pendant 2 secondes</span>.",
-            pourquoi="« pendant 2 secondes » laisse le temps de lire, puis la bulle suivante arrive.")),
+     ex("c1", "Calcule comme Python", "quiz", "Que va afficher chaque ligne ?",
+        {"items": [CH("print(3 + 4 * 2)"), CH("print((3 + 4) * 2)"), CH("print(20 - 5 * 3)")]}, {"reponses": [["11"], ["14"], ["5"]]},
+        pts("3 + 4 × 2 = 3 + 8 = <b>11</b> (la multiplication d'abord).", "(3 + 4) × 2 = 7 × 2 = <b>14</b> (les parenthèses d'abord).", "20 − 5 × 3 = 20 − 15 = <b>5</b>.",
+            pourquoi="* et / passent avant + et -, sauf s'il y a des parenthèses.")),
+     py("c2", "La calculatrice", "Fais calculer à Python, une ligne chacun : <b>125 + 378</b>, <b>12 × 12</b> et <b>100 ÷ 4</b>.",
+        "print(125 + 378)\n", {"sortie": "503\n144\n25.0"},
+        pts(f"{C('print(125 + 378)')} → 503", f"{C('print(12 * 12)')} → 144 (× s'écrit *)", f"{C('print(100 / 4)')} → 25.0 (÷ s'écrit /)",
+            pourquoi="la division / donne toujours un nombre à virgule : 25.0.")),
+     py("c3", "Les problèmes", "Une ligne chacun : combien de <b>jours dans 3 semaines</b> ? combien de <b>minutes dans 2 heures</b> ?",
+        "", {"sortie": "21\n120", "code_contient": ["*"]},
+        pts(f"{C('print(3 * 7)')} → 21 jours", f"{C('print(2 * 60)')} → 120 minutes", pourquoi="on traduit le problème en calcul, Python fait le reste.")),
+     py("c4", "Le calcul magique", "Le tour de magie : pense à un nombre, fais <b>× 2</b>, <b>+ 10</b>, <b>÷ 2</b>, puis <b>enlève le nombre de départ</b>… on trouve toujours <b>5</b> ! Programme-le avec un nombre tapé.",
+        'n = int(input("Pense à un nombre : "))\nr = n * 2\n', {"code_contient": ["int(input(", "* 2", "+ 10", "/ 2"], "contient": ["5"]},
+        pts(f"{C('n = int(input(\"Pense à un nombre : \"))')}", f"{C('r = n * 2')} puis {C('r = r + 10')} puis {C('r = r / 2')}", f"{C('r = r - n')} et {C('print(r)')} → 5.0",
+            pourquoi="(n × 2 + 10) ÷ 2 − n = n + 5 − n = 5 : ça marche avec tous les nombres !")),
     ]},
-   {"titre": "Leçon 2 · Les messages et les décors", "icone": "📨",
-    "lecon": "<p>Un <b>message</b>, c'est comme dire « à toi ! » à un autre lutin : <span class='blk ev'>envoyer à tous à toi</span>.</p>"
-             "<p>L'autre lutin commence quand il le reçoit : <span class='blk ev'>quand je reçois à toi</span>. Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan Plage</span>.</p>",
-    "images": [IMG_MESSAGE, pile([("ev", "quand je reçois à toi", 0, ""), ("lk", "dire Salut ! pendant 2 secondes", 0, ""), ("ev", "envoyer à tous à toi chat", 0, "")])],
+   {"titre": "Leçon 4 · if / else : le mot de passe secret", "icone": "🔐",
+    "lecon": f"<p>{C('if')} = <b>si</b>, {C('else')} = <b>sinon</b> (comme « si… alors… sinon » de Scratch). On compare avec {C('==')} (égal), {C('!=')} (différent), {C('>')} {C('<')}.</p>"
+             "<p>Attention : les <b>deux-points</b> <kbd>:</kbd> à la fin de la ligne if et else, et les lignes en dessous <b>décalées de 4 espaces</b>.</p>",
+    "images": [editeur(['mdp = input("Mot de passe ? ")', 'if mdp == "banane":', '    print("Bienvenue !")', "else:", '    print("Accès refusé")'], ["Mot de passe ? banane", "Bienvenue !"])],
     "exercices": [
-     ex("d1", "Envoyer ou recevoir ?", "relier", "Relie chaque bloc à ce qu'il fait.",
-        {"gauche": ["envoyer à tous à toi", "quand je reçois à toi", "basculer sur l'arrière-plan Plage", "demander Ton prénom ? et attendre"],
-         "droite": ["dire « à toi ! » aux autres lutins", "commencer quand le message arrive", "changer de décor", "poser une question au joueur"]},
-        {"envoyer à tous à toi": "dire « à toi ! » aux autres lutins", "quand je reçois à toi": "commencer quand le message arrive",
-         "basculer sur l'arrière-plan Plage": "changer de décor", "demander Ton prénom ? et attendre": "poser une question au joueur"},
-        pts("<span class='blk ev'>envoyer à tous</span> = « à toi ! ».", "<span class='blk ev'>quand je reçois</span> = le lutin commence quand le message arrive.",
-            "<span class='blk lk'>basculer sur l'arrière-plan</span> = changer de décor.", "<span class='blk cp'>demander … et attendre</span> = poser une question ; la réponse est dans « réponse ».",
-            pourquoi="avec les messages, plus besoin de compter les secondes : chaque lutin attend son tour.")),
-     ex("d2", "Dans le vrai Scratch : mon histoire en 3 scènes", "etapes", "Fabrique une petite histoire. Coche chaque étape réussie.",
-        {"lien": LIEN, "lien_texte": "🐱 Ouvrir Scratch",
-         "etapes": ["Choisis 2 personnages et 3 arrière-plans (ex. forêt, rivière, maison).", "Scène 1 : les 2 personnages se disent bonjour (avec un message).",
-                    "Scène 2 : un problème arrive (ex. « J'ai perdu mon ballon ! »).", "Le décor change avec <b>basculer sur l'arrière-plan</b>.",
-                    "Scène 3 : la fin heureuse. Montre ton histoire à ton voisin !"]},
-        {},
-        pts("2 lutins + 3 décors.", "Lutin 1 : dire … puis <span class='blk ev'>envoyer à tous à toi</span>.", "Lutin 2 : <span class='blk ev'>quand je reçois à toi</span> → répond.",
-            "Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan …</span>.", pourquoi="une histoire = un début, un problème, une fin.")),
+     ex("d1", "Si… sinon…", "quiz", "Choisis ou écris la bonne réponse.",
+        {"items": [CH('age = 12 ; if age >= 10: print("grand") else: print("petit"). Que s\'affiche-t-il ?'), CX("== veut dire…", ["est égal à (pour comparer)", "met une valeur dans la boîte"]),
+                   CX("if age > 10 — qu'est-ce qui manque à la fin ?", ["les deux-points :", "des guillemets"])]},
+        {"reponses": [["grand"], 0, 0]},
+        pts("12 est plus grand ou égal à 10 : <b>grand</b>.", f"{C('==')} compare ; {C('=')} remplit la boîte.", f"Il faut <b>:</b> → {C('if age > 10:')}",
+            pourquoi="= range une valeur, == pose une question « est-ce égal ? ».")),
+     ex("d2", "Complète le mot de passe", "trous", "Écris les mots qui manquent.",
+        {"texte": 'mdp = input("Mot de passe ? ")<br>[] mdp == "banane"[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Bienvenue !")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Accès refusé")'},
+        {"reponses": [["if"], [":"], ["else"]], "strict": False},
+        pts(f"{C('if')} au début de la condition.", "<b>:</b> à la fin de la ligne if.", f"{C('else')} pour « sinon ».", pourquoi="if … : puis else : , avec les lignes décalées en dessous.")),
+     py("d3", "Mon mot de passe secret", "Programme un mot de passe : si on tape le bon mot (choisis-le), le programme dit <i>Bienvenue !</i>, sinon <i>Accès refusé</i>. Essaie les deux !",
+        'mdp = input("Mot de passe ? ")\n', {"code_contient": ["if", "else", "==", "input("], "lignes_min": 1},
+        pts(f"{C('mdp = input(\"Mot de passe ? \")')}", f"{C('if mdp == \"banane\":')} puis, décalé : {C('print(\"Bienvenue !\")')}", f"{C('else:')} puis, décalé : {C('print(\"Accès refusé\")')}",
+            pourquoi="le programme choisit une seule des deux lignes, selon la réponse.")),
+     py("d4", "Pair ou impair ?", f"Le nombre est <b>7</b>. Avec {C('%')} (le reste), affiche <i>pair</i> ou <i>impair</i>.",
+        "nombre = 7\n", {"sortie": "impair", "code_contient": ["%", "if"]},
+        pts(f"{C('if nombre % 2 == 0:')} → print(\"pair\")", f"{C('else:')} → print(\"impair\")", "7 % 2 = 1 (le reste n'est pas 0) : <b>impair</b>.",
+            pourquoi="un nombre pair divisé par 2 a un reste de 0.")),
     ]},
   ]},
- {"id": "s15", "num": 15, "titre": "Les vies, les clones et le niveau 2", "icone": "🚀",
+ {"id": "s15", "num": 15, "titre": "Boucles et mini-jeu", "icone": "🔁",
   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
   "parties": [
-   {"titre": "Leçon 1 · Les clones : plein d'objets", "icone": "☄️",
-    "lecon": "<p>Un <b>clone</b> est une <b>copie</b> d'un lutin. Avec un seul lutin météorite, on fait tomber <b>plein</b> de météorites.</p>"
-             "<p><span class='blk ct'>créer un clone de moi-même</span> → le clone fait <span class='blk ct'>quand je commence comme un clone</span> → à la fin <span class='blk ct'>supprimer ce clone</span>.</p>",
-    "images": [IMG_CLONES, pile([("ct", "quand je commence comme un clone", 0, ""), ("mv", "aller à x: (nombre aléatoire) y: 180", 0, ""),
-                                  ("ct", "répéter jusqu'à y < -170", 0, "c"), ("mv", "ajouter -5 à y", 1, ""), ("ct", "", 0, "fin"), ("ct", "supprimer ce clone", 0, "")])],
+   {"titre": "Leçon 5 · La boucle for : compter jusqu'à 10", "icone": "🔢",
+    "lecon": f"<p>{C('for i in range(5):')} répète 5 fois (comme « répéter 5 fois » de Scratch). {C('range(1, 11)')} compte de <b>1 à 10</b> : la variable {C('i')} change à chaque tour.</p>"
+             "<p>Les lignes à répéter sont <b>décalées de 4 espaces</b> sous le for.</p>",
+    "images": [editeur(["for i in range(1, 6):", "    print(i)", 'print("Fini !")'], ["1", "2", "3", "4", "5", "Fini !"])],
     "exercices": [
-     ex("e1", "Les clones", "quiz", "Choisis la bonne réponse.",
-        {"items": [{"kind": "choix", "q": "Un clone, c'est…", "options": ["une copie du lutin", "un nouveau décor", "une variable"]},
-                   {"kind": "choix", "q": "Pourquoi « supprimer ce clone » à la fin ?", "options": ["pour que le jeu ne ralentisse pas", "pour gagner un point", "pour changer de décor"]},
-                   {"kind": "champ", "q": "On crée 1 clone par seconde pendant 10 secondes. Combien de clones ?"}]},
-        {"reponses": [0, 0, ["10"]]},
-        pts("Un clone = <b>une copie</b> du lutin, avec le même costume.", "On le supprime en bas de l'écran, sinon il y en aurait des centaines et le jeu <b>ralentirait</b>.",
-            "1 clone × 10 secondes = <b>10</b> clones.", pourquoi="1 lutin + des clones = plein d'objets avec un seul programme.")),
-     ex("e2", "Range les blocs", "classer", "Ce bloc sert à fabriquer le clone, ou c'est le programme du clone ?",
-        {"categories": ["Le lutin fabrique le clone", "Le clone fait"], "items": ["créer un clone de moi-même", "quand je commence comme un clone", "ajouter -5 à y", "supprimer ce clone"]},
-        {"créer un clone de moi-même": "Le lutin fabrique le clone", "quand je commence comme un clone": "Le clone fait", "ajouter -5 à y": "Le clone fait", "supprimer ce clone": "Le clone fait"},
-        pts("<span class='blk ct'>créer un clone de moi-même</span> : c'est le lutin de départ qui fabrique la copie.",
-            "<span class='blk ct'>quand je commence comme un clone</span>, <span class='blk mv'>ajouter -5 à y</span> et <span class='blk ct'>supprimer ce clone</span> : c'est le programme du clone.",
-            pourquoi="le lutin est l'usine, le clone est l'objet qui tombe.")),
+     ex("e1", "Combien de fois ?", "quiz", "Écris la bonne réponse.",
+        {"items": [CH('for i in range(4): print("Hip") — combien de « Hip » ?'), CH("range(1, 11) commence à…"), CH("…et s'arrête à…")]},
+        {"reponses": [["4"], ["1"], ["10"]]},
+        pts("range(4) = <b>4</b> tours.", "range(1, 11) commence à <b>1</b>…", "…et s'arrête <b>juste avant 11</b>, donc à <b>10</b>.", pourquoi="le 2e nombre de range n'est jamais atteint.")),
+     py("e2", "Je compte jusqu'à 10", "Avec une boucle <b>for</b>, affiche les nombres de 1 à 10.", "for i in range(1, 11):\n", {"sortie": "\n".join(str(k) for k in range(1, 11)), "code_contient": ["for"]},
+        pts(f"{C('for i in range(1, 11):')}", f"décalé de 4 espaces : {C('print(i)')}", pourquoi="i vaut 1, puis 2, puis 3… jusqu'à 10.")),
+     py("e3", "La table de 7", f"Affiche la table de 7 : <i>7 x 1 = 7</i> jusqu'à <i>7 x 10 = 70</i>. Astuce : {C('print(7, \"x\", i, \"=\", 7 * i)')}",
+        "for i in range(1, 11):\n", {"sortie": "\n".join(f"7 x {k} = {7 * k}" for k in range(1, 11)), "code_contient": ["for"]},
+        pts(f"{C('for i in range(1, 11):')}", f"{C('    print(7, \"x\", i, \"=\", 7 * i)')}", pourquoi="Python calcule 7 * i à chaque tour : 7, 14, 21…")),
+     py("e4", "Hip hip hourra !", "Avec une boucle, affiche 3 fois <i>Hip hip</i>, puis une fois <i>Hourra !</i>", "", {"sortie": "Hip hip\nHip hip\nHip hip\nHourra !", "code_contient": ["for"]},
+        pts(f"{C('for i in range(3):')} → décalé : {C('print(\"Hip hip\")')}", f"pas décalé : {C('print(\"Hourra !\")')}", pourquoi="ce qui est décalé se répète ; ce qui n'est pas décalé se fait une fois, après.")),
     ]},
-   {"titre": "Leçon 2 · Les vies et le niveau 2", "icone": "❤️",
-    "lecon": "<p>Les <b>vies</b> : une variable « vies » à 3. Touché → <span class='blk vr'>ajouter -1 à vies</span>. À 0 : <b>Perdu !</b></p>"
-             "<p>Le <b>niveau 2</b> : <span class='blk ct'>si score = 10 alors</span> → nouveau décor, et les météorites tombent <b>plus vite</b>.</p>",
-    "images": [pile([("ct", "si touche Météorite ? alors", 0, "c"), ("vr", "ajouter -1 à vies", 1, ""), ("ct", "", 0, "fin"),
-                     ("ct", "si score = 10 alors", 0, "c"), ("lk", "basculer sur l'arrière-plan Espace", 1, ""), ("vr", "mettre vitesse à -8", 1, ""), ("ct", "", 0, "fin")])],
+   {"titre": "Leçon 6 · La boucle while et « Devine le nombre »", "icone": "🎲",
+    "lecon": f"<p>{C('while')} = <b>tant que</b> : la boucle recommence <b>tant que</b> la condition est vraie. {C('while essai != secret:')} = tant que ce n'est pas trouvé.</p>"
+             f"<p>Le hasard : {C('import random')} puis {C('secret = random.randint(1, 10)')}.</p>",
+    "images": [editeur(["secret = 7", "essai = 0", "while essai != secret:", '    essai = int(input("Ton nombre ? "))', 'print("Gagné !")'], ["Ton nombre ? 3", "Ton nombre ? 7", "Gagné !"])],
     "exercices": [
-     ex("f1", "Combien de vies ?", "quiz", "La fusée commence avec 3 vies.",
-        {"items": [{"kind": "champ", "q": "Elle est touchée 2 fois. Combien de vies restent ?"},
-                   {"kind": "choix", "q": "Avec 0 vie, le jeu…", "options": ["continue", "dit « Perdu ! » et s'arrête", "passe au niveau 2"]},
-                   {"kind": "choix", "q": "Au niveau 2, les météorites tombent…", "options": ["plus lentement", "plus vite", "vers le haut"]}]},
-        {"reponses": [["1"], 1, 1]},
-        pts("3 − 2 = <b>1</b> vie.", "À <b>0</b> vie : « Perdu ! » et <span class='blk ct'>stop tout</span>.", "Niveau 2 = <b>plus vite</b> (par ex. -8 au lieu de -5) : c'est plus difficile.",
-            pourquoi="les vies et les niveaux rendent le jeu plus amusant.")),
-     ex("f2", "Dans le vrai Scratch : la fusée et les météorites", "etapes", "Fabrique le jeu. Coche chaque étape réussie.",
-        {"lien": LIEN, "lien_texte": "🐱 Ouvrir Scratch",
-         "etapes": ["Lutin <b>Fusée</b> (Rocketship) qui bouge avec les flèches.", "Lutin <b>Météorite</b> caché, qui crée 1 clone par seconde.",
-                    "Les clones tombent puis sont supprimés en bas.", "Variable <b>vies</b> à 3 : -1 quand une météorite touche la fusée ; à 0 : « Perdu ! ».",
-                    "Variable <b>score</b> : +1 par seconde de survie ; à 10 : décor « Espace » et météorites plus rapides (niveau 2).",
-                    "Bonus : à 20 points, un écran « Gagné ! »."]},
-        {},
-        pts("Fusée : flèches → <span class='blk mv'>ajouter 10 à x</span>.", "Météorite : <span class='blk lk'>cacher</span> + <span class='blk ct'>répéter indéfiniment</span> { créer un clone, attendre 1 }.",
-            "Clone : montrer, tomber, <span class='blk ct'>supprimer ce clone</span>.", "Fusée : si touche Météorite → <span class='blk vr'>ajouter -1 à vies</span>.",
-            "Si score = 10 → <span class='blk lk'>basculer sur l'arrière-plan Espace</span> + plus vite.", pourquoi="c'est un vrai jeu vidéo : score, vies, niveaux !")),
+     ex("f1", "Tant que…", "quiz", "Choisis ou écris la bonne réponse.",
+        {"items": [CX("while veut dire…", ["tant que", "toujours", "si"]), CH("n = 3 ; while n > 0: print(n) ; n = n - 1 — combien de nombres s'affichent ?"),
+                   CX("Si on oublie n = n - 1, la boucle…", ["ne s'arrête jamais", "s'arrête tout de suite"])]},
+        {"reponses": [0, ["3"], 0]},
+        pts("while = <b>tant que</b>.", "3, 2, 1 : <b>3</b> nombres (à 0, la condition n > 0 est fausse).", "Sans n = n - 1, n reste 3 : la boucle <b>ne s'arrête jamais</b>.",
+            pourquoi="dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.")),
+     py("f2", "Le compte à rebours", "Avec <b>while</b>, affiche 10, 9, 8 … 1, puis <i>Décollage !</i>", "n = 10\n",
+        {"sortie": "\n".join(str(k) for k in range(10, 0, -1)) + "\nDécollage !", "code_contient": ["while"]},
+        pts(f"{C('n = 10')}", f"{C('while n > 0:')} → décalé : {C('print(n)')} et {C('n = n - 1')}", f"après la boucle : {C('print(\"Décollage !\")')}", pourquoi="n diminue de 1 à chaque tour ; à 0 la boucle s'arrête.")),
+     py("f3", "Devine le nombre", "Le nombre secret est tiré au hasard entre 1 et 10. Le joueur recommence <b>tant qu'il n'a pas trouvé</b>, puis le programme dit <i>Gagné !</i> Joue jusqu'à gagner !",
+        "import random\nsecret = random.randint(1, 10)\nessai = 0\n", {"code_contient": ["while", "input("], "contient": ["gagné"]},
+        pts(f"{C('while essai != secret:')}", f"décalé : {C('essai = int(input(\"Ton nombre ? \"))')}", f"après la boucle : {C('print(\"Gagné !\")')}",
+            pourquoi="la boucle redemande tant que l'essai n'est pas le secret.")),
     ]},
   ]},
- {"id": "s16", "num": 16, "titre": "Mon jeu à moi + évaluation du niveau 3", "icone": "🎮",
+ {"id": "s16", "num": 16, "titre": "Quiz Python et mini-projet", "icone": "🏆",
   "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
   "parties": [
-   {"titre": "Leçon 1 · Mon cahier des charges", "icone": "📋",
-    "lecon": "<p>Avant de fabriquer, je <b>prépare</b> : quel jeu ? quels lutins ? comment on gagne ? comment on perd ?</p>"
-             "<p>Mon jeu doit avoir : <b>2 lutins</b>, <b>un score</b>, <b>un chrono ou des vies</b>, <b>2 niveaux</b> et <b>un écran de fin</b>.</p>",
-    "images": [IMG_JEU],
+   {"titre": "Leçon 7 · Le quiz avec score", "icone": "❓",
+    "lecon": f"<p>Un quiz = des questions + un <b>score</b>. Au début {C('score = 0')} ; à chaque bonne réponse {C('score = score + 1')} ; à la fin {C('print(\"Score :\", score, \"/ 3\")')}.</p>",
+    "images": [editeur(["score = 0", 'r = input("Capitale de Madagascar ? ")', 'if r == "Antananarivo":', "    score = score + 1", 'print("Score :", score, "/ 1")'],
+                       ["Capitale de Madagascar ?", "Antananarivo", "Score : 1 / 1"])],
     "exercices": [
-     ex("g1", "Un bon jeu ?", "vraifaux", "Vrai ou faux ?",
-        {"items": ["Un jeu doit avoir un but (gagner des points, éviter, arriver…).", "Le score doit être remis à 0 au début de chaque partie.",
-                   "Un bug, c'est quand le jeu ne fait pas ce qu'on veut.", "On présente son jeu sans l'avoir testé."]},
-        [True, True, True, False],
-        pts("Vrai : un jeu a toujours un <b>but</b>.", "Vrai : <span class='blk vr'>mettre score à 0</span> au départ.", "Vrai : un <b>bug</b> = une erreur dans le programme.",
-            "Faux : on <b>teste</b> toujours avant de présenter.", pourquoi="un bon programmeur teste et corrige ses bugs.")),
-     ex("g2", "Les étapes d'un projet", "ordre", "Remets les étapes de ton projet dans l'ordre.",
-        {"items": ["Je présente mon jeu", "Je choisis mon idée", "Je fais tester mon jeu", "Je programme mon jeu", "Je corrige les bugs"]},
-        {"ordre": ["Je choisis mon idée", "Je programme mon jeu", "Je fais tester mon jeu", "Je corrige les bugs", "Je présente mon jeu"]},
-        pts("1. L'<b>idée</b>.", "2. Je <b>programme</b>.", "3. Je fais <b>tester</b>.", "4. Je <b>corrige</b> les bugs.", "5. Je <b>présente</b>.",
-            pourquoi="ce sont les étapes de tous les vrais créateurs de jeux.")),
+     ex("g1", "Le score", "quiz", "Écris la bonne réponse.",
+        {"items": [CH("score = 0, puis 2 bonnes réponses (score = score + 1). Score ?"), CH("score = 5 ; score = score + 1 ; print(score)"),
+                   CX("Où met-on score = 0 ?", ["au début, une seule fois", "après chaque question"])]},
+        {"reponses": [["2"], ["6"], 0]},
+        pts("0 + 1 + 1 = <b>2</b>.", "5 + 1 = <b>6</b>.", f"{C('score = 0')} <b>au début</b>, sinon le score revient à 0 à chaque question.", pourquoi="score = score + 1 veut dire : prends le score, ajoute 1, range-le.")),
+     py("g2", "Mon quiz informatique", "Fais un quiz de <b>3 questions</b> sur l'informatique (ex. « Combien de touches pour copier ? »), avec un <b>score</b> affiché à la fin.",
+        'score = 0\nr = input("Quel bloc fait parler le lutin dans Scratch ? ")\nif r == "dire":\n    score = score + 1\n',
+        {"code_contient": ["score = 0", "score = score + 1", "input("], "contient": ["score"]},
+        pts(f"{C('score = 0')} au début.", f"3 fois : {C('r = input(\"…\")')} puis {C('if r == \"…\":')} → {C('score = score + 1')}", f"à la fin : {C('print(\"Score :\", score, \"/ 3\")')}",
+            pourquoi="chaque question = input + if ; le score compte les bonnes réponses."), lignes=10),
     ]},
-   {"titre": "Leçon 2 · Je fabrique, je teste, je présente", "icone": "🏆",
-    "lecon": "<p>Je fabrique mon jeu avec ce que j'ai appris aux séances 13, 14 et 15. Puis je le fais tester par un camarade.</p>"
-             "<p>Je le présente en <b>1 minute</b> : le nom, le but, les touches, et ce dont je suis fier. Ensuite : <b>l'évaluation du niveau 3</b>.</p>",
-    "images": [],
+   {"titre": "Leçon 8 · Mini-projet : le grand jeu de devinette", "icone": "🎮",
+    "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p>"
+             "<p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis <b>l'évaluation du niveau 3</b>.</p>",
+    "images": [editeur(["while essai != secret:", '    essai = int(input("? "))', "    essais = essais + 1", "    if essai < secret:", '        print("Plus grand !")'], ["? 4", "Plus grand !", "? 8", "Gagné en 2 essais !"])],
     "exercices": [
-     ex("h1", "Dans le vrai Scratch : mon jeu complet", "etapes", "Fabrique ton propre jeu. Coche chaque point réussi.",
-        {"lien": LIEN, "lien_texte": "🐱 Ouvrir Scratch",
-         "etapes": ["Mon jeu a au moins <b>2 lutins</b>.", "Il a un <b>score</b> qui commence à 0.", "Il a un <b>chrono</b> ou des <b>vies</b>.",
-                    "Il a <b>2 niveaux</b>.", "Il a un <b>écran de fin</b> (Gagné ! ou Perdu !).", "Un camarade l'a testé et j'ai corrigé les bugs.", "Je l'ai présenté à la classe."]},
-        {},
-        pts("2 lutins + un score à 0 au départ.", "Un chrono (temps à 30 → 0) ou des vies (3 → 0).", "Un niveau 2 quand le score atteint un nombre.",
-            "Un écran de fin.", "Tester, corriger, présenter.", pourquoi="si tu as coché les 7 points, ton jeu est complet : bravo !")),
+     ex("h1", "Les 4 outils du programmeur", "relier", "Relie chaque outil à son exemple.",
+        {"gauche": ["une variable", "un calcul", "une condition", "une boucle"],
+         "droite": ["secret = 7", "essais = essais + 1", 'if essai < secret: print("Plus grand !")', "while essai != secret:"]},
+        {"une variable": "secret = 7", "un calcul": "essais = essais + 1", "une condition": 'if essai < secret: print("Plus grand !")', "une boucle": "while essai != secret:"},
+        pts(f"variable : {C('secret = 7')}", f"calcul : {C('essais = essais + 1')}", f"condition : {C('if essai < secret:')}", f"boucle : {C('while essai != secret:')}",
+            pourquoi="avec ces 4 outils, on peut déjà faire de vrais jeux !")),
+     py("h2", "Le grand jeu de devinette", "Le secret est entre 1 et 20. Le programme dit <i>Plus grand !</i> ou <i>Plus petit !</i>, compte les essais et dit à la fin <i>Gagné en … essais !</i>",
+        "import random\nsecret = random.randint(1, 20)\nessai = 0\nessais = 0\n", {"code_contient": ["while", "if", "essais = essais + 1", "input("], "contient": ["gagné"]},
+        pts(f"{C('while essai != secret:')}", f"décalé : {C('essai = int(input(\"Ton nombre ? \"))')} et {C('essais = essais + 1')}",
+            f"décalé : {C('if essai < secret:')} → \"Plus grand !\" · {C('elif essai > secret:')} → \"Plus petit !\"", f"après la boucle : {C('print(\"Gagné en\", essais, \"essais !\")')}",
+            pourquoi="elif = « sinon si » : pour avoir 2 messages différents."), lignes=12),
+     ex("h3", "Je présente mon jeu", "etapes", "Coche chaque étape réussie.",
+        {"etapes": ["Mon jeu marche : on peut gagner.", "Un camarade l'a testé.", "J'ai corrigé les erreurs.", "J'ai copié mon code dans Writer pour le garder.", "Je l'ai présenté à la classe en 1 minute."]},
+        {}, pts("Tester, corriger, garder son code, présenter.", pourquoi="ce sont les étapes de tous les vrais programmeurs.")),
     ]},
   ]},
 ]
@@ -322,7 +329,7 @@ def main():
                    "Créativité, logique et programmation par blocs", carte2)
     for i, s in enumerate(n2["seances"]):
         s["num"] = 5 + i
-    n3 = {"niveau": 3, "titre": "Scratch : créer ses propres jeux", "seances": N3_SEANCES}
+    n3 = {"niveau": 3, "titre": "Python (bases)", "seances": N3_SEANCES}
     n4 = {"niveau": 4, "titre": "Python : écrire du vrai code", "seances": []}
     for n, d in ((1, n1), (2, n2), (3, n3), (4, n4)):
         ids = [x["id"] for s in d["seances"] for p in s["parties"] for x in p["exercices"]]

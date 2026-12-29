@@ -1,77 +1,490 @@
 {
  "niveau": 3,
- "titre": "Scratch : créer ses propres jeux",
+ "titre": "Python (bases)",
  "seances": [
   {
    "id": "s13",
    "num": 13,
-   "titre": "Le score : le jeu « Attrape les fruits »",
-   "icone": "🍎",
+   "titre": "Découverte de Python et variables",
+   "icone": "🐍",
    "dates": "Mercredi 6 janvier 2027 · Samedi 9 janvier 2027",
    "parties": [
     {
-     "titre": "Leçon 1 · Une variable pour compter les points",
-     "icone": "🔢",
-     "lecon": "<p>Une <b>variable</b>, c'est une <b>boîte avec un nom</b> qui garde un nombre : le <b>score</b>, le <b>temps</b>, les <b>vies</b>.</p><p>Au début du jeu on la met à 0, et à chaque point gagné on ajoute 1.</p>",
+     "titre": "Leçon 1 · Python et print()",
+     "icone": "👋",
+     "lecon": "<p>Avec Scratch, on emboîtait des blocs. En <b>Python</b>, on <b>écrit</b> ses ordres au clavier, ligne par ligne, de haut en bas.</p><p><code>print(&quot;Bonjour !&quot;)</code> <b>affiche</b> un message (comme le bloc « dire »). Les règles : <b>print</b> en minuscules · le texte <b>entre guillemets</b> · des <b>parenthèses</b> autour. Un nombre sans guillemets est calculé : <code>print(5 + 3)</code> affiche 8.</p><p>Sur le clavier AZERTY : <kbd>(</kbd> = touche 5 · <kbd>)</kbd> = touche ° · <kbd>\"</kbd> = touche 3.</p>",
      "images": [
-      "<svg viewBox=\"0 0 360 250\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"151\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre score à 0</text><rect x=\"10\" y=\"76\" width=\"184\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter indéfiniment</text><rect x=\"32\" y=\"110\" width=\"217\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si touche Panier ? alors</text><rect x=\"54\" y=\"144\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"64\" y=\"164\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter 1 à score</text><rect x=\"54\" y=\"178\" width=\"234\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"64\" y=\"198\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">aller à position aléatoire</text><rect x=\"32\" y=\"208\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"224\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/></svg>",
-      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Le jeu Attrape les fruits\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"70\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🍎</text><text x=\"190\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🍌</text><text x=\"160\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\">🧺</text><text x=\"250\" y=\"30\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">score : 3</text><text x=\"60\" y=\"30\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">temps : 25</text><path d=\"M70 97v30M190 122v30\" stroke=\"#1d3a8a\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/></svg>"
+      "<svg viewBox=\"0 0 560 120\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"118\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"86\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Bonjour !&quot;)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Je m&#x27;appelle Rivo&quot;)</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(5 + 3)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Bonjour !</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Je m&#x27;appelle Rivo</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">8</text></svg>"
      ],
      "exercices": [
       {
        "id": "a1",
-       "titre": "À quoi sert une variable ?",
+       "titre": "Mes 3 premières lignes",
+       "type": "python",
+       "consigne": "Écris 3 lignes avec <b>print</b> : <i>Bonjour !</i>, puis <i>Je m'appelle …</i> (ton prénom), puis <i>J'habite à …</i> (ta ville). Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "print(\"Bonjour !\")\n",
+        "lignes": 6
+       },
+       "solution": {
+        "lignes_min": 3,
+        "code_contient": [
+         "print("
+        ]
+       },
+       "corrige": "print(&quot;Bonjour !&quot;)print(&quot;Je m’appelle Rivo&quot;) avec ton prénomprint(&quot;J’habite à Antananarivo&quot;) avec ta ville💡 Pour comprendre : chaque print affiche une ligne ; Python lit les lignes de haut en bas.",
+       "correction": "<ol><li><code>print(&quot;Bonjour !&quot;)</code></li><li><code>print(&quot;Je m’appelle Rivo&quot;)</code> avec ton prénom</li><li><code>print(&quot;J’habite à Antananarivo&quot;)</code> avec ta ville</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> chaque print affiche une ligne ; Python lit les lignes de haut en bas.</p>"
+      },
+      {
+       "id": "a2",
+       "titre": "print juste ou faux ?",
        "type": "quiz",
-       "consigne": "Choisis la bonne réponse.",
+       "consigne": "Choisis ou écris la bonne réponse.",
        "data": {
         "items": [
          {
+          "kind": "champ",
+          "q": "Que va afficher print(5 + 3) ?"
+         },
+         {
           "kind": "choix",
-          "q": "Une variable « score », c'est…",
+          "q": "Quelle ligne est juste ?",
           "options": [
-           "une boîte qui garde un nombre",
-           "un nouveau lutin",
-           "un décor"
+           "Print(\"Salut\")",
+           "print(\"Salut\")",
+           "print(Salut)"
           ]
          },
          {
           "kind": "choix",
-          "q": "Au début du jeu, le score doit être à…",
+          "q": "Que va afficher print(\"5 + 3\") ?",
           "options": [
-           "10",
-           "0",
-           "100"
+           "8",
+           "5 + 3"
           ]
          }
         ]
        },
        "solution": {
         "reponses": [
-         0,
+         [
+          "8"
+         ],
+         1,
          1
         ]
        },
-       "corrige": "Une variable est une boîte avec un nom qui garde un nombre.Au début, on met le score à 0 avec mettre score à 0.💡 Pour comprendre : sinon le joueur commence avec les points de la partie d'avant !",
-       "correction": "<ol><li>Une variable est <b>une boîte avec un nom</b> qui garde un nombre.</li><li>Au début, on met le score à <b>0</b> avec <span class='blk vr'>mettre score à 0</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sinon le joueur commence avec les points de la partie d'avant !</p>"
+       "corrige": "8 : sans guillemets, Python calcule.print(&quot;Salut&quot;) : print en minuscules et le texte entre guillemets.5 + 3 : avec des guillemets, c'est du texte, Python l'affiche tel quel.💡 Pour comprendre : guillemets = texte ; sans guillemets = calcul (ou variable).",
+       "correction": "<ol><li><b>8</b> : sans guillemets, Python calcule.</li><li><code>print(&quot;Salut&quot;)</code> : print en minuscules et le texte entre guillemets.</li><li><b>5 + 3</b> : avec des guillemets, c'est du texte, Python l'affiche tel quel.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> guillemets = texte ; sans guillemets = calcul (ou variable).</p>"
       },
       {
-       "id": "a2",
-       "titre": "Calcule le score",
+       "id": "a3",
+       "titre": "Chasse aux erreurs",
+       "type": "python",
+       "consigne": "Ce programme a <b>3 erreurs</b>. Corrige-le pour qu'il affiche <i>Bonjour</i>, <i>Salut</i> et <i>Au revoir</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "Print(\"Bonjour\")\nprint(\"Salut)\nprint \"Au revoir\"\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "Bonjour\nSalut\nAu revoir"
+       },
+       "corrige": "Ligne 1 : Print → print en minuscules.Ligne 2 : il manque le guillemet de fin : print(&quot;Salut&quot;).Ligne 3 : il manque les parenthèses : print(&quot;Au revoir&quot;).💡 Pour comprendre : le message rouge dit où est l'erreur : on la corrige et on relance.",
+       "correction": "<ol><li>Ligne 1 : <code>Print</code> → <code>print</code> en minuscules.</li><li>Ligne 2 : il manque le guillemet de fin : <code>print(&quot;Salut&quot;)</code>.</li><li>Ligne 3 : il manque les parenthèses : <code>print(&quot;Au revoir&quot;)</code>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le message rouge dit où est l'erreur : on la corrige et on relance.</p>"
+      },
+      {
+       "id": "a4",
+       "titre": "Le dessin en étoiles",
+       "type": "python",
+       "consigne": "Avec 4 print, dessine ce triangle :<pre class='code-cours'>*\n**\n***\n****</pre> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "*\n**\n***\n****"
+       },
+       "corrige": "print(&quot;*&quot;)print(&quot;**&quot;)print(&quot;***&quot;)print(&quot;****&quot;)💡 Pour comprendre : un print par ligne du dessin.",
+       "correction": "<ol><li><code>print(&quot;*&quot;)</code></li><li><code>print(&quot;**&quot;)</code></li><li><code>print(&quot;***&quot;)</code></li><li><code>print(&quot;****&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> un print par ligne du dessin.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 2 · Les variables : ma carte d'identité",
+     "icone": "🪪",
+     "lecon": "<p>Une <b>variable</b> est une <b>boîte avec un nom</b> qui garde une information : <code>prenom = &quot;Hery&quot;</code> ou <code>age = 10</code>.</p><p><code>print(&quot;Je suis&quot;, prenom)</code> affiche ce qu'il y a dans la boîte. Pour poser une question : <code>prenom = input(&quot;Ton prénom ? &quot;)</code>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 460 95\" width=\"460\" role=\"img\" aria-label=\"Des variables comme des boîtes\"><g transform=\"translate(10,10)\"><rect width=\"135\" height=\"70\" rx=\"10\" fill=\"#FFF3D6\" stroke=\"#b7791f\" stroke-width=\"2\"/><rect x=\"20\" y=\"-8\" width=\"95\" height=\"22\" rx=\"6\" fill=\"#1d3a8a\"/><text x=\"67\" y=\"8\" font-family=\"DejaVu Sans Mono,monospace\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">prenom</text><text x=\"67\" y=\"50\" font-family=\"Arial\" font-size=\"20\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Hery&quot;</text></g><g transform=\"translate(160,10)\"><rect width=\"135\" height=\"70\" rx=\"10\" fill=\"#FFF3D6\" stroke=\"#b7791f\" stroke-width=\"2\"/><rect x=\"20\" y=\"-8\" width=\"95\" height=\"22\" rx=\"6\" fill=\"#1d3a8a\"/><text x=\"67\" y=\"8\" font-family=\"DejaVu Sans Mono,monospace\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">age</text><text x=\"67\" y=\"50\" font-family=\"Arial\" font-size=\"20\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">10</text></g><g transform=\"translate(310,10)\"><rect width=\"135\" height=\"70\" rx=\"10\" fill=\"#FFF3D6\" stroke=\"#b7791f\" stroke-width=\"2\"/><rect x=\"20\" y=\"-8\" width=\"95\" height=\"22\" rx=\"6\" fill=\"#1d3a8a\"/><text x=\"67\" y=\"8\" font-family=\"DejaVu Sans Mono,monospace\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\">ville</text><text x=\"67\" y=\"50\" font-family=\"Arial\" font-size=\"20\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Tana&quot;</text></g></svg>",
+      "<svg viewBox=\"0 0 560 142\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"140\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"108\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">prenom = &quot;Hery&quot;</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">age = 10</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Je suis&quot;, prenom)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;J&#x27;ai&quot;, age, &quot;ans&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Je suis Hery</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">J&#x27;ai 10 ans</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "b1",
+       "titre": "Dans la boîte",
        "type": "quiz",
-       "consigne": "Le score part de 0. Calcule.",
+       "consigne": "Que va afficher le programme ?",
        "data": {
         "items": [
          {
           "kind": "champ",
-          "q": "Le panier attrape 4 pommes (+1 chaque fois). Score ?"
+          "q": "prenom = \"Lova\" puis print(prenom)"
          },
          {
           "kind": "champ",
-          "q": "Puis il attrape encore 3 pommes. Score ?"
+          "q": "age = 9, puis age = 10, puis print(age)"
+         },
+         {
+          "kind": "choix",
+          "q": "print(\"prenom\") affiche…",
+          "options": [
+           "le mot prenom",
+           "le prénom qui est dans la boîte"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "Lova"
+         ],
+         [
+          "10"
+         ],
+         0
+        ]
+       },
+       "corrige": "Lova : print(prenom) affiche ce qu'il y a dans la boîte.10 : la boîte garde la dernière valeur donnée.le mot prenom : avec des guillemets, c'est du texte.💡 Pour comprendre : sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.",
+       "correction": "<ol><li><b>Lova</b> : print(prenom) affiche ce qu'il y a dans la boîte.</li><li><b>10</b> : la boîte garde la dernière valeur donnée.</li><li><b>le mot prenom</b> : avec des guillemets, c'est du texte.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.</p>"
+      },
+      {
+       "id": "b2",
+       "titre": "Ma carte d'identité numérique",
+       "type": "python",
+       "consigne": "Crée 3 variables <b>prenom</b>, <b>age</b> et <b>ville</b> avec tes informations, puis affiche une phrase pour chacune. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "prenom = \"Rivo\"\nage = 10\n",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "prenom =",
+         "age =",
+         "ville ="
+        ],
+        "lignes_min": 3
+       },
+       "corrige": "prenom = &quot;Rivo&quot; · age = 10 · ville = &quot;Antananarivo&quot;print(&quot;Je m’appelle&quot;, prenom)print(&quot;J’ai&quot;, age, &quot;ans&quot;)print(&quot;J’habite à&quot;, ville)💡 Pour comprendre : la virgule dans print colle le texte et la variable avec un espace.",
+       "correction": "<ol><li><code>prenom = &quot;Rivo&quot;</code> · <code>age = 10</code> · <code>ville = &quot;Antananarivo&quot;</code></li><li><code>print(&quot;Je m’appelle&quot;, prenom)</code></li><li><code>print(&quot;J’ai&quot;, age, &quot;ans&quot;)</code></li><li><code>print(&quot;J’habite à&quot;, ville)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la virgule dans print colle le texte et la variable avec un espace.</p>"
+      },
+      {
+       "id": "b3",
+       "titre": "Bonjour toi !",
+       "type": "python",
+       "consigne": "Le programme demande le prénom avec <code>input</code> puis répond <i>Bonjour …, bienvenue !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "prenom = input(\"Ton prénom ? \")\n",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "input(",
+         "print("
+        ],
+        "contient": [
+         "bonjour"
+        ]
+       },
+       "corrige": "prenom = input(&quot;Ton prénom ? &quot;) : la réponse tapée va dans la boîte prenom.print(&quot;Bonjour&quot;, prenom, &quot;, bienvenue !&quot;)💡 Pour comprendre : input pose la question et attend la réponse ; on tape dans le Résultat puis Entrée.",
+       "correction": "<ol><li><code>prenom = input(&quot;Ton prénom ? &quot;)</code> : la réponse tapée va dans la boîte prenom.</li><li><code>print(&quot;Bonjour&quot;, prenom, &quot;, bienvenue !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> input pose la question et attend la réponse ; on tape dans le Résultat puis Entrée.</p>"
+      },
+      {
+       "id": "b4",
+       "titre": "Remets le programme dans l'ordre",
+       "type": "ordre",
+       "consigne": "Le programme demande l'âge et l'affiche. Remets les lignes dans l'ordre (1 = en haut).",
+       "data": {
+        "items": [
+         "print(\"Tu as\", age, \"ans\")",
+         "print(\"Bonjour !\")",
+         "age = input(\"Ton âge ? \")"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "print(\"Bonjour !\")",
+         "age = input(\"Ton âge ? \")",
+         "print(\"Tu as\", age, \"ans\")"
+        ]
+       },
+       "corrige": "print(&quot;Bonjour !&quot;)age = input(&quot;Ton âge ? &quot;) : on remplit la boîte…print(&quot;Tu as&quot;, age, &quot;ans&quot;) : …avant de l'utiliser.💡 Pour comprendre : on ne peut pas afficher une boîte vide : d'abord on la remplit, ensuite on l'utilise.",
+       "correction": "<ol><li><code>print(&quot;Bonjour !&quot;)</code></li><li><code>age = input(&quot;Ton âge ? &quot;)</code> : on remplit la boîte…</li><li><code>print(&quot;Tu as&quot;, age, &quot;ans&quot;)</code> : …avant de l'utiliser.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on ne peut pas afficher une boîte vide : d'abord on la remplit, ensuite on l'utilise.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "num": 14,
+   "titre": "Calculs et conditions",
+   "icone": "🧮",
+   "dates": "Mercredi 13 janvier 2027 · Samedi 16 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 3 · Les calculs et le calcul magique",
+     "icone": "✨",
+     "lecon": "<p>Python calcule : <code>+</code> addition · <code>-</code> soustraction · <code>*</code> multiplication · <code>/</code> division · <code>//</code> division sans virgule · <code>%</code> le reste.</p><p>Comme en maths, <b>* et / passent avant + et -</b>, sauf avec des parenthèses. Pour calculer avec un nombre tapé : <code>n = int(input(&quot;Un nombre ? &quot;))</code> (int = « transforme en nombre »).</p>",
+     "images": [
+      "<svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(7 + 3)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(7 * 3)</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(7 / 2)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(7 // 2)</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(7 % 2)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">10</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">21</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3.5</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">1</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "c1",
+       "titre": "Calcule comme Python",
+       "type": "quiz",
+       "consigne": "Que va afficher chaque ligne ?",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "print(3 + 4 * 2)"
          },
          {
           "kind": "champ",
-          "q": "Une pomme pourrie enlève 2 points. Score après la pomme pourrie ?"
+          "q": "print((3 + 4) * 2)"
+         },
+         {
+          "kind": "champ",
+          "q": "print(20 - 5 * 3)"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "11"
+         ],
+         [
+          "14"
+         ],
+         [
+          "5"
+         ]
+        ]
+       },
+       "corrige": "3 + 4 × 2 = 3 + 8 = 11 (la multiplication d'abord).(3 + 4) × 2 = 7 × 2 = 14 (les parenthèses d'abord).20 − 5 × 3 = 20 − 15 = 5.💡 Pour comprendre : * et / passent avant + et -, sauf s'il y a des parenthèses.",
+       "correction": "<ol><li>3 + 4 × 2 = 3 + 8 = <b>11</b> (la multiplication d'abord).</li><li>(3 + 4) × 2 = 7 × 2 = <b>14</b> (les parenthèses d'abord).</li><li>20 − 5 × 3 = 20 − 15 = <b>5</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> * et / passent avant + et -, sauf s'il y a des parenthèses.</p>"
+      },
+      {
+       "id": "c2",
+       "titre": "La calculatrice",
+       "type": "python",
+       "consigne": "Fais calculer à Python, une ligne chacun : <b>125 + 378</b>, <b>12 × 12</b> et <b>100 ÷ 4</b>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "print(125 + 378)\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "503\n144\n25.0"
+       },
+       "corrige": "print(125 + 378) → 503print(12 * 12) → 144 (× s'écrit *)print(100 / 4) → 25.0 (÷ s'écrit /)💡 Pour comprendre : la division / donne toujours un nombre à virgule : 25.0.",
+       "correction": "<ol><li><code>print(125 + 378)</code> → 503</li><li><code>print(12 * 12)</code> → 144 (× s'écrit *)</li><li><code>print(100 / 4)</code> → 25.0 (÷ s'écrit /)</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la division / donne toujours un nombre à virgule : 25.0.</p>"
+      },
+      {
+       "id": "c3",
+       "titre": "Les problèmes",
+       "type": "python",
+       "consigne": "Une ligne chacun : combien de <b>jours dans 3 semaines</b> ? combien de <b>minutes dans 2 heures</b> ? Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "21\n120",
+        "code_contient": [
+         "*"
+        ]
+       },
+       "corrige": "print(3 * 7) → 21 joursprint(2 * 60) → 120 minutes💡 Pour comprendre : on traduit le problème en calcul, Python fait le reste.",
+       "correction": "<ol><li><code>print(3 * 7)</code> → 21 jours</li><li><code>print(2 * 60)</code> → 120 minutes</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on traduit le problème en calcul, Python fait le reste.</p>"
+      },
+      {
+       "id": "c4",
+       "titre": "Le calcul magique",
+       "type": "python",
+       "consigne": "Le tour de magie : pense à un nombre, fais <b>× 2</b>, <b>+ 10</b>, <b>÷ 2</b>, puis <b>enlève le nombre de départ</b>… on trouve toujours <b>5</b> ! Programme-le avec un nombre tapé. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "n = int(input(\"Pense à un nombre : \"))\nr = n * 2\n",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "int(input(",
+         "* 2",
+         "+ 10",
+         "/ 2"
+        ],
+        "contient": [
+         "5"
+        ]
+       },
+       "corrige": "n = int(input(&quot;Pense à un nombre : &quot;))r = n * 2 puis r = r + 10 puis r = r / 2r = r - n et print(r) → 5.0💡 Pour comprendre : (n × 2 + 10) ÷ 2 − n = n + 5 − n = 5 : ça marche avec tous les nombres !",
+       "correction": "<ol><li><code>n = int(input(&quot;Pense à un nombre : &quot;))</code></li><li><code>r = n * 2</code> puis <code>r = r + 10</code> puis <code>r = r / 2</code></li><li><code>r = r - n</code> et <code>print(r)</code> → 5.0</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> (n × 2 + 10) ÷ 2 − n = n + 5 − n = 5 : ça marche avec tous les nombres !</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 4 · if / else : le mot de passe secret",
+     "icone": "🔐",
+     "lecon": "<p><code>if</code> = <b>si</b>, <code>else</code> = <b>sinon</b> (comme « si… alors… sinon » de Scratch). On compare avec <code>==</code> (égal), <code>!=</code> (différent), <code>&gt;</code> <code>&lt;</code>.</p><p>Attention : les <b>deux-points</b> <kbd>:</kbd> à la fin de la ligne if et else, et les lignes en dessous <b>décalées de 4 espaces</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">mdp = input(&quot;Mot de passe ? &quot;)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">if mdp == &quot;banane&quot;:</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(&quot;Bienvenue !&quot;)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">else:</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(&quot;Accès refusé&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Mot de passe ? banane</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Bienvenue !</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "d1",
+       "titre": "Si… sinon…",
+       "type": "quiz",
+       "consigne": "Choisis ou écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "age = 12 ; if age >= 10: print(\"grand\") else: print(\"petit\"). Que s'affiche-t-il ?"
+         },
+         {
+          "kind": "choix",
+          "q": "== veut dire…",
+          "options": [
+           "est égal à (pour comparer)",
+           "met une valeur dans la boîte"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "if age > 10 — qu'est-ce qui manque à la fin ?",
+          "options": [
+           "les deux-points :",
+           "des guillemets"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "grand"
+         ],
+         0,
+         0
+        ]
+       },
+       "corrige": "12 est plus grand ou égal à 10 : grand.== compare ; = remplit la boîte.Il faut : → if age &gt; 10:💡 Pour comprendre : = range une valeur, == pose une question « est-ce égal ? ».",
+       "correction": "<ol><li>12 est plus grand ou égal à 10 : <b>grand</b>.</li><li><code>==</code> compare ; <code>=</code> remplit la boîte.</li><li>Il faut <b>:</b> → <code>if age &gt; 10:</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> = range une valeur, == pose une question « est-ce égal ? ».</p>"
+      },
+      {
+       "id": "d2",
+       "titre": "Complète le mot de passe",
+       "type": "trous",
+       "consigne": "Écris les mots qui manquent.",
+       "data": {
+        "texte": "mdp = input(\"Mot de passe ? \")<br>[] mdp == \"banane\"[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Bienvenue !\")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Accès refusé\")"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "if"
+         ],
+         [
+          ":"
+         ],
+         [
+          "else"
+         ]
+        ],
+        "strict": false
+       },
+       "corrige": "if au début de la condition.: à la fin de la ligne if.else pour « sinon ».💡 Pour comprendre : if … : puis else : , avec les lignes décalées en dessous.",
+       "correction": "<ol><li><code>if</code> au début de la condition.</li><li><b>:</b> à la fin de la ligne if.</li><li><code>else</code> pour « sinon ».</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> if … : puis else : , avec les lignes décalées en dessous.</p>"
+      },
+      {
+       "id": "d3",
+       "titre": "Mon mot de passe secret",
+       "type": "python",
+       "consigne": "Programme un mot de passe : si on tape le bon mot (choisis-le), le programme dit <i>Bienvenue !</i>, sinon <i>Accès refusé</i>. Essaie les deux ! Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "mdp = input(\"Mot de passe ? \")\n",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "if",
+         "else",
+         "==",
+         "input("
+        ],
+        "lignes_min": 1
+       },
+       "corrige": "mdp = input(&quot;Mot de passe ? &quot;)if mdp == &quot;banane&quot;: puis, décalé : print(&quot;Bienvenue !&quot;)else: puis, décalé : print(&quot;Accès refusé&quot;)💡 Pour comprendre : le programme choisit une seule des deux lignes, selon la réponse.",
+       "correction": "<ol><li><code>mdp = input(&quot;Mot de passe ? &quot;)</code></li><li><code>if mdp == &quot;banane&quot;:</code> puis, décalé : <code>print(&quot;Bienvenue !&quot;)</code></li><li><code>else:</code> puis, décalé : <code>print(&quot;Accès refusé&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le programme choisit une seule des deux lignes, selon la réponse.</p>"
+      },
+      {
+       "id": "d4",
+       "titre": "Pair ou impair ?",
+       "type": "python",
+       "consigne": "Le nombre est <b>7</b>. Avec <code>%</code> (le reste), affiche <i>pair</i> ou <i>impair</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "nombre = 7\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "impair",
+        "code_contient": [
+         "%",
+         "if"
+        ]
+       },
+       "corrige": "if nombre % 2 == 0: → print(\"pair\")else: → print(\"impair\")7 % 2 = 1 (le reste n'est pas 0) : impair.💡 Pour comprendre : un nombre pair divisé par 2 a un reste de 0.",
+       "correction": "<ol><li><code>if nombre % 2 == 0:</code> → print(\"pair\")</li><li><code>else:</code> → print(\"impair\")</li><li>7 % 2 = 1 (le reste n'est pas 0) : <b>impair</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> un nombre pair divisé par 2 a un reste de 0.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "num": 15,
+   "titre": "Boucles et mini-jeu",
+   "icone": "🔁",
+   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 5 · La boucle for : compter jusqu'à 10",
+     "icone": "🔢",
+     "lecon": "<p><code>for i in range(5):</code> répète 5 fois (comme « répéter 5 fois » de Scratch). <code>range(1, 11)</code> compte de <b>1 à 10</b> : la variable <code>i</code> change à chaque tour.</p><p>Les lignes à répéter sont <b>décalées de 4 espaces</b> sous le for.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 560 186\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"184\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"152\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">for i in range(1, 6):</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(i)</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Fini !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">1</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">2</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">5</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Fini !</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "e1",
+       "titre": "Combien de fois ?",
+       "type": "quiz",
+       "consigne": "Écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "for i in range(4): print(\"Hip\") — combien de « Hip » ?"
+         },
+         {
+          "kind": "champ",
+          "q": "range(1, 11) commence à…"
+         },
+         {
+          "kind": "champ",
+          "q": "…et s'arrête à…"
          }
         ]
        },
@@ -81,511 +494,160 @@
           "4"
          ],
          [
-          "7"
+          "1"
          ],
-         [
-          "5"
-         ]
-        ]
-       },
-       "corrige": "0 + 4 = 4.4 + 3 = 7.7 − 2 = 5 (on ajoute -2 au score).💡 Pour comprendre : « ajouter 1 à score » fait +1 ; « ajouter -2 à score » fait −2.",
-       "correction": "<ol><li>0 + 4 = <b>4</b>.</li><li>4 + 3 = <b>7</b>.</li><li>7 − 2 = <b>5</b> (on ajoute -2 au score).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> « ajouter 1 à score » fait +1 ; « ajouter -2 à score » fait −2.</p>"
-      },
-      {
-       "id": "a3",
-       "titre": "Remets le programme dans l'ordre",
-       "type": "ordre",
-       "consigne": "Remets les blocs de la pomme dans l'ordre (1 = en haut).",
-       "data": {
-        "items": [
-         "ajouter 1 à score",
-         "quand 🏁 est cliqué",
-         "si touche Panier ? alors",
-         "mettre score à 0"
-        ]
-       },
-       "solution": {
-        "ordre": [
-         "quand 🏁 est cliqué",
-         "mettre score à 0",
-         "si touche Panier ? alors",
-         "ajouter 1 à score"
-        ]
-       },
-       "corrige": "quand 🏁 est cliqué : le programme commence.mettre score à 0 : on remet le score à zéro.si touche Panier ? alors : on regarde si la pomme touche le panier.ajouter 1 à score : un point de plus.💡 Pour comprendre : le score est mis à 0 une seule fois, au départ, puis on ajoute des points pendant le jeu.",
-       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span> : le programme commence.</li><li><span class='blk vr'>mettre score à 0</span> : on remet le score à zéro.</li><li><span class='blk ct'>si touche Panier ? alors</span> : on regarde si la pomme touche le panier.</li><li><span class='blk vr'>ajouter 1 à score</span> : un point de plus.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le score est mis à 0 une seule fois, au départ, puis on ajoute des points pendant le jeu.</p>"
-      },
-      {
-       "id": "a4",
-       "titre": "Programme la pomme",
-       "type": "scratch",
-       "consigne": "Programme la <b>pomme</b> : <b>quand 🏁 est cliqué</b> → <b>mettre score à 0</b> → <b>répéter indéfiniment</b> et dedans : <b>ajouter -5 à y</b> (elle tombe), puis <b>si touche Panier ? alors</b> → dedans : <b>ajouter 1 à score</b> et <b>aller à position aléatoire</b>. Clique sur 🏁 !",
-       "data": {
-        "cible": "Pomme",
-        "sprites": [
-         {
-          "nom": "Pomme",
-          "emoji": "🍎",
-          "x": 0,
-          "y": 150,
-          "taille": 50
-         },
-         {
-          "nom": "Panier",
-          "emoji": "🧺",
-          "x": 0,
-          "y": -140,
-          "taille": 60
-         }
-        ],
-        "palette": [
-         "drapeau",
-         "score_mettre",
-         "toujours",
-         "ajouter_y",
-         "si_touche",
-         "score_ajouter",
-         "aller_hasard"
-        ],
-        "aide": "Glisse les blocs dans « répéter indéfiniment ». Dans « ajouter … à y », écris -5. Dans « si touche … », écris Panier."
-       },
-       "solution": {
-        "programme": [
-         [
-          "drapeau",
-          0
-         ],
-         [
-          "score_mettre",
-          0,
-          [
-           "0"
-          ]
-         ],
-         [
-          "toujours",
-          0
-         ],
-         [
-          "ajouter_y",
-          1,
-          [
-           "-5"
-          ]
-         ],
-         [
-          "si_touche",
-          1,
-          [
-           "Panier"
-          ]
-         ],
-         [
-          "score_ajouter",
-          2,
-          [
-           "1"
-          ]
-         ],
-         [
-          "aller_hasard",
-          2
-         ]
-        ]
-       },
-       "corrige": "quand 🏁 est cliqué puis mettre score à 0.répéter indéfiniment : la pomme tombe tout le temps.Dedans : ajouter -5 à y : -5 fait descendre la pomme.Dedans aussi : si touche Panier ? alors → ajouter 1 à score et aller à position aléatoire.💡 Pour comprendre : y négatif = vers le bas. Quand la pomme est attrapée, elle repart ailleurs pour retomber.",
-       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span> puis <span class='blk vr'>mettre score à 0</span>.</li><li><span class='blk ct'>répéter indéfiniment</span> : la pomme tombe tout le temps.</li><li>Dedans : <span class='blk mv'>ajouter -5 à y</span> : -5 fait <b>descendre</b> la pomme.</li><li>Dedans aussi : <span class='blk ct'>si touche Panier ? alors</span> → <span class='blk vr'>ajouter 1 à score</span> et <span class='blk mv'>aller à position aléatoire</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> y négatif = vers le bas. Quand la pomme est attrapée, elle repart ailleurs pour retomber.</p>"
-      }
-     ]
-    },
-    {
-     "titre": "Leçon 2 · Le chronomètre et le vrai jeu",
-     "icone": "⏱️",
-     "lecon": "<p>Le <b>chronomètre</b> est une autre variable, « temps », qui commence à 30.</p><p>Chaque seconde, on enlève 1 : <span class='blk ct'>répéter jusqu'à temps = 0</span> { <span class='blk ct'>attendre 1 seconde</span> + <span class='blk vr'>ajouter -1 à temps</span> }. À 0 : <b>fin du jeu</b>.</p>",
-     "images": [
-      "<svg viewBox=\"0 0 360 268\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre temps à 30</text><rect x=\"10\" y=\"76\" width=\"226\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter jusqu&#x27;à temps = 0</text><rect x=\"32\" y=\"110\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">attendre 1 secondes</text><rect x=\"32\" y=\"144\" width=\"167\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"164\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -1 à temps</text><rect x=\"10\" y=\"174\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"194\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"214\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Fin du jeu !</text><rect x=\"10\" y=\"228\" width=\"93\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"248\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">stop tout</text></svg>"
-     ],
-     "exercices": [
-      {
-       "id": "b1",
-       "titre": "Le chrono",
-       "type": "quiz",
-       "consigne": "Le temps commence à 30 et on enlève 1 chaque seconde.",
-       "data": {
-        "items": [
-         {
-          "kind": "champ",
-          "q": "Après 10 secondes, il reste combien de secondes ?"
-         },
-         {
-          "kind": "choix",
-          "q": "Quel bloc enlève 1 au temps ?",
-          "options": [
-           "ajouter 1 à temps",
-           "ajouter -1 à temps",
-           "mettre temps à 0"
-          ]
-         },
-         {
-          "kind": "choix",
-          "q": "Le jeu s'arrête quand…",
-          "options": [
-           "temps = 0",
-           "score = 0",
-           "on clique sur le chat"
-          ]
-         }
-        ]
-       },
-       "solution": {
-        "reponses": [
-         [
-          "20"
-         ],
-         1,
-         0
-        ]
-       },
-       "corrige": "30 − 10 = 20 secondes.ajouter -1 à temps : -1 enlève une seconde.À temps = 0, la boucle s'arrête : fin du jeu.💡 Pour comprendre : le chrono compte à l'envers : 30, 29, 28 … 0.",
-       "correction": "<ol><li>30 − 10 = <b>20</b> secondes.</li><li><span class='blk vr'>ajouter -1 à temps</span> : -1 enlève une seconde.</li><li>À <b>temps = 0</b>, la boucle s'arrête : fin du jeu.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le chrono compte à l'envers : 30, 29, 28 … 0.</p>"
-      },
-      {
-       "id": "b2",
-       "titre": "Dans le vrai Scratch : mon jeu « Attrape les fruits »",
-       "type": "etapes",
-       "consigne": "Ouvre Scratch et fabrique le jeu complet. Coche chaque étape réussie.",
-       "data": {
-        "lien": "https://scratch.mit.edu/projects/editor/",
-        "lien_texte": "🐱 Ouvrir Scratch",
-        "etapes": [
-         "Choisis le lutin <b>Pomme</b> (Apple) et le lutin <b>Panier</b> (Bowl).",
-         "Crée la variable <b>score</b> (Variables → Créer une variable).",
-         "Le panier bouge avec les flèches : <b>quand flèche droite est pressée → ajouter 10 à x</b> (et -10 pour la gauche).",
-         "La pomme tombe et donne +1 point quand elle touche le panier.",
-         "Crée la variable <b>temps</b> et le chronomètre de 30 secondes.",
-         "À 0 : le panier dit « Fin du jeu ! » et tout s'arrête. Joue 1 partie et note ton score !"
-        ]
-       },
-       "solution": {},
-       "corrige": "Lutins : Pomme + Panier ; 2 variables : score et temps.Panier : quand flèche droite est pressée → ajouter 10 à x ; gauche : -10.Pomme : comme l'exercice « Programme la pomme ».Chrono : mettre temps à 30 → répéter jusqu'à temps = 0 { attendre 1, ajouter -1 à temps } → stop tout.💡 Pour comprendre : chaque lutin a son programme ; les 2 variables se voient en haut de la scène.",
-       "correction": "<ol><li>Lutins : Pomme + Panier ; 2 variables : <b>score</b> et <b>temps</b>.</li><li>Panier : <span class='blk ev'>quand flèche droite est pressée</span> → <span class='blk mv'>ajouter 10 à x</span> ; gauche : -10.</li><li>Pomme : comme l'exercice « Programme la pomme ».</li><li>Chrono : <span class='blk vr'>mettre temps à 30</span> → <span class='blk ct'>répéter jusqu'à temps = 0</span> { attendre 1, ajouter -1 à temps } → <span class='blk ct'>stop tout</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> chaque lutin a son programme ; les 2 variables se voient en haut de la scène.</p>"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s14",
-   "num": 14,
-   "titre": "Les personnages qui se parlent",
-   "icone": "💬",
-   "dates": "Mercredi 13 janvier 2027 · Samedi 16 janvier 2027",
-   "parties": [
-    {
-     "titre": "Leçon 1 · Le dialogue",
-     "icone": "🗨️",
-     "lecon": "<p>Pour un dialogue, chaque lutin parle <b>à son tour</b>. Le plus simple : le 2e lutin <b>attend</b> que le 1er ait fini.</p><p><span class='blk lk'>dire Bonjour ! pendant 2 secondes</span> → l'autre lutin : <span class='blk ct'>attendre 2 secondes</span> puis répond.</p>",
-     "images": [
-      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Deux lutins qui se parlent\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"80\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" text-anchor=\"middle\">🐱</text><text x=\"240\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" text-anchor=\"middle\">🐶</text><rect x=\"20\" y=\"20\" width=\"130\" height=\"44\" rx=\"12\" fill=\"#fff\" stroke=\"#333\"/><rect x=\"170\" y=\"70\" width=\"130\" height=\"44\" rx=\"12\" fill=\"#fff\" stroke=\"#333\"/><text x=\"85\" y=\"48\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Bonjour !</text><text x=\"235\" y=\"98\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Salut !</text></svg>",
-      "<svg viewBox=\"0 0 360 116\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">attendre 2 secondes</text><rect x=\"10\" y=\"76\" width=\"275\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Salut ! pendant 2 secondes</text></svg>"
-     ],
-     "exercices": [
-      {
-       "id": "c1",
-       "titre": "Qui parle quand ?",
-       "type": "ordre",
-       "consigne": "Remets la conversation du chat et du chien dans l'ordre.",
-       "data": {
-        "items": [
-         "Chien : Oui, allons au parc !",
-         "Chat : Bonjour !",
-         "Chat : On va jouer ?",
-         "Chien : Salut le chat !"
-        ]
-       },
-       "solution": {
-        "ordre": [
-         "Chat : Bonjour !",
-         "Chien : Salut le chat !",
-         "Chat : On va jouer ?",
-         "Chien : Oui, allons au parc !"
-        ]
-       },
-       "corrige": "Le chat dit Bonjour !Le chien répond Salut le chat !Le chat demande On va jouer ?Le chien répond Oui, allons au parc !💡 Pour comprendre : dans un dialogue, on parle chacun son tour : question → réponse.",
-       "correction": "<ol><li>Le chat dit <b>Bonjour !</b></li><li>Le chien répond <b>Salut le chat !</b></li><li>Le chat demande <b>On va jouer ?</b></li><li>Le chien répond <b>Oui, allons au parc !</b></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> dans un dialogue, on parle chacun son tour : question → réponse.</p>"
-      },
-      {
-       "id": "c2",
-       "titre": "Programme le chat qui dit bonjour",
-       "type": "scratch",
-       "consigne": "Le chat dit <b>Bonjour !</b> pendant 2 secondes, puis <b>On va jouer ?</b> pendant 2 secondes. Programme-le et clique sur 🏁.",
-       "data": {
-        "cible": "Chat",
-        "sprites": [
-         {
-          "nom": "Chat",
-          "emoji": "🐱",
-          "emoji2": "😺",
-          "x": -80,
-          "y": 0,
-          "taille": 70
-         }
-        ],
-        "palette": [
-         "drapeau",
-         "dire_temps",
-         "attendre",
-         "dire"
-        ]
-       },
-       "solution": {
-        "programme": [
-         [
-          "drapeau",
-          0
-         ],
-         [
-          "dire_temps",
-          0,
-          [
-           "Bonjour !",
-           "2"
-          ]
-         ],
-         [
-          "dire_temps",
-          0,
-          [
-           "On va jouer ?",
-           "2"
-          ]
-         ]
-        ]
-       },
-       "corrige": "quand 🏁 est cliqué.dire Bonjour ! pendant 2 secondes.dire On va jouer ? pendant 2 secondes.💡 Pour comprendre : « pendant 2 secondes » laisse le temps de lire, puis la bulle suivante arrive.",
-       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span>.</li><li><span class='blk lk'>dire Bonjour ! pendant 2 secondes</span>.</li><li><span class='blk lk'>dire On va jouer ? pendant 2 secondes</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> « pendant 2 secondes » laisse le temps de lire, puis la bulle suivante arrive.</p>"
-      }
-     ]
-    },
-    {
-     "titre": "Leçon 2 · Les messages et les décors",
-     "icone": "📨",
-     "lecon": "<p>Un <b>message</b>, c'est comme dire « à toi ! » à un autre lutin : <span class='blk ev'>envoyer à tous à toi</span>.</p><p>L'autre lutin commence quand il le reçoit : <span class='blk ev'>quand je reçois à toi</span>. Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan Plage</span>.</p>",
-     "images": [
-      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Un message entre lutins\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" text-anchor=\"middle\">🐱</text><text x=\"260\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" text-anchor=\"middle\">🐶</text><path d=\"M100 95h110\" stroke=\"#FFBF00\" stroke-width=\"5\" marker-end=\"url(#f)\"/><defs><marker id=\"f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#FFBF00\"/></marker></defs><text x=\"155\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">message « à toi »</text><text x=\"160\" y=\"175\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">le chat envoie, le chien reçoit et répond</text></svg>",
-      "<svg viewBox=\"0 0 360 116\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"192\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand je reçois à toi</text><rect x=\"10\" y=\"42\" width=\"275\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Salut ! pendant 2 secondes</text><rect x=\"10\" y=\"76\" width=\"226\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">envoyer à tous à toi chat</text></svg>"
-     ],
-     "exercices": [
-      {
-       "id": "d1",
-       "titre": "Envoyer ou recevoir ?",
-       "type": "relier",
-       "consigne": "Relie chaque bloc à ce qu'il fait.",
-       "data": {
-        "gauche": [
-         "envoyer à tous à toi",
-         "quand je reçois à toi",
-         "basculer sur l'arrière-plan Plage",
-         "demander Ton prénom ? et attendre"
-        ],
-        "droite": [
-         "dire « à toi ! » aux autres lutins",
-         "commencer quand le message arrive",
-         "changer de décor",
-         "poser une question au joueur"
-        ]
-       },
-       "solution": {
-        "envoyer à tous à toi": "dire « à toi ! » aux autres lutins",
-        "quand je reçois à toi": "commencer quand le message arrive",
-        "basculer sur l'arrière-plan Plage": "changer de décor",
-        "demander Ton prénom ? et attendre": "poser une question au joueur"
-       },
-       "corrige": "envoyer à tous = « à toi ! ».quand je reçois = le lutin commence quand le message arrive.basculer sur l'arrière-plan = changer de décor.demander … et attendre = poser une question ; la réponse est dans « réponse ».💡 Pour comprendre : avec les messages, plus besoin de compter les secondes : chaque lutin attend son tour.",
-       "correction": "<ol><li><span class='blk ev'>envoyer à tous</span> = « à toi ! ».</li><li><span class='blk ev'>quand je reçois</span> = le lutin commence quand le message arrive.</li><li><span class='blk lk'>basculer sur l'arrière-plan</span> = changer de décor.</li><li><span class='blk cp'>demander … et attendre</span> = poser une question ; la réponse est dans « réponse ».</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> avec les messages, plus besoin de compter les secondes : chaque lutin attend son tour.</p>"
-      },
-      {
-       "id": "d2",
-       "titre": "Dans le vrai Scratch : mon histoire en 3 scènes",
-       "type": "etapes",
-       "consigne": "Fabrique une petite histoire. Coche chaque étape réussie.",
-       "data": {
-        "lien": "https://scratch.mit.edu/projects/editor/",
-        "lien_texte": "🐱 Ouvrir Scratch",
-        "etapes": [
-         "Choisis 2 personnages et 3 arrière-plans (ex. forêt, rivière, maison).",
-         "Scène 1 : les 2 personnages se disent bonjour (avec un message).",
-         "Scène 2 : un problème arrive (ex. « J'ai perdu mon ballon ! »).",
-         "Le décor change avec <b>basculer sur l'arrière-plan</b>.",
-         "Scène 3 : la fin heureuse. Montre ton histoire à ton voisin !"
-        ]
-       },
-       "solution": {},
-       "corrige": "2 lutins + 3 décors.Lutin 1 : dire … puis envoyer à tous à toi.Lutin 2 : quand je reçois à toi → répond.Pour changer de scène : basculer sur l'arrière-plan ….💡 Pour comprendre : une histoire = un début, un problème, une fin.",
-       "correction": "<ol><li>2 lutins + 3 décors.</li><li>Lutin 1 : dire … puis <span class='blk ev'>envoyer à tous à toi</span>.</li><li>Lutin 2 : <span class='blk ev'>quand je reçois à toi</span> → répond.</li><li>Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan …</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> une histoire = un début, un problème, une fin.</p>"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s15",
-   "num": 15,
-   "titre": "Les vies, les clones et le niveau 2",
-   "icone": "🚀",
-   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
-   "parties": [
-    {
-     "titre": "Leçon 1 · Les clones : plein d'objets",
-     "icone": "☄️",
-     "lecon": "<p>Un <b>clone</b> est une <b>copie</b> d'un lutin. Avec un seul lutin météorite, on fait tomber <b>plein</b> de météorites.</p><p><span class='blk ct'>créer un clone de moi-même</span> → le clone fait <span class='blk ct'>quand je commence comme un clone</span> → à la fin <span class='blk ct'>supprimer ce clone</span>.</p>",
-     "images": [
-      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"La fusée et les météorites\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"160\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🚀</text><text x=\"60\" y=\"40\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"150\" y=\"75\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"250\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"110\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"60\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">vies : ❤️❤️❤️</text><text x=\"255\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">niveau 2</text></svg>",
-      "<svg viewBox=\"0 0 360 200\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"284\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand je commence comme un clone</text><rect x=\"10\" y=\"42\" width=\"317\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">aller à x: (nombre aléatoire) y: 180</text><rect x=\"10\" y=\"76\" width=\"217\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter jusqu&#x27;à y &lt; -170</text><rect x=\"32\" y=\"110\" width=\"134\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -5 à y</text><rect x=\"10\" y=\"140\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"160\" width=\"167\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">supprimer ce clone</text></svg>"
-     ],
-     "exercices": [
-      {
-       "id": "e1",
-       "titre": "Les clones",
-       "type": "quiz",
-       "consigne": "Choisis la bonne réponse.",
-       "data": {
-        "items": [
-         {
-          "kind": "choix",
-          "q": "Un clone, c'est…",
-          "options": [
-           "une copie du lutin",
-           "un nouveau décor",
-           "une variable"
-          ]
-         },
-         {
-          "kind": "choix",
-          "q": "Pourquoi « supprimer ce clone » à la fin ?",
-          "options": [
-           "pour que le jeu ne ralentisse pas",
-           "pour gagner un point",
-           "pour changer de décor"
-          ]
-         },
-         {
-          "kind": "champ",
-          "q": "On crée 1 clone par seconde pendant 10 secondes. Combien de clones ?"
-         }
-        ]
-       },
-       "solution": {
-        "reponses": [
-         0,
-         0,
          [
           "10"
          ]
         ]
        },
-       "corrige": "Un clone = une copie du lutin, avec le même costume.On le supprime en bas de l'écran, sinon il y en aurait des centaines et le jeu ralentirait.1 clone × 10 secondes = 10 clones.💡 Pour comprendre : 1 lutin + des clones = plein d'objets avec un seul programme.",
-       "correction": "<ol><li>Un clone = <b>une copie</b> du lutin, avec le même costume.</li><li>On le supprime en bas de l'écran, sinon il y en aurait des centaines et le jeu <b>ralentirait</b>.</li><li>1 clone × 10 secondes = <b>10</b> clones.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> 1 lutin + des clones = plein d'objets avec un seul programme.</p>"
+       "corrige": "range(4) = 4 tours.range(1, 11) commence à 1……et s'arrête juste avant 11, donc à 10.💡 Pour comprendre : le 2e nombre de range n'est jamais atteint.",
+       "correction": "<ol><li>range(4) = <b>4</b> tours.</li><li>range(1, 11) commence à <b>1</b>…</li><li>…et s'arrête <b>juste avant 11</b>, donc à <b>10</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le 2e nombre de range n'est jamais atteint.</p>"
       },
       {
        "id": "e2",
-       "titre": "Range les blocs",
-       "type": "classer",
-       "consigne": "Ce bloc sert à fabriquer le clone, ou c'est le programme du clone ?",
+       "titre": "Je compte jusqu'à 10",
+       "type": "python",
+       "consigne": "Avec une boucle <b>for</b>, affiche les nombres de 1 à 10. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
        "data": {
-        "categories": [
-         "Le lutin fabrique le clone",
-         "Le clone fait"
-        ],
-        "items": [
-         "créer un clone de moi-même",
-         "quand je commence comme un clone",
-         "ajouter -5 à y",
-         "supprimer ce clone"
-        ]
+        "depart": "for i in range(1, 11):\n",
+        "lignes": 6
        },
        "solution": {
-        "créer un clone de moi-même": "Le lutin fabrique le clone",
-        "quand je commence comme un clone": "Le clone fait",
-        "ajouter -5 à y": "Le clone fait",
-        "supprimer ce clone": "Le clone fait"
+        "sortie": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+        "code_contient": [
+         "for"
+        ]
        },
-       "corrige": "créer un clone de moi-même : c'est le lutin de départ qui fabrique la copie.quand je commence comme un clone, ajouter -5 à y et supprimer ce clone : c'est le programme du clone.💡 Pour comprendre : le lutin est l'usine, le clone est l'objet qui tombe.",
-       "correction": "<ol><li><span class='blk ct'>créer un clone de moi-même</span> : c'est le lutin de départ qui fabrique la copie.</li><li><span class='blk ct'>quand je commence comme un clone</span>, <span class='blk mv'>ajouter -5 à y</span> et <span class='blk ct'>supprimer ce clone</span> : c'est le programme du clone.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le lutin est l'usine, le clone est l'objet qui tombe.</p>"
+       "corrige": "for i in range(1, 11):décalé de 4 espaces : print(i)💡 Pour comprendre : i vaut 1, puis 2, puis 3… jusqu'à 10.",
+       "correction": "<ol><li><code>for i in range(1, 11):</code></li><li>décalé de 4 espaces : <code>print(i)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> i vaut 1, puis 2, puis 3… jusqu'à 10.</p>"
+      },
+      {
+       "id": "e3",
+       "titre": "La table de 7",
+       "type": "python",
+       "consigne": "Affiche la table de 7 : <i>7 x 1 = 7</i> jusqu'à <i>7 x 10 = 70</i>. Astuce : <code>print(7, &quot;x&quot;, i, &quot;=&quot;, 7 * i)</code> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "for i in range(1, 11):\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70",
+        "code_contient": [
+         "for"
+        ]
+       },
+       "corrige": "for i in range(1, 11): print(7, &quot;x&quot;, i, &quot;=&quot;, 7 * i)💡 Pour comprendre : Python calcule 7 * i à chaque tour : 7, 14, 21…",
+       "correction": "<ol><li><code>for i in range(1, 11):</code></li><li><code>    print(7, &quot;x&quot;, i, &quot;=&quot;, 7 * i)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Python calcule 7 * i à chaque tour : 7, 14, 21…</p>"
+      },
+      {
+       "id": "e4",
+       "titre": "Hip hip hourra !",
+       "type": "python",
+       "consigne": "Avec une boucle, affiche 3 fois <i>Hip hip</i>, puis une fois <i>Hourra !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "Hip hip\nHip hip\nHip hip\nHourra !",
+        "code_contient": [
+         "for"
+        ]
+       },
+       "corrige": "for i in range(3): → décalé : print(&quot;Hip hip&quot;)pas décalé : print(&quot;Hourra !&quot;)💡 Pour comprendre : ce qui est décalé se répète ; ce qui n'est pas décalé se fait une fois, après.",
+       "correction": "<ol><li><code>for i in range(3):</code> → décalé : <code>print(&quot;Hip hip&quot;)</code></li><li>pas décalé : <code>print(&quot;Hourra !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce qui est décalé se répète ; ce qui n'est pas décalé se fait une fois, après.</p>"
       }
      ]
     },
     {
-     "titre": "Leçon 2 · Les vies et le niveau 2",
-     "icone": "❤️",
-     "lecon": "<p>Les <b>vies</b> : une variable « vies » à 3. Touché → <span class='blk vr'>ajouter -1 à vies</span>. À 0 : <b>Perdu !</b></p><p>Le <b>niveau 2</b> : <span class='blk ct'>si score = 10 alors</span> → nouveau décor, et les météorites tombent <b>plus vite</b>.</p>",
+     "titre": "Leçon 6 · La boucle while et « Devine le nombre »",
+     "icone": "🎲",
+     "lecon": "<p><code>while</code> = <b>tant que</b> : la boucle recommence <b>tant que</b> la condition est vraie. <code>while essai != secret:</code> = tant que ce n'est pas trouvé.</p><p>Le hasard : <code>import random</code> puis <code>secret = random.randint(1, 10)</code>.</p>",
      "images": [
-      "<svg viewBox=\"0 0 360 216\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"242\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si touche Météorite ? alors</text><rect x=\"32\" y=\"42\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -1 à vies</text><rect x=\"10\" y=\"72\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"92\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"112\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si score = 10 alors</text><rect x=\"32\" y=\"126\" width=\"300\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"42\" y=\"146\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">basculer sur l&#x27;arrière-plan Espace</text><rect x=\"32\" y=\"160\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre vitesse à -8</text><rect x=\"10\" y=\"190\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/></svg>"
+      "<svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">secret = 7</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">essai = 0</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">while essai != secret:</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    essai = int(input(&quot;Ton nombre ? &quot;))</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Gagné !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Ton nombre ? 3</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Ton nombre ? 7</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Gagné !</text></svg>"
      ],
      "exercices": [
       {
        "id": "f1",
-       "titre": "Combien de vies ?",
+       "titre": "Tant que…",
        "type": "quiz",
-       "consigne": "La fusée commence avec 3 vies.",
+       "consigne": "Choisis ou écris la bonne réponse.",
        "data": {
         "items": [
          {
-          "kind": "champ",
-          "q": "Elle est touchée 2 fois. Combien de vies restent ?"
-         },
-         {
           "kind": "choix",
-          "q": "Avec 0 vie, le jeu…",
+          "q": "while veut dire…",
           "options": [
-           "continue",
-           "dit « Perdu ! » et s'arrête",
-           "passe au niveau 2"
+           "tant que",
+           "toujours",
+           "si"
           ]
          },
          {
+          "kind": "champ",
+          "q": "n = 3 ; while n > 0: print(n) ; n = n - 1 — combien de nombres s'affichent ?"
+         },
+         {
           "kind": "choix",
-          "q": "Au niveau 2, les météorites tombent…",
+          "q": "Si on oublie n = n - 1, la boucle…",
           "options": [
-           "plus lentement",
-           "plus vite",
-           "vers le haut"
+           "ne s'arrête jamais",
+           "s'arrête tout de suite"
           ]
          }
         ]
        },
        "solution": {
         "reponses": [
+         0,
          [
-          "1"
+          "3"
          ],
-         1,
-         1
+         0
         ]
        },
-       "corrige": "3 − 2 = 1 vie.À 0 vie : « Perdu ! » et stop tout.Niveau 2 = plus vite (par ex. -8 au lieu de -5) : c'est plus difficile.💡 Pour comprendre : les vies et les niveaux rendent le jeu plus amusant.",
-       "correction": "<ol><li>3 − 2 = <b>1</b> vie.</li><li>À <b>0</b> vie : « Perdu ! » et <span class='blk ct'>stop tout</span>.</li><li>Niveau 2 = <b>plus vite</b> (par ex. -8 au lieu de -5) : c'est plus difficile.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> les vies et les niveaux rendent le jeu plus amusant.</p>"
+       "corrige": "while = tant que.3, 2, 1 : 3 nombres (à 0, la condition n > 0 est fausse).Sans n = n - 1, n reste 3 : la boucle ne s'arrête jamais.💡 Pour comprendre : dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.",
+       "correction": "<ol><li>while = <b>tant que</b>.</li><li>3, 2, 1 : <b>3</b> nombres (à 0, la condition n > 0 est fausse).</li><li>Sans n = n - 1, n reste 3 : la boucle <b>ne s'arrête jamais</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.</p>"
       },
       {
        "id": "f2",
-       "titre": "Dans le vrai Scratch : la fusée et les météorites",
-       "type": "etapes",
-       "consigne": "Fabrique le jeu. Coche chaque étape réussie.",
+       "titre": "Le compte à rebours",
+       "type": "python",
+       "consigne": "Avec <b>while</b>, affiche 10, 9, 8 … 1, puis <i>Décollage !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
        "data": {
-        "lien": "https://scratch.mit.edu/projects/editor/",
-        "lien_texte": "🐱 Ouvrir Scratch",
-        "etapes": [
-         "Lutin <b>Fusée</b> (Rocketship) qui bouge avec les flèches.",
-         "Lutin <b>Météorite</b> caché, qui crée 1 clone par seconde.",
-         "Les clones tombent puis sont supprimés en bas.",
-         "Variable <b>vies</b> à 3 : -1 quand une météorite touche la fusée ; à 0 : « Perdu ! ».",
-         "Variable <b>score</b> : +1 par seconde de survie ; à 10 : décor « Espace » et météorites plus rapides (niveau 2).",
-         "Bonus : à 20 points, un écran « Gagné ! »."
+        "depart": "n = 10\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nDécollage !",
+        "code_contient": [
+         "while"
         ]
        },
-       "solution": {},
-       "corrige": "Fusée : flèches → ajouter 10 à x.Météorite : cacher + répéter indéfiniment { créer un clone, attendre 1 }.Clone : montrer, tomber, supprimer ce clone.Fusée : si touche Météorite → ajouter -1 à vies.Si score = 10 → basculer sur l'arrière-plan Espace + plus vite.💡 Pour comprendre : c'est un vrai jeu vidéo : score, vies, niveaux !",
-       "correction": "<ol><li>Fusée : flèches → <span class='blk mv'>ajouter 10 à x</span>.</li><li>Météorite : <span class='blk lk'>cacher</span> + <span class='blk ct'>répéter indéfiniment</span> { créer un clone, attendre 1 }.</li><li>Clone : montrer, tomber, <span class='blk ct'>supprimer ce clone</span>.</li><li>Fusée : si touche Météorite → <span class='blk vr'>ajouter -1 à vies</span>.</li><li>Si score = 10 → <span class='blk lk'>basculer sur l'arrière-plan Espace</span> + plus vite.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> c'est un vrai jeu vidéo : score, vies, niveaux !</p>"
+       "corrige": "n = 10while n &gt; 0: → décalé : print(n) et n = n - 1après la boucle : print(&quot;Décollage !&quot;)💡 Pour comprendre : n diminue de 1 à chaque tour ; à 0 la boucle s'arrête.",
+       "correction": "<ol><li><code>n = 10</code></li><li><code>while n &gt; 0:</code> → décalé : <code>print(n)</code> et <code>n = n - 1</code></li><li>après la boucle : <code>print(&quot;Décollage !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> n diminue de 1 à chaque tour ; à 0 la boucle s'arrête.</p>"
+      },
+      {
+       "id": "f3",
+       "titre": "Devine le nombre",
+       "type": "python",
+       "consigne": "Le nombre secret est tiré au hasard entre 1 et 10. Le joueur recommence <b>tant qu'il n'a pas trouvé</b>, puis le programme dit <i>Gagné !</i> Joue jusqu'à gagner ! Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "import random\nsecret = random.randint(1, 10)\nessai = 0\n",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "while",
+         "input("
+        ],
+        "contient": [
+         "gagné"
+        ]
+       },
+       "corrige": "while essai != secret:décalé : essai = int(input(&quot;Ton nombre ? &quot;))après la boucle : print(&quot;Gagné !&quot;)💡 Pour comprendre : la boucle redemande tant que l'essai n'est pas le secret.",
+       "correction": "<ol><li><code>while essai != secret:</code></li><li>décalé : <code>essai = int(input(&quot;Ton nombre ? &quot;))</code></li><li>après la boucle : <code>print(&quot;Gagné !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la boucle redemande tant que l'essai n'est pas le secret.</p>"
       }
      ]
     }
@@ -594,95 +656,157 @@
   {
    "id": "s16",
    "num": 16,
-   "titre": "Mon jeu à moi + évaluation du niveau 3",
-   "icone": "🎮",
+   "titre": "Quiz Python et mini-projet",
+   "icone": "🏆",
    "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
    "parties": [
     {
-     "titre": "Leçon 1 · Mon cahier des charges",
-     "icone": "📋",
-     "lecon": "<p>Avant de fabriquer, je <b>prépare</b> : quel jeu ? quels lutins ? comment on gagne ? comment on perd ?</p><p>Mon jeu doit avoir : <b>2 lutins</b>, <b>un score</b>, <b>un chrono ou des vies</b>, <b>2 niveaux</b> et <b>un écran de fin</b>.</p>",
+     "titre": "Leçon 7 · Le quiz avec score",
+     "icone": "❓",
+     "lecon": "<p>Un quiz = des questions + un <b>score</b>. Au début <code>score = 0</code> ; à chaque bonne réponse <code>score = score + 1</code> ; à la fin <code>print(&quot;Score :&quot;, score, &quot;/ 3&quot;)</code>.</p>",
      "images": [
-      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Le cahier des charges de mon jeu\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"160\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\">MON JEU</text><text x=\"160\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ 2 lutins   ✔ un score</text><text x=\"160\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ un chrono ou des vies</text><text x=\"160\" y=\"145\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ 2 niveaux   ✔ un écran de fin</text><text x=\"160\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\">🎮</text></svg>"
+      "<svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">score = 0</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">r = input(&quot;Capitale de Madagascar ? &quot;)</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">if r == &quot;Antananarivo&quot;:</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    score = score + 1</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Score :&quot;, score, &quot;/ 1&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Capitale de Madagascar ?</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Antananarivo</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Score : 1 / 1</text></svg>"
      ],
      "exercices": [
       {
        "id": "g1",
-       "titre": "Un bon jeu ?",
-       "type": "vraifaux",
-       "consigne": "Vrai ou faux ?",
+       "titre": "Le score",
+       "type": "quiz",
+       "consigne": "Écris la bonne réponse.",
        "data": {
         "items": [
-         "Un jeu doit avoir un but (gagner des points, éviter, arriver…).",
-         "Le score doit être remis à 0 au début de chaque partie.",
-         "Un bug, c'est quand le jeu ne fait pas ce qu'on veut.",
-         "On présente son jeu sans l'avoir testé."
-        ]
-       },
-       "solution": [
-        true,
-        true,
-        true,
-        false
-       ],
-       "corrige": "Vrai : un jeu a toujours un but.Vrai : mettre score à 0 au départ.Vrai : un bug = une erreur dans le programme.Faux : on teste toujours avant de présenter.💡 Pour comprendre : un bon programmeur teste et corrige ses bugs.",
-       "correction": "<ol><li>Vrai : un jeu a toujours un <b>but</b>.</li><li>Vrai : <span class='blk vr'>mettre score à 0</span> au départ.</li><li>Vrai : un <b>bug</b> = une erreur dans le programme.</li><li>Faux : on <b>teste</b> toujours avant de présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> un bon programmeur teste et corrige ses bugs.</p>"
-      },
-      {
-       "id": "g2",
-       "titre": "Les étapes d'un projet",
-       "type": "ordre",
-       "consigne": "Remets les étapes de ton projet dans l'ordre.",
-       "data": {
-        "items": [
-         "Je présente mon jeu",
-         "Je choisis mon idée",
-         "Je fais tester mon jeu",
-         "Je programme mon jeu",
-         "Je corrige les bugs"
+         {
+          "kind": "champ",
+          "q": "score = 0, puis 2 bonnes réponses (score = score + 1). Score ?"
+         },
+         {
+          "kind": "champ",
+          "q": "score = 5 ; score = score + 1 ; print(score)"
+         },
+         {
+          "kind": "choix",
+          "q": "Où met-on score = 0 ?",
+          "options": [
+           "au début, une seule fois",
+           "après chaque question"
+          ]
+         }
         ]
        },
        "solution": {
-        "ordre": [
-         "Je choisis mon idée",
-         "Je programme mon jeu",
-         "Je fais tester mon jeu",
-         "Je corrige les bugs",
-         "Je présente mon jeu"
+        "reponses": [
+         [
+          "2"
+         ],
+         [
+          "6"
+         ],
+         0
         ]
        },
-       "corrige": "1. L'idée.2. Je programme.3. Je fais tester.4. Je corrige les bugs.5. Je présente.💡 Pour comprendre : ce sont les étapes de tous les vrais créateurs de jeux.",
-       "correction": "<ol><li>1. L'<b>idée</b>.</li><li>2. Je <b>programme</b>.</li><li>3. Je fais <b>tester</b>.</li><li>4. Je <b>corrige</b> les bugs.</li><li>5. Je <b>présente</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce sont les étapes de tous les vrais créateurs de jeux.</p>"
+       "corrige": "0 + 1 + 1 = 2.5 + 1 = 6.score = 0 au début, sinon le score revient à 0 à chaque question.💡 Pour comprendre : score = score + 1 veut dire : prends le score, ajoute 1, range-le.",
+       "correction": "<ol><li>0 + 1 + 1 = <b>2</b>.</li><li>5 + 1 = <b>6</b>.</li><li><code>score = 0</code> <b>au début</b>, sinon le score revient à 0 à chaque question.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> score = score + 1 veut dire : prends le score, ajoute 1, range-le.</p>"
+      },
+      {
+       "id": "g2",
+       "titre": "Mon quiz informatique",
+       "type": "python",
+       "consigne": "Fais un quiz de <b>3 questions</b> sur l'informatique (ex. « Combien de touches pour copier ? »), avec un <b>score</b> affiché à la fin. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "score = 0\nr = input(\"Quel bloc fait parler le lutin dans Scratch ? \")\nif r == \"dire\":\n    score = score + 1\n",
+        "lignes": 10
+       },
+       "solution": {
+        "code_contient": [
+         "score = 0",
+         "score = score + 1",
+         "input("
+        ],
+        "contient": [
+         "score"
+        ]
+       },
+       "corrige": "score = 0 au début.3 fois : r = input(&quot;…&quot;) puis if r == &quot;…&quot;: → score = score + 1à la fin : print(&quot;Score :&quot;, score, &quot;/ 3&quot;)💡 Pour comprendre : chaque question = input + if ; le score compte les bonnes réponses.",
+       "correction": "<ol><li><code>score = 0</code> au début.</li><li>3 fois : <code>r = input(&quot;…&quot;)</code> puis <code>if r == &quot;…&quot;:</code> → <code>score = score + 1</code></li><li>à la fin : <code>print(&quot;Score :&quot;, score, &quot;/ 3&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> chaque question = input + if ; le score compte les bonnes réponses.</p>"
       }
      ]
     },
     {
-     "titre": "Leçon 2 · Je fabrique, je teste, je présente",
-     "icone": "🏆",
-     "lecon": "<p>Je fabrique mon jeu avec ce que j'ai appris aux séances 13, 14 et 15. Puis je le fais tester par un camarade.</p><p>Je le présente en <b>1 minute</b> : le nom, le but, les touches, et ce dont je suis fier. Ensuite : <b>l'évaluation du niveau 3</b>.</p>",
-     "images": [],
+     "titre": "Leçon 8 · Mini-projet : le grand jeu de devinette",
+     "icone": "🎮",
+     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p><p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis <b>l'évaluation du niveau 3</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 main.py</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">while essai != secret:</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    essai = int(input(&quot;? &quot;))</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    essais = essais + 1</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    if essai &lt; secret:</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">        print(&quot;Plus grand !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">? 4</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Plus grand !</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">? 8</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Gagné en 2 essais !</text></svg>"
+     ],
      "exercices": [
       {
        "id": "h1",
-       "titre": "Dans le vrai Scratch : mon jeu complet",
-       "type": "etapes",
-       "consigne": "Fabrique ton propre jeu. Coche chaque point réussi.",
+       "titre": "Les 4 outils du programmeur",
+       "type": "relier",
+       "consigne": "Relie chaque outil à son exemple.",
        "data": {
-        "lien": "https://scratch.mit.edu/projects/editor/",
-        "lien_texte": "🐱 Ouvrir Scratch",
+        "gauche": [
+         "une variable",
+         "un calcul",
+         "une condition",
+         "une boucle"
+        ],
+        "droite": [
+         "secret = 7",
+         "essais = essais + 1",
+         "if essai < secret: print(\"Plus grand !\")",
+         "while essai != secret:"
+        ]
+       },
+       "solution": {
+        "une variable": "secret = 7",
+        "un calcul": "essais = essais + 1",
+        "une condition": "if essai < secret: print(\"Plus grand !\")",
+        "une boucle": "while essai != secret:"
+       },
+       "corrige": "variable : secret = 7calcul : essais = essais + 1condition : if essai &lt; secret:boucle : while essai != secret:💡 Pour comprendre : avec ces 4 outils, on peut déjà faire de vrais jeux !",
+       "correction": "<ol><li>variable : <code>secret = 7</code></li><li>calcul : <code>essais = essais + 1</code></li><li>condition : <code>if essai &lt; secret:</code></li><li>boucle : <code>while essai != secret:</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> avec ces 4 outils, on peut déjà faire de vrais jeux !</p>"
+      },
+      {
+       "id": "h2",
+       "titre": "Le grand jeu de devinette",
+       "type": "python",
+       "consigne": "Le secret est entre 1 et 20. Le programme dit <i>Plus grand !</i> ou <i>Plus petit !</i>, compte les essais et dit à la fin <i>Gagné en … essais !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "import random\nsecret = random.randint(1, 20)\nessai = 0\nessais = 0\n",
+        "lignes": 12
+       },
+       "solution": {
+        "code_contient": [
+         "while",
+         "if",
+         "essais = essais + 1",
+         "input("
+        ],
+        "contient": [
+         "gagné"
+        ]
+       },
+       "corrige": "while essai != secret:décalé : essai = int(input(&quot;Ton nombre ? &quot;)) et essais = essais + 1décalé : if essai &lt; secret: → \"Plus grand !\" · elif essai &gt; secret: → \"Plus petit !\"après la boucle : print(&quot;Gagné en&quot;, essais, &quot;essais !&quot;)💡 Pour comprendre : elif = « sinon si » : pour avoir 2 messages différents.",
+       "correction": "<ol><li><code>while essai != secret:</code></li><li>décalé : <code>essai = int(input(&quot;Ton nombre ? &quot;))</code> et <code>essais = essais + 1</code></li><li>décalé : <code>if essai &lt; secret:</code> → \"Plus grand !\" · <code>elif essai &gt; secret:</code> → \"Plus petit !\"</li><li>après la boucle : <code>print(&quot;Gagné en&quot;, essais, &quot;essais !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> elif = « sinon si » : pour avoir 2 messages différents.</p>"
+      },
+      {
+       "id": "h3",
+       "titre": "Je présente mon jeu",
+       "type": "etapes",
+       "consigne": "Coche chaque étape réussie.",
+       "data": {
         "etapes": [
-         "Mon jeu a au moins <b>2 lutins</b>.",
-         "Il a un <b>score</b> qui commence à 0.",
-         "Il a un <b>chrono</b> ou des <b>vies</b>.",
-         "Il a <b>2 niveaux</b>.",
-         "Il a un <b>écran de fin</b> (Gagné ! ou Perdu !).",
-         "Un camarade l'a testé et j'ai corrigé les bugs.",
-         "Je l'ai présenté à la classe."
+         "Mon jeu marche : on peut gagner.",
+         "Un camarade l'a testé.",
+         "J'ai corrigé les erreurs.",
+         "J'ai copié mon code dans Writer pour le garder.",
+         "Je l'ai présenté à la classe en 1 minute."
         ]
        },
        "solution": {},
-       "corrige": "2 lutins + un score à 0 au départ.Un chrono (temps à 30 → 0) ou des vies (3 → 0).Un niveau 2 quand le score atteint un nombre.Un écran de fin.Tester, corriger, présenter.💡 Pour comprendre : si tu as coché les 7 points, ton jeu est complet : bravo !",
-       "correction": "<ol><li>2 lutins + un score à 0 au départ.</li><li>Un chrono (temps à 30 → 0) ou des vies (3 → 0).</li><li>Un niveau 2 quand le score atteint un nombre.</li><li>Un écran de fin.</li><li>Tester, corriger, présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> si tu as coché les 7 points, ton jeu est complet : bravo !</p>"
+       "corrige": "Tester, corriger, garder son code, présenter.💡 Pour comprendre : ce sont les étapes de tous les vrais programmeurs.",
+       "correction": "<ol><li>Tester, corriger, garder son code, présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce sont les étapes de tous les vrais programmeurs.</p>"
       }
      ]
     }

@@ -140,6 +140,25 @@ def c_scratch(data, sol, rep):
     return ratio(bons, max(len(attendu), len(donne)))
 
 
+def c_python(data, sol, rep):
+    """Code Python exécuté chez l'élève : on compare ce qu'il a affiché, et on vérifie quelques mots du code."""
+    rep = rep if isinstance(rep, dict) else {}
+    code, sortie = str(rep.get("code", "")), str(rep.get("sortie", ""))
+    norm = lambda t: "\n".join(l.rstrip() for l in t.strip().splitlines()).lower()
+    tests, bons = 0, 0
+    if "❌" in sortie:
+        return 0.0
+    if sol.get("sortie") is not None:
+        tests += 1; bons += norm(sortie) == norm(sol["sortie"])
+    for m in sol.get("contient", []):
+        tests += 1; bons += m.lower() in sortie.lower()
+    for m in sol.get("code_contient", []):
+        tests += 1; bons += m in code
+    if sol.get("lignes_min"):
+        tests += 1; bons += len([l for l in sortie.strip().splitlines() if l.strip()]) >= sol["lignes_min"]
+    return ratio(bons, tests) if tests else 0.0
+
+
 def c_etapes(data, sol, rep):
     """Exercice fait dans le vrai Scratch : l'élève coche chaque étape réussie."""
     n = len(data.get("etapes", []))
@@ -252,7 +271,7 @@ def c_dossiers(data, sol, rep):
 
 CORRECTEURS = {
     "relier": c_relier, "classer": c_classer, "vraifaux": c_vraifaux, "trous": c_trous, "quiz": c_quiz,
-    "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "etapes": c_etapes, "texte": c_texte, "chemin": c_chemin,
+    "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "etapes": c_etapes, "python": c_python, "texte": c_texte, "chemin": c_chemin,
     "fenetre": c_fenetre, "affiche": c_affiche, "frappe": c_frappe, "dossiers": c_dossiers,
 }
 
