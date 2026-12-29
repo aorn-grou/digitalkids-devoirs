@@ -1,0 +1,2524 @@
+{
+ "niveau": 1,
+ "titre": "Informatique de base",
+ "seances": [
+  {
+   "id": "s1",
+   "num": 1,
+   "titre": "Les doigts, la souris et l'ordinateur",
+   "icone": "🖐️",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Les doigts et la souris",
+     "icone": "🖐️",
+     "lecon": "<p><b>Au clavier</b>, mes doigts se posent sur la <b>rangée de repos</b> : main gauche sur <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>, main droite sur <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>M</kbd>. Les <b>petites bosses</b> sur <kbd>F</kbd> et <kbd>J</kbd> aident mes index à retrouver leur place sans regarder. Les <b>pouces</b> tapent la barre d'espace.</p><p><b>La souris</b> : un <b>clic gauche</b> pour choisir, un <b>double-clic</b> pour ouvrir, un <b>clic droit</b> pour ouvrir un menu, et je <b>glisse</b> (je garde le bouton appuyé) pour déplacer.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"8\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"19.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">D</text><rect x=\"32\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"32\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"43.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">F</text><rect x=\"56\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"56\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"67.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">G</text><rect x=\"80\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"80\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"91.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text><rect x=\"104\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"104\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"115.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">J</text><rect x=\"128\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"128\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"139.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">K</text><g transform=\"translate(22,14)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(124,14) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><path d=\"M45 46 v8 M115 46 v8\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">petites bosses sur F et J</text></svg>",
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"12\" y=\"10\" width=\"136\" height=\"80\" rx=\"6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"10\" width=\"136\" height=\"18\" rx=\"6\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"22\" y=\"23\" font-size=\"8.5\" fill=\"#111\">Ma fenêtre</text><path d=\"M96 19 h10\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"113\" y=\"14\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M131 14 l9 9 M140 14 l-9 9\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M24 40 h80 M24 50 h96 M24 60 h70 M24 70 h88\" stroke=\"#b5b5b5\" stroke-width=\"3\"/><circle cx=\"101\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/><circle cx=\"118\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/><circle cx=\"135.5\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l1-e1",
+       "titre": "Quel doigt pour quelle touche ?",
+       "consigne": "Relie chaque touche au doigt qui la tape.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "F",
+         "D",
+         "K",
+         "L",
+         "Espace"
+        ],
+        "droite": [
+         "index gauche",
+         "majeur gauche",
+         "majeur droit",
+         "annulaire droit",
+         "pouce"
+        ]
+       },
+       "solution": {
+        "F": "index gauche",
+        "D": "majeur gauche",
+        "K": "majeur droit",
+        "L": "annulaire droit",
+        "Espace": "pouce"
+       },
+       "corrige": "F → index gauche · D → majeur gauche · K → majeur droit · L → annulaire droit · Espace → pouce.",
+       "correction": "<ol><li>F → index gauche.</li><li>D → majeur gauche.</li><li>K → majeur droit.</li><li>L → annulaire droit.</li><li>Espace → pouce.</li></ol>"
+      },
+      {
+       "id": "l1-e2",
+       "titre": "La souris",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour ouvrir un dossier, je fais…",
+          "options": [
+           "un clic droit",
+           "un double-clic",
+           "je glisse"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour ouvrir un petit menu avec des choix, je fais…",
+          "options": [
+           "un clic droit",
+           "un double-clic",
+           "rien"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour déplacer une icône, je…",
+          "options": [
+           "fais un double-clic",
+           "la glisse en gardant le bouton appuyé",
+           "appuie sur Entrée"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         1,
+         0,
+         1
+        ]
+       },
+       "corrige": "Ouvrir = double-clic · menu = clic droit · déplacer = glisser en gardant le bouton appuyé.",
+       "correction": "<ol><li>Ouvrir = double-clic.</li><li>menu = clic droit.</li><li>déplacer = glisser en gardant le bouton appuyé.</li></ol>"
+      },
+      {
+       "id": "l1-e3",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase : vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Les petites bosses sont sur les touches F et J.",
+         "Je regarde mes doigts tout le temps quand je tape.",
+         "Les pouces tapent la barre d'espace.",
+         "Mes index se posent sur A et P."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Faux (on regarde l'écran) · Vrai · Faux (les index sont sur F et J).",
+       "correction": "<ol><li>Vrai.</li><li>Faux (on regarde l&#x27;écran).</li><li>Vrai.</li><li>Faux (les index sont sur F et J).</li></ol>"
+      },
+      {
+       "id": "l1-e4",
+       "titre": "Je tape la rangée de repos",
+       "consigne": "Recopie le modèle le plus de fois possible en 1 minute, sans regarder tes doigts.",
+       "type": "frappe",
+       "data": {
+        "texte": "qsdf jklm fjfj dkdk slsl qsdf jklm",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 10
+       },
+       "corrige": "Il fallait 10 groupes justes. Garde les index sur F et J et regarde l'écran.",
+       "correction": "<ol><li>Il fallait 10 groupes justes.</li><li>Garde les index sur F et J et regarde l&#x27;écran.</li></ol>"
+      },
+      {
+       "id": "l1-e5",
+       "titre": "La rangée de repos",
+       "consigne": "Complète : quelles touches sous les doigts ?",
+       "type": "trous",
+       "data": {
+        "texte": "Main gauche : Q S D [] · Main droite : [] K L M · Les petites bosses sont sur F et []"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "f"
+         ],
+         [
+          "j"
+         ],
+         [
+          "j"
+         ]
+        ]
+       },
+       "corrige": "Main gauche : Q S D F · main droite : J K L M · bosses sur F et J.",
+       "correction": "<ol><li>Main gauche : Q S D F.</li><li>main droite : J K L M.</li><li>bosses sur F et J.</li></ol>"
+      },
+      {
+       "id": "l1-e6",
+       "titre": "Clic, double-clic ou clic droit ?",
+       "consigne": "Range chaque action.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Clic",
+         "Double-clic",
+         "Clic droit"
+        ],
+        "items": [
+         "choisir une icône",
+         "ouvrir un dossier",
+         "voir le menu Renommer",
+         "ouvrir un fichier",
+         "appuyer sur un bouton",
+         "voir le menu Nouveau"
+        ]
+       },
+       "solution": {
+        "choisir une icône": "Clic",
+        "ouvrir un dossier": "Double-clic",
+        "voir le menu Renommer": "Clic droit",
+        "ouvrir un fichier": "Double-clic",
+        "appuyer sur un bouton": "Clic",
+        "voir le menu Nouveau": "Clic droit"
+       },
+       "corrige": "Clic : choisir, appuyer sur un bouton · Double-clic : ouvrir un dossier, ouvrir un fichier · Clic droit : les menus (Renommer, Nouveau).",
+       "correction": "<ol><li>Clic : choisir, appuyer sur un bouton.</li><li>Double-clic : ouvrir un dossier, ouvrir un fichier.</li><li>Clic droit : les menus (Renommer, Nouveau).</li></ol>"
+      },
+      {
+       "id": "l1-e7",
+       "titre": "Je tape les lettres de la main gauche",
+       "consigne": "Recopie le modèle le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "sa fa da sad fad dada fasa",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 12
+       },
+       "corrige": "Il fallait 12 mots justes. Main gauche seulement : Q S D F.",
+       "correction": "<ol><li>Il fallait 12 mots justes.</li><li>Main gauche seulement : Q S D F.</li></ol>"
+      },
+      {
+       "id": "ev1-e1",
+       "titre": "Les doigts sur le clavier (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Pose tes mains sur le clavier. Tu sens les petites bosses sous tes index ? Ce sont les maisons de tes index. Le majeur est juste à côté.</p>",
+       "consigne": "Pour chaque touche, choisis le doigt qui la tape.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "F",
+         "K",
+         "J",
+         "D"
+        ],
+        "droite": [
+         "index gauche",
+         "index droit",
+         "majeur gauche",
+         "majeur droit"
+        ]
+       },
+       "solution": {
+        "F": "index gauche",
+        "K": "majeur droit",
+        "J": "index droit",
+        "D": "majeur gauche"
+       },
+       "corrige": "F → index gauche · K → majeur droit · J → index droit · D → majeur gauche.",
+       "chapitre": "Leçon 1 · Les doigts et la souris",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"8\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"19.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">D</text><rect x=\"32\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"32\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"43.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">F</text><rect x=\"56\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"56\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"67.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">G</text><rect x=\"80\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"80\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"91.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text><rect x=\"104\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"104\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"115.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">J</text><rect x=\"128\" y=\"58\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"128\" y=\"74\" width=\"22\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"139.0\" y=\"72\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">K</text><g transform=\"translate(22,14)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(124,14) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><path d=\"M45 46 v8 M115 46 v8\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">petites bosses sur F et J</text></svg>",
+       "correction": "<ol><li>F → index gauche.</li><li>K → majeur droit.</li><li>J → index droit.</li><li>D → majeur gauche.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pose tes mains sur le clavier. Tu sens les petites bosses sous tes index ? Ce sont les maisons de tes index. Le majeur est juste à côté.</p>"
+      },
+      {
+       "id": "ev1-e4",
+       "titre": "Les boutons de la fenêtre (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Souviens-toi de ce que tu fais quand tu as fini de travailler, et quand tu veux cacher une fenêtre sans la fermer.</p>",
+       "consigne": "Choisis le bon bouton.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour FERMER la fenêtre, je clique sur…",
+          "options": [
+           "—",
+           "□",
+           "✕"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour RÉDUIRE la fenêtre en bas de l'écran, je clique sur…",
+          "options": [
+           "—",
+           "□",
+           "✕"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour AGRANDIR la fenêtre, je clique sur…",
+          "options": [
+           "—",
+           "□",
+           "✕"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         2,
+         0,
+         1
+        ]
+       },
+       "corrige": "✕ fermer · — réduire · □ agrandir.",
+       "chapitre": "Leçon 1 · Les doigts et la souris",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"12\" y=\"10\" width=\"136\" height=\"80\" rx=\"6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"10\" width=\"136\" height=\"18\" rx=\"6\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"22\" y=\"23\" font-size=\"8.5\" fill=\"#111\">Ma fenêtre</text><path d=\"M96 19 h10\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"113\" y=\"14\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M131 14 l9 9 M140 14 l-9 9\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M24 40 h80 M24 50 h96 M24 60 h70 M24 70 h88\" stroke=\"#b5b5b5\" stroke-width=\"3\"/><circle cx=\"101\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/><circle cx=\"118\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/><circle cx=\"135.5\" cy=\"19\" r=\"9\" fill=\"none\" stroke=\"#111\" stroke-dasharray=\"2 2\"/></svg>",
+       "correction": "<ol><li>✕ fermer.</li><li>— réduire.</li><li>□ agrandir.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Souviens-toi de ce que tu fais quand tu as fini de travailler, et quand tu veux cacher une fenêtre sans la fermer.</p>"
+      },
+      {
+       "id": "dv1-e4",
+       "titre": "Les boutons d'une fenêtre",
+       "lecon": "<p>En haut à droite de chaque fenêtre, il y a 3 boutons : <b>—</b> réduire (la fenêtre va dans la barre en bas), <b>□</b> agrandir (plein écran), <b>✕</b> fermer.</p>",
+       "consigne": "Fais les 4 actions dans l'ordre : 1. agrandis la fenêtre · 2. réduis-la · 3. fais-la revenir en cliquant en bas · 4. ferme-la.",
+       "type": "fenetre",
+       "data": {
+        "etapes": [
+         "agrandir",
+         "reduire",
+         "restaurer",
+         "fermer"
+        ]
+       },
+       "solution": {
+        "etapes": [
+         "agrandir",
+         "reduire",
+         "restaurer",
+         "fermer"
+        ]
+       },
+       "corrige": "□ agrandit, — réduit (on la fait revenir en cliquant dans la barre), ✕ ferme.",
+       "correction": "<ol><li>□ agrandit, — réduit (on la fait revenir en cliquant dans la barre), ✕ ferme.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> En haut à droite de chaque fenêtre, il y a 3 boutons : — réduire (la fenêtre va dans la barre en bas), □ agrandir (plein écran), ✕ fermer.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 9 · Les parties de l'ordinateur",
+     "icone": "🖥️",
+     "lecon": "<p>Un ordinateur a des <b>parties</b> : l'<b>écran</b> (je vois), le <b>clavier</b> (j'écris), la <b>souris</b> (je montre et je clique), l'<b>unité centrale</b> (le « cerveau », elle calcule et garde les fichiers), les <b>haut-parleurs</b> (j'entends) et l'<b>imprimante</b> (je sors une feuille).</p><p>Le clavier et la souris <b>font entrer</b> des informations ; l'écran, les haut-parleurs et l'imprimante les <b>font sortir</b>.</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "l9-e1",
+       "titre": "À quoi ça sert ?",
+       "consigne": "Relie chaque partie à ce qu'elle fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "écran",
+         "clavier",
+         "souris",
+         "haut-parleurs",
+         "imprimante"
+        ],
+        "droite": [
+         "je vois",
+         "j'écris",
+         "je clique",
+         "j'entends",
+         "je sors une feuille"
+        ]
+       },
+       "solution": {
+        "écran": "je vois",
+        "clavier": "j'écris",
+        "souris": "je clique",
+        "haut-parleurs": "j'entends",
+        "imprimante": "je sors une feuille"
+       },
+       "corrige": "écran → je vois · clavier → j'écris · souris → je clique · haut-parleurs → j'entends · imprimante → feuille.",
+       "correction": "<ol><li>écran → je vois.</li><li>clavier → j&#x27;écris.</li><li>souris → je clique.</li><li>haut-parleurs → j&#x27;entends.</li><li>imprimante → feuille.</li></ol>"
+      },
+      {
+       "id": "l9-e2",
+       "titre": "Entrée ou sortie ?",
+       "consigne": "Range chaque partie.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Fait entrer (entrée)",
+         "Fait sortir (sortie)"
+        ],
+        "items": [
+         "clavier",
+         "écran",
+         "souris",
+         "imprimante",
+         "micro",
+         "haut-parleurs"
+        ]
+       },
+       "solution": {
+        "clavier": "Fait entrer (entrée)",
+        "écran": "Fait sortir (sortie)",
+        "souris": "Fait entrer (entrée)",
+        "imprimante": "Fait sortir (sortie)",
+        "micro": "Fait entrer (entrée)",
+        "haut-parleurs": "Fait sortir (sortie)"
+       },
+       "corrige": "Entrée : clavier, souris, micro · Sortie : écran, imprimante, haut-parleurs.",
+       "correction": "<ol><li>Entrée : clavier, souris, micro.</li><li>Sortie : écran, imprimante, haut-parleurs.</li></ol>"
+      },
+      {
+       "id": "l9-e3",
+       "titre": "Le cerveau de l'ordinateur",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Quelle partie calcule et garde les fichiers ?",
+          "options": [
+           "l'unité centrale",
+           "la souris",
+           "le tapis de souris"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour écouter une chanson, j'ai besoin…",
+          "options": [
+           "des haut-parleurs",
+           "de l'imprimante",
+           "du clavier"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "l'unité centrale · les haut-parleurs.",
+       "correction": "<ol><li>l&#x27;unité centrale.</li><li>les haut-parleurs.</li></ol>"
+      },
+      {
+       "id": "l9-e4",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "La souris sert à écrire des mots.",
+         "L'écran montre ce que fait l'ordinateur.",
+         "L'imprimante met mon texte sur une feuille.",
+         "Le clavier fait sortir le son."
+        ]
+       },
+       "solution": [
+        false,
+        true,
+        true,
+        false
+       ],
+       "corrige": "Faux (le clavier écrit) · Vrai · Vrai · Faux (ce sont les haut-parleurs).",
+       "correction": "<ol><li>Faux (le clavier écrit).</li><li>Vrai.</li><li>Vrai.</li><li>Faux (ce sont les haut-parleurs).</li></ol>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 11 · Prendre soin de l'ordinateur",
+     "icone": "🧼",
+     "lecon": "<p>Pour <b>éteindre</b> : j'enregistre mon travail, je ferme les fenêtres, puis <b>Démarrer → Arrêter</b>. Je n'arrache jamais la prise !</p><p>Je ne <b>mange</b> pas et je ne <b>bois</b> pas près de l'ordinateur, j'ai les <b>mains propres</b>, et je tape <b>doucement</b> sur le clavier.</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "l11-e1",
+       "titre": "Éteindre l'ordinateur",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "cliquer sur Arrêter",
+         "fermer les fenêtres",
+         "enregistrer mon travail",
+         "cliquer sur Démarrer"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "enregistrer mon travail",
+         "fermer les fenêtres",
+         "cliquer sur Démarrer",
+         "cliquer sur Arrêter"
+        ]
+       },
+       "corrige": "1 enregistrer · 2 fermer les fenêtres · 3 Démarrer · 4 Arrêter.",
+       "correction": "<ol><li>1 enregistrer.</li><li>2 fermer les fenêtres.</li><li>3 Démarrer.</li><li>4 Arrêter.</li></ol>"
+      },
+      {
+       "id": "l11-e2",
+       "titre": "Bien ou pas bien ?",
+       "consigne": "Range chaque action.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "👍 Bien",
+         "👎 Pas bien"
+        ],
+        "items": [
+         "boire un jus près du clavier",
+         "se laver les mains",
+         "taper doucement",
+         "arracher la prise",
+         "enregistrer avant d'éteindre",
+         "manger des chips sur le clavier"
+        ]
+       },
+       "solution": {
+        "boire un jus près du clavier": "👎 Pas bien",
+        "se laver les mains": "👍 Bien",
+        "taper doucement": "👍 Bien",
+        "arracher la prise": "👎 Pas bien",
+        "enregistrer avant d'éteindre": "👍 Bien",
+        "manger des chips sur le clavier": "👎 Pas bien"
+       },
+       "corrige": "Bien : mains propres, taper doucement, enregistrer avant d'éteindre · Pas bien : boire, manger, arracher la prise.",
+       "correction": "<ol><li>Bien : mains propres, taper doucement, enregistrer avant d&#x27;éteindre.</li><li>Pas bien : boire, manger, arracher la prise.</li></ol>"
+      },
+      {
+       "id": "l11-e3",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Pour éteindre, j'arrache la prise.",
+         "J'enregistre avant d'éteindre.",
+         "Je peux poser mon verre d'eau sur l'unité centrale."
+        ]
+       },
+       "solution": [
+        false,
+        true,
+        false
+       ],
+       "corrige": "Faux (Démarrer → Arrêter) · Vrai · Faux (l'eau abîme l'ordinateur).",
+       "correction": "<ol><li>Faux (Démarrer → Arrêter).</li><li>Vrai.</li><li>Faux (l&#x27;eau abîme l&#x27;ordinateur).</li></ol>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "num": 2,
+   "titre": "Écrire : majuscules, accents et touches",
+   "icone": "✍️",
+   "parties": [
+    {
+     "titre": "Leçon 2 · Majuscules, espace, effacer",
+     "icone": "⇧",
+     "lecon": "<p>Pour <b>une majuscule</b>, je garde la touche <kbd>⇧ Maj</kbd> appuyée et je tape la lettre. La touche <kbd>Verr Maj</kbd> écrit TOUT en majuscules (je la rappuie pour arrêter).</p><p><kbd>Espace</kbd> met un blanc entre deux mots. <kbd>⌫</kbd> (retour arrière) efface la lettre <b>à gauche</b> du curseur, <kbd>Suppr</kbd> efface la lettre <b>à droite</b>. <kbd>Entrée ↵</kbd> va à la ligne.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><rect x=\"10\" y=\"10\" width=\"100\" height=\"14\" rx=\"8\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"60\" y=\"21\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">BONJOUR, JE M'APPELLE</text><text x=\"22\" y=\"48\" font-size=\"22\" font-weight=\"bold\" fill=\"#111\">M</text><text x=\"40\" y=\"48\" font-size=\"15\" fill=\"#111\">ialy</text><circle cx=\"30\" cy=\"40\" r=\"15\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><rect x=\"110\" y=\"66\" width=\"42\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"110\" y=\"82\" width=\"42\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"131.0\" y=\"80\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">⇧ Maj</text><path d=\"M98 62 q10 0 16 6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M111 64 l4 4 l1 -5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l2-e1",
+       "titre": "La bonne touche",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour écrire UNE majuscule, je…",
+          "options": [
+           "garde Maj appuyée et tape la lettre",
+           "appuie sur Entrée",
+           "appuie sur Espace"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "La touche qui efface la lettre à GAUCHE du curseur :",
+          "options": [
+           "⌫ retour arrière",
+           "Suppr",
+           "Échap"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour aller à la ligne, j'appuie sur…",
+          "options": [
+           "Espace",
+           "Entrée ↵",
+           "Maj"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         1
+        ]
+       },
+       "corrige": "Maj + lettre · ⌫ efface à gauche · Entrée va à la ligne.",
+       "correction": "<ol><li>Maj + lettre.</li><li>⌫ efface à gauche.</li><li>Entrée va à la ligne.</li></ol>"
+      },
+      {
+       "id": "l2-e2",
+       "titre": "À quoi sert la touche ?",
+       "consigne": "Relie chaque touche à ce qu'elle fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Espace",
+         "Entrée ↵",
+         "⌫ retour arrière",
+         "Suppr",
+         "Verr Maj"
+        ],
+        "droite": [
+         "un blanc entre deux mots",
+         "aller à la ligne",
+         "effacer à gauche",
+         "effacer à droite",
+         "tout en majuscules"
+        ]
+       },
+       "solution": {
+        "Espace": "un blanc entre deux mots",
+        "Entrée ↵": "aller à la ligne",
+        "⌫ retour arrière": "effacer à gauche",
+        "Suppr": "effacer à droite",
+        "Verr Maj": "tout en majuscules"
+       },
+       "corrige": "Espace → blanc · Entrée → ligne · ⌫ → efface à gauche · Suppr → efface à droite · Verr Maj → tout en majuscules.",
+       "correction": "<ol><li>Espace → blanc.</li><li>Entrée → ligne.</li><li>⌫ → efface à gauche.</li><li>Suppr → efface à droite.</li><li>Verr Maj → tout en majuscules.</li></ol>"
+      },
+      {
+       "id": "l2-e3",
+       "titre": "Des prénoms avec une majuscule",
+       "consigne": "Écris 4 prénoms, un par ligne, chacun avec une majuscule au début (Entrée pour aller à la ligne).",
+       "type": "texte",
+       "data": {
+        "lignes": 5,
+        "placeholder": "Rivo\nLala\n…"
+       },
+       "solution": {
+        "regle": "majuscules",
+        "min": 4
+       },
+       "corrige": "Chaque prénom commence par une majuscule : Maj + la première lettre. Exemple : Rivo, Lala, Hery, Mia.",
+       "correction": "<ol><li>Chaque prénom commence par une majuscule : Maj + la première lettre.</li><li>Exemple : Rivo, Lala, Hery, Mia.</li></ol>"
+      },
+      {
+       "id": "l2-e4",
+       "titre": "Effacer à gauche ou à droite ?",
+       "consigne": "Le curseur | est au milieu du mot « cha|t ». Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "J'appuie sur ⌫ (retour arrière). J'efface…",
+          "options": [
+           "la lettre a (à gauche)",
+           "la lettre t (à droite)"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "J'appuie sur Suppr. J'efface…",
+          "options": [
+           "la lettre a (à gauche)",
+           "la lettre t (à droite)"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         1
+        ]
+       },
+       "corrige": "⌫ efface à gauche (le a) · Suppr efface à droite (le t).",
+       "correction": "<ol><li>⌫ efface à gauche (le a).</li><li>Suppr efface à droite (le t).</li></ol>"
+      },
+      {
+       "id": "l2-e5",
+       "titre": "Majuscule ou pas ?",
+       "consigne": "Vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Le nom d'une ville commence par une majuscule : Antananarivo.",
+         "Verr Maj écrit une seule majuscule.",
+         "Une phrase commence par une majuscule.",
+         "« madagascar » est bien écrit."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Faux (Verr Maj écrit TOUT en majuscules) · Vrai · Faux (Madagascar prend une majuscule).",
+       "correction": "<ol><li>Vrai.</li><li>Faux (Verr Maj écrit TOUT en majuscules).</li><li>Vrai.</li><li>Faux (Madagascar prend une majuscule).</li></ol>"
+      },
+      {
+       "id": "l2-e6",
+       "titre": "Des villes avec une majuscule",
+       "consigne": "Écris 4 villes de Madagascar, une par ligne, chacune avec une majuscule.",
+       "type": "texte",
+       "data": {
+        "lignes": 5,
+        "placeholder": "Antananarivo\nToamasina\n…"
+       },
+       "solution": {
+        "regle": "majuscules",
+        "min": 4
+       },
+       "corrige": "Chaque ville commence par une majuscule : Antananarivo, Toamasina, Mahajanga, Fianarantsoa…",
+       "correction": "<ol><li>Chaque ville commence par une majuscule : Antananarivo, Toamasina, Mahajanga, Fianarantsoa….</li></ol>"
+      },
+      {
+       "id": "ev2-e2",
+       "titre": "Prénoms en majuscules (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Comment écris-tu ton prénom sur ton cahier ? La première lettre est plus grande. Au clavier, une touche t&#x27;aide à la faire grande.</p>",
+       "consigne": "Écris ton prénom et les prénoms de 2 amis, un par ligne, avec une majuscule au début.",
+       "type": "texte",
+       "data": {
+        "lignes": 4,
+        "placeholder": "Ton prénom\nUn ami\nUne amie"
+       },
+       "solution": {
+        "regle": "majuscules",
+        "min": 3
+       },
+       "corrige": "3 prénoms qui commencent par une majuscule (Maj + première lettre), un par ligne.",
+       "chapitre": "Leçon 2 · Majuscules, espace, effacer",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><rect x=\"10\" y=\"10\" width=\"100\" height=\"14\" rx=\"8\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"60\" y=\"21\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">BONJOUR, JE M'APPELLE</text><text x=\"22\" y=\"48\" font-size=\"22\" font-weight=\"bold\" fill=\"#111\">M</text><text x=\"40\" y=\"48\" font-size=\"15\" fill=\"#111\">ialy</text><circle cx=\"30\" cy=\"40\" r=\"15\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><rect x=\"110\" y=\"66\" width=\"42\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"110\" y=\"82\" width=\"42\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"131.0\" y=\"80\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">⇧ Maj</text><path d=\"M98 62 q10 0 16 6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M111 64 l4 4 l1 -5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>",
+       "correction": "<ol><li>3 prénoms qui commencent par une majuscule (Maj + première lettre), un par ligne.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Comment écris-tu ton prénom sur ton cahier ? La première lettre est plus grande. Au clavier, une touche t&#x27;aide à la faire grande.</p>"
+      },
+      {
+       "id": "dv2-e2",
+       "titre": "Ma famille en majuscules",
+       "lecon": "<p>Un <b>prénom</b> commence toujours par une <b>majuscule</b>. Pour la faire : je garde <kbd>Maj ⇧</kbd> appuyée et je tape la lettre. Pour aller à la ligne : <kbd>Entrée</kbd>.</p>",
+       "consigne": "Tape les prénoms de 4 personnes de ta famille, <b>un par ligne</b>, avec une majuscule au début.",
+       "type": "texte",
+       "data": {
+        "lignes": 5,
+        "placeholder": "Rivo\nLala\n…"
+       },
+       "solution": {
+        "regle": "majuscules",
+        "min": 4
+       },
+       "corrige": "Chaque ligne doit commencer par une majuscule : Rivo, Lala, Hery, Mia…",
+       "correction": "<ol><li>Chaque ligne doit commencer par une majuscule : Rivo, Lala, Hery, Mia….</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un prénom commence toujours par une majuscule. Pour la faire : je garde Maj ⇧ appuyée et je tape la lettre. Pour aller à la ligne : Entrée.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 3 · Accents et ponctuation",
+     "icone": "é",
+     "lecon": "<p>Sur le clavier AZERTY, les lettres avec accent sont sur la rangée des chiffres : <kbd>é</kbd> sur la touche <b>2</b>, <kbd>è</kbd> sur <b>7</b>, <kbd>ç</kbd> sur <b>9</b>, <kbd>à</kbd> sur <b>0</b> (sans appuyer sur Maj).</p><p>Pour le <b>point</b> « . », je fais <kbd>Maj</kbd> + <kbd>;</kbd>. Le point d'interrogation « ? » : <kbd>Maj</kbd> + <kbd>,</kbd>. Une phrase commence par une majuscule et finit par un point.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"6\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"6\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"12.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"21\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"21\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"27.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"36\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"36\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"42.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"51\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"51\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"57.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"66\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"66\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"72.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"81\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"81\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"87.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"96\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"96\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"111\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"111\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"117.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"126\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"126\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"132.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"141\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"141\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"147.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><text x=\"24\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">é</text><text x=\"60\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">è</text><text x=\"96\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ç</text><text x=\"132\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">à</text><text x=\"80\" y=\"92\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">où se cachent-ils ?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l3-e1",
+       "titre": "é, è, à ou ç ?",
+       "consigne": "Complète chaque mot avec la bonne lettre (é, è, à ou ç).",
+       "type": "trous",
+       "data": {
+        "texte": "l'[]cole · ma m[]re · le gar[]on · il va [] Tana · une le[]on · mon fr[]re"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "é"
+         ],
+         [
+          "è"
+         ],
+         [
+          "ç"
+         ],
+         [
+          "à"
+         ],
+         [
+          "ç"
+         ],
+         [
+          "è"
+         ]
+        ],
+        "strict": true
+       },
+       "corrige": "l'école · ma mère · le garçon · il va à Tana · une leçon · mon frère.",
+       "correction": "<ol><li>l&#x27;école.</li><li>ma mère.</li><li>le garçon.</li><li>il va à Tana.</li><li>une leçon.</li><li>mon frère.</li></ol>"
+      },
+      {
+       "id": "l3-e2",
+       "titre": "Sur quelle touche ?",
+       "consigne": "Relie chaque lettre à la touche du chiffre où elle se trouve.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "é",
+         "è",
+         "ç",
+         "à"
+        ],
+        "droite": [
+         "2",
+         "7",
+         "9",
+         "0"
+        ]
+       },
+       "solution": {
+        "é": "2",
+        "è": "7",
+        "ç": "9",
+        "à": "0"
+       },
+       "corrige": "é → 2 · è → 7 · ç → 9 · à → 0.",
+       "correction": "<ol><li>é → 2.</li><li>è → 7.</li><li>ç → 9.</li><li>à → 0.</li></ol>"
+      },
+      {
+       "id": "l3-e3",
+       "titre": "La ponctuation",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour écrire un point « . », je fais…",
+          "options": [
+           "Maj + ;",
+           "la touche ; seule",
+           "Ctrl + ."
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "À la fin d'une question, je mets…",
+          "options": [
+           "un point « . »",
+           "un point d'interrogation « ? »",
+           "une virgule « , »"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Une phrase commence par…",
+          "options": [
+           "une majuscule",
+           "un chiffre",
+           "un espace"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         1,
+         0
+        ]
+       },
+       "corrige": "Point = Maj + ; · une question finit par « ? » · une phrase commence par une majuscule.",
+       "correction": "<ol><li>Point = Maj + ;.</li><li>une question finit par « ? ».</li><li>une phrase commence par une majuscule.</li></ol>"
+      },
+      {
+       "id": "l3-e4",
+       "titre": "Encore des accents",
+       "consigne": "Complète avec é, è, à ou ç.",
+       "type": "trous",
+       "data": {
+        "texte": "un b[]b[] · la r[]ponse · le fran[]ais · la cr[]me · voil[]"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "é"
+         ],
+         [
+          "é"
+         ],
+         [
+          "é"
+         ],
+         [
+          "ç"
+         ],
+         [
+          "è"
+         ],
+         [
+          "à"
+         ]
+        ],
+        "strict": true
+       },
+       "corrige": "un bébé · la réponse · le français · la crème · voilà.",
+       "correction": "<ol><li>un bébé.</li><li>la réponse.</li><li>le français.</li><li>la crème.</li><li>voilà.</li></ol>"
+      },
+      {
+       "id": "l3-e5",
+       "titre": "Point ou point d'interrogation ?",
+       "consigne": "Choisis le bon signe à la fin de chaque phrase.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Comment tu t'appelles",
+          "options": [
+           ".",
+           "?"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Je m'appelle Rivo",
+          "options": [
+           ".",
+           "?"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Tu viens samedi",
+          "options": [
+           ".",
+           "?"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Il fait beau aujourd'hui",
+          "options": [
+           ".",
+           "?"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         1,
+         0,
+         1,
+         0
+        ]
+       },
+       "corrige": "Comment tu t'appelles ? · Je m'appelle Rivo. · Tu viens samedi ? · Il fait beau aujourd'hui.",
+       "correction": "<ol><li>Comment tu t&#x27;appelles ?.</li><li>Je m&#x27;appelle Rivo.</li><li>Tu viens samedi ?.</li><li>Il fait beau aujourd&#x27;hui.</li></ol>"
+      },
+      {
+       "id": "l3-e6",
+       "titre": "Je tape avec les accents",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Le garçon va à l'école. Sa mère prépare le thé.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 10
+       },
+       "corrige": "Il fallait 10 mots justes. ç = touche 9, à = 0, è = 7, é = 2.",
+       "correction": "<ol><li>Il fallait 10 mots justes. ç = touche 9, à = 0, è = 7, é = 2.</li></ol>"
+      },
+      {
+       "id": "ev3-e3",
+       "titre": "Les accents (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Les accents se cachent en haut du clavier, sur les touches des chiffres. Dis le mot à voix basse : entends-tu « é » ou « è » ?</p>",
+       "consigne": "Complète les mots avec é, è ou ç, puis écris le bon chiffre.",
+       "type": "trous",
+       "data": {
+        "texte": "l'[]cole · ma m[]re · un gar[]on<br>Pour taper é, j'appuie sur la touche []"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "é"
+         ],
+         [
+          "è"
+         ],
+         [
+          "ç"
+         ],
+         [
+          "2"
+         ]
+        ],
+        "strict": true
+       },
+       "corrige": "l'école · ma mère · un garçon · é = touche 2.",
+       "chapitre": "Leçon 3 · Accents et ponctuation",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"6\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"6\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"12.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"21\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"21\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"27.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"36\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"36\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"42.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"51\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"51\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"57.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"66\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"66\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"72.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"81\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"81\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"87.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"96\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"96\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"111\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"111\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"117.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"126\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"126\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"132.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><rect x=\"141\" y=\"10\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"141\" y=\"26\" width=\"13\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"147.5\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\"></text><text x=\"24\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">é</text><text x=\"60\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">è</text><text x=\"96\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ç</text><text x=\"132\" y=\"68\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">à</text><text x=\"80\" y=\"92\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">où se cachent-ils ?</text></svg>",
+       "correction": "<ol><li>l&#x27;école.</li><li>ma mère.</li><li>un garçon.</li><li>é = touche 2.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Les accents se cachent en haut du clavier, sur les touches des chiffres. Dis le mot à voix basse : entends-tu « é » ou « è » ?</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 10 · Les touches spéciales",
+     "icone": "⌨️",
+     "lecon": "<p><kbd>Échap</kbd> annule ou ferme un petit menu. <kbd>Tab ↹</kbd> va à la case suivante. Les <b>flèches</b> <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> déplacent le curseur. <kbd>Ctrl</kbd> sert aux raccourcis (Ctrl + S…).</p><p><kbd>Verr Num</kbd> allume le <b>pavé numérique</b> (les chiffres à droite du clavier) : s'il est éteint, les chiffres ne s'écrivent pas !</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "l10-e1",
+       "titre": "Quelle touche ?",
+       "consigne": "Relie chaque touche à ce qu'elle fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Échap",
+         "Tab",
+         "←",
+         "Verr Num",
+         "Ctrl"
+        ],
+        "droite": [
+         "annuler, fermer un menu",
+         "aller à la case suivante",
+         "déplacer le curseur à gauche",
+         "allumer les chiffres de droite",
+         "faire des raccourcis"
+        ]
+       },
+       "solution": {
+        "Échap": "annuler, fermer un menu",
+        "Tab": "aller à la case suivante",
+        "←": "déplacer le curseur à gauche",
+        "Verr Num": "allumer les chiffres de droite",
+        "Ctrl": "faire des raccourcis"
+       },
+       "corrige": "Échap → annuler · Tab → case suivante · ← → curseur à gauche · Verr Num → chiffres de droite · Ctrl → raccourcis.",
+       "correction": "<ol><li>Échap → annuler.</li><li>Tab → case suivante.</li><li>← → curseur à gauche.</li><li>Verr Num → chiffres de droite.</li><li>Ctrl → raccourcis.</li></ol>"
+      },
+      {
+       "id": "l10-e2",
+       "titre": "Les chiffres ne s'écrivent pas !",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Je tape 1904 avec les chiffres de droite et rien ne s'écrit. J'appuie sur…",
+          "options": [
+           "Verr Num",
+           "Échap",
+           "Entrée"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Un petit menu est ouvert et je veux le fermer. J'appuie sur…",
+          "options": [
+           "Échap",
+           "Maj",
+           "Espace"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Verr Num · Échap.",
+       "correction": "<ol><li>Verr Num.</li><li>Échap.</li></ol>"
+      },
+      {
+       "id": "l10-e3",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Les flèches déplacent le curseur.",
+         "Tab efface tout le texte.",
+         "Ctrl + S enregistre.",
+         "Échap éteint l'ordinateur."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Faux (Tab va à la case suivante) · Vrai · Faux (Échap annule ou ferme un menu).",
+       "correction": "<ol><li>Vrai.</li><li>Faux (Tab va à la case suivante).</li><li>Vrai.</li><li>Faux (Échap annule ou ferme un menu).</li></ol>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "num": 3,
+   "titre": "Mes dossiers et mes fichiers",
+   "icone": "📁",
+   "parties": [
+    {
+     "titre": "Leçon 4 · Mon dossier sur le Bureau",
+     "icone": "📁",
+     "lecon": "<p>Le <b>Bureau</b>, c'est l'écran de départ de l'ordinateur. Pour créer un dossier : <b>clic droit</b> sur le Bureau → <b>Nouveau</b> → <b>Dossier</b>, j'écris son nom puis j'appuie sur <kbd>Entrée</kbd>.</p><p>Un <b>dossier</b> 📁 est comme une boîte : il range des <b>fichiers</b> 📄 (dessins, textes…) et même d'autres dossiers. Un fichier, lui, ne contient pas de dossier.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(6,8) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"23.1\" y=\"45.800000000000004\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Bureau</text><g transform=\"translate(62,8) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"79.1\" y=\"45.800000000000004\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Mon dossier</text><g transform=\"translate(118,48) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"135.1\" y=\"85.80000000000001\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">?</text><path d=\"M44 22 h14 M98 22 h8 v38 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M53 18 l5 4 l-5 4 M110 56 l5 4 l-5 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"152\" cy=\"50\" r=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M148 50 h8 M152 46 v8\" stroke=\"#111\" stroke-width=\"1.8\"/></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l4-e1",
+       "titre": "Créer un dossier",
+       "consigne": "Remets les étapes dans l'ordre (1 = la première).",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "appuyer sur Entrée",
+         "choisir Dossier",
+         "faire un clic droit sur le Bureau",
+         "écrire le nom du dossier",
+         "choisir Nouveau"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "faire un clic droit sur le Bureau",
+         "choisir Nouveau",
+         "choisir Dossier",
+         "écrire le nom du dossier",
+         "appuyer sur Entrée"
+        ]
+       },
+       "corrige": "1 clic droit sur le Bureau · 2 Nouveau · 3 Dossier · 4 écrire le nom · 5 Entrée.",
+       "correction": "<ol><li>1 clic droit sur le Bureau.</li><li>2 Nouveau.</li><li>3 Dossier.</li><li>4 écrire le nom.</li><li>5 Entrée.</li></ol>"
+      },
+      {
+       "id": "l4-e2",
+       "titre": "Dossier ou fichier ?",
+       "consigne": "Range chaque nom : est-ce un dossier ou un fichier ?",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "📁 Dossier",
+         "📄 Fichier"
+        ],
+        "items": [
+         "Mes images",
+         "dessin.png",
+         "Exercices",
+         "lettre.odt",
+         "chanson.mp3",
+         "Documents"
+        ]
+       },
+       "solution": {
+        "Mes images": "📁 Dossier",
+        "dessin.png": "📄 Fichier",
+        "Exercices": "📁 Dossier",
+        "lettre.odt": "📄 Fichier",
+        "chanson.mp3": "📄 Fichier",
+        "Documents": "📁 Dossier"
+       },
+       "corrige": "Les fichiers ont souvent un point et une extension (.png, .odt, .mp3). Dossiers : Mes images, Exercices, Documents.",
+       "correction": "<ol><li>Les fichiers ont souvent un point et une extension (.png, .odt, .mp3).</li><li>Dossiers : Mes images, Exercices, Documents.</li></ol>"
+      },
+      {
+       "id": "l4-e3",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase : vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Un dossier peut contenir d'autres dossiers.",
+         "Un fichier peut contenir un dossier.",
+         "Le Bureau est l'écran de départ.",
+         "Pour créer un dossier, je commence par un clic droit."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        true
+       ],
+       "corrige": "Vrai · Faux · Vrai · Vrai.",
+       "correction": "<ol><li>Vrai.</li><li>Faux.</li><li>Vrai.</li><li>Vrai.</li></ol>"
+      },
+      {
+       "id": "l4-e4",
+       "titre": "Ranger dans le bon dossier",
+       "consigne": "Range chaque fichier dans le bon dossier.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "📁 Images",
+         "📁 Musique",
+         "📁 Textes"
+        ],
+        "items": [
+         "soleil.png",
+         "chanson.mp3",
+         "poeme.odt",
+         "chat.jpg",
+         "lettre.txt",
+         "danse.mp3"
+        ]
+       },
+       "solution": {
+        "soleil.png": "📁 Images",
+        "chanson.mp3": "📁 Musique",
+        "poeme.odt": "📁 Textes",
+        "chat.jpg": "📁 Images",
+        "lettre.txt": "📁 Textes",
+        "danse.mp3": "📁 Musique"
+       },
+       "corrige": "Images : soleil.png, chat.jpg · Musique : chanson.mp3, danse.mp3 · Textes : poeme.odt, lettre.txt.",
+       "correction": "<ol><li>Images : soleil.png, chat.jpg.</li><li>Musique : chanson.mp3, danse.mp3.</li><li>Textes : poeme.odt, lettre.txt.</li></ol>"
+      },
+      {
+       "id": "l4-e5",
+       "titre": "Le dossier",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour entrer dans un dossier, je fais…",
+          "options": [
+           "un double-clic",
+           "un clic droit",
+           "Suppr"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour créer un dossier, je commence par…",
+          "options": [
+           "un clic droit sur le Bureau",
+           "éteindre l'écran",
+           "Ctrl + Z"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Un dossier ressemble à…",
+          "options": [
+           "une boîte qui range des fichiers",
+           "une imprimante",
+           "une souris"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "double-clic · clic droit sur le Bureau · une boîte qui range des fichiers.",
+       "correction": "<ol><li>double-clic.</li><li>clic droit sur le Bureau.</li><li>une boîte qui range des fichiers.</li></ol>"
+      },
+      {
+       "id": "l4-e6",
+       "titre": "Le bon nom de dossier",
+       "consigne": "Écris un bon nom pour chaque dossier.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Le dossier où je range mes dessins s'appelle souvent… (I…)"
+         },
+         {
+          "kind": "champ",
+          "q": "Le dossier où je range mes chansons : M…"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "Images",
+          "Dessins",
+          "Mes images"
+         ],
+         [
+          "Musique",
+          "Musiques",
+          "Ma musique"
+         ]
+        ]
+       },
+       "corrige": "Images (ou Dessins) · Musique.",
+       "correction": "<ol><li>Images (ou Dessins).</li><li>Musique.</li></ol>"
+      },
+      {
+       "id": "ev4-e6",
+       "titre": "Créer le dossier Jeux (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Avant de créer un dossier, il faut entrer dans le bon dossier. Comment entre-t-on dans un dossier ?</p>",
+       "consigne": "Va dans <b>Mon dossier</b> et crée un dossier <b>Jeux</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "lettre.txt": null
+           }
+          }
+         }
+        },
+        "corbeille": {}
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Jeux",
+          "dossier": true
+         }
+        ]
+       },
+       "corrige": "Bureau → double-clic sur Mon dossier → Nouveau dossier → Jeux.",
+       "chapitre": "Leçon 4 · Mon dossier sur le Bureau",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(6,8) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"23.1\" y=\"45.800000000000004\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Bureau</text><g transform=\"translate(62,8) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"79.1\" y=\"45.800000000000004\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Mon dossier</text><g transform=\"translate(118,48) scale(0.9)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"135.1\" y=\"85.80000000000001\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">?</text><path d=\"M44 22 h14 M98 22 h8 v38 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M53 18 l5 4 l-5 4 M110 56 l5 4 l-5 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"152\" cy=\"50\" r=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M148 50 h8 M152 46 v8\" stroke=\"#111\" stroke-width=\"1.8\"/></svg>",
+       "ordinateur": "Sur le Bureau : ouvre « Mon dossier » (ou crée-le), puis clic droit → Nouveau → Dossier → « Jeux ». Coche : ☐",
+       "tablette": "Dans l'application Fichiers, crée un dossier « Jeux ». Coche : ☐",
+       "correction": "<ol><li>Bureau → double-clic sur Mon dossier → Nouveau dossier → Jeux.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Avant de créer un dossier, il faut entrer dans le bon dossier. Comment entre-t-on dans un dossier ?</p>"
+      },
+      {
+       "id": "dv4-e6",
+       "titre": "Le dossier Dessins",
+       "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier, puis <b>Nouveau dossier</b>, j'écris son nom. Pour entrer dans un dossier : double-clic.</p>",
+       "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Images</b> et crée un dossier <b>Dessins</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "poeme.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {}
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Images/Dessins",
+          "dossier": true
+         }
+        ]
+       },
+       "corrige": "Bureau → Mon dossier → Images → Nouveau dossier → Dessins.",
+       "correction": "<ol><li>Bureau → Mon dossier → Images → Nouveau dossier → Dessins.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pour créer un dossier : je vais dans le bon dossier, puis Nouveau dossier, j&#x27;écris son nom. Pour entrer dans un dossier : double-clic.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 5 · Enregistrer et rouvrir",
+     "icone": "💾",
+     "lecon": "<p>J'<b>enregistre</b> souvent avec <kbd>Ctrl</kbd> + <kbd>S</kbd>. La première fois, l'ordinateur demande <b>où</b> ranger le fichier (mon dossier) et <b>quel nom</b> lui donner.</p><p>Un <b>bon nom</b> est court, dit ce qu'il y a dedans, sans espace : <i>ma-recette</i>, <i>devoir-maths</i>. Pour <b>rouvrir</b> : double-clic sur le fichier, ou <kbd>Ctrl</kbd> + <kbd>O</kbd>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"27\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">recette-gateau</text><circle cx=\"27\" cy=\"78\" r=\"10\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M22 78 l4 4 l7 -8\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(110,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"123\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">aaaa</text><circle cx=\"123\" cy=\"78\" r=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M118 73 l10 10 M128 73 l-10 10\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"75\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l5-e1",
+       "titre": "Les raccourcis",
+       "consigne": "Complète avec la bonne lettre.",
+       "type": "trous",
+       "data": {
+        "texte": "Enregistrer : Ctrl + [] · Ouvrir : Ctrl + [] · Imprimer : Ctrl + []"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "s"
+         ],
+         [
+          "o"
+         ],
+         [
+          "p"
+         ]
+        ]
+       },
+       "corrige": "Ctrl + S enregistrer · Ctrl + O ouvrir · Ctrl + P imprimer.",
+       "correction": "<ol><li>Ctrl + S enregistrer.</li><li>Ctrl + O ouvrir.</li><li>Ctrl + P imprimer.</li></ol>"
+      },
+      {
+       "id": "l5-e2",
+       "titre": "Bon nom ou mauvais nom ?",
+       "consigne": "Range chaque nom de fichier.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Bon nom",
+         "Mauvais nom"
+        ],
+        "items": [
+         "ma-recette",
+         "Document1",
+         "devoir-maths",
+         "Sans nom 1",
+         "poeme-maman",
+         "aaaa"
+        ]
+       },
+       "solution": {
+        "ma-recette": "Bon nom",
+        "Document1": "Mauvais nom",
+        "devoir-maths": "Bon nom",
+        "Sans nom 1": "Mauvais nom",
+        "poeme-maman": "Bon nom",
+        "aaaa": "Mauvais nom"
+       },
+       "corrige": "Bons noms : ma-recette, devoir-maths, poeme-maman (on sait ce qu'il y a dedans). Document1, Sans nom 1 et aaaa ne disent rien.",
+       "correction": "<ol><li>Bons noms : ma-recette, devoir-maths, poeme-maman (on sait ce qu&#x27;il y a dedans).</li><li>Document1, Sans nom 1 et aaaa ne disent rien.</li></ol>"
+      },
+      {
+       "id": "l5-e3",
+       "titre": "Enregistrer, pourquoi ?",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "La première fois que j'enregistre, je dois choisir…",
+          "options": [
+           "l'endroit et le nom",
+           "la couleur de l'écran",
+           "la taille de la souris"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "J'ai enregistré, puis le courant coupe. Mon travail…",
+          "options": [
+           "est gardé",
+           "est perdu"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour rouvrir un fichier, je peux…",
+          "options": [
+           "faire un double-clic dessus",
+           "éteindre l'ordinateur",
+           "appuyer sur Espace"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "L'endroit et le nom · gardé, car il était enregistré · double-clic sur le fichier.",
+       "correction": "<ol><li>L&#x27;endroit et le nom.</li><li>gardé, car il était enregistré.</li><li>double-clic sur le fichier.</li></ol>"
+      },
+      {
+       "id": "l5-e4",
+       "titre": "Enregistrer",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "cliquer sur Enregistrer",
+         "écrire le nom du fichier",
+         "appuyer sur Ctrl + S",
+         "choisir mon dossier"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "appuyer sur Ctrl + S",
+         "choisir mon dossier",
+         "écrire le nom du fichier",
+         "cliquer sur Enregistrer"
+        ]
+       },
+       "corrige": "1 Ctrl + S · 2 choisir mon dossier · 3 écrire le nom · 4 Enregistrer.",
+       "correction": "<ol><li>1 Ctrl + S.</li><li>2 choisir mon dossier.</li><li>3 écrire le nom.</li><li>4 Enregistrer.</li></ol>"
+      },
+      {
+       "id": "l5-e5",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "J'enregistre souvent pour ne pas perdre mon travail.",
+         "Un bon nom de fichier est très long avec beaucoup d'espaces.",
+         "Ctrl + O sert à ouvrir un fichier.",
+         "Après Ctrl + S, mon travail est gardé même si le courant coupe."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        true
+       ],
+       "corrige": "Vrai · Faux (court, sans espace) · Vrai · Vrai.",
+       "correction": "<ol><li>Vrai.</li><li>Faux (court, sans espace).</li><li>Vrai.</li><li>Vrai.</li></ol>"
+      },
+      {
+       "id": "l5-e6",
+       "titre": "Le bon raccourci",
+       "consigne": "Relie chaque action à son raccourci.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Enregistrer",
+         "Ouvrir",
+         "Imprimer",
+         "Annuler"
+        ],
+        "droite": [
+         "Ctrl + S",
+         "Ctrl + O",
+         "Ctrl + P",
+         "Ctrl + Z"
+        ]
+       },
+       "solution": {
+        "Enregistrer": "Ctrl + S",
+        "Ouvrir": "Ctrl + O",
+        "Imprimer": "Ctrl + P",
+        "Annuler": "Ctrl + Z"
+       },
+       "corrige": "Enregistrer → Ctrl + S · Ouvrir → Ctrl + O · Imprimer → Ctrl + P · Annuler → Ctrl + Z.",
+       "correction": "<ol><li>Enregistrer → Ctrl + S.</li><li>Ouvrir → Ctrl + O.</li><li>Imprimer → Ctrl + P.</li><li>Annuler → Ctrl + Z.</li></ol>"
+      },
+      {
+       "id": "ev5-e7",
+       "titre": "Le bon nom de fichier (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Imagine que tu cherches ton fichier dans un mois. Quel nom t&#x27;aide à savoir tout de suite ce qu&#x27;il y a dedans ?</p>",
+       "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Bon nom",
+         "Mauvais nom"
+        ],
+        "items": [
+         "dessin-maison",
+         "Document1",
+         "poeme-ecole",
+         "zzzz"
+        ]
+       },
+       "solution": {
+        "dessin-maison": "Bon nom",
+        "Document1": "Mauvais nom",
+        "poeme-ecole": "Bon nom",
+        "zzzz": "Mauvais nom"
+       },
+       "corrige": "Bons noms : dessin-maison, poeme-ecole. Mauvais : Document1, zzzz (ils ne disent pas ce qu'il y a dedans).",
+       "chapitre": "Leçon 5 · Enregistrer et rouvrir",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"27\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">recette-gateau</text><circle cx=\"27\" cy=\"78\" r=\"10\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M22 78 l4 4 l7 -8\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(110,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"123\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">aaaa</text><circle cx=\"123\" cy=\"78\" r=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M118 73 l10 10 M128 73 l-10 10\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"75\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>",
+       "correction": "<ol><li>Bons noms : dessin-maison, poeme-ecole.</li><li>Mauvais : Document1, zzzz (ils ne disent pas ce qu&#x27;il y a dedans).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Imagine que tu cherches ton fichier dans un mois. Quel nom t&#x27;aide à savoir tout de suite ce qu&#x27;il y a dedans ?</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 6 · Renommer, déplacer, supprimer",
+     "icone": "✏️",
+     "lecon": "<p><b>Renommer</b> : clic droit sur le fichier → <b>Renommer</b> (ou touche <kbd>F2</kbd>). <b>Déplacer</b> : je <b>glisse</b> le fichier sur le dossier. <b>Supprimer</b> : touche <kbd>Suppr</kbd>, le fichier va dans la <b>Corbeille</b> 🗑️.</p><p>Je me suis trompé ? J'ouvre la Corbeille et je clique sur <b>Restaurer</b>. Attention : si on <b>vide</b> la Corbeille, c'est perdu pour toujours.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 30 h40 l-4 56 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M10 30 h48 M26 30 v-6 h16 v6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M26 40 v38 M34 40 v38 M42 40 v38\" stroke=\"#111\" stroke-width=\"1.2\"/><g transform=\"translate(40,4) scale(0.8)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><path d=\"M66 20 q20 -14 40 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M100 18 l7 7 l-9 2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><g transform=\"translate(110,38) scale(1.0)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"129.0\" y=\"80.0\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Textes</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l6-e1",
+       "titre": "Comment faire ?",
+       "consigne": "Relie chaque action à la façon de la faire.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Renommer",
+         "Déplacer",
+         "Supprimer",
+         "Récupérer un fichier supprimé"
+        ],
+        "droite": [
+         "clic droit puis « Renommer » (ou F2)",
+         "glisser le fichier sur le dossier",
+         "touche Suppr",
+         "ouvrir la Corbeille puis « Restaurer »"
+        ]
+       },
+       "solution": {
+        "Renommer": "clic droit puis « Renommer » (ou F2)",
+        "Déplacer": "glisser le fichier sur le dossier",
+        "Supprimer": "touche Suppr",
+        "Récupérer un fichier supprimé": "ouvrir la Corbeille puis « Restaurer »"
+       },
+       "corrige": "Renommer → clic droit « Renommer » (F2) · Déplacer → glisser · Supprimer → Suppr · Récupérer → Corbeille, « Restaurer ».",
+       "correction": "<ol><li>Renommer → clic droit « Renommer » (F2).</li><li>Déplacer → glisser.</li><li>Supprimer → Suppr.</li><li>Récupérer → Corbeille, « Restaurer ».</li></ol>"
+      },
+      {
+       "id": "l6-e2",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase : vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Un fichier supprimé va d'abord dans la Corbeille.",
+         "Si je vide la Corbeille, je peux encore récupérer le fichier.",
+         "La touche F2 sert à renommer.",
+         "Pour déplacer un fichier, je fais un double-clic."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Faux (perdu pour toujours) · Vrai · Faux (on glisse).",
+       "correction": "<ol><li>Vrai.</li><li>Faux (perdu pour toujours).</li><li>Vrai.</li><li>Faux (on glisse).</li></ol>"
+      },
+      {
+       "id": "l6-e3",
+       "titre": "La bonne touche",
+       "consigne": "Écris la réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Quelle touche permet de renommer un fichier choisi ?"
+         },
+         {
+          "kind": "champ",
+          "q": "Quelle touche envoie un fichier à la Corbeille ?"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "F2"
+         ],
+         [
+          "Suppr",
+          "Supprimer",
+          "Del",
+          "Delete"
+         ]
+        ]
+       },
+       "corrige": "F2 pour renommer · Suppr pour supprimer.",
+       "correction": "<ol><li>F2 pour renommer.</li><li>Suppr pour supprimer.</li></ol>"
+      },
+      {
+       "id": "l6-e4",
+       "titre": "Récupérer un fichier",
+       "consigne": "Remets les étapes dans l'ordre pour récupérer un fichier supprimé.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "cliquer sur Restaurer",
+         "ouvrir la Corbeille",
+         "choisir le fichier"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "ouvrir la Corbeille",
+         "choisir le fichier",
+         "cliquer sur Restaurer"
+        ]
+       },
+       "corrige": "1 ouvrir la Corbeille · 2 choisir le fichier · 3 Restaurer.",
+       "correction": "<ol><li>1 ouvrir la Corbeille.</li><li>2 choisir le fichier.</li><li>3 Restaurer.</li></ol>"
+      },
+      {
+       "id": "l6-e5",
+       "titre": "Renommer, déplacer ou supprimer ?",
+       "consigne": "Range chaque phrase.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Renommer",
+         "Déplacer",
+         "Supprimer"
+        ],
+        "items": [
+         "changer le nom",
+         "glisser vers un dossier",
+         "touche Suppr",
+         "touche F2",
+         "mettre dans un autre dossier",
+         "envoyer à la Corbeille"
+        ]
+       },
+       "solution": {
+        "changer le nom": "Renommer",
+        "glisser vers un dossier": "Déplacer",
+        "touche Suppr": "Supprimer",
+        "touche F2": "Renommer",
+        "mettre dans un autre dossier": "Déplacer",
+        "envoyer à la Corbeille": "Supprimer"
+       },
+       "corrige": "Renommer : changer le nom, F2 · Déplacer : glisser, autre dossier · Supprimer : Suppr, Corbeille.",
+       "correction": "<ol><li>Renommer : changer le nom, F2.</li><li>Déplacer : glisser, autre dossier.</li><li>Supprimer : Suppr, Corbeille.</li></ol>"
+      },
+      {
+       "id": "l6-e6",
+       "titre": "Attention à la Corbeille",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "J'ai supprimé mon dessin par erreur. Je vais…",
+          "options": [
+           "dans la Corbeille et je restaure",
+           "pleurer, il est perdu",
+           "éteindre l'ordinateur"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Quand on vide la Corbeille, les fichiers…",
+          "options": [
+           "sont perdus pour toujours",
+           "reviennent sur le Bureau"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Corbeille → Restaurer · perdus pour toujours.",
+       "correction": "<ol><li>Corbeille → Restaurer.</li><li>perdus pour toujours.</li></ol>"
+      },
+      {
+       "id": "ev6-e8",
+       "titre": "Je range et je répare (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Un fichier supprimé n&#x27;est pas encore perdu : où attend-il ? Et pour changer un fichier de place, quel bouton utilises-tu ?</p>",
+       "consigne": "1. Le fichier <b>poeme.txt</b> a été supprimé par erreur : récupère-le. 2. Déplace <b>dessin.png</b> de <b>Textes</b> vers <b>Images</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "dessin.png": null
+           }
+          }
+         }
+        },
+        "corbeille": {
+         "poeme.txt": "Bureau/Mon dossier/Textes"
+        }
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Textes/poeme.txt"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Images/dessin.png"
+         },
+         {
+          "absent": "Bureau/Mon dossier/Textes/dessin.png"
+         }
+        ]
+       },
+       "corrige": "Corbeille → poeme.txt → Restaurer · dessin.png → Déplacer vers → Images.",
+       "chapitre": "Leçon 6 · Renommer, déplacer, supprimer",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 30 h40 l-4 56 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M10 30 h48 M26 30 v-6 h16 v6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M26 40 v38 M34 40 v38 M42 40 v38\" stroke=\"#111\" stroke-width=\"1.2\"/><g transform=\"translate(40,4) scale(0.8)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><path d=\"M66 20 q20 -14 40 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M100 18 l7 7 l-9 2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><g transform=\"translate(110,38) scale(1.0)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"129.0\" y=\"80.0\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Textes</text></svg>",
+       "ordinateur": "Supprime un fichier, puis va dans la Corbeille → clic droit → Restaurer. Ensuite, glisse un fichier dans un autre dossier. Coche : ☐",
+       "tablette": "Dans Fichiers : supprime une photo puis récupère-la, et déplace-la dans un dossier. Coche : ☐",
+       "correction": "<ol><li>Corbeille → poeme.txt → Restaurer.</li><li>dessin.png → Déplacer vers → Images.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un fichier supprimé n&#x27;est pas encore perdu : où attend-il ? Et pour changer un fichier de place, quel bouton utilises-tu ?</p>"
+      },
+      {
+       "id": "dv6-e8",
+       "titre": "Je range",
+       "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : choisir le fichier puis Déplacer vers… <b>Récupérer</b> un fichier supprimé : ouvrir la Corbeille, choisir le fichier, puis Restaurer.</p>",
+       "consigne": "1. Renomme le fichier <b>liste-courses</b> en <b>courses</b> et déplace-le dans <b>Exercices</b>. 2. Le dessin <b>soleil.png</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "liste-courses.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {
+         "soleil.png": "Bureau/Mon dossier/Images"
+        }
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Exercices/courses.txt"
+         },
+         {
+          "absent": "Bureau/Mon dossier/Textes/liste-courses.txt"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Images/soleil.png"
+         }
+        ]
+       },
+       "corrige": "liste-courses → Renommer → courses, puis Déplacer vers → Exercices. Corbeille → soleil.png → Restaurer.",
+       "correction": "<ol><li>liste-courses → Renommer → courses, puis Déplacer vers → Exercices.</li><li>Corbeille → soleil.png → Restaurer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Renommer : choisir le fichier puis Renommer. Déplacer : choisir le fichier puis Déplacer vers… Récupérer un fichier supprimé : ouvrir la Corbeille, choisir le fichier, puis Restaurer.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "num": 4,
+   "titre": "Copier-coller, images et grande révision",
+   "icone": "🖼️",
+   "parties": [
+    {
+     "titre": "Leçon 7 · Copier-coller et mise en forme",
+     "icone": "📋",
+     "lecon": "<p>D'abord je <b>sélectionne</b> le texte (je le surligne avec la souris). Puis : <kbd>Ctrl</kbd>+<kbd>C</kbd> <b>copier</b>, <kbd>Ctrl</kbd>+<kbd>X</kbd> <b>couper</b>, <kbd>Ctrl</kbd>+<kbd>V</kbd> <b>coller</b>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> <b>annuler</b> ma dernière action.</p><p>Dans Writer, je mets en forme : <b>G</b> = gras, <i>I</i> = italique, <u>S</u> = souligné, je change la <b>taille</b>, la <b>couleur</b>, et je <b>centre</b> un titre.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"34\" width=\"40\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"50\" width=\"40\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"30.0\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Ctrl</text><text x=\"60\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">+</text><rect x=\"76\" y=\"34\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"50\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"88.0\" y=\"48\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><text x=\"114\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">=</text><rect x=\"128\" y=\"30\" width=\"26\" height=\"28\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"133\" y=\"30\" width=\"16\" height=\"9\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><rect x=\"132\" y=\"45\" width=\"18\" height=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"80\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">quelle lettre ?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l7-e1",
+       "titre": "Les raccourcis magiques",
+       "consigne": "Relie chaque raccourci à ce qu'il fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Ctrl + C",
+         "Ctrl + V",
+         "Ctrl + X",
+         "Ctrl + Z"
+        ],
+        "droite": [
+         "copier",
+         "coller",
+         "couper",
+         "annuler"
+        ]
+       },
+       "solution": {
+        "Ctrl + C": "copier",
+        "Ctrl + V": "coller",
+        "Ctrl + X": "couper",
+        "Ctrl + Z": "annuler"
+       },
+       "corrige": "Ctrl+C copier · Ctrl+V coller · Ctrl+X couper · Ctrl+Z annuler.",
+       "correction": "<ol><li>Ctrl+C copier.</li><li>Ctrl+V coller.</li><li>Ctrl+X couper.</li><li>Ctrl+Z annuler.</li></ol>"
+      },
+      {
+       "id": "l7-e2",
+       "titre": "Copier-coller",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "appuyer sur Ctrl + V",
+         "sélectionner le texte",
+         "cliquer à l'endroit où je veux le mettre",
+         "appuyer sur Ctrl + C"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "sélectionner le texte",
+         "appuyer sur Ctrl + C",
+         "cliquer à l'endroit où je veux le mettre",
+         "appuyer sur Ctrl + V"
+        ]
+       },
+       "corrige": "1 sélectionner · 2 Ctrl + C · 3 cliquer où je veux · 4 Ctrl + V.",
+       "correction": "<ol><li>1 sélectionner.</li><li>2 Ctrl + C.</li><li>3 cliquer où je veux.</li><li>4 Ctrl + V.</li></ol>"
+      },
+      {
+       "id": "l7-e3",
+       "titre": "Dans Writer",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Le bouton G sert à…",
+          "options": [
+           "mettre en gras",
+           "grossir l'image",
+           "garder le fichier"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour mettre un titre au milieu de la ligne, je clique sur…",
+          "options": [
+           "Centrer",
+           "Gras",
+           "Souligner"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Avant de copier ou de mettre en gras, je dois…",
+          "options": [
+           "sélectionner le texte",
+           "éteindre l'ordinateur",
+           "fermer Writer"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "G = gras · Centrer · toujours sélectionner d'abord.",
+       "correction": "<ol><li>G = gras.</li><li>Centrer.</li><li>toujours sélectionner d&#x27;abord.</li></ol>"
+      },
+      {
+       "id": "l7-e4",
+       "titre": "Couper ou copier ?",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Je veux le même mot à deux endroits. J'utilise…",
+          "options": [
+           "Copier (Ctrl + C)",
+           "Couper (Ctrl + X)"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Je veux déplacer une phrase plus bas. J'utilise…",
+          "options": [
+           "Copier (Ctrl + C)",
+           "Couper (Ctrl + X)"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Je me suis trompé. Pour revenir en arrière…",
+          "options": [
+           "Ctrl + Z",
+           "Ctrl + V",
+           "Ctrl + S"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         1,
+         0
+        ]
+       },
+       "corrige": "Copier · Couper · Ctrl + Z.",
+       "correction": "<ol><li>Copier.</li><li>Couper.</li><li>Ctrl + Z.</li></ol>"
+      },
+      {
+       "id": "l7-e5",
+       "titre": "La mise en forme",
+       "consigne": "Relie chaque bouton à ce qu'il fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "G",
+         "I",
+         "S",
+         "Centrer"
+        ],
+        "droite": [
+         "gras",
+         "italique",
+         "souligné",
+         "au milieu de la ligne"
+        ]
+       },
+       "solution": {
+        "G": "gras",
+        "I": "italique",
+        "S": "souligné",
+        "Centrer": "au milieu de la ligne"
+       },
+       "corrige": "G gras · I italique · S souligné · Centrer au milieu.",
+       "correction": "<ol><li>G gras.</li><li>I italique.</li><li>S souligné.</li><li>Centrer au milieu.</li></ol>"
+      },
+      {
+       "id": "l7-e6",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Avant de mettre en gras, je sélectionne le texte.",
+         "Ctrl + V sert à copier.",
+         "Couper puis coller déplace le texte.",
+         "Un titre est souvent centré et plus grand."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        true
+       ],
+       "corrige": "Vrai · Faux (Ctrl + V colle) · Vrai · Vrai.",
+       "correction": "<ol><li>Vrai.</li><li>Faux (Ctrl + V colle).</li><li>Vrai.</li><li>Vrai.</li></ol>"
+      },
+      {
+       "id": "ev7-e9",
+       "titre": "Les raccourcis (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Pense au mot : &lt;b&gt;S&lt;/b&gt; comme &lt;b&gt;S&lt;/b&gt;auver, &lt;b&gt;C&lt;/b&gt; comme &lt;b&gt;C&lt;/b&gt;opier. Pour coller, c&#x27;est la lettre juste à côté de C.</p>",
+       "consigne": "Écris la bonne lettre.",
+       "type": "trous",
+       "data": {
+        "texte": "Ctrl + [] = enregistrer · Ctrl + [] = copier · Ctrl + [] = coller"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "s"
+         ],
+         [
+          "c"
+         ],
+         [
+          "v"
+         ]
+        ],
+        "strict": false
+       },
+       "corrige": "S enregistrer · C copier · V coller.",
+       "chapitre": "Leçon 7 · Copier-coller et mise en forme",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"34\" width=\"40\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"50\" width=\"40\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"30.0\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Ctrl</text><text x=\"60\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">+</text><rect x=\"76\" y=\"34\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"50\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"88.0\" y=\"48\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><text x=\"114\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">=</text><rect x=\"128\" y=\"30\" width=\"26\" height=\"28\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"133\" y=\"30\" width=\"16\" height=\"9\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><rect x=\"132\" y=\"45\" width=\"18\" height=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"80\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">quelle lettre ?</text></svg>",
+       "correction": "<ol><li>S enregistrer.</li><li>C copier.</li><li>V coller.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pense au mot : &lt;b&gt;S&lt;/b&gt; comme &lt;b&gt;S&lt;/b&gt;auver, &lt;b&gt;C&lt;/b&gt; comme &lt;b&gt;C&lt;/b&gt;opier. Pour coller, c&#x27;est la lettre juste à côté de C.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 8 · Image, vitesse et bilan",
+     "icone": "🖼️",
+     "lecon": "<p>Pour mettre une <b>image</b> dans Writer : menu <b>Insertion</b> → <b>Image</b>, je choisis l'image dans mon dossier, puis <b>Ouvrir</b>. Je peux l'agrandir en tirant ses coins.</p><p>Pour taper <b>vite</b> : doigts sur la rangée de repos, je regarde l'<b>écran</b>, pas mes doigts. On va doucement d'abord : la vitesse vient avec l'entraînement.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"44\" y=\"4\" width=\"72\" height=\"92\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"80\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">MA FAMILLE</text><rect x=\"56\" y=\"32\" width=\"48\" height=\"34\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"66\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M60 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M74 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><circle cx=\"94\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M88 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M58 76 h44 M62 84 h36\" stroke=\"#b5b5b5\" stroke-width=\"3\"/><path d=\"M30 20 h10 M30 20 l4 -3 M30 20 l4 3\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"4\" y=\"23\" font-size=\"8\" fill=\"#111\">grand</text></svg>",
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"52\" r=\"32\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M46 52 v-22 M46 52 l14 8\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"52\" r=\"3\" fill=\"#111\"/><text x=\"46\" y=\"78\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2 min</text><rect x=\"92\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Z</text><rect x=\"114\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">É</text><rect x=\"136\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><rect x=\"92\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">U</text><rect x=\"114\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l8-e1",
+       "titre": "Insérer une image",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "cliquer sur Ouvrir",
+         "choisir Image",
+         "cliquer sur le menu Insertion",
+         "choisir l'image dans mon dossier"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "cliquer sur le menu Insertion",
+         "choisir Image",
+         "choisir l'image dans mon dossier",
+         "cliquer sur Ouvrir"
+        ]
+       },
+       "corrige": "1 Insertion · 2 Image · 3 choisir l'image · 4 Ouvrir.",
+       "correction": "<ol><li>1 Insertion.</li><li>2 Image.</li><li>3 choisir l&#x27;image.</li><li>4 Ouvrir.</li></ol>"
+      },
+      {
+       "id": "l8-e2",
+       "titre": "Ma vitesse",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Les enfants de Digital Kids apprennent le clavier. Ils tapent vite et bien.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 12
+       },
+       "corrige": "Il fallait 12 mots justes. Entraîne-toi encore : doigts sur la rangée de repos, yeux sur l'écran.",
+       "correction": "<ol><li>Il fallait 12 mots justes.</li><li>Entraîne-toi encore : doigts sur la rangée de repos, yeux sur l&#x27;écran.</li></ol>"
+      },
+      {
+       "id": "l8-e3",
+       "titre": "Bilan du niveau 1",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour enregistrer, je fais…",
+          "options": [
+           "Ctrl + S",
+           "Ctrl + Z",
+           "Ctrl + P"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour ouvrir un dossier…",
+          "options": [
+           "double-clic",
+           "clic droit",
+           "Suppr"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Le fichier supprimé va…",
+          "options": [
+           "dans la Corbeille",
+           "sur Internet",
+           "dans l'imprimante"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour écrire « é »…",
+          "options": [
+           "touche 2",
+           "touche 7",
+           "touche 0"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "Ctrl + S · double-clic · la Corbeille · touche 2.",
+       "correction": "<ol><li>Ctrl + S.</li><li>double-clic.</li><li>la Corbeille.</li><li>touche 2.</li></ol>"
+      },
+      {
+       "id": "l8-e4",
+       "titre": "Ma vitesse (2)",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Mon ordinateur a un clavier, une souris et un écran.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 12
+       },
+       "corrige": "Il fallait 12 mots justes. Doigts sur la rangée de repos, yeux sur l'écran.",
+       "correction": "<ol><li>Il fallait 12 mots justes.</li><li>Doigts sur la rangée de repos, yeux sur l&#x27;écran.</li></ol>"
+      },
+      {
+       "id": "l8-e5",
+       "titre": "L'image dans Writer",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Pour mettre une image, j'ouvre le menu…",
+          "options": [
+           "Insertion",
+           "Fichier",
+           "Aide"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour agrandir l'image, je tire…",
+          "options": [
+           "ses coins",
+           "le clavier",
+           "la souris par le fil"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Insertion · ses coins.",
+       "correction": "<ol><li>Insertion.</li><li>ses coins.</li></ol>"
+      },
+      {
+       "id": "l8-e6",
+       "titre": "Grand bilan",
+       "consigne": "Relie chaque raccourci à son action.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Ctrl + S",
+         "Ctrl + C",
+         "Ctrl + V",
+         "Ctrl + Z",
+         "Ctrl + P"
+        ],
+        "droite": [
+         "enregistrer",
+         "copier",
+         "coller",
+         "annuler",
+         "imprimer"
+        ]
+       },
+       "solution": {
+        "Ctrl + S": "enregistrer",
+        "Ctrl + C": "copier",
+        "Ctrl + V": "coller",
+        "Ctrl + Z": "annuler",
+        "Ctrl + P": "imprimer"
+       },
+       "corrige": "S enregistrer · C copier · V coller · Z annuler · P imprimer.",
+       "correction": "<ol><li>S enregistrer.</li><li>C copier.</li><li>V coller.</li><li>Z annuler.</li><li>P imprimer.</li></ol>"
+      },
+      {
+       "id": "ev8-e10",
+       "titre": "Mon affiche « MA FAMILLE » (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Une affiche se lit de loin, comme un panneau dans la rue. Qu&#x27;est-ce qui doit être en très grand ? Faut-il beaucoup de mots ?</p>",
+       "consigne": "Fabrique ton affiche « MA FAMILLE » avec les boutons, puis valide.",
+       "type": "affiche",
+       "data": {
+        "titre": "MA FAMILLE"
+       },
+       "solution": {
+        "regles": [
+         "grand_titre",
+         "image",
+         "peu_de_mots",
+         "centre"
+        ]
+       },
+       "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré.",
+       "chapitre": "Leçon 8 · Image, vitesse et bilan",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"44\" y=\"4\" width=\"72\" height=\"92\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"80\" y=\"24\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">MA FAMILLE</text><rect x=\"56\" y=\"32\" width=\"48\" height=\"34\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"66\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M60 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M74 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><circle cx=\"94\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M88 60 q6 -10 12 0\" fill=\"#fff\" stroke=\"#111\"/><path d=\"M58 76 h44 M62 84 h36\" stroke=\"#b5b5b5\" stroke-width=\"3\"/><path d=\"M30 20 h10 M30 20 l4 -3 M30 20 l4 3\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"4\" y=\"23\" font-size=\"8\" fill=\"#111\">grand</text></svg>",
+       "ordinateur": "Dans Writer : titre « MA FAMILLE » taille 28, en gras, centré ; une image ; une phrase courte. Enregistre-la « affiche-famille ».",
+       "tablette": "Dans Google Docs (ou une application de notes) : même affiche, l'image avec le bouton + → Image.",
+       "correction": "<ol><li>Grand titre en gras (28 ou plus).</li><li>une image.</li><li>1 ou 2 phrases courtes.</li><li>titre centré.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Une affiche se lit de loin, comme un panneau dans la rue. Qu&#x27;est-ce qui doit être en très grand ? Faut-il beaucoup de mots ?</p>"
+      },
+      {
+       "id": "ev8-e11",
+       "titre": "Test de vitesse (2 minutes) (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 D&#x27;abord les bons doigts et sans regarder le clavier. La vitesse viendra toute seule. Respire, ce n&#x27;est pas une course !</p>",
+       "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes.",
+       "type": "frappe",
+       "data": {
+        "texte": "Le zébu mange de l'herbe. Le chat dort au soleil.",
+        "duree": 120
+       },
+       "solution": {
+        "mots_cible": 15
+       },
+       "corrige": "15 mots justes ou plus en 2 minutes = 20/20.",
+       "chapitre": "Leçon 8 · Image, vitesse et bilan",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"52\" r=\"32\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M46 52 v-22 M46 52 l14 8\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"52\" r=\"3\" fill=\"#111\"/><text x=\"46\" y=\"78\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2 min</text><rect x=\"92\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Z</text><rect x=\"114\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">É</text><rect x=\"136\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><rect x=\"92\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">U</text><rect x=\"114\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text></svg>",
+       "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte. Nombre de mots : ……",
+       "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……",
+       "correction": "<ol><li>15 mots justes ou plus en 2 minutes = 20/20.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> D&#x27;abord les bons doigts et sans regarder le clavier. La vitesse viendra toute seule. Respire, ce n&#x27;est pas une course !</p>"
+      },
+      {
+       "id": "dv8-e10",
+       "titre": "Mon affiche « MON ÉCOLE »",
+       "lecon": "<p>Une bonne affiche se comprend en 3 secondes : un <b>grand titre</b> (taille 28 ou plus, en gras), une <b>image</b>, <b>peu de mots</b> et un titre <b>centré</b>.</p>",
+       "consigne": "Fabrique ton affiche « MON ÉCOLE » avec les boutons, puis valide. Regarde l'aperçu à droite.",
+       "type": "affiche",
+       "data": {
+        "titre": "MON ÉCOLE"
+       },
+       "solution": {
+        "regles": [
+         "grand_titre",
+         "image",
+         "peu_de_mots",
+         "centre"
+        ]
+       },
+       "corrige": "Grand titre en gras (28 ou plus) · une image · 1 ou 2 phrases courtes · titre centré : 5 points par règle.",
+       "correction": "<ol><li>Grand titre en gras (28 ou plus).</li><li>une image.</li><li>1 ou 2 phrases courtes.</li><li>titre centré : 5 points par règle.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Une bonne affiche se comprend en 3 secondes : un grand titre (taille 28 ou plus, en gras), une image, peu de mots et un titre centré.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 12 · Grande révision du niveau 1",
+     "icone": "🏆",
+     "lecon": "<p>On révise tout : <b>doigts</b> sur Q S D F – J K L M, <b>majuscule</b> avec Maj, <b>accents</b> é (2) è (7) ç (9) à (0), <b>dossiers</b> (clic droit → Nouveau → Dossier), <b>enregistrer</b> (Ctrl + S), <b>Corbeille</b> (Restaurer), <b>copier-coller</b> (Ctrl + C, Ctrl + V) et <b>mise en forme</b> (G, I, S, Centrer).</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"22\" width=\"64\" height=\"56\" rx=\"12\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M26 50 l10 10 l22 -24\" fill=\"none\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"42\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">VRAI</text><rect x=\"86\" y=\"22\" width=\"64\" height=\"56\" rx=\"12\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M104 36 l28 28 M132 36 l-28 28\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"118\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">FAUX</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l12-e1",
+       "titre": "Le grand quiz",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Les index se posent sur…",
+          "options": [
+           "F et J",
+           "A et P",
+           "G et H"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour écrire « è », j'appuie sur la touche…",
+          "options": [
+           "7",
+           "2",
+           "9"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour créer un dossier…",
+          "options": [
+           "clic droit → Nouveau → Dossier",
+           "Ctrl + Z",
+           "double-clic sur la Corbeille"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour coller…",
+          "options": [
+           "Ctrl + V",
+           "Ctrl + C",
+           "Ctrl + X"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour récupérer un fichier supprimé…",
+          "options": [
+           "Corbeille → Restaurer",
+           "Ctrl + S",
+           "Verr Maj"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "F et J · 7 · clic droit → Nouveau → Dossier · Ctrl + V · Corbeille → Restaurer.",
+       "correction": "<ol><li>F et J.</li><li>7.</li><li>clic droit → Nouveau → Dossier.</li><li>Ctrl + V.</li><li>Corbeille → Restaurer.</li></ol>"
+      },
+      {
+       "id": "l12-e2",
+       "titre": "Les accents (révision)",
+       "consigne": "Complète avec é, è, à ou ç.",
+       "type": "trous",
+       "data": {
+        "texte": "une le[]on · le march[] · la ri[]re · il est all[] [] Tana"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "ç"
+         ],
+         [
+          "é"
+         ],
+         [
+          "è"
+         ],
+         [
+          "é"
+         ],
+         [
+          "à"
+         ]
+        ],
+        "strict": true
+       },
+       "corrige": "une leçon · le marché · la rivière · il est allé à Tana.",
+       "correction": "<ol><li>une leçon.</li><li>le marché.</li><li>la rivière.</li><li>il est allé à Tana.</li></ol>"
+      },
+      {
+       "id": "l12-e3",
+       "titre": "Les raccourcis (révision)",
+       "consigne": "Écris la bonne lettre.",
+       "type": "trous",
+       "data": {
+        "texte": "Ctrl + [] copier · Ctrl + [] coller · Ctrl + [] couper · Ctrl + [] enregistrer · Ctrl + [] annuler"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "c"
+         ],
+         [
+          "v"
+         ],
+         [
+          "x"
+         ],
+         [
+          "s"
+         ],
+         [
+          "z"
+         ]
+        ]
+       },
+       "corrige": "C copier · V coller · X couper · S enregistrer · Z annuler.",
+       "correction": "<ol><li>C copier.</li><li>V coller.</li><li>X couper.</li><li>S enregistrer.</li><li>Z annuler.</li></ol>"
+      },
+      {
+       "id": "l12-e4",
+       "titre": "Ma meilleure vitesse",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Digital Kids Anjanahary : j'apprends le clavier, la souris et les dossiers.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 12
+       },
+       "corrige": "Il fallait 12 mots justes. Bravo pour tout le niveau 1 !",
+       "correction": "<ol><li>Il fallait 12 mots justes.</li><li>Bravo pour tout le niveau 1 !.</li></ol>"
+      },
+      {
+       "id": "l12-e5",
+       "titre": "Vrai ou faux ? (révision)",
+       "consigne": "Lis chaque phrase.",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Un double-clic ouvre un dossier.",
+         "« Document1 » est un bon nom de fichier.",
+         "Le bouton G met en gras.",
+         "Verr Maj écrit tout en majuscules.",
+         "Le Bureau est l'écran de départ."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        true,
+        true
+       ],
+       "corrige": "Vrai · Faux · Vrai · Vrai · Vrai.",
+       "correction": "<ol><li>Vrai.</li><li>Faux.</li><li>Vrai.</li><li>Vrai.</li><li>Vrai.</li></ol>"
+      },
+      {
+       "id": "ev12-e5",
+       "titre": "Vrai ou faux ? (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Lis chaque phrase doucement. Demande-toi : « Est-ce que je l&#x27;ai déjà fait en classe ? Qu&#x27;est-ce qui s&#x27;est passé ? »</p>",
+       "consigne": "Vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "On ouvre un dossier avec un double-clic.",
+         "Un fichier supprimé va dans la Corbeille.",
+         "Ctrl + S sert à enregistrer.",
+         "Le clavier sert à dessiner l'écran."
+        ]
+       },
+       "solution": [
+        true,
+        true,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Vrai · Vrai · Faux (le clavier sert à écrire).",
+       "chapitre": "Leçon 12 · Grande révision du niveau 1",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"22\" width=\"64\" height=\"56\" rx=\"12\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M26 50 l10 10 l22 -24\" fill=\"none\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"42\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">VRAI</text><rect x=\"86\" y=\"22\" width=\"64\" height=\"56\" rx=\"12\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M104 36 l28 28 M132 36 l-28 28\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"118\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">FAUX</text></svg>",
+       "correction": "<ol><li>Vrai.</li><li>Vrai.</li><li>Vrai.</li><li>Faux (le clavier sert à écrire).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Lis chaque phrase doucement. Demande-toi : « Est-ce que je l&#x27;ai déjà fait en classe ? Qu&#x27;est-ce qui s&#x27;est passé ? »</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

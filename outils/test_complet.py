@@ -534,6 +534,31 @@ hn = c.get("/animateur/notes-des-devoirs").get_data(as_text=True)
 ok("Notes des devoirs" in hn and "Heure de fin" in hn and "Évaluation niveau" not in hn, "notes des devoirs : page des notes (sans les évaluations)")
 tb = c.get("/animateur/accueil").get_data(as_text=True)
 ok("Les notes de mes élèves" in tb and ev["prenom"] in tb and "Évaluation /20" in tb, "tableau de bord : notes des devoirs et de l'évaluation par groupe de cours")
+# ---- mes séances de cours (niveaux 1 à 4)
+hc = c.get("/cours?niveau=3").get_data(as_text=True)
+ok(all(f"Niveau {n}" in hc for n in (1, 2, 3, 4)) and "Le score" in hc and "6 janvier 2027" in hc, "Mes séances de cours : 4 boutons de niveau, séances du niveau 3 avec les dates")
+ok("arrivent bientôt" in c.get("/cours?niveau=4").get_data(as_text=True), "niveau 4 : vide pour l'instant")
+import json as _json
+tous_ok = True
+for n in (1, 2, 3):
+    for se in _json.load(open(os.path.join(A.DOSSIER_COURS, f"niveau{n}.json"), encoding="utf-8"))["seances"]:
+        r = c.get(f"/cours/{n}/{se['id']}")
+        t = r.get_data(as_text=True)
+        nb = sum(len(p_["exercices"]) for p_ in se["parties"])
+        if r.status_code != 200 or t.count('class="carte exo"') != nb or "✅ Correction" not in t:
+            tous_ok = False; print("  problème séance", n, se["id"], r.status_code)
+ok(tous_ok, "toutes les séances des niveaux 1, 2 et 3 s'ouvrent, avec chaque exercice et son bouton Correction")
+h13 = c.get("/cours/3/s13").get_data(as_text=True)
+ok("<svg" in h13 and "POINT PAR POINT" not in h13.split("window.CORRIGES")[0] and "Pour comprendre" in h13, "séance 13 : images, et la correction est cachée jusqu'au clic")
+el_c = con.execute("SELECT id FROM eleves ORDER BY id LIMIT 1").fetchone()[0]
+ce = A.app.test_client()
+with ce.session_transaction() as ss:
+    ss["eleve_id"] = el_c
+ok("Mes séances de cours" in ce.get("/mes-devoirs").get_data(as_text=True) and ce.get("/cours/3/s13").status_code == 200, "l'élève a le bouton Mes séances de cours et ouvre la séance 13")
+r = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a2", "reponse": ["4", "7", "5"]})
+r2 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "b2", "reponse": [True, True, False, False, False, False]})
+ok(r.get_json()["note"] == 20 and abs(r2.get_json()["note"] - 20 * 2 / 6) <= 0.5, "Vérifier : calcul du score 20/20, étapes cochées 2/6")
+ok(con.execute("SELECT COUNT(*) FROM reponses WHERE devoir_id LIKE 'cours%'").fetchone()[0] == 0, "les exercices des séances ne sont pas notés dans les devoirs")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)
 code = con.execute("SELECT code FROM invitations WHERE matiere='anglais' AND prof_id IS NULL").fetchone()[0]

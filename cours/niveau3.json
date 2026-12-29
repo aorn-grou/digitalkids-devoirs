@@ -1,0 +1,692 @@
+{
+ "niveau": 3,
+ "titre": "Scratch : créer ses propres jeux",
+ "seances": [
+  {
+   "id": "s13",
+   "num": 13,
+   "titre": "Le score : le jeu « Attrape les fruits »",
+   "icone": "🍎",
+   "dates": "Mercredi 6 janvier 2027 · Samedi 9 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Une variable pour compter les points",
+     "icone": "🔢",
+     "lecon": "<p>Une <b>variable</b>, c'est une <b>boîte avec un nom</b> qui garde un nombre : le <b>score</b>, le <b>temps</b>, les <b>vies</b>.</p><p>Au début du jeu on la met à 0, et à chaque point gagné on ajoute 1.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 360 250\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"151\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre score à 0</text><rect x=\"10\" y=\"76\" width=\"184\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter indéfiniment</text><rect x=\"32\" y=\"110\" width=\"217\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si touche Panier ? alors</text><rect x=\"54\" y=\"144\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"64\" y=\"164\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter 1 à score</text><rect x=\"54\" y=\"178\" width=\"234\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"64\" y=\"198\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">aller à position aléatoire</text><rect x=\"32\" y=\"208\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"224\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/></svg>",
+      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Le jeu Attrape les fruits\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"70\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🍎</text><text x=\"190\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🍌</text><text x=\"160\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\">🧺</text><text x=\"250\" y=\"30\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">score : 3</text><text x=\"60\" y=\"30\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">temps : 25</text><path d=\"M70 97v30M190 122v30\" stroke=\"#1d3a8a\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "a1",
+       "titre": "À quoi sert une variable ?",
+       "type": "quiz",
+       "consigne": "Choisis la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Une variable « score », c'est…",
+          "options": [
+           "une boîte qui garde un nombre",
+           "un nouveau lutin",
+           "un décor"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Au début du jeu, le score doit être à…",
+          "options": [
+           "10",
+           "0",
+           "100"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         1
+        ]
+       },
+       "corrige": "Une variable est une boîte avec un nom qui garde un nombre.Au début, on met le score à 0 avec mettre score à 0.💡 Pour comprendre : sinon le joueur commence avec les points de la partie d'avant !",
+       "correction": "<ol><li>Une variable est <b>une boîte avec un nom</b> qui garde un nombre.</li><li>Au début, on met le score à <b>0</b> avec <span class='blk vr'>mettre score à 0</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sinon le joueur commence avec les points de la partie d'avant !</p>"
+      },
+      {
+       "id": "a2",
+       "titre": "Calcule le score",
+       "type": "quiz",
+       "consigne": "Le score part de 0. Calcule.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Le panier attrape 4 pommes (+1 chaque fois). Score ?"
+         },
+         {
+          "kind": "champ",
+          "q": "Puis il attrape encore 3 pommes. Score ?"
+         },
+         {
+          "kind": "champ",
+          "q": "Une pomme pourrie enlève 2 points. Score après la pomme pourrie ?"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "4"
+         ],
+         [
+          "7"
+         ],
+         [
+          "5"
+         ]
+        ]
+       },
+       "corrige": "0 + 4 = 4.4 + 3 = 7.7 − 2 = 5 (on ajoute -2 au score).💡 Pour comprendre : « ajouter 1 à score » fait +1 ; « ajouter -2 à score » fait −2.",
+       "correction": "<ol><li>0 + 4 = <b>4</b>.</li><li>4 + 3 = <b>7</b>.</li><li>7 − 2 = <b>5</b> (on ajoute -2 au score).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> « ajouter 1 à score » fait +1 ; « ajouter -2 à score » fait −2.</p>"
+      },
+      {
+       "id": "a3",
+       "titre": "Remets le programme dans l'ordre",
+       "type": "ordre",
+       "consigne": "Remets les blocs de la pomme dans l'ordre (1 = en haut).",
+       "data": {
+        "items": [
+         "ajouter 1 à score",
+         "quand 🏁 est cliqué",
+         "si touche Panier ? alors",
+         "mettre score à 0"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "quand 🏁 est cliqué",
+         "mettre score à 0",
+         "si touche Panier ? alors",
+         "ajouter 1 à score"
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué : le programme commence.mettre score à 0 : on remet le score à zéro.si touche Panier ? alors : on regarde si la pomme touche le panier.ajouter 1 à score : un point de plus.💡 Pour comprendre : le score est mis à 0 une seule fois, au départ, puis on ajoute des points pendant le jeu.",
+       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span> : le programme commence.</li><li><span class='blk vr'>mettre score à 0</span> : on remet le score à zéro.</li><li><span class='blk ct'>si touche Panier ? alors</span> : on regarde si la pomme touche le panier.</li><li><span class='blk vr'>ajouter 1 à score</span> : un point de plus.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le score est mis à 0 une seule fois, au départ, puis on ajoute des points pendant le jeu.</p>"
+      },
+      {
+       "id": "a4",
+       "titre": "Programme la pomme",
+       "type": "scratch",
+       "consigne": "Programme la <b>pomme</b> : <b>quand 🏁 est cliqué</b> → <b>mettre score à 0</b> → <b>répéter indéfiniment</b> et dedans : <b>ajouter -5 à y</b> (elle tombe), puis <b>si touche Panier ? alors</b> → dedans : <b>ajouter 1 à score</b> et <b>aller à position aléatoire</b>. Clique sur 🏁 !",
+       "data": {
+        "cible": "Pomme",
+        "sprites": [
+         {
+          "nom": "Pomme",
+          "emoji": "🍎",
+          "x": 0,
+          "y": 150,
+          "taille": 50
+         },
+         {
+          "nom": "Panier",
+          "emoji": "🧺",
+          "x": 0,
+          "y": -140,
+          "taille": 60
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "score_mettre",
+         "toujours",
+         "ajouter_y",
+         "si_touche",
+         "score_ajouter",
+         "aller_hasard"
+        ],
+        "aide": "Glisse les blocs dans « répéter indéfiniment ». Dans « ajouter … à y », écris -5. Dans « si touche … », écris Panier."
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "score_mettre",
+          0,
+          [
+           "0"
+          ]
+         ],
+         [
+          "toujours",
+          0
+         ],
+         [
+          "ajouter_y",
+          1,
+          [
+           "-5"
+          ]
+         ],
+         [
+          "si_touche",
+          1,
+          [
+           "Panier"
+          ]
+         ],
+         [
+          "score_ajouter",
+          2,
+          [
+           "1"
+          ]
+         ],
+         [
+          "aller_hasard",
+          2
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué puis mettre score à 0.répéter indéfiniment : la pomme tombe tout le temps.Dedans : ajouter -5 à y : -5 fait descendre la pomme.Dedans aussi : si touche Panier ? alors → ajouter 1 à score et aller à position aléatoire.💡 Pour comprendre : y négatif = vers le bas. Quand la pomme est attrapée, elle repart ailleurs pour retomber.",
+       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span> puis <span class='blk vr'>mettre score à 0</span>.</li><li><span class='blk ct'>répéter indéfiniment</span> : la pomme tombe tout le temps.</li><li>Dedans : <span class='blk mv'>ajouter -5 à y</span> : -5 fait <b>descendre</b> la pomme.</li><li>Dedans aussi : <span class='blk ct'>si touche Panier ? alors</span> → <span class='blk vr'>ajouter 1 à score</span> et <span class='blk mv'>aller à position aléatoire</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> y négatif = vers le bas. Quand la pomme est attrapée, elle repart ailleurs pour retomber.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 2 · Le chronomètre et le vrai jeu",
+     "icone": "⏱️",
+     "lecon": "<p>Le <b>chronomètre</b> est une autre variable, « temps », qui commence à 30.</p><p>Chaque seconde, on enlève 1 : <span class='blk ct'>répéter jusqu'à temps = 0</span> { <span class='blk ct'>attendre 1 seconde</span> + <span class='blk vr'>ajouter -1 à temps</span> }. À 0 : <b>fin du jeu</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 360 268\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre temps à 30</text><rect x=\"10\" y=\"76\" width=\"226\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter jusqu&#x27;à temps = 0</text><rect x=\"32\" y=\"110\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">attendre 1 secondes</text><rect x=\"32\" y=\"144\" width=\"167\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"164\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -1 à temps</text><rect x=\"10\" y=\"174\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"194\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"214\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Fin du jeu !</text><rect x=\"10\" y=\"228\" width=\"93\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"248\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">stop tout</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "b1",
+       "titre": "Le chrono",
+       "type": "quiz",
+       "consigne": "Le temps commence à 30 et on enlève 1 chaque seconde.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Après 10 secondes, il reste combien de secondes ?"
+         },
+         {
+          "kind": "choix",
+          "q": "Quel bloc enlève 1 au temps ?",
+          "options": [
+           "ajouter 1 à temps",
+           "ajouter -1 à temps",
+           "mettre temps à 0"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Le jeu s'arrête quand…",
+          "options": [
+           "temps = 0",
+           "score = 0",
+           "on clique sur le chat"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "20"
+         ],
+         1,
+         0
+        ]
+       },
+       "corrige": "30 − 10 = 20 secondes.ajouter -1 à temps : -1 enlève une seconde.À temps = 0, la boucle s'arrête : fin du jeu.💡 Pour comprendre : le chrono compte à l'envers : 30, 29, 28 … 0.",
+       "correction": "<ol><li>30 − 10 = <b>20</b> secondes.</li><li><span class='blk vr'>ajouter -1 à temps</span> : -1 enlève une seconde.</li><li>À <b>temps = 0</b>, la boucle s'arrête : fin du jeu.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le chrono compte à l'envers : 30, 29, 28 … 0.</p>"
+      },
+      {
+       "id": "b2",
+       "titre": "Dans le vrai Scratch : mon jeu « Attrape les fruits »",
+       "type": "etapes",
+       "consigne": "Ouvre Scratch et fabrique le jeu complet. Coche chaque étape réussie.",
+       "data": {
+        "lien": "https://scratch.mit.edu/projects/editor/",
+        "lien_texte": "🐱 Ouvrir Scratch",
+        "etapes": [
+         "Choisis le lutin <b>Pomme</b> (Apple) et le lutin <b>Panier</b> (Bowl).",
+         "Crée la variable <b>score</b> (Variables → Créer une variable).",
+         "Le panier bouge avec les flèches : <b>quand flèche droite est pressée → ajouter 10 à x</b> (et -10 pour la gauche).",
+         "La pomme tombe et donne +1 point quand elle touche le panier.",
+         "Crée la variable <b>temps</b> et le chronomètre de 30 secondes.",
+         "À 0 : le panier dit « Fin du jeu ! » et tout s'arrête. Joue 1 partie et note ton score !"
+        ]
+       },
+       "solution": {},
+       "corrige": "Lutins : Pomme + Panier ; 2 variables : score et temps.Panier : quand flèche droite est pressée → ajouter 10 à x ; gauche : -10.Pomme : comme l'exercice « Programme la pomme ».Chrono : mettre temps à 30 → répéter jusqu'à temps = 0 { attendre 1, ajouter -1 à temps } → stop tout.💡 Pour comprendre : chaque lutin a son programme ; les 2 variables se voient en haut de la scène.",
+       "correction": "<ol><li>Lutins : Pomme + Panier ; 2 variables : <b>score</b> et <b>temps</b>.</li><li>Panier : <span class='blk ev'>quand flèche droite est pressée</span> → <span class='blk mv'>ajouter 10 à x</span> ; gauche : -10.</li><li>Pomme : comme l'exercice « Programme la pomme ».</li><li>Chrono : <span class='blk vr'>mettre temps à 30</span> → <span class='blk ct'>répéter jusqu'à temps = 0</span> { attendre 1, ajouter -1 à temps } → <span class='blk ct'>stop tout</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> chaque lutin a son programme ; les 2 variables se voient en haut de la scène.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "num": 14,
+   "titre": "Les personnages qui se parlent",
+   "icone": "💬",
+   "dates": "Mercredi 13 janvier 2027 · Samedi 16 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Le dialogue",
+     "icone": "🗨️",
+     "lecon": "<p>Pour un dialogue, chaque lutin parle <b>à son tour</b>. Le plus simple : le 2e lutin <b>attend</b> que le 1er ait fini.</p><p><span class='blk lk'>dire Bonjour ! pendant 2 secondes</span> → l'autre lutin : <span class='blk ct'>attendre 2 secondes</span> puis répond.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Deux lutins qui se parlent\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"80\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" text-anchor=\"middle\">🐱</text><text x=\"240\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" text-anchor=\"middle\">🐶</text><rect x=\"20\" y=\"20\" width=\"130\" height=\"44\" rx=\"12\" fill=\"#fff\" stroke=\"#333\"/><rect x=\"170\" y=\"70\" width=\"130\" height=\"44\" rx=\"12\" fill=\"#fff\" stroke=\"#333\"/><text x=\"85\" y=\"48\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Bonjour !</text><text x=\"235\" y=\"98\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Salut !</text></svg>",
+      "<svg viewBox=\"0 0 360 116\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"167\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand 🏁 est cliqué</text><rect x=\"10\" y=\"42\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">attendre 2 secondes</text><rect x=\"10\" y=\"76\" width=\"275\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Salut ! pendant 2 secondes</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "c1",
+       "titre": "Qui parle quand ?",
+       "type": "ordre",
+       "consigne": "Remets la conversation du chat et du chien dans l'ordre.",
+       "data": {
+        "items": [
+         "Chien : Oui, allons au parc !",
+         "Chat : Bonjour !",
+         "Chat : On va jouer ?",
+         "Chien : Salut le chat !"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "Chat : Bonjour !",
+         "Chien : Salut le chat !",
+         "Chat : On va jouer ?",
+         "Chien : Oui, allons au parc !"
+        ]
+       },
+       "corrige": "Le chat dit Bonjour !Le chien répond Salut le chat !Le chat demande On va jouer ?Le chien répond Oui, allons au parc !💡 Pour comprendre : dans un dialogue, on parle chacun son tour : question → réponse.",
+       "correction": "<ol><li>Le chat dit <b>Bonjour !</b></li><li>Le chien répond <b>Salut le chat !</b></li><li>Le chat demande <b>On va jouer ?</b></li><li>Le chien répond <b>Oui, allons au parc !</b></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> dans un dialogue, on parle chacun son tour : question → réponse.</p>"
+      },
+      {
+       "id": "c2",
+       "titre": "Programme le chat qui dit bonjour",
+       "type": "scratch",
+       "consigne": "Le chat dit <b>Bonjour !</b> pendant 2 secondes, puis <b>On va jouer ?</b> pendant 2 secondes. Programme-le et clique sur 🏁.",
+       "data": {
+        "cible": "Chat",
+        "sprites": [
+         {
+          "nom": "Chat",
+          "emoji": "🐱",
+          "emoji2": "😺",
+          "x": -80,
+          "y": 0,
+          "taille": 70
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "dire_temps",
+         "attendre",
+         "dire"
+        ]
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "dire_temps",
+          0,
+          [
+           "Bonjour !",
+           "2"
+          ]
+         ],
+         [
+          "dire_temps",
+          0,
+          [
+           "On va jouer ?",
+           "2"
+          ]
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué.dire Bonjour ! pendant 2 secondes.dire On va jouer ? pendant 2 secondes.💡 Pour comprendre : « pendant 2 secondes » laisse le temps de lire, puis la bulle suivante arrive.",
+       "correction": "<ol><li><span class='blk ev'>quand 🏁 est cliqué</span>.</li><li><span class='blk lk'>dire Bonjour ! pendant 2 secondes</span>.</li><li><span class='blk lk'>dire On va jouer ? pendant 2 secondes</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> « pendant 2 secondes » laisse le temps de lire, puis la bulle suivante arrive.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 2 · Les messages et les décors",
+     "icone": "📨",
+     "lecon": "<p>Un <b>message</b>, c'est comme dire « à toi ! » à un autre lutin : <span class='blk ev'>envoyer à tous à toi</span>.</p><p>L'autre lutin commence quand il le reçoit : <span class='blk ev'>quand je reçois à toi</span>. Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan Plage</span>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Un message entre lutins\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" text-anchor=\"middle\">🐱</text><text x=\"260\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" text-anchor=\"middle\">🐶</text><path d=\"M100 95h110\" stroke=\"#FFBF00\" stroke-width=\"5\" marker-end=\"url(#f)\"/><defs><marker id=\"f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#FFBF00\"/></marker></defs><text x=\"155\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">message « à toi »</text><text x=\"160\" y=\"175\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">le chat envoie, le chien reçoit et répond</text></svg>",
+      "<svg viewBox=\"0 0 360 116\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"192\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand je reçois à toi</text><rect x=\"10\" y=\"42\" width=\"275\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">dire Salut ! pendant 2 secondes</text><rect x=\"10\" y=\"76\" width=\"226\" height=\"30\" rx=\"14\" fill=\"#FFBF00\" stroke=\"#CC9900\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">envoyer à tous à toi chat</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "d1",
+       "titre": "Envoyer ou recevoir ?",
+       "type": "relier",
+       "consigne": "Relie chaque bloc à ce qu'il fait.",
+       "data": {
+        "gauche": [
+         "envoyer à tous à toi",
+         "quand je reçois à toi",
+         "basculer sur l'arrière-plan Plage",
+         "demander Ton prénom ? et attendre"
+        ],
+        "droite": [
+         "dire « à toi ! » aux autres lutins",
+         "commencer quand le message arrive",
+         "changer de décor",
+         "poser une question au joueur"
+        ]
+       },
+       "solution": {
+        "envoyer à tous à toi": "dire « à toi ! » aux autres lutins",
+        "quand je reçois à toi": "commencer quand le message arrive",
+        "basculer sur l'arrière-plan Plage": "changer de décor",
+        "demander Ton prénom ? et attendre": "poser une question au joueur"
+       },
+       "corrige": "envoyer à tous = « à toi ! ».quand je reçois = le lutin commence quand le message arrive.basculer sur l'arrière-plan = changer de décor.demander … et attendre = poser une question ; la réponse est dans « réponse ».💡 Pour comprendre : avec les messages, plus besoin de compter les secondes : chaque lutin attend son tour.",
+       "correction": "<ol><li><span class='blk ev'>envoyer à tous</span> = « à toi ! ».</li><li><span class='blk ev'>quand je reçois</span> = le lutin commence quand le message arrive.</li><li><span class='blk lk'>basculer sur l'arrière-plan</span> = changer de décor.</li><li><span class='blk cp'>demander … et attendre</span> = poser une question ; la réponse est dans « réponse ».</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> avec les messages, plus besoin de compter les secondes : chaque lutin attend son tour.</p>"
+      },
+      {
+       "id": "d2",
+       "titre": "Dans le vrai Scratch : mon histoire en 3 scènes",
+       "type": "etapes",
+       "consigne": "Fabrique une petite histoire. Coche chaque étape réussie.",
+       "data": {
+        "lien": "https://scratch.mit.edu/projects/editor/",
+        "lien_texte": "🐱 Ouvrir Scratch",
+        "etapes": [
+         "Choisis 2 personnages et 3 arrière-plans (ex. forêt, rivière, maison).",
+         "Scène 1 : les 2 personnages se disent bonjour (avec un message).",
+         "Scène 2 : un problème arrive (ex. « J'ai perdu mon ballon ! »).",
+         "Le décor change avec <b>basculer sur l'arrière-plan</b>.",
+         "Scène 3 : la fin heureuse. Montre ton histoire à ton voisin !"
+        ]
+       },
+       "solution": {},
+       "corrige": "2 lutins + 3 décors.Lutin 1 : dire … puis envoyer à tous à toi.Lutin 2 : quand je reçois à toi → répond.Pour changer de scène : basculer sur l'arrière-plan ….💡 Pour comprendre : une histoire = un début, un problème, une fin.",
+       "correction": "<ol><li>2 lutins + 3 décors.</li><li>Lutin 1 : dire … puis <span class='blk ev'>envoyer à tous à toi</span>.</li><li>Lutin 2 : <span class='blk ev'>quand je reçois à toi</span> → répond.</li><li>Pour changer de scène : <span class='blk lk'>basculer sur l'arrière-plan …</span>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> une histoire = un début, un problème, une fin.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "num": 15,
+   "titre": "Les vies, les clones et le niveau 2",
+   "icone": "🚀",
+   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Les clones : plein d'objets",
+     "icone": "☄️",
+     "lecon": "<p>Un <b>clone</b> est une <b>copie</b> d'un lutin. Avec un seul lutin météorite, on fait tomber <b>plein</b> de météorites.</p><p><span class='blk ct'>créer un clone de moi-même</span> → le clone fait <span class='blk ct'>quand je commence comme un clone</span> → à la fin <span class='blk ct'>supprimer ce clone</span>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"La fusée et les météorites\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"160\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"40\" font-weight=\"700\" text-anchor=\"middle\">🚀</text><text x=\"60\" y=\"40\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"150\" y=\"75\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"250\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"110\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">☄️</text><text x=\"60\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">vies : ❤️❤️❤️</text><text x=\"255\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">niveau 2</text></svg>",
+      "<svg viewBox=\"0 0 360 200\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"284\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">quand je commence comme un clone</text><rect x=\"10\" y=\"42\" width=\"317\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"20\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">aller à x: (nombre aléatoire) y: 180</text><rect x=\"10\" y=\"76\" width=\"217\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">répéter jusqu&#x27;à y &lt; -170</text><rect x=\"32\" y=\"110\" width=\"134\" height=\"30\" rx=\"5\" fill=\"#4C97FF\" stroke=\"#3373CC\" stroke-width=\"1.5\"/><text x=\"42\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -5 à y</text><rect x=\"10\" y=\"140\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"160\" width=\"167\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">supprimer ce clone</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "e1",
+       "titre": "Les clones",
+       "type": "quiz",
+       "consigne": "Choisis la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Un clone, c'est…",
+          "options": [
+           "une copie du lutin",
+           "un nouveau décor",
+           "une variable"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pourquoi « supprimer ce clone » à la fin ?",
+          "options": [
+           "pour que le jeu ne ralentisse pas",
+           "pour gagner un point",
+           "pour changer de décor"
+          ]
+         },
+         {
+          "kind": "champ",
+          "q": "On crée 1 clone par seconde pendant 10 secondes. Combien de clones ?"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         [
+          "10"
+         ]
+        ]
+       },
+       "corrige": "Un clone = une copie du lutin, avec le même costume.On le supprime en bas de l'écran, sinon il y en aurait des centaines et le jeu ralentirait.1 clone × 10 secondes = 10 clones.💡 Pour comprendre : 1 lutin + des clones = plein d'objets avec un seul programme.",
+       "correction": "<ol><li>Un clone = <b>une copie</b> du lutin, avec le même costume.</li><li>On le supprime en bas de l'écran, sinon il y en aurait des centaines et le jeu <b>ralentirait</b>.</li><li>1 clone × 10 secondes = <b>10</b> clones.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> 1 lutin + des clones = plein d'objets avec un seul programme.</p>"
+      },
+      {
+       "id": "e2",
+       "titre": "Range les blocs",
+       "type": "classer",
+       "consigne": "Ce bloc sert à fabriquer le clone, ou c'est le programme du clone ?",
+       "data": {
+        "categories": [
+         "Le lutin fabrique le clone",
+         "Le clone fait"
+        ],
+        "items": [
+         "créer un clone de moi-même",
+         "quand je commence comme un clone",
+         "ajouter -5 à y",
+         "supprimer ce clone"
+        ]
+       },
+       "solution": {
+        "créer un clone de moi-même": "Le lutin fabrique le clone",
+        "quand je commence comme un clone": "Le clone fait",
+        "ajouter -5 à y": "Le clone fait",
+        "supprimer ce clone": "Le clone fait"
+       },
+       "corrige": "créer un clone de moi-même : c'est le lutin de départ qui fabrique la copie.quand je commence comme un clone, ajouter -5 à y et supprimer ce clone : c'est le programme du clone.💡 Pour comprendre : le lutin est l'usine, le clone est l'objet qui tombe.",
+       "correction": "<ol><li><span class='blk ct'>créer un clone de moi-même</span> : c'est le lutin de départ qui fabrique la copie.</li><li><span class='blk ct'>quand je commence comme un clone</span>, <span class='blk mv'>ajouter -5 à y</span> et <span class='blk ct'>supprimer ce clone</span> : c'est le programme du clone.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le lutin est l'usine, le clone est l'objet qui tombe.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 2 · Les vies et le niveau 2",
+     "icone": "❤️",
+     "lecon": "<p>Les <b>vies</b> : une variable « vies » à 3. Touché → <span class='blk vr'>ajouter -1 à vies</span>. À 0 : <b>Perdu !</b></p><p>Le <b>niveau 2</b> : <span class='blk ct'>si score = 10 alors</span> → nouveau décor, et les météorites tombent <b>plus vite</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 360 216\" width=\"360\" role=\"img\" aria-label=\"Programme Scratch\"><rect x=\"10\" y=\"8\" width=\"242\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"28\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si touche Météorite ? alors</text><rect x=\"32\" y=\"42\" width=\"159\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">ajouter -1 à vies</text><rect x=\"10\" y=\"72\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"92\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/><text x=\"20\" y=\"112\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">si score = 10 alors</text><rect x=\"32\" y=\"126\" width=\"300\" height=\"30\" rx=\"5\" fill=\"#9966FF\" stroke=\"#774DCB\" stroke-width=\"1.5\"/><text x=\"42\" y=\"146\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">basculer sur l&#x27;arrière-plan Espace</text><rect x=\"32\" y=\"160\" width=\"176\" height=\"30\" rx=\"5\" fill=\"#FF8C1A\" stroke=\"#DB6E00\" stroke-width=\"1.5\"/><text x=\"42\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">mettre vitesse à -8</text><rect x=\"10\" y=\"190\" width=\"150\" height=\"16\" rx=\"5\" fill=\"#FFAB19\" stroke=\"#CF8B17\" stroke-width=\"1.5\"/></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "f1",
+       "titre": "Combien de vies ?",
+       "type": "quiz",
+       "consigne": "La fusée commence avec 3 vies.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Elle est touchée 2 fois. Combien de vies restent ?"
+         },
+         {
+          "kind": "choix",
+          "q": "Avec 0 vie, le jeu…",
+          "options": [
+           "continue",
+           "dit « Perdu ! » et s'arrête",
+           "passe au niveau 2"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Au niveau 2, les météorites tombent…",
+          "options": [
+           "plus lentement",
+           "plus vite",
+           "vers le haut"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "1"
+         ],
+         1,
+         1
+        ]
+       },
+       "corrige": "3 − 2 = 1 vie.À 0 vie : « Perdu ! » et stop tout.Niveau 2 = plus vite (par ex. -8 au lieu de -5) : c'est plus difficile.💡 Pour comprendre : les vies et les niveaux rendent le jeu plus amusant.",
+       "correction": "<ol><li>3 − 2 = <b>1</b> vie.</li><li>À <b>0</b> vie : « Perdu ! » et <span class='blk ct'>stop tout</span>.</li><li>Niveau 2 = <b>plus vite</b> (par ex. -8 au lieu de -5) : c'est plus difficile.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> les vies et les niveaux rendent le jeu plus amusant.</p>"
+      },
+      {
+       "id": "f2",
+       "titre": "Dans le vrai Scratch : la fusée et les météorites",
+       "type": "etapes",
+       "consigne": "Fabrique le jeu. Coche chaque étape réussie.",
+       "data": {
+        "lien": "https://scratch.mit.edu/projects/editor/",
+        "lien_texte": "🐱 Ouvrir Scratch",
+        "etapes": [
+         "Lutin <b>Fusée</b> (Rocketship) qui bouge avec les flèches.",
+         "Lutin <b>Météorite</b> caché, qui crée 1 clone par seconde.",
+         "Les clones tombent puis sont supprimés en bas.",
+         "Variable <b>vies</b> à 3 : -1 quand une météorite touche la fusée ; à 0 : « Perdu ! ».",
+         "Variable <b>score</b> : +1 par seconde de survie ; à 10 : décor « Espace » et météorites plus rapides (niveau 2).",
+         "Bonus : à 20 points, un écran « Gagné ! »."
+        ]
+       },
+       "solution": {},
+       "corrige": "Fusée : flèches → ajouter 10 à x.Météorite : cacher + répéter indéfiniment { créer un clone, attendre 1 }.Clone : montrer, tomber, supprimer ce clone.Fusée : si touche Météorite → ajouter -1 à vies.Si score = 10 → basculer sur l'arrière-plan Espace + plus vite.💡 Pour comprendre : c'est un vrai jeu vidéo : score, vies, niveaux !",
+       "correction": "<ol><li>Fusée : flèches → <span class='blk mv'>ajouter 10 à x</span>.</li><li>Météorite : <span class='blk lk'>cacher</span> + <span class='blk ct'>répéter indéfiniment</span> { créer un clone, attendre 1 }.</li><li>Clone : montrer, tomber, <span class='blk ct'>supprimer ce clone</span>.</li><li>Fusée : si touche Météorite → <span class='blk vr'>ajouter -1 à vies</span>.</li><li>Si score = 10 → <span class='blk lk'>basculer sur l'arrière-plan Espace</span> + plus vite.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> c'est un vrai jeu vidéo : score, vies, niveaux !</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "num": 16,
+   "titre": "Mon jeu à moi + évaluation du niveau 3",
+   "icone": "🎮",
+   "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Mon cahier des charges",
+     "icone": "📋",
+     "lecon": "<p>Avant de fabriquer, je <b>prépare</b> : quel jeu ? quels lutins ? comment on gagne ? comment on perd ?</p><p>Mon jeu doit avoir : <b>2 lutins</b>, <b>un score</b>, <b>un chrono ou des vies</b>, <b>2 niveaux</b> et <b>un écran de fin</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Le cahier des charges de mon jeu\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"196\" rx=\"12\" fill=\"#F4F8FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><text x=\"160\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\">MON JEU</text><text x=\"160\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ 2 lutins   ✔ un score</text><text x=\"160\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ un chrono ou des vies</text><text x=\"160\" y=\"145\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">✔ 2 niveaux   ✔ un écran de fin</text><text x=\"160\" y=\"180\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\">🎮</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "g1",
+       "titre": "Un bon jeu ?",
+       "type": "vraifaux",
+       "consigne": "Vrai ou faux ?",
+       "data": {
+        "items": [
+         "Un jeu doit avoir un but (gagner des points, éviter, arriver…).",
+         "Le score doit être remis à 0 au début de chaque partie.",
+         "Un bug, c'est quand le jeu ne fait pas ce qu'on veut.",
+         "On présente son jeu sans l'avoir testé."
+        ]
+       },
+       "solution": [
+        true,
+        true,
+        true,
+        false
+       ],
+       "corrige": "Vrai : un jeu a toujours un but.Vrai : mettre score à 0 au départ.Vrai : un bug = une erreur dans le programme.Faux : on teste toujours avant de présenter.💡 Pour comprendre : un bon programmeur teste et corrige ses bugs.",
+       "correction": "<ol><li>Vrai : un jeu a toujours un <b>but</b>.</li><li>Vrai : <span class='blk vr'>mettre score à 0</span> au départ.</li><li>Vrai : un <b>bug</b> = une erreur dans le programme.</li><li>Faux : on <b>teste</b> toujours avant de présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> un bon programmeur teste et corrige ses bugs.</p>"
+      },
+      {
+       "id": "g2",
+       "titre": "Les étapes d'un projet",
+       "type": "ordre",
+       "consigne": "Remets les étapes de ton projet dans l'ordre.",
+       "data": {
+        "items": [
+         "Je présente mon jeu",
+         "Je choisis mon idée",
+         "Je fais tester mon jeu",
+         "Je programme mon jeu",
+         "Je corrige les bugs"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "Je choisis mon idée",
+         "Je programme mon jeu",
+         "Je fais tester mon jeu",
+         "Je corrige les bugs",
+         "Je présente mon jeu"
+        ]
+       },
+       "corrige": "1. L'idée.2. Je programme.3. Je fais tester.4. Je corrige les bugs.5. Je présente.💡 Pour comprendre : ce sont les étapes de tous les vrais créateurs de jeux.",
+       "correction": "<ol><li>1. L'<b>idée</b>.</li><li>2. Je <b>programme</b>.</li><li>3. Je fais <b>tester</b>.</li><li>4. Je <b>corrige</b> les bugs.</li><li>5. Je <b>présente</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce sont les étapes de tous les vrais créateurs de jeux.</p>"
+      }
+     ]
+    },
+    {
+     "titre": "Leçon 2 · Je fabrique, je teste, je présente",
+     "icone": "🏆",
+     "lecon": "<p>Je fabrique mon jeu avec ce que j'ai appris aux séances 13, 14 et 15. Puis je le fais tester par un camarade.</p><p>Je le présente en <b>1 minute</b> : le nom, le but, les touches, et ce dont je suis fier. Ensuite : <b>l'évaluation du niveau 3</b>.</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "h1",
+       "titre": "Dans le vrai Scratch : mon jeu complet",
+       "type": "etapes",
+       "consigne": "Fabrique ton propre jeu. Coche chaque point réussi.",
+       "data": {
+        "lien": "https://scratch.mit.edu/projects/editor/",
+        "lien_texte": "🐱 Ouvrir Scratch",
+        "etapes": [
+         "Mon jeu a au moins <b>2 lutins</b>.",
+         "Il a un <b>score</b> qui commence à 0.",
+         "Il a un <b>chrono</b> ou des <b>vies</b>.",
+         "Il a <b>2 niveaux</b>.",
+         "Il a un <b>écran de fin</b> (Gagné ! ou Perdu !).",
+         "Un camarade l'a testé et j'ai corrigé les bugs.",
+         "Je l'ai présenté à la classe."
+        ]
+       },
+       "solution": {},
+       "corrige": "2 lutins + un score à 0 au départ.Un chrono (temps à 30 → 0) ou des vies (3 → 0).Un niveau 2 quand le score atteint un nombre.Un écran de fin.Tester, corriger, présenter.💡 Pour comprendre : si tu as coché les 7 points, ton jeu est complet : bravo !",
+       "correction": "<ol><li>2 lutins + un score à 0 au départ.</li><li>Un chrono (temps à 30 → 0) ou des vies (3 → 0).</li><li>Un niveau 2 quand le score atteint un nombre.</li><li>Un écran de fin.</li><li>Tester, corriger, présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> si tu as coché les 7 points, ton jeu est complet : bravo !</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1831 @@
+{
+ "niveau": 2,
+ "titre": "Créativité, logique et programmation par blocs",
+ "seances": [
+  {
+   "id": "s1",
+   "num": 5,
+   "titre": "Affiche créative et suites logiques",
+   "icone": "🎨",
+   "parties": [
+    {
+     "titre": "Leçon 1 · Affiche créative et suites logiques",
+     "icone": "🎨",
+     "lecon": "<p>Une bonne <b>affiche</b> se lit de loin : un <b>grand titre</b>, une <b>image</b>, <b>peu de mots</b>, des couleurs qui se voient.</p><p>Une <b>suite logique</b> suit une règle : 2, 4, 6, 8… (on ajoute 2 à chaque fois). Pour trouver la suite, je cherche d'abord la règle.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"12\" y=\"67\" width=\"20\" height=\"13\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"40\" y=\"54\" width=\"20\" height=\"26\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"68\" y=\"41\" width=\"20\" height=\"39\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"96\" y=\"28\" width=\"20\" height=\"52\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"124\" y=\"15\" width=\"20\" height=\"65\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"134\" y=\"58\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><path d=\"M8 82 h140\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">qu'est-ce qui change ?</text></svg>",
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke=\"#111\" stroke-width=\"1.8\" fill=\"#e6e6e6\"><circle cx=\"20\" cy=\"56\" r=\"11\"/><circle cx=\"48\" cy=\"56\" r=\"11\"/><circle cx=\"76\" cy=\"56\" r=\"11\"/><rect x=\"92\" y=\"45\" width=\"22\" height=\"22\"/></g><circle cx=\"103\" cy=\"40\" r=\"20\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><path d=\"M117 54 l18 18\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"56\" y=\"92\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">qui n'est pas pareil ?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l1-e1",
+       "titre": "Trouve la suite",
+       "consigne": "Écris le nombre qui vient ensuite.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "3, 6, 9, 12, …"
+         },
+         {
+          "kind": "champ",
+          "q": "1, 2, 4, 8, …"
+         },
+         {
+          "kind": "champ",
+          "q": "20, 18, 16, 14, …"
+         },
+         {
+          "kind": "choix",
+          "q": "🔴 🔵 🔵 🔴 🔵 🔵 🔴 … : qu'est-ce qui vient ensuite ?",
+          "options": [
+           "🔴",
+           "🔵"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "15"
+         ],
+         [
+          "16"
+         ],
+         [
+          "12"
+         ],
+         1
+        ]
+       },
+       "corrige": "+3 → 15 · ×2 → 16 · −2 → 12 · après 🔴 viennent deux 🔵.",
+       "correction": "<ol><li>+3 → 15.</li><li>×2 → 16.</li><li>−2 → 12.</li><li>après 🔴 viennent deux 🔵.</li></ol>"
+      },
+      {
+       "id": "l1-e2",
+       "titre": "Une bonne affiche ?",
+       "consigne": "Vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Le titre doit être grand.",
+         "Une affiche doit avoir beaucoup de texte.",
+         "Une image aide à comprendre.",
+         "On écrit tout petit pour mettre plus de mots."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Faux (peu de mots) · Vrai · Faux (elle doit se lire de loin).",
+       "correction": "<ol><li>Vrai.</li><li>Faux (peu de mots).</li><li>Vrai.</li><li>Faux (elle doit se lire de loin).</li></ol>"
+      },
+      {
+       "id": "l1-e3",
+       "titre": "L'intrus",
+       "consigne": "Trouve l'intrus.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "🍎 🍌 🍇 🚗",
+          "options": [
+           "🍎",
+           "🍌",
+           "🍇",
+           "🚗"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "2 · 4 · 7 · 8",
+          "options": [
+           "2",
+           "4",
+           "7",
+           "8"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "chat · chien · vache · table",
+          "options": [
+           "chat",
+           "chien",
+           "vache",
+           "table"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         3,
+         2,
+         3
+        ]
+       },
+       "corrige": "🚗 n'est pas un fruit · 7 est impair · une table n'est pas un animal.",
+       "correction": "<ol><li>🚗 n&#x27;est pas un fruit.</li><li>7 est impair.</li><li>une table n&#x27;est pas un animal.</li></ol>"
+      },
+      {
+       "id": "ev1-e1",
+       "titre": "Trouve la suite (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Regarde deux nombres qui se suivent : de combien on avance à chaque fois ? Pour les formes, cherche le petit motif qui se répète.</p>",
+       "consigne": "Trouve ce qui vient ensuite.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "2, 4, 6, 8, …"
+         },
+         {
+          "kind": "champ",
+          "q": "10, 20, 30, …"
+         },
+         {
+          "kind": "choix",
+          "q": "● ■ ● ■ ● … : qu'est-ce qui vient ensuite ?",
+          "options": [
+           "●",
+           "■",
+           "▲"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "10"
+         ],
+         [
+          "40"
+         ],
+         1
+        ]
+       },
+       "corrige": "10 (+2) · 40 (+10) · ■ (● et ■ alternent).",
+       "chapitre": "Leçon 1 · Affiche créative et suites logiques",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"12\" y=\"67\" width=\"20\" height=\"13\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"40\" y=\"54\" width=\"20\" height=\"26\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"68\" y=\"41\" width=\"20\" height=\"39\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"96\" y=\"28\" width=\"20\" height=\"52\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"124\" y=\"15\" width=\"20\" height=\"65\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"134\" y=\"58\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><path d=\"M8 82 h140\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">qu'est-ce qui change ?</text></svg>",
+       "correction": "<ol><li>10 (+2).</li><li>40 (+10).</li><li>■ (● et ■ alternent).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Regarde deux nombres qui se suivent : de combien on avance à chaque fois ? Pour les formes, cherche le petit motif qui se répète.</p>"
+      },
+      {
+       "id": "ev1-e2",
+       "titre": "L'intrus (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Trouve d&#x27;abord ce que les autres ont en commun. Celui qui ne va pas avec le groupe, c&#x27;est l&#x27;intrus.</p>",
+       "consigne": "Trouve l'intrus.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "a) chat · chien · vache · table",
+          "options": [
+           "chat",
+           "chien",
+           "vache",
+           "table"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "b) 2 · 4 · 6 · 7",
+          "options": [
+           "2",
+           "4",
+           "6",
+           "7"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         3,
+         3
+        ]
+       },
+       "corrige": "table (pas un animal) · 7 (pas un nombre pair).",
+       "chapitre": "Leçon 1 · Affiche créative et suites logiques",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke=\"#111\" stroke-width=\"1.8\" fill=\"#e6e6e6\"><circle cx=\"20\" cy=\"56\" r=\"11\"/><circle cx=\"48\" cy=\"56\" r=\"11\"/><circle cx=\"76\" cy=\"56\" r=\"11\"/><rect x=\"92\" y=\"45\" width=\"22\" height=\"22\"/></g><circle cx=\"103\" cy=\"40\" r=\"20\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><path d=\"M117 54 l18 18\" stroke=\"#111\" stroke-width=\"5\"/><text x=\"56\" y=\"92\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">qui n'est pas pareil ?</text></svg>",
+       "correction": "<ol><li>table (pas un animal).</li><li>7 (pas un nombre pair).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Trouve d&#x27;abord ce que les autres ont en commun. Celui qui ne va pas avec le groupe, c&#x27;est l&#x27;intrus.</p>"
+      },
+      {
+       "id": "ev1-e3",
+       "titre": "Matériel ou logiciel ? (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Le matériel, tu peux le toucher avec ta main. Le logiciel est un programme qui vit dans l&#x27;ordinateur : tu le vois sur l&#x27;écran.</p>",
+       "consigne": "Range chaque mot.",
+       "type": "classer",
+       "data": {
+        "categories": [
+         "Matériel",
+         "Logiciel"
+        ],
+        "items": [
+         "souris",
+         "Scratch",
+         "écran",
+         "Paint",
+         "clavier",
+         "Writer"
+        ]
+       },
+       "solution": {
+        "souris": "Matériel",
+        "Scratch": "Logiciel",
+        "écran": "Matériel",
+        "Paint": "Logiciel",
+        "clavier": "Matériel",
+        "Writer": "Logiciel"
+       },
+       "corrige": "Matériel : souris, écran, clavier. Logiciel : Scratch, Paint, Writer.",
+       "chapitre": "Leçon 1 · Affiche créative et suites logiques",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke=\"#111\" stroke-width=\"1.8\" fill=\"#fff\"><path d=\"M30 20 q16 0 16 24 v20 q0 18 -16 18 q-16 0 -16 -18 v-20 q0 -24 16 -24z\"/><path d=\"M30 20 v18 M14 40 h32\"/></g><text x=\"30\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">je peux toucher</text><rect x=\"92\" y=\"18\" width=\"62\" height=\"48\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><rect x=\"92\" y=\"18\" width=\"62\" height=\"10\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M100 38 h40 M100 46 h46 M100 54 h30\" stroke=\"#b5b5b5\" stroke-width=\"3\"/><text x=\"123\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">sur l'écran</text><text x=\"80\" y=\"50\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ou</text></svg>",
+       "correction": "<ol><li>Matériel : souris, écran, clavier.</li><li>Logiciel : Scratch, Paint, Writer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Le matériel, tu peux le toucher avec ta main. Le logiciel est un programme qui vit dans l&#x27;ordinateur : tu le vois sur l&#x27;écran.</p>"
+      },
+      {
+       "id": "dv1-e4",
+       "titre": "Mon affiche « Mon sport préféré »",
+       "lecon": "<p>Les 4 règles d'une bonne affiche : un <b>grand titre</b> en gras, une <b>image</b>, <b>peu de mots</b>, un titre <b>centré</b>.</p>",
+       "consigne": "Fabrique ton affiche avec les boutons. Écris le nom de ton sport dans le titre.",
+       "type": "affiche",
+       "data": {
+        "titre": "MON SPORT PRÉFÉRÉ"
+       },
+       "solution": {
+        "regles": [
+         "grand_titre",
+         "image",
+         "peu_de_mots",
+         "centre"
+        ]
+       },
+       "corrige": "Grand titre en gras · une image · peu de mots · titre centré : 5 points par règle.",
+       "correction": "<ol><li>Grand titre en gras.</li><li>une image.</li><li>peu de mots.</li><li>titre centré : 5 points par règle.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Les 4 règles d&#x27;une bonne affiche : un grand titre en gras, une image, peu de mots, un titre centré.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "num": 6,
+   "titre": "L'algorithme du robot",
+   "icone": "🤖",
+   "parties": [
+    {
+     "titre": "Leçon 2 · L'algorithme du robot",
+     "icone": "🤖",
+     "lecon": "<p>Un <b>algorithme</b>, c'est une <b>suite d'instructions</b> dans le <b>bon ordre</b> pour arriver à un but. Comme une recette de cuisine !</p><p>Le robot ne réfléchit pas : il fait <b>exactement</b> ce qu'on lui dit, une flèche après l'autre. Un mur sur le chemin ? Il est bloqué.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,34)\" stroke=\"#111\" stroke-width=\"1.8\"><rect x=\"0\" y=\"10\" width=\"40\" height=\"30\" rx=\"7\" fill=\"#fff\"/><circle cx=\"13\" cy=\"24\" r=\"4\" fill=\"#111\"/><circle cx=\"27\" cy=\"24\" r=\"4\" fill=\"#111\"/><path d=\"M20 10 v-8\" /><circle cx=\"20\" cy=\"0\" r=\"3\" fill=\"#e6e6e6\"/><rect x=\"6\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/><rect x=\"24\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/></g><path d=\"M62 60 h20 v-22 h22 v-14 h14\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M114 20 l6 4 l-6 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><g transform=\"translate(126,8)\"><path d=\"M0 0 v52\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"16\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"0\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"16\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" fill=\"#111\"/></g></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l2-e1",
+       "titre": "Se brosser les dents",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "rincer la bouche",
+         "mettre le dentifrice sur la brosse",
+         "ranger la brosse",
+         "brosser les dents"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "mettre le dentifrice sur la brosse",
+         "brosser les dents",
+         "rincer la bouche",
+         "ranger la brosse"
+        ]
+       },
+       "corrige": "1 dentifrice · 2 brosser · 3 rincer · 4 ranger.",
+       "correction": "<ol><li>1 dentifrice.</li><li>2 brosser.</li><li>3 rincer.</li><li>4 ranger.</li></ol>"
+      },
+      {
+       "id": "l2-e2",
+       "titre": "Guide le robot",
+       "consigne": "Clique sur les flèches pour amener le robot 🤖 jusqu'au drapeau sans toucher les murs, puis lance.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "R",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "#",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "R",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "#",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → ↓ ↓ → → ↓ (droite, bas, bas, droite, droite, bas).",
+       "correction": "<ol><li>Un chemin juste : → ↓ ↓ → → ↓ (droite, bas, bas, droite, droite, bas).</li></ol>"
+      },
+      {
+       "id": "l2-e3",
+       "titre": "C'est quoi ?",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Un algorithme, c'est…",
+          "options": [
+           "une suite d'instructions dans le bon ordre",
+           "un ordinateur",
+           "un jeu vidéo"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Le robot fait…",
+          "options": [
+           "exactement ce qu'on lui dit",
+           "ce qu'il veut"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Une suite d'instructions dans le bon ordre · exactement ce qu'on lui dit.",
+       "correction": "<ol><li>Une suite d&#x27;instructions dans le bon ordre.</li><li>exactement ce qu&#x27;on lui dit.</li></ol>"
+      },
+      {
+       "id": "ev2-e4",
+       "titre": "Le labyrinthe (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Suis le chemin avec ton doigt avant de cliquer, et compte les cases. Le robot ne traverse jamais les murs noirs.</p>",
+       "consigne": "Clique sur les flèches pour amener le robot R jusqu'au drapeau D, puis lance.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "#",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "#",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → → ↓ ↓ → ↓.",
+       "chapitre": "Leçon 2 · L'algorithme du robot",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,34)\" stroke=\"#111\" stroke-width=\"1.8\"><rect x=\"0\" y=\"10\" width=\"40\" height=\"30\" rx=\"7\" fill=\"#fff\"/><circle cx=\"13\" cy=\"24\" r=\"4\" fill=\"#111\"/><circle cx=\"27\" cy=\"24\" r=\"4\" fill=\"#111\"/><path d=\"M20 10 v-8\" /><circle cx=\"20\" cy=\"0\" r=\"3\" fill=\"#e6e6e6\"/><rect x=\"6\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/><rect x=\"24\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/></g><path d=\"M62 60 h20 v-22 h22 v-14 h14\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M114 20 l6 4 l-6 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><g transform=\"translate(126,8)\"><path d=\"M0 0 v52\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"16\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"0\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"16\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" fill=\"#111\"/></g></svg>",
+       "correction": "<ol><li>Un chemin juste : → → ↓ ↓ → ↓.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Suis le chemin avec ton doigt avant de cliquer, et compte les cases. Le robot ne traverse jamais les murs noirs.</p>"
+      },
+      {
+       "id": "dv2-e5",
+       "titre": "Guide le robot",
+       "lecon": "<p>Un robot comprend des ordres précis : <b>→ droite, ← gauche, ↑ haut, ↓ bas</b>. Une suite d'ordres dans le bon ordre s'appelle un <b>algorithme</b>.</p>",
+       "consigne": "Clique sur les flèches pour emmener le robot 🤖 jusqu'au drapeau 🚩 sans passer sur les cases noires. Clique sur « Tester » pour voir s'il arrive.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "#",
+          "",
+          "D"
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "#",
+          "",
+          "D"
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → → ↓ ↓ ↓ → (droite, droite, bas, bas, bas, droite).",
+       "correction": "<ol><li>Un chemin juste : → → ↓ ↓ ↓ → (droite, droite, bas, bas, bas, droite).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un robot comprend des ordres précis : → droite, ← gauche, ↑ haut, ↓ bas. Une suite d&#x27;ordres dans le bon ordre s&#x27;appelle un algorithme.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "num": 7,
+   "titre": "Code secret et Tangram",
+   "icone": "🔐",
+   "parties": [
+    {
+     "titre": "Leçon 3 · Code secret et Tangram",
+     "icone": "🔐",
+     "lecon": "<p>Pour trouver un <b>code secret</b>, je fais de la <b>déduction</b> : j'utilise chaque indice l'un après l'autre et j'élimine ce qui est impossible.</p><p>Le <b>Tangram</b> est un puzzle chinois de <b>7 pièces</b> : 2 grands triangles, 1 moyen, 2 petits, 1 carré et 1 parallélogramme. Avec les 7 pièces, on forme des animaux, des maisons…</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M50 40 v-12 a30 30 0 0 1 60 0 v12\" fill=\"none\" stroke=\"#111\" stroke-width=\"7\"/><rect x=\"30\" y=\"38\" width=\"100\" height=\"56\" rx=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"42\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"52\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"70\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"80\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"98\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"108\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l3-e1",
+       "titre": "Le cadenas",
+       "consigne": "Lis les indices et écris le code.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Code à 3 chiffres : le 1er est 2 · le 2e est le double du 1er · le 3e est le 1er + le 2e. Le code est…"
+         },
+         {
+          "kind": "champ",
+          "q": "Je pense à un nombre. Si j'ajoute 3, j'obtiens 10. Quel est mon nombre ?"
+         },
+         {
+          "kind": "champ",
+          "q": "Code à 2 chiffres : les deux chiffres sont pareils, et ensemble ils font 8. Le code est…"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "246"
+         ],
+         [
+          "7"
+         ],
+         [
+          "44"
+         ]
+        ]
+       },
+       "corrige": "2, 4 (double de 2), 6 (2 + 4) → 246 · 7 + 3 = 10 → 7 · 4 + 4 = 8 → 44.",
+       "correction": "<ol><li>2, 4 (double de 2), 6 (2 + 4) → 246.</li><li>7 + 3 = 10 → 7.</li><li>4 + 4 = 8 → 44.</li></ol>"
+      },
+      {
+       "id": "l3-e2",
+       "titre": "Le Tangram",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Combien de pièces a un Tangram ?",
+          "options": [
+           "5",
+           "7",
+           "10"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Combien de grands triangles ?",
+          "options": [
+           "1",
+           "2",
+           "3"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Combien de carrés ?",
+          "options": [
+           "1",
+           "2",
+           "0"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         1,
+         1,
+         0
+        ]
+       },
+       "corrige": "7 pièces · 2 grands triangles · 1 carré.",
+       "correction": "<ol><li>7 pièces.</li><li>2 grands triangles.</li><li>1 carré.</li></ol>"
+      },
+      {
+       "id": "l3-e3",
+       "titre": "Déduction",
+       "consigne": "Vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Pour trouver un code, j'utilise les indices un par un.",
+         "On peut deviner au hasard, c'est pareil.",
+         "Avec les 7 pièces du Tangram on peut faire un chat."
+        ]
+       },
+       "solution": [
+        true,
+        false,
+        true
+       ],
+       "corrige": "Vrai · Faux (la déduction est plus sûre) · Vrai.",
+       "correction": "<ol><li>Vrai.</li><li>Faux (la déduction est plus sûre).</li><li>Vrai.</li></ol>"
+      },
+      {
+       "id": "ev3-e5",
+       "titre": "Le cadenas (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Commence par la ligne « rien n&#x27;est bon » : ces chiffres ne sont PAS dans le code, barre-les dans ta tête. Ensuite, cherche les chiffres bien placés.</p>",
+       "consigne": "Trouve le code du cadenas grâce aux indices.",
+       "type": "quiz",
+       "data": {
+        "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>1 3 7</td><td>rien n'est bon</td></tr><tr><td>2 4 6</td><td>1 chiffre bien placé</td></tr><tr><td>9 5 0</td><td>1 chiffre bien placé</td></tr><tr><td>8 2 5</td><td>3 chiffres bons mais tous mal placés</td></tr></table>",
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Le code est :",
+          "placeholder": "3 chiffres"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "258"
+         ]
+        ]
+       },
+       "corrige": "2 5 8. Le code contient 8, 2 et 5 (dernière ligne). 2 est au début (2 4 6), 5 au milieu (9 5 0), donc 8 à la fin.",
+       "chapitre": "Leçon 3 · Code secret et Tangram",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M50 40 v-12 a30 30 0 0 1 60 0 v12\" fill=\"none\" stroke=\"#111\" stroke-width=\"7\"/><rect x=\"30\" y=\"38\" width=\"100\" height=\"56\" rx=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"42\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"52\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"70\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"80\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"98\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"108\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>",
+       "correction": "<ol><li>2 5 8.</li><li>Le code contient 8, 2 et 5 (dernière ligne).</li><li>2 est au début (2 4 6), 5 au milieu (9 5 0), donc 8 à la fin.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Commence par la ligne « rien n&#x27;est bon » : ces chiffres ne sont PAS dans le code, barre-les dans ta tête. Ensuite, cherche les chiffres bien placés.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "num": 8,
+   "titre": "Morpion et coordonnées",
+   "icone": "♟️",
+   "parties": [
+    {
+     "titre": "Leçon 4 · Morpion et coordonnées",
+     "icone": "❌",
+     "lecon": "<p>Au <b>morpion</b>, je gagne avec <b>3 pions alignés</b> (ligne, colonne ou diagonale). Stratégie : 1) si je peux gagner, je joue la case gagnante ; 2) sinon, je <b>bloque</b> l'adversaire.</p><p>Une case se repère par ses <b>coordonnées</b> : la <b>lettre</b> de la colonne puis le <b>chiffre</b> de la ligne, par exemple <b>B2</b>.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M58 14 v72 M86 14 v72 M34 38 h76 M34 62 h76\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"26\" r=\"7\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"50\" r=\"7\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><path d=\"M93 20 l12 12 M105 20 l-12 12 M65 44 l14 12 M79 44 l-14 12\" stroke=\"#111\" stroke-width=\"2.4\"/><rect x=\"38\" y=\"66\" width=\"16\" height=\"16\" fill=\"url(#hach)\" stroke=\"#111\" stroke-dasharray=\"3 2\"/><text x=\"134\" y=\"54\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">bloque !</text><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs></svg>",
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs><text x=\"48\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"70\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"92\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><text x=\"114\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">D</text><text x=\"30\" y=\"32\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">1</text><text x=\"30\" y=\"54\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2</text><text x=\"30\" y=\"76\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">3</text><rect x=\"37\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"37\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"37\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"70\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">●</text><path d=\"M70 16 v30 M34 51 h26\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/><text x=\"140\" y=\"56\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B2</text><text x=\"140\" y=\"70\" font-size=\"7.5\" text-anchor=\"middle\" fill=\"#111\">(exemple)</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l4-e1",
+       "titre": "Gagne en un coup",
+       "consigne": "Tu joues les ❌. Clique sur la case qui te fait gagner.",
+       "type": "grille_clic",
+       "data": {
+        "plateau": [
+         [
+          "X",
+          "O",
+          ""
+         ],
+         [
+          "",
+          "X",
+          "O"
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "cols": "ABC",
+        "rows": "123",
+        "pion": "X"
+       },
+       "solution": {
+        "cases": [
+         "C3"
+        ]
+       },
+       "corrige": "C3 : la diagonale A1 – B2 – C3.",
+       "correction": "<ol><li>C3 : la diagonale A1 – B2 – C3.</li></ol>"
+      },
+      {
+       "id": "l4-e2",
+       "titre": "Bloque l'adversaire",
+       "consigne": "Tu joues les ❌. Les ⭕ vont gagner : clique sur la case qui les bloque.",
+       "type": "grille_clic",
+       "data": {
+        "plateau": [
+         [
+          "O",
+          "O",
+          ""
+         ],
+         [
+          "X",
+          "",
+          ""
+         ],
+         [
+          "X",
+          "",
+          ""
+         ]
+        ],
+        "cols": "ABC",
+        "rows": "123",
+        "pion": "X"
+       },
+       "solution": {
+        "cases": [
+         "C1"
+        ]
+       },
+       "corrige": "C1 : sinon les ⭕ gagnent avec la ligne A1 – B1 – C1.",
+       "correction": "<ol><li>C1 : sinon les ⭕ gagnent avec la ligne A1 – B1 – C1.</li></ol>"
+      },
+      {
+       "id": "l4-e3",
+       "titre": "Les coordonnées",
+       "consigne": "Écris la case (lettre puis chiffre).",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Colonne C, ligne 2 : la case s'appelle…"
+         },
+         {
+          "kind": "champ",
+          "q": "Colonne A, ligne 3 : la case s'appelle…"
+         },
+         {
+          "kind": "champ",
+          "q": "Colonne B, ligne 1 : la case s'appelle…"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "C2"
+         ],
+         [
+          "A3"
+         ],
+         [
+          "B1"
+         ]
+        ]
+       },
+       "corrige": "C2 · A3 · B1 (toujours la lettre, puis le chiffre).",
+       "correction": "<ol><li>C2.</li><li>A3.</li><li>B1 (toujours la lettre, puis le chiffre).</li></ol>"
+      },
+      {
+       "id": "ev4-e6",
+       "titre": "Morpion : bloque ! (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Avant de jouer, regarde où l&#x27;adversaire a déjà 2 pions sur la même ligne. Où mettrait-il son 3e pion pour gagner ?</p>",
+       "consigne": "C'est à X de jouer. Les O vont gagner : clique sur la case qui les bloque.",
+       "type": "grille_clic",
+       "data": {
+        "plateau": [
+         [
+          "O",
+          "",
+          "X"
+         ],
+         [
+          "O",
+          "X",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "cols": "ABC",
+        "rows": "123",
+        "pion": "X"
+       },
+       "solution": {
+        "cases": [
+         "A3"
+        ]
+       },
+       "corrige": "A3 : sinon les O gagnent avec la colonne A1 – A2 – A3. (Et X gagne aussi avec la diagonale C1 – B2 – A3 !)",
+       "chapitre": "Leçon 4 · Morpion et coordonnées",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M58 14 v72 M86 14 v72 M34 38 h76 M34 62 h76\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"26\" r=\"7\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"50\" r=\"7\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><path d=\"M93 20 l12 12 M105 20 l-12 12 M65 44 l14 12 M79 44 l-14 12\" stroke=\"#111\" stroke-width=\"2.4\"/><rect x=\"38\" y=\"66\" width=\"16\" height=\"16\" fill=\"url(#hach)\" stroke=\"#111\" stroke-dasharray=\"3 2\"/><text x=\"134\" y=\"54\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">bloque !</text><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs></svg>",
+       "correction": "<ol><li>A3 : sinon les O gagnent avec la colonne A1 – A2 – A3. (Et X gagne aussi avec la diagonale C1 – B2 – A3 !).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Avant de jouer, regarde où l&#x27;adversaire a déjà 2 pions sur la même ligne. Où mettrait-il son 3e pion pour gagner ?</p>"
+      },
+      {
+       "id": "ev4-e7",
+       "titre": "Les coordonnées (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 D&#x27;abord la lettre (la colonne, en haut), ensuite le chiffre (la ligne, à gauche). Comme une adresse : la rue, puis le numéro.</p>",
+       "consigne": "Écris la case de chaque étoile.",
+       "type": "quiz",
+       "data": {
+        "html": "<table class='gridtab'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td></td><td></td><td>★</td><td></td></tr><tr><th>2</th><td></td><td></td><td></td><td></td></tr><tr><th>3</th><td>★</td><td></td><td></td><td></td></tr></table>",
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Étoile de la ligne 1"
+         },
+         {
+          "kind": "champ",
+          "q": "Étoile de la ligne 3"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "c1"
+         ],
+         [
+          "a3"
+         ]
+        ]
+       },
+       "corrige": "C1 · A3.",
+       "chapitre": "Leçon 4 · Morpion et coordonnées",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs><text x=\"48\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"70\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"92\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><text x=\"114\" y=\"14\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">D</text><text x=\"30\" y=\"32\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">1</text><text x=\"30\" y=\"54\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2</text><text x=\"30\" y=\"76\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">3</text><rect x=\"37\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"18\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"37\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"40\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"37\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"59\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"81\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"103\" y=\"62\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"70\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">●</text><path d=\"M70 16 v30 M34 51 h26\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/><text x=\"140\" y=\"56\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B2</text><text x=\"140\" y=\"70\" font-size=\"7.5\" text-anchor=\"middle\" fill=\"#111\">(exemple)</text></svg>",
+       "correction": "<ol><li>C1.</li><li>A3.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> D&#x27;abord la lettre (la colonne, en haut), ensuite le chiffre (la ligne, à gauche). Comme une adresse : la rue, puis le numéro.</p>"
+      },
+      {
+       "id": "dv4-e9",
+       "titre": "Morpion : gagne !",
+       "lecon": "<p>Avant de jouer, je me pose 2 questions : <b>1) puis-je gagner ?</b> <b>2) dois-je bloquer ?</b> Une ligne gagnante peut être horizontale, verticale ou en diagonale.</p>",
+       "consigne": "C'est à X de jouer. Clique sur la case où X gagne tout de suite.",
+       "type": "grille_clic",
+       "data": {
+        "plateau": [
+         [
+          "X",
+          "",
+          "O"
+         ],
+         [
+          "O",
+          "X",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "cols": "ABC",
+        "rows": "123",
+        "pion": "X"
+       },
+       "solution": {
+        "cases": [
+         "C3"
+        ]
+       },
+       "corrige": "C3 : la diagonale A1 – B2 – C3.",
+       "correction": "<ol><li>C3 : la diagonale A1 – B2 – C3.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Avant de jouer, je me pose 2 questions : 1) puis-je gagner ? 2) dois-je bloquer ? Une ligne gagnante peut être horizontale, verticale ou en diagonale.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "num": 9,
+   "titre": "Programme et bug",
+   "icone": "🐞",
+   "parties": [
+    {
+     "titre": "Leçon 5 · Programme et bug",
+     "icone": "🐞",
+     "lecon": "<p>Un <b>programme</b>, c'est un algorithme écrit pour l'ordinateur. Un <b>bug</b>, c'est une <b>erreur</b> dans le programme : une instruction oubliée, dans le mauvais ordre, ou fausse.</p><p>Pour corriger un bug, je <b>lis le programme étape par étape</b> et je regarde où ça ne marche plus.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 20 q8 -12 16 0 q-8 12 -16 0z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M64 8 v-4\" stroke=\"#111\"/><path d=\"M48 26 h32 v6 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 40 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><path d=\"M68 48 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><g transform=\"translate(34,52)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(126,52) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><rect x=\"110\" y=\"20\" width=\"30\" height=\"18\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"32\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">savon</text><text x=\"4\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#111\">1 → 4</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l5-e1",
+       "titre": "C'est quoi un bug ?",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Un bug, c'est…",
+          "options": [
+           "une erreur dans le programme",
+           "un insecte dans l'écran",
+           "un nouveau jeu"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Pour trouver un bug, je…",
+          "options": [
+           "lis le programme étape par étape",
+           "éteins l'ordinateur",
+           "tape très fort sur le clavier"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Une erreur dans le programme · on lit étape par étape.",
+       "correction": "<ol><li>Une erreur dans le programme.</li><li>on lit étape par étape.</li></ol>"
+      },
+      {
+       "id": "l5-e2",
+       "titre": "Le sandwich sans bug",
+       "consigne": "Remets les étapes dans l'ordre pour que le programme marche.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "mettre la garniture",
+         "manger",
+         "couper le pain",
+         "fermer le sandwich",
+         "prendre le pain"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "prendre le pain",
+         "couper le pain",
+         "mettre la garniture",
+         "fermer le sandwich",
+         "manger"
+        ]
+       },
+       "corrige": "1 prendre · 2 couper · 3 garniture · 4 fermer · 5 manger.",
+       "correction": "<ol><li>1 prendre.</li><li>2 couper.</li><li>3 garniture.</li><li>4 fermer.</li><li>5 manger.</li></ol>"
+      },
+      {
+       "id": "l5-e3",
+       "titre": "Robot : évite le bug",
+       "consigne": "Amène le robot au drapeau sans toucher les murs.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "",
+          "",
+          "",
+          "D"
+         ],
+         [
+          "",
+          "#",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "R",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "",
+          "",
+          "",
+          "D"
+         ],
+         [
+          "",
+          "#",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "R",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → → → ↑ ↑ ↑ (droite 3 fois, puis haut 3 fois).",
+       "correction": "<ol><li>Un chemin juste : → → → ↑ ↑ ↑ (droite 3 fois, puis haut 3 fois).</li></ol>"
+      },
+      {
+       "id": "ev5-e8",
+       "titre": "Remets dans l'ordre (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Ferme les yeux et imagine-toi devant le lavabo. Que fais-tu en premier ? Et à la fin ?</p>",
+       "consigne": "Remets les étapes pour se laver les mains (1 = la première).",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "frotter les mains",
+         "rincer les mains",
+         "mouiller les mains",
+         "mettre du savon"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "mouiller les mains",
+         "mettre du savon",
+         "frotter les mains",
+         "rincer les mains"
+        ]
+       },
+       "corrige": "1 mouiller · 2 savon · 3 frotter · 4 rincer.",
+       "chapitre": "Leçon 5 · Programme et bug",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 20 q8 -12 16 0 q-8 12 -16 0z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M64 8 v-4\" stroke=\"#111\"/><path d=\"M48 26 h32 v6 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 40 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><path d=\"M68 48 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><g transform=\"translate(34,52)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(126,52) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><rect x=\"110\" y=\"20\" width=\"30\" height=\"18\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"32\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">savon</text><text x=\"4\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#111\">1 → 4</text></svg>",
+       "correction": "<ol><li>1 mouiller.</li><li>2 savon.</li><li>3 frotter.</li><li>4 rincer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Ferme les yeux et imagine-toi devant le lavabo. Que fais-tu en premier ? Et à la fin ?</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "num": 10,
+   "titre": "Scratch et les boucles",
+   "icone": "🐱",
+   "parties": [
+    {
+     "titre": "Leçon 6 · Scratch et les boucles",
+     "icone": "🐱",
+     "lecon": "<p>Dans <b>Scratch</b>, on programme un <b>lutin</b> (le chat) avec des <b>blocs</b> de couleur qui s'emboîtent. Le programme commence par <b>« quand 🏁 est cliqué »</b>.</p><p>Une <b>boucle</b> répète des blocs : <b>« répéter 4 fois »</b> fait 4 fois ce qui est <b>dedans</b>. C'est plus court que d'écrire 4 fois les mêmes blocs !</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 18 a32 32 0 1 1 -30 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/><path d=\"M44 30 l6 12 l10 -8\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"80\" y=\"58\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">× 4</text><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">exemple : 5 + 5 + 5 + 5</text></svg>",
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs><rect x=\"8\" y=\"8\" width=\"82\" height=\"16\" rx=\"4\" fill=\"url(#pts)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"19.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">quand ⚑ cliqué</text><rect x=\"8\" y=\"26\" width=\"66\" height=\"16\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"37.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">répéter 4 fois</text><rect x=\"8\" y=\"42\" width=\"8\" height=\"20\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"44\" width=\"78\" height=\"16\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"22\" y=\"55.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">avancer de 20</text><rect x=\"8\" y=\"62\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"74\" width=\"82\" height=\"16\" rx=\"4\" fill=\"url(#hach)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"85.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">dire J'ai fini !</text><g transform=\"translate(110,30)\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"#fff\"><circle cx=\"14\" cy=\"12\" r=\"11\"/><path d=\"M5 5 l-2 -9 l8 5 M23 5 l2 -9 l-8 5\" /><circle cx=\"10\" cy=\"11\" r=\"1.6\" fill=\"#111\"/><circle cx=\"18\" cy=\"11\" r=\"1.6\" fill=\"#111\"/><path d=\"M10 16 q4 3 8 0\" fill=\"none\"/><rect x=\"6\" y=\"23\" width=\"16\" height=\"16\" rx=\"6\"/></g><path d=\"M104 80 h46\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M110 74 h28 M134 70 l4 4 l-4 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"8\" width=\"44\" height=\"16\" rx=\"8\" fill=\"#fff\" stroke=\"#111\"/><text x=\"136\" y=\"19\" font-size=\"7.5\" text-anchor=\"middle\" fill=\"#111\">J'ai fini !</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l6-e1",
+       "titre": "Calcule la boucle",
+       "consigne": "Écris le résultat.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "répéter 4 fois : avancer de 10 pas. Le chat avance de combien de pas en tout ?"
+         },
+         {
+          "kind": "champ",
+          "q": "répéter 3 fois : jouer le son Miaou. Combien de « miaou » ?"
+         },
+         {
+          "kind": "champ",
+          "q": "répéter 2 fois [ répéter 3 fois : sauter ]. Combien de sauts ?"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "40"
+         ],
+         [
+          "3"
+         ],
+         [
+          "6"
+         ]
+        ]
+       },
+       "corrige": "4 × 10 = 40 · 3 miaou · 2 × 3 = 6 sauts.",
+       "correction": "<ol><li>4 × 10 = 40.</li><li>3 miaou.</li><li>2 × 3 = 6 sauts.</li></ol>"
+      },
+      {
+       "id": "l6-e2",
+       "titre": "Les familles de blocs",
+       "consigne": "Relie chaque bloc à sa famille.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "avancer de 10 pas",
+         "dire Bonjour !",
+         "quand 🏁 est cliqué",
+         "répéter 10 fois"
+        ],
+        "droite": [
+         "Mouvement",
+         "Apparence",
+         "Événements",
+         "Contrôle"
+        ]
+       },
+       "solution": {
+        "avancer de 10 pas": "Mouvement",
+        "dire Bonjour !": "Apparence",
+        "quand 🏁 est cliqué": "Événements",
+        "répéter 10 fois": "Contrôle"
+       },
+       "corrige": "avancer → Mouvement (bleu) · dire → Apparence (violet) · quand 🏁 → Événements (jaune) · répéter → Contrôle (orange).",
+       "correction": "<ol><li>avancer → Mouvement (bleu).</li><li>dire → Apparence (violet).</li><li>quand 🏁 → Événements (jaune).</li><li>répéter → Contrôle (orange).</li></ol>"
+      },
+      {
+       "id": "l6-e3",
+       "titre": "Le chat fait un carré",
+       "consigne": "Programme le chat : <b>quand 🏁 est cliqué</b> → <b>répéter 4 fois</b> et, <b>dedans</b> : <b>avancer de 100 pas</b>, <b>tourner ↻ de 90 degrés</b>, <b>attendre 1 secondes</b>. Change les nombres dans les blocs, puis clique sur 🏁 !",
+       "type": "scratch",
+       "data": {
+        "cible": "Chat",
+        "sprites": [
+         {
+          "nom": "Chat",
+          "emoji": "🐱",
+          "emoji2": "😺",
+          "x": -60,
+          "y": 60,
+          "taille": 100
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "repeter",
+         "avancer",
+         "tourner_d",
+         "attendre",
+         "dire"
+        ],
+        "aide": "Pour changer un nombre, clique dans la case blanche du bloc et écris."
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "repeter",
+          0,
+          [
+           "4"
+          ]
+         ],
+         [
+          "avancer",
+          1,
+          [
+           "100"
+          ]
+         ],
+         [
+          "tourner_d",
+          1,
+          [
+           "90"
+          ]
+         ],
+         [
+          "attendre",
+          1,
+          [
+           "1"
+          ]
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué → répéter 4 fois { avancer de 100 pas → tourner ↻ de 90 degrés → attendre 1 secondes }.",
+       "correction": "<ol><li>quand 🏁 est cliqué → répéter 4 fois { avancer de 100 pas → tourner ↻ de 90 degrés → attendre 1 secondes }.</li></ol>"
+      },
+      {
+       "id": "ev6-e9",
+       "titre": "Calcule la boucle (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Une boucle fait plusieurs fois la même chose. Si on avance 3 fois de 10 pas, c&#x27;est 10 + 10 + 10.</p>",
+       "consigne": "Calcule.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "répéter 3 fois · avancer de 10 pas → combien de pas ?"
+         },
+         {
+          "kind": "choix",
+          "q": "répéter 4 fois · avancer de 100 pas · tourner de 90 degrés → le chat dessine…",
+          "options": [
+           "un carré",
+           "un triangle",
+           "un rond"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "30"
+         ],
+         0
+        ]
+       },
+       "corrige": "30 pas · un carré (4 côtés, 4 coins).",
+       "chapitre": "Leçon 6 · Scratch et les boucles",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 18 a32 32 0 1 1 -30 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/><path d=\"M44 30 l6 12 l10 -8\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"80\" y=\"58\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">× 4</text><text x=\"80\" y=\"96\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">exemple : 5 + 5 + 5 + 5</text></svg>",
+       "correction": "<ol><li>30 pas.</li><li>un carré (4 côtés, 4 coins).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Une boucle fait plusieurs fois la même chose. Si on avance 3 fois de 10 pas, c&#x27;est 10 + 10 + 10.</p>"
+      },
+      {
+       "id": "ev6-e11",
+       "titre": "Le chat qui avance (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Le bloc jaune « quand 🏁 est cliqué » commence toujours le programme. Pour répéter « avancer », glisse-le À L&#x27;INTÉRIEUR du bloc « répéter ».</p>",
+       "consigne": "Programme le chat : <b>quand 🏁 est cliqué</b> → <b>répéter 4 fois</b> et, dedans : <b>avancer de 20 pas</b> → après la boucle : <b>dire J'ai fini !</b>. Puis clique sur 🏁.",
+       "type": "scratch",
+       "data": {
+        "cible": "Chat",
+        "sprites": [
+         {
+          "nom": "Chat",
+          "emoji": "🐱",
+          "emoji2": "😺",
+          "x": -150,
+          "y": 0,
+          "taille": 100
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "repeter",
+         "avancer",
+         "dire",
+         "tourner_d"
+        ],
+        "aide": "Clique dans la case blanche d'un bloc pour changer le nombre ou le mot. Glisse un bloc à l'intérieur de « répéter »."
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "repeter",
+          0,
+          [
+           "4"
+          ]
+         ],
+         [
+          "avancer",
+          1,
+          [
+           "20"
+          ]
+         ],
+         [
+          "dire",
+          0,
+          [
+           "J'ai fini !"
+          ]
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué → répéter 4 fois { avancer de 20 pas } → dire J'ai fini !",
+       "chapitre": "Leçon 6 · Scratch et les boucles",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs><rect x=\"8\" y=\"8\" width=\"82\" height=\"16\" rx=\"4\" fill=\"url(#pts)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"19.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">quand ⚑ cliqué</text><rect x=\"8\" y=\"26\" width=\"66\" height=\"16\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"37.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">répéter 4 fois</text><rect x=\"8\" y=\"42\" width=\"8\" height=\"20\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"44\" width=\"78\" height=\"16\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"22\" y=\"55.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">avancer de 20</text><rect x=\"8\" y=\"62\" width=\"40\" height=\"8\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"74\" width=\"82\" height=\"16\" rx=\"4\" fill=\"url(#hach)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"85.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">dire J'ai fini !</text><g transform=\"translate(110,30)\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"#fff\"><circle cx=\"14\" cy=\"12\" r=\"11\"/><path d=\"M5 5 l-2 -9 l8 5 M23 5 l2 -9 l-8 5\" /><circle cx=\"10\" cy=\"11\" r=\"1.6\" fill=\"#111\"/><circle cx=\"18\" cy=\"11\" r=\"1.6\" fill=\"#111\"/><path d=\"M10 16 q4 3 8 0\" fill=\"none\"/><rect x=\"6\" y=\"23\" width=\"16\" height=\"16\" rx=\"6\"/></g><path d=\"M104 80 h46\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M110 74 h28 M134 70 l4 4 l-4 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"8\" width=\"44\" height=\"16\" rx=\"8\" fill=\"#fff\" stroke=\"#111\"/><text x=\"136\" y=\"19\" font-size=\"7.5\" text-anchor=\"middle\" fill=\"#111\">J'ai fini !</text></svg>",
+       "ordinateur": "Sur scratch.mit.edu → Créer : construis le programme, puis clique sur le drapeau vert. Coche quand le chat avance puis parle : ☐",
+       "tablette": "Sur scratch.mit.edu (ou ScratchJr) : fais avancer le chat 4 fois avec une boucle. Coche : ☐",
+       "correction": "<ol><li>quand 🏁 est cliqué → répéter 4 fois { avancer de 20 pas } → dire J&#x27;ai fini !.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Le bloc jaune « quand 🏁 est cliqué » commence toujours le programme. Pour répéter « avancer », glisse-le À L&#x27;INTÉRIEUR du bloc « répéter ».</p>"
+      },
+      {
+       "id": "ev6-e12",
+       "titre": "La famille des blocs (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Regarde bien la couleur de chaque bloc : chaque famille a sa couleur, comme dans Scratch.</p>",
+       "consigne": "Pour chaque bloc, choisis sa famille.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "dire Bonjour !",
+         "quand 🏁 est cliqué",
+         "avancer de 10 pas",
+         "répéter 10 fois"
+        ],
+        "droite": [
+         "Mouvement",
+         "Apparence",
+         "Événements",
+         "Contrôle"
+        ],
+        "couleurs": [
+         "lk",
+         "ev",
+         "mv",
+         "ct"
+        ]
+       },
+       "solution": {
+        "dire Bonjour !": "Apparence",
+        "quand 🏁 est cliqué": "Événements",
+        "avancer de 10 pas": "Mouvement",
+        "répéter 10 fois": "Contrôle"
+       },
+       "corrige": "dire → Apparence (violet) · quand 🏁 → Événements (jaune) · avancer → Mouvement (bleu) · répéter → Contrôle (orange).",
+       "chapitre": "Leçon 6 · Scratch et les boucles",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><defs><pattern id=\"hach\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#777\" stroke-width=\"1.4\"/></pattern><pattern id=\"pts\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2.5\" cy=\"2.5\" r=\"1\" fill=\"#666\"/></pattern></defs><rect x=\"8\" y=\"10\" width=\"70\" height=\"16\" rx=\"4\" fill=\"url(#hach)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"21.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">dire Bonjour !</text><rect x=\"8\" y=\"32\" width=\"70\" height=\"16\" rx=\"4\" fill=\"url(#pts)\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"43.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">quand ⚑ cliqué</text><rect x=\"8\" y=\"54\" width=\"70\" height=\"16\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"65.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">avancer de 10</text><rect x=\"8\" y=\"76\" width=\"70\" height=\"16\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"14\" y=\"87.5\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#111\">répéter 10 fois</text><path d=\"M82 18 h18\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><text x=\"104\" y=\"21\" font-size=\"9\" fill=\"#111\">?</text><path d=\"M82 40 h18\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><text x=\"104\" y=\"43\" font-size=\"9\" fill=\"#111\">?</text><path d=\"M82 62 h18\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><text x=\"104\" y=\"65\" font-size=\"9\" fill=\"#111\">?</text><path d=\"M82 84 h18\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><text x=\"104\" y=\"87\" font-size=\"9\" fill=\"#111\">?</text><text x=\"112\" y=\"96\" font-size=\"8\" fill=\"#111\">la couleur aide !</text></svg>",
+       "correction": "<ol><li>dire → Apparence (violet).</li><li>quand 🏁 → Événements (jaune).</li><li>avancer → Mouvement (bleu).</li><li>répéter → Contrôle (orange).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Regarde bien la couleur de chaque bloc : chaque famille a sa couleur, comme dans Scratch.</p>"
+      },
+      {
+       "id": "dv6-e14",
+       "titre": "Attrape la pomme",
+       "lecon": "<p>Dans le jeu, le <b>chat</b> suit ta souris (ou ton doigt). La <b>pomme</b> vérifie sans arrêt : <b>SI</b> elle touche le chat, <b>ALORS</b> +1 point et elle saute ailleurs. Le score commence à 0.</p>",
+       "consigne": "Construis le programme de la <b>pomme</b> : clique sur les blocs dans le bon ordre. Les blocs <b>« répéter »</b> et <b>« si »</b> s'ouvrent : les blocs suivants vont <b>dedans</b>. Clique sur 🏁 pour essayer, puis attrape la pomme avec le chat !",
+       "type": "scratch",
+       "data": {
+        "cible": "Pomme",
+        "sprites": [
+         {
+          "nom": "Chat",
+          "emoji": "🐱",
+          "emoji2": "😺",
+          "x": -120,
+          "y": -60,
+          "taille": 110,
+          "programme": [
+           [
+            "drapeau",
+            0
+           ],
+           [
+            "toujours",
+            0
+           ],
+           [
+            "aller_souris",
+            1
+           ]
+          ]
+         },
+         {
+          "nom": "Pomme",
+          "emoji": "🍎",
+          "x": 120,
+          "y": 60,
+          "taille": 80
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "score_mettre",
+         "toujours",
+         "si_touche",
+         "score_ajouter",
+         "aller_hasard"
+        ],
+        "aide": "Passe la souris (ou ton doigt) sur la scène : le chat la suit. Si ton programme est juste, la pomme saute et le score monte quand le chat la touche."
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "score_mettre",
+          0,
+          [
+           "0"
+          ]
+         ],
+         [
+          "toujours",
+          0
+         ],
+         [
+          "si_touche",
+          1,
+          [
+           "Chat"
+          ]
+         ],
+         [
+          "score_ajouter",
+          2,
+          [
+           "1"
+          ]
+         ],
+         [
+          "aller_hasard",
+          2
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué → mettre score à 0 → répéter indéfiniment { si touche Chat ? alors { ajouter 1 à score → aller à position aléatoire } }.",
+       "correction": "<ol><li>quand 🏁 est cliqué → mettre score à 0 → répéter indéfiniment { si touche Chat ? alors { ajouter 1 à score → aller à position aléatoire } }.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Dans le jeu, le chat suit ta souris (ou ton doigt). La pomme vérifie sans arrêt : SI elle touche le chat, ALORS +1 point et elle saute ailleurs. Le score commence à 0.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "num": 11,
+   "titre": "Si… alors… sinon",
+   "icone": "🔀",
+   "parties": [
+    {
+     "titre": "Leçon 7 · Si… alors… sinon",
+     "icone": "🔀",
+     "lecon": "<p>Une <b>condition</b> permet au programme de <b>choisir</b> : <b>SI</b> quelque chose est vrai, <b>ALORS</b> il fait une action, <b>SINON</b> il en fait une autre.</p><p>Exemple : SI il pleut ALORS je prends mon parapluie SINON je prends ma casquette. Dans un jeu : SI le chat touche la pomme ALORS +1 point.</p>",
+     "images": [
+      "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#111\" stroke-width=\"6\"/><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><rect x=\"8\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"34\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ALORS</text><rect x=\"100\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"126\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SINON</text><rect x=\"56\" y=\"62\" width=\"48\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"80\" y=\"75\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SI … ?</text></svg>"
+     ],
+     "exercices": [
+      {
+       "id": "l7-e1",
+       "titre": "Si… alors… sinon",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "SI il pleut ALORS parapluie SINON casquette. Il fait beau, je prends…",
+          "options": [
+           "mon parapluie",
+           "ma casquette"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "SI le feu est rouge ALORS je m'arrête SINON j'avance. Le feu est rouge, je…",
+          "options": [
+           "m'arrête",
+           "avance"
+          ]
+         },
+         {
+          "kind": "champ",
+          "q": "SI le chat touche l'étoile ALORS score + 1. Le score est 3, le chat touche l'étoile. Le score devient…"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         1,
+         0,
+         [
+          "4"
+         ]
+        ]
+       },
+       "corrige": "Il fait beau → casquette · rouge → je m'arrête · 3 + 1 = 4.",
+       "correction": "<ol><li>Il fait beau → casquette.</li><li>rouge → je m&#x27;arrête.</li><li>3 + 1 = 4.</li></ol>"
+      },
+      {
+       "id": "l7-e2",
+       "titre": "Vrai ou faux ?",
+       "consigne": "Lis chaque phrase : vrai ou faux ?",
+       "type": "vraifaux",
+       "data": {
+        "items": [
+         "Une condition permet au programme de choisir.",
+         "Le bloc « si … alors » est orange (Contrôle).",
+         "Ce qui est dans « si » se fait toujours, même si c'est faux."
+        ]
+       },
+       "solution": [
+        true,
+        true,
+        false
+       ],
+       "corrige": "Vrai · Vrai · Faux (seulement si la condition est vraie).",
+       "correction": "<ol><li>Vrai.</li><li>Vrai.</li><li>Faux (seulement si la condition est vraie).</li></ol>"
+      },
+      {
+       "id": "l7-e3",
+       "titre": "Miaou quand j'attrape la pomme",
+       "consigne": "Programme le <b>chat</b> : quand 🏁 → répéter indéfiniment, et dedans : <b>aller au pointeur de souris</b> puis <b>si touche Pomme ? alors</b> → <b>jouer le son Miaou</b>. Clique sur 🏁 et attrape la pomme !",
+       "type": "scratch",
+       "data": {
+        "cible": "Chat",
+        "sprites": [
+         {
+          "nom": "Chat",
+          "emoji": "🐱",
+          "emoji2": "😺",
+          "x": -100,
+          "y": 40,
+          "taille": 100
+         },
+         {
+          "nom": "Pomme",
+          "emoji": "🍎",
+          "x": 120,
+          "y": 0,
+          "taille": 80
+         }
+        ],
+        "palette": [
+         "drapeau",
+         "toujours",
+         "aller_souris",
+         "si_touche",
+         "son",
+         "avancer"
+        ],
+        "aide": "Passe la souris (ou ton doigt) sur la scène : le chat la suit. Monte le son !"
+       },
+       "solution": {
+        "programme": [
+         [
+          "drapeau",
+          0
+         ],
+         [
+          "toujours",
+          0
+         ],
+         [
+          "aller_souris",
+          1
+         ],
+         [
+          "si_touche",
+          1,
+          [
+           "Pomme"
+          ]
+         ],
+         [
+          "son",
+          2
+         ]
+        ]
+       },
+       "corrige": "quand 🏁 est cliqué → répéter indéfiniment { aller au pointeur de souris → si touche Pomme ? alors { jouer le son Miaou } }.",
+       "correction": "<ol><li>quand 🏁 est cliqué → répéter indéfiniment { aller au pointeur de souris → si touche Pomme ? alors { jouer le son Miaou } }.</li></ol>"
+      },
+      {
+       "id": "ev7-e10",
+       "titre": "Si… alors… sinon (comme à l'examen)",
+       "lecon": "<p class=\"indice-cours\">💡 Pose-toi la question : est-ce que c&#x27;est vrai ? Si OUI, on fait ce qui est après ALORS. Si NON, on fait ce qui est après SINON.</p>",
+       "consigne": "Réponds à la question.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "SI il fait froid ALORS je mets un pull SINON je mets un tee-shirt. Il fait chaud, je mets…",
+          "options": [
+           "un pull",
+           "un tee-shirt",
+           "un manteau"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         1
+        ]
+       },
+       "corrige": "un tee-shirt (il ne fait pas froid : c'est le « sinon »).",
+       "chapitre": "Leçon 7 · Si… alors… sinon",
+       "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#111\" stroke-width=\"6\"/><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><rect x=\"8\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"34\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ALORS</text><rect x=\"100\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"126\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SINON</text><rect x=\"56\" y=\"62\" width=\"48\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"80\" y=\"75\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SI … ?</text></svg>",
+       "correction": "<ol><li>un tee-shirt (il ne fait pas froid : c&#x27;est le « sinon »).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pose-toi la question : est-ce que c&#x27;est vrai ? Si OUI, on fait ce qui est après ALORS. Si NON, on fait ce qui est après SINON.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "num": 12,
+   "titre": "Labyrinthe et présentation",
+   "icone": "🏁",
+   "parties": [
+    {
+     "titre": "Leçon 8 · Labyrinthe et présentation",
+     "icone": "🧭",
+     "lecon": "<p>Dans un <b>labyrinthe</b>, je prépare tout le chemin <b>avant</b> de lancer, puis je vérifie : si le robot touche un mur, je cherche l'erreur (le bug) et je corrige.</p><p>Pour <b>présenter</b> mon jeu : je dis bonjour et mon prénom, je montre le jeu, j'explique mon programme, puis je réponds aux questions.</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "l8-e1",
+       "titre": "Le grand labyrinthe",
+       "consigne": "Amène le robot au drapeau sans toucher les murs.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "#",
+          "#",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "#",
+          "#",
+          "#",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          "#",
+          "D"
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → → ↓ ↓ → → ↓ ↓ (droite 2, bas 2, droite 2, bas 2).",
+       "correction": "<ol><li>Un chemin juste : → → ↓ ↓ → → ↓ ↓ (droite 2, bas 2, droite 2, bas 2).</li></ol>"
+      },
+      {
+       "id": "l8-e2",
+       "titre": "Je présente mon jeu",
+       "consigne": "Remets les étapes dans l'ordre.",
+       "type": "ordre",
+       "data": {
+        "items": [
+         "répondre aux questions",
+         "montrer mon jeu",
+         "dire bonjour et mon prénom",
+         "expliquer mon programme"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "dire bonjour et mon prénom",
+         "montrer mon jeu",
+         "expliquer mon programme",
+         "répondre aux questions"
+        ]
+       },
+       "corrige": "1 bonjour et prénom · 2 montrer · 3 expliquer · 4 questions.",
+       "correction": "<ol><li>1 bonjour et prénom.</li><li>2 montrer.</li><li>3 expliquer.</li><li>4 questions.</li></ol>"
+      },
+      {
+       "id": "l8-e3",
+       "titre": "Bilan du niveau 2",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "Un algorithme, c'est…",
+          "options": [
+           "une suite d'instructions dans l'ordre",
+           "un dessin"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "« répéter 5 fois » est…",
+          "options": [
+           "une boucle",
+           "une condition"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "« si … alors » est…",
+          "options": [
+           "une condition",
+           "une boucle"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Un bug, c'est…",
+          "options": [
+           "une erreur dans le programme",
+           "un bloc jaune"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "corrige": "Suite d'instructions · boucle · condition · erreur.",
+       "correction": "<ol><li>Suite d&#x27;instructions.</li><li>boucle.</li><li>condition.</li><li>erreur.</li></ol>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

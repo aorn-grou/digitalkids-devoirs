@@ -140,6 +140,13 @@ def c_scratch(data, sol, rep):
     return ratio(bons, max(len(attendu), len(donne)))
 
 
+def c_etapes(data, sol, rep):
+    """Exercice fait dans le vrai Scratch : l'élève coche chaque étape réussie."""
+    n = len(data.get("etapes", []))
+    faits = sum(1 for x in (rep or [])[:n] if x is True)
+    return ratio(faits, n) if n else 0.0
+
+
 def c_grille_clic(data, sol, rep):
     return 20.0 if str(rep or "").upper() in [c.upper() for c in sol["cases"]] else 0.0
 
@@ -245,7 +252,7 @@ def c_dossiers(data, sol, rep):
 
 CORRECTEURS = {
     "relier": c_relier, "classer": c_classer, "vraifaux": c_vraifaux, "trous": c_trous, "quiz": c_quiz,
-    "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "texte": c_texte, "chemin": c_chemin,
+    "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "etapes": c_etapes, "texte": c_texte, "chemin": c_chemin,
     "fenetre": c_fenetre, "affiche": c_affiche, "frappe": c_frappe, "dossiers": c_dossiers,
 }
 

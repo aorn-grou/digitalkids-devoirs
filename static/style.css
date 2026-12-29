@@ -932,3 +932,20 @@ input.sc-val{min-width:0}
 .cor-rep b:first-child{color:#15803d}
 .cor-items{margin:6px 0 0 18px;padding:0}
 .cor-dessin svg{max-width:260px;height:auto}
+.niveaux-cours a{min-width:110px;text-align:center}
+.lecon-cours-corps{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+@media (max-width:800px){.lecon-cours-corps{grid-template-columns:1fr}}
+.lecon-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.lecon-image svg{max-width:360px;width:100%;height:auto;display:block}
+.lecon-cours{margin-top:22px;border-left:6px solid var(--orange,#ff7a00)}
+.indice-cours{margin:8px 0 0;background:#FFF8E6;border-radius:10px;padding:6px 10px}
+.corr-riche ol{margin:6px 0 0 18px;padding:0}.corr-riche li{margin:4px 0}
+.corr-pourquoi{margin:8px 0 0;background:#EEF4FF;border-radius:10px;padding:6px 10px}
+.etapes{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px;counter-reset:et}
+.etapes li{counter-increment:et;border:2px solid #e2e8f0;border-radius:12px;padding:8px 12px}
+.etapes li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.etapes li label::before{content:counter(et);font-weight:800;color:var(--nuit);min-width:18px}
+.etapes li.ok{border-color:#22c55e;background:#ecfdf3}
+.etapes input{width:20px;height:20px;flex:none}
+.blk.cp{background:#5CB1D6}.blk.vr{background:#FF8C1A}
+.corr .corr-pourquoi b,.corr-riche li b{display:inline;text-transform:none;letter-spacing:0;font-size:inherit;color:inherit;margin:0}

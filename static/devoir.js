@@ -188,6 +188,23 @@
     return { get: () => prog };
   };
   T.scratch = (zone, ex, prev) => window.MiniScratch.creer(zone, Object.assign({}, ex.data, { programme: prev, lectureSeule: prev !== void 0 && !window.APERCU }));
+  T.etapes = (zone, ex, prev) => {
+    const coches = (prev || []).slice();
+    const liste = el("ol", { class: "etapes" });
+    ex.data.etapes.forEach((t, i) => {
+      const cb = el("input", { type: "checkbox", "aria-label": "\xC9tape " + (i + 1) + " r\xE9ussie" });
+      cb.checked = !!coches[i];
+      cb.addEventListener("change", () => {
+        coches[i] = cb.checked;
+        li.classList.toggle("ok", cb.checked);
+      });
+      const li = el("li", { class: coches[i] ? "ok" : "" }, el("label", {}, cb, el("span", { html: t })));
+      liste.append(li);
+    });
+    if (ex.data.lien) zone.append(el("a", { class: "btn petit bleu", href: ex.data.lien, target: "_blank", rel: "noopener", text: ex.data.lien_texte || "\u{1F431} Ouvrir Scratch" }));
+    zone.append(el("p", { class: "aide", text: "Fais chaque \xE9tape sur l'ordinateur, puis coche-la \u2713." }), liste);
+    return { get: () => ex.data.etapes.map((_, i) => !!coches[i]) };
+  };
   T.grille_clic = (zone, ex, prev) => {
     let rep = prev || "";
     const { plateau, cols, rows, pion } = ex.data;
@@ -800,7 +817,8 @@
       const res = document.getElementById("res-" + id);
       let c = res.querySelector(".corr-x");
       if (!c) {
-        c = el("div", { class: "corr corr-x" }, el("b", { text: "CORRECTION" }), el("span", { text: window.CORRIGES[id] || "" }));
+        const v = window.CORRIGES[id] || "";
+        c = window.CORRIGES_HTML ? el("div", { class: "corr corr-x corr-riche" }, el("b", { text: "\u2705 LA CORRECTION, POINT PAR POINT" }), el("div", { html: v })) : el("div", { class: "corr corr-x" }, el("b", { text: "CORRECTION" }), el("span", { text: v }));
         res.append(c);
       }
       res.hidden = false;
@@ -813,7 +831,7 @@
       bt.disabled = true;
       bt.textContent = "Je v\xE9rifie\u2026";
       try {
-        const r = await fetch(window.URL_VALIDER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ niveau: M.niveau, lecon: M.lecon, ex: id, reponse: etats[id].get() }) });
+        const r = await fetch(window.URL_VALIDER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ niveau: M.niveau, lecon: M.lecon, source: M.source || "", ex: id, reponse: etats[id].get() }) });
         const j = await r.json();
         if (!r.ok) throw new Error(j.erreur || "Erreur");
         const garde = res.querySelector(".corr-x");

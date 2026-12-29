@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}Mes séances de cours · Digital Kids{% endblock %}
+{% block qui %}{% if eleve %}<span>👋 {{ eleve.prenom }}</span><a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a>{% else %}<a class="btn-lien" href="{{ url_for('tableau_de_bord') }}">Tableau de bord</a>{% endif %}{% endblock %}
+{% block contenu %}
+<span class="pastille">LEÇONS · PRATIQUE · CORRECTION</span>
+<h1 class="titre-page" style="margin-top:8px">🎓 Mes séances de cours</h1>
+<p class="sous">Chaque séance : une petite leçon avec des images, puis des exercices pratiques à faire tout de suite, et sous chaque exercice le bouton <b>✅ Correction</b> qui explique point par point.</p>
+<div class="bascule niveaux-cours" role="tablist" style="margin-top:14px">
+  {% for n in niveaux %}<a href="{{ url_for('cours', niveau=n) }}" class="{{ 'on' if niveau == n }}">Niveau {{ n }}</a>{% endfor %}
+</div>
+{% if contenu and contenu.seances %}
+<p class="aide" style="margin:10px 0 0">Niveau {{ niveau }} · {{ contenu.titre }} · {{ contenu.seances|length }} séance(s)</p>
+<div class="lecons-grille">
+  {% for s in contenu.seances %}
+  <a class="carte lecon-carte" href="{{ url_for('cours_seance', niveau=niveau, sid=s.id) }}">
+    <span class="lecon-ic">{{ s.icone }}</span>
+    <span class="lecon-num">Séance {{ s.num }}</span>
+    <h2>{{ s.titre }}</h2>
+    {% if s.dates %}<span class="aide">📅 {{ s.dates }}</span>{% endif %}
+    <span class="aide">{{ s.parties|length }} leçon(s) · {{ s.parties|map(attribute='exercices')|map('length')|sum }} exercices pratiques</span>
+    <span class="btn petit" style="align-self:flex-start">Ouvrir la séance ➜</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}<div class="carte" style="margin-top:16px"><p style="margin:0">🚧 Les séances du niveau {{ niveau }} arrivent bientôt.</p></div>{% endif %}
+{% endblock %}

@@ -6,6 +6,7 @@ import calendar
 import csv
 import io
 import json
+from html import escape as html_escape
 import os
 import random
 import re
@@ -295,7 +296,7 @@ def charger_devoir(devoir_id):
 def version_eleve(d):
     """Copie du devoir sans les solutions ni les corrigés (ce que voit le navigateur de l'élève)."""
     c = {k: v for k, v in d.items() if k != "exercices"}
-    c["exercices"] = [{k: v for k, v in e.items() if k not in ("solution", "corrige")} for e in d["exercices"]]
+    c["exercices"] = [{k: v for k, v in e.items() if k not in ("solution", "corrige", "correction")} for e in d["exercices"]]
     for e in c["exercices"]:
         data = e.get("data", {})
         rnd = random.Random(f"{d['id']}-{e['id']}-{session.get('eleve_id')}")
@@ -963,14 +964,67 @@ def verifier_exercice():
         niveau = int(corps.get("niveau"))
     except (TypeError, ValueError):
         return jsonify(erreur="Niveau inconnu."), 400
-    contenu = charger_exercices(niveau) or {"lecons": []}
-    l = next((x for x in contenu["lecons"] if x["id"] == corps.get("lecon")), None)
-    ex = next((x for x in (l or {}).get("exercices", []) if x["id"] == corps.get("ex")), None)
+    if corps.get("source") == "cours":
+        se = next((x for x in (charger_cours(niveau) or {"seances": []})["seances"] if x["id"] == corps.get("lecon")), None)
+        ex = next((x for x in (exercices_seance(se) if se else []) if x["id"] == corps.get("ex")), None)
+    else:
+        contenu = charger_exercices(niveau) or {"lecons": []}
+        l = next((x for x in contenu["lecons"] if x["id"] == corps.get("lecon")), None)
+        ex = next((x for x in (l or {}).get("exercices", []) if x["id"] == corps.get("ex")), None)
     if not ex:
         return jsonify(erreur="Exercice introuvable."), 404
     if len(json.dumps(corps.get("reponse"), ensure_ascii=False)) > 20000:
         return jsonify(erreur="Réponse trop longue."), 400
     return jsonify(note=corriger(ex, corps.get("reponse")))
+
+
+# ------------------------------------------------------------------ mes séances de cours (leçons + exercices pratiques + corrections)
+DOSSIER_COURS = os.path.join(ICI, "cours")
+_cache_cours = {}
+NIVEAUX_COURS = (1, 2, 3, 4)
+
+
+def charger_cours(niveau):
+    p = os.path.join(DOSSIER_COURS, f"niveau{niveau}.json")
+    if not os.path.exists(p):
+        return None
+    m = os.path.getmtime(p)
+    if _cache_cours.get(niveau, (None,))[0] != m:
+        with open(p, encoding="utf-8") as f:
+            _cache_cours[niveau] = (m, json.load(f))
+    return _cache_cours[niveau][1]
+
+
+def exercices_seance(se):
+    return [x for p in se["parties"] for x in p.get("exercices", [])]
+
+
+@app.route("/cours")
+def cours():
+    if not connecte_ou_prof():
+        return redirect(url_for("connexion"))
+    e = eleve_courant() if session.get("eleve_id") else None
+    n = request.args.get("niveau", "")
+    niveau = int(n) if n.isdigit() and int(n) in NIVEAUX_COURS else (e["niveau"] if e and e["niveau"] in NIVEAUX_COURS else 1)
+    return render_template("cours.html", eleve=e, niveau=niveau, contenu=charger_cours(niveau), niveaux=NIVEAUX_COURS)
+
+
+@app.route("/cours/<int:niveau>/<sid>")
+def cours_seance(niveau, sid):
+    if not connecte_ou_prof():
+        return redirect(url_for("connexion"))
+    contenu = charger_cours(niveau)
+    seances = contenu["seances"] if contenu else []
+    i = next((k for k, x in enumerate(seances) if x["id"] == sid), None)
+    if i is None:
+        abort(404)
+    se = seances[i]
+    exos = exercices_seance(se)
+    page = version_eleve({"id": f"cours{niveau}-{sid}", "titre": se["titre"], "exercices": exos})
+    e = eleve_courant() if session.get("eleve_id") else None
+    return render_template("cours_seance.html", eleve=e, niveau=niveau, se=se, devoir=page,
+                           corriges={x["id"]: x.get("correction") or html_escape(x.get("corrige", "")) for x in exos},
+                           precedente=seances[i - 1] if i > 0 else None, suivante=seances[i + 1] if i + 1 < len(seances) else None)
 
 
 @app.route("/atelier-scratch")

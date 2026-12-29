@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titre %}Séance {{ se.num }} · {{ se.titre }} · Digital Kids{% endblock %}
+{% block qui %}<a class="btn-lien" href="{{ url_for('cours', niveau=niveau) }}">← Toutes les séances</a>{% if eleve %}<a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a>{% else %}<a class="btn-lien" href="{{ url_for('tableau_de_bord') }}">Tableau de bord</a>{% endif %}{% endblock %}
+{% block contenu %}
+<span class="pastille">NIVEAU {{ niveau }} · SÉANCE {{ se.num }}</span>
+<h1 class="titre-page" style="margin-top:8px">{{ se.icone }} {{ se.titre }}</h1>
+{% if se.dates %}<p class="sous">📅 {{ se.dates }}</p>{% endif %}
+<div class="suivi" id="suivi">
+  <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices réussis</b>
+  <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>
+  <button type="button" class="btn petit gris" id="toutes-corrections">✅ Toutes les corrections</button>
+  <span hidden>Moyenne : <b id="suivi-moy">–</b></span>
+</div>
+{% set n = namespace(i=0) %}
+{% for p in se.parties %}
+<div class="carte lecon-principale lecon-cours">
+  <h2>{{ p.icone }} {{ p.titre }}</h2>
+  <div class="lecon-cours-corps">
+    <div>{{ p.lecon|safe }}</div>
+    {% if p.images %}<div class="lecon-images">{% for im in p.images %}<div class="lecon-image">{{ im|safe }}</div>{% endfor %}</div>{% endif %}
+  </div>
+  <p class="aide" style="margin:8px 0 0">👇 Maintenant, à toi : {{ p.exercices|length }} exercice(s) pratique(s).</p>
+</div>
+{% for x in p.exercices %}{% set e = (devoir.exercices|selectattr('id', 'equalto', x.id)|first) %}{% set n.i = n.i + 1 %}
+<section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
+  <div class="exo-tete"><span class="num">{{ n.i }}</span><h2>{{ e.titre }}</h2></div>
+  {% if e.dessin %}<div class="dessin-ex">{{ e.dessin|safe }}</div>{% endif %}
+  {% if e.lecon %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
+  <p class="consigne">{{ e.consigne|safe }}</p>
+  <div class="zone" id="zone-{{ e.id }}"></div>
+  <div class="pied-exo">
+    <button class="btn petit vert corriger" type="button" data-id="{{ e.id }}">✅ Correction</button>
+    <button class="btn valider" type="button" data-id="{{ e.id }}">Vérifier ✓</button>
+  </div>
+  <div class="resultat" id="res-{{ e.id }}" hidden></div>
+</section>
+{% endfor %}
+{% endfor %}
+<div class="carte" id="fin" style="margin-top:24px;text-align:center" hidden>
+  <h2 style="font-size:28px;color:var(--nuit)">Bravo, tu as réussi toute la séance ! 🎉</h2>
+  <span hidden id="fin-moy"></span>
+</div>
+<div class="nav-lecons">
+  {% if precedente %}<a class="btn petit gris" href="{{ url_for('cours_seance', niveau=niveau, sid=precedente.id) }}">← Séance {{ precedente.num }}</a>{% else %}<span></span>{% endif %}
+  {% if suivante %}<a class="btn petit bleu" href="{{ url_for('cours_seance', niveau=niveau, sid=suivante.id) }}">Séance suivante : {{ suivante.titre }} →</a>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.DEVOIR = {{ devoir|tojson }};
+window.FAITS = {};
+window.APERCU = false;
+window.MODE_EXERCICE = {niveau: {{ niveau }}, lecon: {{ se.id|tojson }}, source: "cours"};
+window.CORRIGES = {{ corriges|tojson }};
+window.CORRIGES_HTML = true;
+window.URL_VALIDER = "{{ url_for('verifier_exercice') }}";
+</script>
+<script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=10"></script>
+{% endblock %}
