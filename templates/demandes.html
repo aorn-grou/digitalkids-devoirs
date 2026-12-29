@@ -21,7 +21,7 @@
     <div class="demande-qui"><span class="avatar">{{ d.nom[:1]|upper }}</span>
       <div><b>{{ d.nom }}</b><small class="aide">demande du {{ d.cree[:10]|date_fr }} à {{ d.cree[11:16] }}</small></div></div>
     <select name="creneau_{{ d.id }}" aria-label="Cours de {{ d.nom }}">{% for c in mes_cours %}<option value="{{ c.id }}" {{ 'selected' if c.id == d.creneau_id }}>{{ c.horaire }}{{ ' · ' ~ c.nom if role == 'admin' }}</option>{% endfor %}</select>
-    <select name="niveau_{{ d.id }}" aria-label="Niveau de {{ d.nom }}"><option value="1" {{ 'selected' if d.niveau == 1 }}>Niveau 1</option><option value="2" {{ 'selected' if d.niveau == 2 }}>Niveau 2</option></select>
+    <select name="niveau_{{ d.id }}" aria-label="Niveau de {{ d.nom }}"><option value="1" {{ 'selected' if d.niveau == 1 }}>Niveau 1</option><option value="2" {{ 'selected' if d.niveau == 2 }}>Niveau 2</option><option value="3" {{ 'selected' if d.niveau == 3 }}>Niveau 3</option></select>
     <span class="demande-btns">
       <button class="btn petit" name="action" value="valider" onclick="this.form.querySelectorAll('input[name=demande]').forEach(i=>i.disabled=i.value!=='{{ d.id }}')">✅ Valider</button>
       <button class="btn petit gris" name="action" value="refuser" onclick="this.form.querySelectorAll('input[name=demande]').forEach(i=>i.disabled=i.value!=='{{ d.id }}')">✕ Refuser</button>

@@ -1,0 +1,172 @@
+{
+ "id": "n3-devoir-2",
+ "niveau": 3,
+ "semaine": "Semaine du 13 janvier 2027",
+ "titre": "Devoir niveau 3 · Python : calculs et conditions (séance 14)",
+ "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Calcule comme Python",
+   "lecon": "<p><code>*</code> = fois, <code>/</code> = divisé. Comme en maths, <b>* et / passent avant + et -</b>, sauf avec des parenthèses.</p>",
+   "consigne": "Que va afficher chaque ligne ?",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "print(6 + 4 * 2)"
+     },
+     {
+      "kind": "champ",
+      "q": "print((6 + 4) * 2)"
+     },
+     {
+      "kind": "champ",
+      "q": "print(9 - 3 * 2)"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "14"
+     ],
+     [
+      "20"
+     ],
+     [
+      "3"
+     ]
+    ]
+   },
+   "corrige": "6 + 8 = 14 (la multiplication d'abord) · 10 × 2 = 20 (les parenthèses d'abord) · 9 − 6 = 3."
+  },
+  {
+   "id": "e2",
+   "titre": "Les problèmes",
+   "lecon": "<p>On traduit le problème en calcul : « 3 jours de 24 heures » = 3 * 24.</p>",
+   "consigne": "Une ligne chacun : combien d'<b>heures dans 3 jours</b> ? combien de <b>pattes pour 5 poules</b> ? Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "72\n10",
+    "code_contient": [
+     "*"
+    ]
+   },
+   "corrige": "print(3 * 24) → 72 · print(5 * 2) → 10.",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e3",
+   "titre": "Si… sinon…",
+   "lecon": "<p><code>if</code> = si, <code>else</code> = sinon. Le programme fait <b>une seule</b> des deux lignes.</p>",
+   "consigne": "Que va afficher le programme ?",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "note = 14 ; if note >= 10: print(\"Réussi\") else: print(\"À revoir\")",
+      "options": [
+       "Réussi",
+       "À revoir"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "x = 3 ; if x == 5: print(\"oui\") else: print(\"non\")",
+      "options": [
+       "oui",
+       "non"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     1
+    ]
+   },
+   "corrige": "14 est plus grand que 10 : « Réussi » · 3 n'est pas égal à 5 : « non »."
+  },
+  {
+   "id": "e4",
+   "titre": "Complète la condition",
+   "lecon": "<p>Ne pas oublier les <b>deux-points</b> à la fin de la ligne if et else, et le <b>décalage</b> de 4 espaces.</p>",
+   "consigne": "Écris les mots ou signes qui manquent.",
+   "type": "trous",
+   "data": {
+    "texte": "age = int(input(\"Ton âge ? \"))<br>[] age >= 12[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Tu es au collège\")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Tu es à l'école primaire\")"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "if"
+     ],
+     [
+      ":"
+     ],
+     [
+      "else"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "if age >= 12: · else:"
+  },
+  {
+   "id": "e5",
+   "titre": "Le prix des cahiers",
+   "lecon": "<p>Pour calculer avec un nombre tapé : <code>n = int(input(&quot;Combien ? &quot;))</code>.</p>",
+   "consigne": "Un cahier coûte <b>1500 Ar</b>. Le programme demande combien de cahiers, puis affiche le prix total. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "code_contient": [
+     "int(input(",
+     "1500",
+     "*"
+    ],
+    "lignes_min": 1
+   },
+   "corrige": "n = int(input(\"Combien de cahiers ? \")) · print(\"Prix :\", n * 1500, \"Ar\").",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e6",
+   "titre": "Grand ou petit ?",
+   "lecon": "<p>On compare avec <code>&gt;</code> (plus grand) et <code>&lt;</code> (plus petit).</p>",
+   "consigne": "Le nombre est <b>42</b>. S'il est plus grand que 50, affiche <i>grand</i>, sinon <i>petit</i>. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "petit",
+    "code_contient": [
+     "if",
+     "else"
+    ]
+   },
+   "corrige": "nombre = 42 · if nombre > 50: print(\"grand\") · else: print(\"petit\") → petit.",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "n3-devoir-3",
+ "niveau": 3,
+ "semaine": "Semaine du 20 janvier 2027",
+ "titre": "Devoir niveau 3 · Python : les boucles (séance 15)",
+ "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Combien de fois ?",
+   "lecon": "<p><code>for i in range(3):</code> répète 3 fois. <code>range(1, 6)</code> compte de 1 à 5 (jamais le 6).</p>",
+   "consigne": "Écris la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "for i in range(3): print(\"Bravo\") — combien de « Bravo » ?"
+     },
+     {
+      "kind": "champ",
+      "q": "range(1, 6) : quel est le dernier nombre ?"
+     },
+     {
+      "kind": "champ",
+      "q": "n = 0 ; while n < 3: n = n + 1 ; print(n) — combien de nombres s'affichent ?"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "3"
+     ],
+     [
+      "5"
+     ],
+     [
+      "3"
+     ]
+    ]
+   },
+   "corrige": "3 tours · 5 (range s'arrête juste avant 6) · 3 nombres : 1, 2, 3."
+  },
+  {
+   "id": "e2",
+   "titre": "Je compte jusqu'à 5",
+   "lecon": "<p>Les lignes à répéter sont <b>décalées de 4 espaces</b> sous le for.</p>",
+   "consigne": "Avec une boucle <b>for</b>, affiche les nombres de 1 à 5. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "1\n2\n3\n4\n5",
+    "code_contient": [
+     "for"
+    ]
+   },
+   "corrige": "for i in range(1, 6): puis, décalé : print(i).",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e3",
+   "titre": "La table de 5",
+   "lecon": "<p>Astuce : <code>print(5, &quot;x&quot;, i, &quot;=&quot;, 5 * i)</code>.</p>",
+   "consigne": "Affiche la table de 5 : <i>5 x 1 = 5</i> jusqu'à <i>5 x 10 = 50</i>. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+    "code_contient": [
+     "for"
+    ]
+   },
+   "corrige": "for i in range(1, 11): puis, décalé : print(5, \"x\", i, \"=\", 5 * i).",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e4",
+   "titre": "Remets le compte à rebours dans l'ordre",
+   "lecon": "<p><code>while</code> = tant que : on recommence tant que la condition est vraie.</p>",
+   "consigne": "Remets les lignes dans l'ordre (1 = en haut). Les espaces devant montrent le décalage.",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "print(\"Partez !\")",
+     "n = 3",
+     "    n = n - 1",
+     "while n > 0:",
+     "    print(n)"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "n = 3",
+     "while n > 0:",
+     "    print(n)",
+     "    n = n - 1",
+     "print(\"Partez !\")"
+    ]
+   },
+   "corrige": "1. n = 3 · 2. while n > 0: · 3. print(n) (décalé) · 4. n = n - 1 (décalé) · 5. print(\"Partez !\")."
+  },
+  {
+   "id": "e5",
+   "titre": "Bonne année !",
+   "lecon": "<p>Dans un while, quelque chose doit changer (n = n - 1) pour que la boucle s'arrête.</p>",
+   "consigne": "Avec <b>while</b>, affiche 5, 4, 3, 2, 1, puis <i>Bonne année !</i> Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "5\n4\n3\n2\n1\nBonne année !",
+    "code_contient": [
+     "while"
+    ]
+   },
+   "corrige": "n = 5 · while n > 0: print(n) puis n = n - 1 · après la boucle : print(\"Bonne année !\").",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e6",
+   "titre": "Les nombres pairs",
+   "lecon": "<p><code>range(2, 11, 2)</code> compte de 2 en 2 : 2, 4, 6, 8, 10.</p>",
+   "consigne": "Avec une boucle <b>for</b>, affiche les nombres pairs de 2 à 10. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "2\n4\n6\n8\n10",
+    "code_contient": [
+     "for"
+    ]
+   },
+   "corrige": "for i in range(2, 11, 2): puis, décalé : print(i).",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  }
+ ]
+}

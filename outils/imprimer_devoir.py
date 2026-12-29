@@ -41,6 +41,7 @@ body { margin: 0; font: calc(10.2pt * var(--k, 1))/1.3 'DejaVu Sans', sans-serif
 kbd { border: 1px solid #000; border-bottom-width: 2px; border-radius: 3px; padding: 0 3px; font: 8.5pt 'DejaVu Sans Mono', monospace; }
 .blk { border: 1px solid #000; border-radius: 6px; padding: 0 5px; font-size: 8.5pt; white-space: nowrap; }
 .ligne { border-bottom: 1px dotted #000; height: 6.5mm; }
+.code-papier { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; border: 1px solid #000; padding: 2mm; margin: 1mm 0; white-space: pre; }
 .trou { display: inline-block; min-width: 9mm; border-bottom: 1px solid #000; }
 .cases { display: flex; flex-wrap: wrap; gap: 3px 12px; }
 .case { white-space: nowrap; }
@@ -70,7 +71,7 @@ def esc(t):
 
 
 SERRE = {}
-ECRAN = {"affiche", "dossiers", "fenetre", "frappe", "scratch"}
+ECRAN = {"affiche", "dossiers", "fenetre", "frappe", "scratch", "python"}
 
 
 def papier(ex, num):
@@ -82,6 +83,10 @@ def papier(ex, num):
         out.append(f'<div class="facon"><b>✏️ Sans écran</b><span>{esc(ex.get("papier", "Fais-le sur la feuille."))}</span></div>')
         if t == "affiche":
             out.append('<div class="affiche-cadre"></div>')
+        elif t == "python":
+            if d.get("depart"):
+                out.append(f'<pre class="code-papier">{esc(d["depart"])}</pre>')
+            out.append('<div class="ligne"></div>' * max(4, min(8, int(d.get("lignes", 6)))))
         elif t in ("dossiers", "frappe", "fenetre", "scratch"):
             out.append('<div class="ligne"></div><div class="ligne"></div>')
         out.append(f'<p class="site">Tu as accès au site Digital Kids ? Tu peux aussi faire l\'exercice {num} en ligne.</p>')
@@ -134,6 +139,7 @@ def consigne_papier(ex):
     c = re.sub(r"[Cc]lique sur la case", "Écris la case", c)
     c = re.sub(r"[Cc]lique sur les flèches pour amener", "Amène", c)
     c = c.replace(", puis lance.", ".").replace(" puis clique sur <b>Valider</b>.", ".")
+    c = c.replace(" Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.", "")
     return nettoyer(c)
 
 
@@ -149,7 +155,8 @@ def bloc_ex(ex, num):
     tag = '<span class="tag">3 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
     return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}'
             f'<p class="consigne">{consigne_papier(ex)}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
-            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}{papier(ex, num)}</div>')
+            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}'
+            + (f'<p class="consigne">{consigne_papier(ex)}</p>' if ex["type"] == "python" else "") + f'{papier(ex, num)}</div>')
 
 
 def bloc_lecon(ex, num):

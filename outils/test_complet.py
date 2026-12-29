@@ -151,7 +151,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 12 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 12, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 à 5 et évaluation)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 16 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 16, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 à 5, évaluation et 4 devoirs du niveau 3)")
 r = c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mr Smith", "classe": "Anglais", "matiere": "anglais", "mot_de_passe": "smithsmith"}, follow_redirects=True)
 ism = con.execute("SELECT id FROM profs WHERE nom='Mr Smith'").fetchone()[0]
 ok("Anglais" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ism,)).fetchone()[0] == 0, "une classe d'anglais ne reçoit pas les devoirs d'informatique")
@@ -561,6 +561,24 @@ r3 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "sour
 r4 = ce.post("/api/exercices/verifier", json={"niveau": 3, "lecon": "s13", "source": "cours", "ex": "a3", "reponse": {"code": "Print('Bonjour')", "sortie": "❌ NameError: name 'Print' is not defined"}})
 ok(r.get_json()["note"] == 20 and r2.get_json()["note"] == 8 and r3.get_json()["note"] == 20 and r4.get_json()["note"] == 0, "Vérifier : quiz 20/20, étapes 2/5 = 8, code Python juste 20/20, code avec erreur 0")
 ok(con.execute("SELECT COUNT(*) FROM reponses WHERE devoir_id LIKE 'cours%'").fetchone()[0] == 0, "les exercices des séances ne sont pas notés dans les devoirs")
+# ---- niveau 3 : passer un cours au niveau 3, devoirs Python
+cr3 = con.execute("SELECT creneau_id, niveau FROM eleves WHERE creneau_id IS NOT NULL AND niveau=2 LIMIT 1").fetchone()
+if cr3:
+    n2 = con.execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=? AND niveau=2", (cr3[0],)).fetchone()[0]
+    r = c.post("/animateur/eleves", data={"action": "monter", "creneau": str(cr3[0]), "de": "2"}, follow_redirects=True)
+    ok("passent au niveau 3" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM eleves WHERE creneau_id=? AND niveau=3", (cr3[0],)).fetchone()[0] >= n2, "bouton « Tous au niveau 3 » : le cours passe au niveau 3")
+    e3 = con.execute("SELECT id FROM eleves WHERE creneau_id=? AND niveau=3 LIMIT 1", (cr3[0],)).fetchone()[0]
+    c3 = A.app.test_client()
+    with c3.session_transaction() as ss:
+        ss["eleve_id"] = e3
+    hm3 = c3.get("/mes-devoirs").get_data(as_text=True)
+    ok("Python : print et variables" in hm3 and "Logique, algorithmes" not in hm3, "l'élève du niveau 3 voit les devoirs Python (et plus ceux du niveau 2)")
+    d3 = con.execute("SELECT id FROM devoirs WHERE id LIKE '%n3-devoir-1' AND classe_id IS (SELECT classe_id FROM eleves WHERE id=?)", (e3,)).fetchone()[0]
+    ok("py-" in c3.get(f"/devoir/{d3}").get_data(as_text=True) or c3.get(f"/devoir/{d3}").status_code == 200, "le devoir Python s'ouvre")
+    r = c3.post("/api/valider", json={"devoir": d3, "ex": "e6", "reponse": {"code": 'print("Bonjour")\nnom = "Lova"\nprint(nom)', "sortie": "Bonjour\nLova\n"}})
+    ok(r.get_json().get("note") == 20, "devoir Python : le bon programme est noté 20/20")
+    con.execute("UPDATE eleves SET niveau=2 WHERE creneau_id=? AND niveau=3", (cr3[0],)); con.commit()
+ok('value="3"' in A.app.test_client().get("/inscription").get_data(as_text=True), "inscription : on peut choisir le niveau 3")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)
 code = con.execute("SELECT code FROM invitations WHERE matiere='anglais' AND prof_id IS NULL").fetchone()[0]

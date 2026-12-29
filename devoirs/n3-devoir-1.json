@@ -1,0 +1,161 @@
+{
+ "id": "n3-devoir-1",
+ "niveau": 3,
+ "semaine": "Semaine du 6 janvier 2027",
+ "titre": "Devoir niveau 3 · Python : print et variables (séance 13)",
+ "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "print juste ou faux ?",
+   "lecon": "<p>Avec <code>print( )</code>, Python affiche. Avec des guillemets, c'est du <b>texte</b> ; sans guillemets, Python <b>calcule</b>.</p>",
+   "consigne": "Choisis ou écris la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Que va afficher print(10 + 5) ?"
+     },
+     {
+      "kind": "choix",
+      "q": "Que va afficher print(\"10 + 5\") ?",
+      "options": [
+       "15",
+       "10 + 5"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Quelle ligne est juste ?",
+      "options": [
+       "print(Bonjour)",
+       "print(\"Bonjour\")",
+       "PRINT(\"Bonjour\")"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "15"
+     ],
+     1,
+     1
+    ]
+   },
+   "corrige": "15 (sans guillemets, Python calcule) · « 10 + 5 » (avec guillemets, c'est du texte) · print(\"Bonjour\") : print en minuscules et le texte entre guillemets."
+  },
+  {
+   "id": "e2",
+   "titre": "Complète le programme",
+   "lecon": "<p>Une <b>variable</b> est une boîte avec un nom : <code>nom = &quot;Fara&quot;</code>. On l'affiche sans guillemets : <code>print(nom)</code>.</p>",
+   "consigne": "Écris les mots ou signes qui manquent.",
+   "type": "trous",
+   "data": {
+    "texte": "nom = \"Fara\"<br>age [] 11<br>[](\"Je m'appelle\", nom)<br>print(\"J'ai\", [], \"ans\")"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "="
+     ],
+     [
+      "print"
+     ],
+     [
+      "age"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "age = 11 (le signe = remplit la boîte) · print(\"Je m'appelle\", nom) · print(\"J'ai\", age, \"ans\")."
+  },
+  {
+   "id": "e3",
+   "titre": "Mes 3 phrases",
+   "lecon": "<p>Un <b>print</b> = une ligne affichée.</p>",
+   "consigne": "Écris un programme qui affiche 3 lignes : ton prénom, ton plat préféré, puis ton animal préféré. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "lignes_min": 3,
+    "code_contient": [
+     "print("
+    ]
+   },
+   "corrige": "print(\"Je m'appelle Fara\") · print(\"Mon plat préféré : le romazava\") · print(\"Mon animal préféré : le zébu\").",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e4",
+   "titre": "Mon animal",
+   "lecon": "<p>On crée la boîte, puis on l'utilise : <code>animal = &quot;chat&quot;</code> puis <code>print(&quot;Mon animal est&quot;, animal)</code>.</p>",
+   "consigne": "Crée 2 variables <b>animal</b> et <b>couleur</b>, puis affiche <i>Mon animal est …</i> et <i>Il est …</i> avec ces variables. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "lignes_min": 2,
+    "code_contient": [
+     "animal =",
+     "couleur =",
+     "print("
+    ]
+   },
+   "corrige": "animal = \"chat\" · couleur = \"gris\" · print(\"Mon animal est\", animal) · print(\"Il est\", couleur).",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e5",
+   "titre": "Remets dans l'ordre",
+   "lecon": "<p><code>input( )</code> pose une question ; la réponse va dans une boîte. On remplit la boîte <b>avant</b> de l'utiliser.</p>",
+   "consigne": "Le programme demande la ville, puis la répète. Remets les lignes dans l'ordre (1 = en haut).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "print(\"Au revoir !\")",
+     "ville = input(\"Ta ville ? \")",
+     "print(\"Tu habites à\", ville)"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "ville = input(\"Ta ville ? \")",
+     "print(\"Tu habites à\", ville)",
+     "print(\"Au revoir !\")"
+    ]
+   },
+   "corrige": "1. ville = input(\"Ta ville ? \") · 2. print(\"Tu habites à\", ville) · 3. print(\"Au revoir !\")."
+  },
+  {
+   "id": "e6",
+   "titre": "Chasse aux erreurs",
+   "lecon": "<p>Le message rouge dit où est l'erreur : on la corrige, puis on relance.</p>",
+   "consigne": "Ce programme a <b>2 erreurs</b>. Corrige-le pour qu'il affiche <i>Bonjour</i> puis <i>Lova</i>. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "print(\"Bonjour)\nnom = \"Lova\"\nprint(Nom)\n",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "Bonjour\nLova"
+   },
+   "corrige": "Ligne 1 : il manque le guillemet de fin → print(\"Bonjour\") · Ligne 3 : la variable s'appelle nom, pas Nom → print(nom).",
+   "papier": "Trouve les 2 erreurs dans le programme ci-dessous, puis recopie-le corrigé sur les lignes.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  }
+ ]
+}

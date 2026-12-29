@@ -22,7 +22,7 @@
     {% if role == 'admin' %}<label>Pour quelle classe ?</label><select name="cible" aria-label="Classe">{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if classe_choisie == c.id|string }}>{{ c.classe }} · {{ c.nom }}</option>{% endfor %}{% if not classes %}<option value="">Sans classe</option>{% endif %}</select>{% endif %}
     <input type="hidden" name="classe_filtre" value="{{ classe_choisie }}">
     <label for="pdf-titre">Titre</label><input id="pdf-titre" name="titre" required maxlength="120" placeholder="ex. Devoir d'anglais n°1 · Les couleurs">
-    <label for="pdf-niv">Niveau</label><select id="pdf-niv" name="niveau"><option value="1">Niveau 1</option><option value="2">Niveau 2</option></select>
+    <label for="pdf-niv">Niveau</label><select id="pdf-niv" name="niveau"><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option></select>
     <label><input type="checkbox" name="examen" value="1"> C'est un examen (évaluation)</label>
     <label>Le devoir (PDF)</label><input type="file" name="fichier_pdf" accept=".pdf,application/pdf" required aria-label="PDF du devoir">
     <label>Le corrigé (PDF, pour vous seulement · facultatif)</label><input type="file" name="corrige_pdf" accept=".pdf,application/pdf" aria-label="PDF du corrigé">

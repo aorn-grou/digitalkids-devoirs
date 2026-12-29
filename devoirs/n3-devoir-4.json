@@ -1,0 +1,142 @@
+{
+ "id": "n3-devoir-4",
+ "niveau": 3,
+ "semaine": "Semaine du 27 janvier 2027",
+ "titre": "Devoir niveau 3 · Python : quiz et mini-projet (séance 16)",
+ "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Le score",
+   "lecon": "<p>Au début <code>score = 0</code> ; à chaque bonne réponse <code>score = score + 1</code>.</p>",
+   "consigne": "Écris la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "score = 0, puis 3 bonnes réponses (score = score + 1). Score ?"
+     },
+     {
+      "kind": "champ",
+      "q": "score = 10 ; score = score - 2 ; print(score)"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "3"
+     ],
+     [
+      "8"
+     ]
+    ]
+   },
+   "corrige": "0 + 1 + 1 + 1 = 3 · 10 − 2 = 8."
+  },
+  {
+   "id": "e2",
+   "titre": "Les 4 outils du programmeur",
+   "lecon": "<p>Une <b>variable</b> garde, un <b>calcul</b> change, une <b>condition</b> choisit, une <b>boucle</b> répète.</p>",
+   "consigne": "Relie chaque outil à son exemple.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "une variable",
+     "un calcul",
+     "une condition",
+     "une boucle"
+    ],
+    "droite": [
+     "prenom = \"Lova\"",
+     "score = score + 1",
+     "if score == 3:",
+     "for i in range(5):"
+    ]
+   },
+   "solution": {
+    "une variable": "prenom = \"Lova\"",
+    "un calcul": "score = score + 1",
+    "une condition": "if score == 3:",
+    "une boucle": "for i in range(5):"
+   },
+   "corrige": "variable : prenom = \"Lova\" · calcul : score = score + 1 · condition : if score == 3: · boucle : for i in range(5):"
+  },
+  {
+   "id": "e3",
+   "titre": "Mon mini-quiz",
+   "lecon": "<p>Chaque question = input + if ; le score compte les bonnes réponses.</p>",
+   "consigne": "Fais un quiz de <b>2 questions</b> (par exemple sur Madagascar) avec un <b>score</b> affiché à la fin. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 10
+   },
+   "solution": {
+    "code_contient": [
+     "score = 0",
+     "score = score + 1",
+     "input("
+    ],
+    "contient": [
+     "score"
+    ]
+   },
+   "corrige": "score = 0 · r = input(\"Capitale de Madagascar ? \") · if r == \"Antananarivo\": score = score + 1 · (2e question pareil) · print(\"Score :\", score, \"/ 2\").",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e4",
+   "titre": "Devine le nombre",
+   "lecon": "<p>while = tant que ce n'est pas trouvé ; if / elif pour dire plus grand ou plus petit.</p>",
+   "consigne": "Le nombre secret est <b>4</b>. Le joueur recommence tant qu'il n'a pas trouvé ; le programme dit <i>Plus grand !</i> ou <i>Plus petit !</i>, puis <i>Gagné !</i> Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 10
+   },
+   "solution": {
+    "code_contient": [
+     "while",
+     "if",
+     "input("
+    ],
+    "contient": [
+     "gagné"
+    ]
+   },
+   "corrige": "secret = 4 · essai = 0 · while essai != secret: essai = int(input(\"? \")) puis if essai < secret: print(\"Plus grand !\") · elif essai > secret: print(\"Plus petit !\") · print(\"Gagné !\").",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e5",
+   "titre": "Vrai ou faux ?",
+   "lecon": "<p>Ce qu'on a appris en Python au niveau 3.</p>",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "print sert à afficher un message.",
+     "Le texte s'écrit entre guillemets.",
+     "Après if, on oublie les deux-points.",
+     "for i in range(4): répète 4 fois.",
+     "= compare deux nombres."
+    ]
+   },
+   "solution": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Vrai · Faux (if … : avec les deux-points) · Vrai · Faux (= remplit une boîte ; == compare)."
+  }
+ ]
+}

@@ -35,7 +35,7 @@
     </header>
     {% if x.eleves %}
     {% for niv in [1, 2, 3] %}{% set els = x.eleves|selectattr('niveau', 'equalto', niv)|list %}{% if els %}
-    <div class="niv-titre">Niveau {{ niv }} <span>{{ els|length }}</span></div>
+    <div class="niv-titre">Niveau {{ niv }} <span>{{ els|length }}</span>{% if niv < 3 %}<form method="post" style="display:inline;margin-left:auto" onsubmit="return confirm('Passer ces {{ els|length }} élève(s) au niveau {{ niv + 1 }} ?')"><input type="hidden" name="action" value="monter"><input type="hidden" name="creneau" value="{{ x.c.id }}"><input type="hidden" name="de" value="{{ niv }}"><button class="btn petit gris">⬆️ Tous au niveau {{ niv + 1 }}</button></form>{% endif %}</div>
     <ol class="liste-noms">
       {% for e in els %}<li><a href="{{ url_for('eleve_detail', eid=e.id) }}">{{ e.prenom }}</a><span class="aide"><code>{{ e.identifiant }}</code> · code <code>{{ e.code }}</code></span></li>{% endfor %}
     </ol>{% endif %}{% endfor %}
@@ -46,7 +46,7 @@
       <label for="n{{ x.c.id }}">➕ Ajouter des élèves à ce cours <span class="aide">(un nom par ligne)</span></label>
       <textarea id="n{{ x.c.id }}" name="prenoms" rows="4" placeholder="Rivo Rakoto&#10;Lala Rasoa" required></textarea>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <select name="niveau" aria-label="Niveau"><option value="1">Niveau 1</option><option value="2">Niveau 2</option></select>
+        <select name="niveau" aria-label="Niveau"><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option></select>
         <button class="btn petit">Ajouter</button>
       </div>
     </form>

@@ -655,7 +655,7 @@ def inscription():
             erreur = "Les deux codes ne sont pas pareils. Recommence."
         elif not cr and not classe_ok:
             erreur = "Choisis ta classe (samedi ou mercredi) et l'heure de ton cours."
-        elif niveau not in ("1", "2"):
+        elif niveau not in ("1", "2", "3"):
             erreur = "Choisis ton niveau."
         elif db().execute("SELECT 1 FROM demandes WHERE lower(nom)=? AND statut='attente'", (nom.lower(),)).fetchone():
             erreur = "Une demande avec ce nom attend déjà la validation du professeur. Patiente un peu !"
@@ -1352,6 +1352,16 @@ def ajouter_eleve(nom, niveau, cr=None, classe_id=None):
 @animateur_requis
 def eleves():
     crs = creneaux_visibles()
+    if request.method == "POST" and request.form.get("action") == "monter":
+        # passer d'un coup tous les élèves d'un cours et d'un niveau au niveau suivant (ex. niveau 2 → niveau 3)
+        cr = creneau(request.form.get("creneau", ""))
+        de = request.form.get("de", "")
+        if cr and de in ("1", "2") and peut_voir(cr["classe_id"]):
+            n = db().execute("UPDATE eleves SET niveau=? WHERE creneau_id=? AND niveau=?", (int(de) + 1, cr["id"], int(de))).rowcount
+            db().commit()
+            flash(f"⬆️ {n} élève(s) du cours {cr['libelle']} passent au niveau {int(de) + 1}. Ils voient maintenant les devoirs et les séances du niveau {int(de) + 1}.")
+        return redirect(url_for("eleves", **args_classe()))
+    crs = creneaux_visibles()
     if request.method == "POST":
         if not est_admin():
             abort(403)
@@ -1415,7 +1425,7 @@ def demandes():
             if not cr or not peut_voir(cr["classe_id"]):
                 cr = creneau(d["creneau_id"])
             niv = request.form.get(f"niveau_{d['id']}", str(d["niveau"]))
-            valider_demande(d, cr, int(niv) if niv in ("1", "2") else d["niveau"], qui)
+            valider_demande(d, cr, int(niv) if niv in ("1", "2", "3") else d["niveau"], qui)
             n += 1
         db().commit()
         if n:
@@ -1435,7 +1445,7 @@ def inserer():
     """Page simple pour l'administrateur : coller la liste des élèves de chaque animateur."""
     if request.method == "POST":
         cr = creneau(request.form.get("creneau", ""))
-        niveau = int(request.form.get("niveau", "1")) if request.form.get("niveau") in ("1", "2") else 1
+        niveau = int(request.form.get("niveau", "1")) if request.form.get("niveau") in ("1", "2", "3") else 1
         if not cr:
             flash("Choisissez le jour et l'heure du cours.")
             return redirect(url_for("inserer"))
@@ -1468,8 +1478,9 @@ def eleve_detail(eid):
     if request.method == "POST":
         action = request.form.get("action")
         if action == "niveau":
-            db().execute("UPDATE eleves SET niveau=? WHERE id=?", (int(request.form["niveau"]), eid))
-            flash("Niveau changé.")
+            if request.form.get("niveau") in ("1", "2", "3"):
+                db().execute("UPDATE eleves SET niveau=? WHERE id=?", (int(request.form["niveau"]), eid))
+                flash("Niveau changé.")
         elif action == "nom" and est_admin():
             nom = re.sub(r"\s+", " ", request.form.get("prenom", "")).strip()[:60]
             if nom:
