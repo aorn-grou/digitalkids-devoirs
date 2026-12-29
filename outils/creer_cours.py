@@ -8,6 +8,8 @@ import copy, html, json, os, re, sys
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ICI, "outils"))
 import dessins_evaluation as DES  # noqa: E402
+import images_python as IP  # noqa: E402
+import subprocess
 
 charge = lambda p: json.load(open(os.path.join(ICI, p), encoding="utf-8"))
 TYPES_INTERACTIFS = {"fenetre", "dossiers", "affiche", "chemin", "scratch", "grille_clic", "texte"}
@@ -336,6 +338,64 @@ for _s in N3_SEANCES:
         for _x in _p["exercices"]:
             if _x["id"] in ESSAIS:
                 _x["essai"] = ESSAIS[_x["id"]]
+
+
+
+# ---- niveau 3 : l'élève écrit lui-même (pas de code déjà écrit, sauf la chasse aux erreurs) + des images en couleur
+IMAGES_LECON = {0: [IP.PRINT, IP.GUILLEMETS], 1: [IP.VARIABLES, IP.INPUT], 2: [IP.CALCULS, IP.MAGIE], 3: [IP.SI_SINON, IP.DECALAGE],
+                4: [IP.FOR], 5: [IP.WHILE], 6: [IP.SCORE], 7: [IP.DEVINETTE, IP.OUTILS4]}
+DESSIN_EX = {"a1": IP.PRINT, "a3": IP.BUG, "a4": IP.ETOILES, "b2": IP.CARTE, "b3": IP.INPUT, "c2": IP.CALCULS, "c4": IP.MAGIE, "d3": IP.CADENAS,
+             "d4": IP.SI_SINON, "e2": IP.FOR, "e3": IP.TABLE, "f2": IP.FUSEE, "f3": IP.WHILE, "g2": IP.SCORE, "h1": IP.OUTILS4, "h2": IP.DEVINETTE}
+# la bonne solution (et ce qu'on tape quand le programme pose une question) : dessinée dans la correction avec son résultat
+SOLUTIONS = {
+ "a1": ('print("Bonjour !")\nprint("Je m’appelle Rivo")\nprint("J’habite à Antananarivo")', []),
+ "a3": ('print("Bonjour")\nprint("Salut")\nprint("Au revoir")', []),
+ "a4": ('print("*")\nprint("**")\nprint("***")\nprint("****")', []),
+ "b2": ('prenom = "Rivo"\nage = 10\nville = "Antananarivo"\nprint("Je m’appelle", prenom)\nprint("J’ai", age, "ans")\nprint("J’habite à", ville)', []),
+ "b3": ('prenom = input("Ton prénom ? ")\nprint("Bonjour", prenom, ", bienvenue !")', ["Hery"]),
+ "c2": ("print(125 + 378)\nprint(12 * 12)\nprint(100 / 4)", []),
+ "c3": ("print(3 * 7)\nprint(2 * 60)", []),
+ "c4": ('n = int(input("Pense à un nombre : "))\nr = n * 2\nr = r + 10\nr = r / 2\nr = r - n\nprint(r)', ["8"]),
+ "d3": ('mdp = input("Mot de passe ? ")\nif mdp == "banane":\n    print("Bienvenue !")\nelse:\n    print("Accès refusé")', ["banane"]),
+ "d4": ('nombre = 7\nif nombre % 2 == 0:\n    print("pair")\nelse:\n    print("impair")', []),
+ "e2": ("for i in range(1, 11):\n    print(i)", []),
+ "e3": ('for i in range(1, 11):\n    print(7, "x", i, "=", 7 * i)', []),
+ "e4": ('for i in range(3):\n    print("Hip hip")\nprint("Hourra !")', []),
+ "f2": ('n = 10\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Décollage !")', []),
+ "f3": ('import random\nsecret = random.randint(1, 10)\nessai = 0\nwhile essai != secret:\n    essai = int(input("Ton nombre ? "))\nprint("Gagné !")', None),
+ "g2": ('score = 0\nr = input("Le bloc qui fait parler ? ")\nif r == "dire":\n    score = score + 1\nr = input("Copier = Ctrl + ? ")\nif r == "C":\n    score = score + 1\nr = input("Coller = Ctrl + ? ")\nif r == "V":\n    score = score + 1\nprint("Score :", score, "/ 3")', ["dire", "C", "V"]),
+ "h2": ('import random\nsecret = random.randint(1, 20)\nessai = 0\nessais = 0\nwhile essai != secret:\n    essai = int(input("Ton nombre ? "))\n    essais = essais + 1\n    if essai < secret:\n        print("Plus grand !")\n    elif essai > secret:\n        print("Plus petit !")\nprint("Gagné en", essais, "essais !")', None),
+}
+SORTIES_FIXES = {"f3": ["Ton nombre ? 3", "Ton nombre ? 7", "Gagné !"], "h2": ["Ton nombre ? 10", "Plus petit !", "Ton nombre ? 5", "Plus grand !", "Ton nombre ? 7", "Gagné en 3 essais !"]}
+
+
+def executer(code, entrees):
+    """Lance la solution pour dessiner son vrai résultat (les réponses tapées sont montrées comme à l'écran)."""
+    r = subprocess.run([sys.executable, "-c", "import builtins\n_e=" + repr(list(entrees)) + "\n_i=builtins.input\n"
+                        "def _inp(q=''):\n    v=_e.pop(0); print(q + v); return v\nbuiltins.input=_inp\n" + code],
+                       capture_output=True, text=True, timeout=10)
+    assert r.returncode == 0, (code, r.stderr)
+    return r.stdout.rstrip("\n").split("\n")
+
+
+for _k, _s in enumerate(N3_SEANCES):
+    for _j, _p in enumerate(_s["parties"]):
+        _p["images"] = IMAGES_LECON[2 * _k + _j] + _p["images"]
+        for _x in _p["exercices"]:
+            if _x["type"] == "python" and _x["id"] != "a3":
+                _x["data"]["depart"] = ""
+            if _x["id"] in DESSIN_EX:
+                _x["dessin"] = DESSIN_EX[_x["id"]]
+            if _x["id"] in SOLUTIONS:
+                code, ent = SOLUTIONS[_x["id"]]
+                sortie = SORTIES_FIXES[_x["id"]] if ent is None else executer(code, ent)
+                if _x["type"] == "python" and _x["solution"].get("sortie") is not None:
+                    attendu = _x["solution"]["sortie"].split("\n")
+                    assert sortie == attendu, (_x["id"], sortie, attendu)
+                _x["correction"] = ('<div class="corr-image"><b class="corr-sous">👀 La bonne solution et son résultat :</b>'
+                                    + editeur(code.split("\n"), sortie, "la bonne solution") + "</div>" + _x["correction"])
+            if _x.get("essai"):
+                _x["essai"] = True
 
 
 def main():

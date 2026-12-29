@@ -24,11 +24,11 @@
 {% for x in p.exercices %}{% set e = (devoir.exercices|selectattr('id', 'equalto', x.id)|first) %}{% set n.i = n.i + 1 %}
 <section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
   <div class="exo-tete"><span class="num">{{ n.i }}</span><h2>{{ e.titre }}</h2></div>
-  {% if e.dessin %}<div class="dessin-ex">{{ e.dessin|safe }}</div>{% endif %}
+  {% if e.dessin %}<div class="dessin-ex dessin-cours">{{ e.dessin|safe }}</div>{% endif %}
   {% if e.lecon %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
   <p class="consigne">{{ e.consigne|safe }}</p>
   <div class="zone" id="zone-{{ e.id }}"></div>
-  {% if x.essai %}<details class="essai-py" open><summary>🐍 Essaie toi-même dans Python (pas noté)</summary><div class="py-essai" data-code="{{ x.essai }}" data-lignes="{{ x.essai.count('\n') + 2 }}"></div></details>{% endif %}
+  {% if x.essai %}<details class="essai-py" open><summary>🐍 Essaie toi-même dans Python (pas noté)</summary><div class="py-essai" data-code="" data-lignes="4"></div></details>{% endif %}
   <div class="pied-exo">
     <button class="btn petit vert corriger" type="button" data-id="{{ e.id }}">✅ Correction</button>
     <button class="btn valider" type="button" data-id="{{ e.id }}">Vérifier ✓</button>
@@ -57,5 +57,5 @@ window.CORRIGES_HTML = true;
 window.URL_VALIDER = "{{ url_for('verifier_exercice') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=12"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=13"></script>
 {% endblock %}

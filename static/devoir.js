@@ -224,6 +224,7 @@
     const p = prev || {};
     const code = el("textarea", { class: "py-code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(ex.data.lignes || 6), "aria-label": "Ton code Python" });
     code.value = p.code !== void 0 ? p.code : ex.data.depart || "";
+    code.placeholder = ex.data.placeholder || "\u270F\uFE0F \xC9cris ton code ici\u2026";
     code.addEventListener("keydown", (e) => {
       if (e.key === "Tab") {
         e.preventDefault();
@@ -904,7 +905,7 @@
   });
   const notes = Object.values(FAITS).map((x) => x.note);
   majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : notes.length ? Math.round(10 * notes.reduce((a, b) => a + b, 0) / notes.length) / 10 : null);
-  document.querySelectorAll(".py-essai").forEach((z) => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4) } }));
+  document.querySelectorAll(".py-essai").forEach((z) => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4), placeholder: "\u270F\uFE0F Recopie ici le code de la question, puis clique sur \u25B6 Ex\xE9cuter pour voir si tu avais raison." } }));
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = /* @__PURE__ */ new Set(), total = D.exercices.length;
     const suivi = () => {

@@ -933,10 +933,10 @@ input.sc-val{min-width:0}
 .cor-items{margin:6px 0 0 18px;padding:0}
 .cor-dessin svg{max-width:260px;height:auto}
 .niveaux-cours a{min-width:110px;text-align:center}
-.lecon-cours-corps{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.lecon-cours-corps{display:block}
 @media (max-width:800px){.lecon-cours-corps{grid-template-columns:1fr}}
-.lecon-images{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.lecon-image svg{max-width:470px;width:100%;height:auto;display:block}
+.lecon-images{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
+.lecon-image{flex:1 1 300px;max-width:470px}.lecon-image svg{width:100%;height:auto;display:block}
 .lecon-cours{margin-top:22px;border-left:6px solid var(--orange,#ff7a00)}
 .indice-cours{margin:8px 0 0;background:#FFF8E6;border-radius:10px;padding:6px 10px}
 .corr-riche ol{margin:6px 0 0 18px;padding:0}.corr-riche li{margin:4px 0}
@@ -959,3 +959,8 @@ input.sc-val{min-width:0}
 .code-cours{background:#0b1220;color:#e5f0ff;padding:8px 12px;border-radius:10px;font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,monospace;margin:6px 0}
 .essai-py{margin-top:12px;border:2px dashed #1d3a8a;border-radius:14px;padding:8px 10px;background:#F7F9FF}
 .essai-py summary{cursor:pointer;font-weight:800;color:var(--nuit);margin-bottom:6px}
+.dessin-ex svg{max-width:100%;height:auto}
+.corr-image{margin:6px 0 10px}.corr-image svg{max-width:100%;height:auto;display:block;margin-top:4px}
+.corr .corr-sous{display:block;text-transform:none;letter-spacing:0;font-size:14px;color:var(--nuit)}
+.dessin-ex.dessin-cours{width:330px}
+@media(max-width:640px){.dessin-ex.dessin-cours{width:100%;max-width:340px}}

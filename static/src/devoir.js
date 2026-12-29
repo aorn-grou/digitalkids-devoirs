@@ -188,6 +188,7 @@
     const p = prev || {};
     const code = el("textarea", { class: "py-code", spellcheck: "false", autocapitalize: "off", autocomplete: "off", rows: String(ex.data.lignes || 6), "aria-label": "Ton code Python" });
     code.value = p.code !== undefined ? p.code : (ex.data.depart || "");
+    code.placeholder = ex.data.placeholder || "✏️ Écris ton code ici…";
     code.addEventListener("keydown", (e) => {   // Tab = 4 espaces ; Entrée garde le décalage (et +4 après « : »)
       if (e.key === "Tab") { e.preventDefault(); code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end"); }
       if (e.key === "Enter") {
@@ -537,7 +538,7 @@
 
   // ---------------------------------------------------------------- mode « Exercices » : vérifier sans note enregistrée, correction à la demande
   // bac à sable Python sous un exercice : l'élève essaie le code de la question (pas noté)
-  document.querySelectorAll(".py-essai").forEach(z => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4) } }));
+  document.querySelectorAll(".py-essai").forEach(z => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4), placeholder: "✏️ Recopie ici le code de la question, puis clique sur ▶ Exécuter pour voir si tu avais raison." } }));
 
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = new Set(), total = D.exercices.length;
