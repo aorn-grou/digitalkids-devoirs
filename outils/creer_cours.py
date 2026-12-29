@@ -121,6 +121,12 @@ def pts(*l, pourquoi=""):
     return "<ol>" + "".join(f"<li>{x}</li>" for x in l) + "</ol>" + (f'<p class="corr-pourquoi">💡 <b>Pour comprendre :</b> {pourquoi}</p>' if pourquoi else "")
 
 
+def essai(code, e):
+    """Ajoute sous l'exercice un petit Python pour essayer le code de la question (pas noté)."""
+    e["essai"] = code
+    return e
+
+
 def py(i, titre, consigne, depart, sol, correction, lignes=6):
     return ex(i, titre, "python", consigne + " Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
               {"depart": depart, "lignes": lignes}, sol, correction)
@@ -314,6 +320,22 @@ N3_SEANCES = [
     ]},
   ]},
 ]
+
+
+ESSAIS = {
+    "a2": 'print(5 + 3)\nprint("Salut")\nprint("5 + 3")\n',
+    "b1": 'prenom = "Lova"\nprint(prenom)\nage = 9\nage = 10\nprint(age)\nprint("prenom")\n',
+    "c1": 'print(3 + 4 * 2)\nprint((3 + 4) * 2)\nprint(20 - 5 * 3)\n',
+    "d1": 'age = 12\nif age >= 10:\n    print("grand")\nelse:\n    print("petit")\n',
+    "e1": 'for i in range(4):\n    print("Hip")\nfor i in range(1, 11):\n    print(i)\n',
+    "f1": 'n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n',
+    "g1": 'score = 0\nscore = score + 1\nscore = score + 1\nprint(score)\n',
+}
+for _s in N3_SEANCES:
+    for _p in _s["parties"]:
+        for _x in _p["exercices"]:
+            if _x["id"] in ESSAIS:
+                _x["essai"] = ESSAIS[_x["id"]]
 
 
 def main():

@@ -957,3 +957,5 @@ input.sc-val{min-width:0}
 .py-sortie.py-erreur{color:#ffd5d5}
 .py-input{font:inherit;background:#1f2a44;color:#fff;border:1px solid #6b7fb3;border-radius:6px;padding:0 6px;min-width:120px}
 .code-cours{background:#0b1220;color:#e5f0ff;padding:8px 12px;border-radius:10px;font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,monospace;margin:6px 0}
+.essai-py{margin-top:12px;border:2px dashed #1d3a8a;border-radius:14px;padding:8px 10px;background:#F7F9FF}
+.essai-py summary{cursor:pointer;font-weight:800;color:var(--nuit);margin-bottom:6px}

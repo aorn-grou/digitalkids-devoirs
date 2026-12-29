@@ -28,6 +28,7 @@
   {% if e.lecon %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
   <p class="consigne">{{ e.consigne|safe }}</p>
   <div class="zone" id="zone-{{ e.id }}"></div>
+  {% if x.essai %}<details class="essai-py" open><summary>🐍 Essaie toi-même dans Python (pas noté)</summary><div class="py-essai" data-code="{{ x.essai }}" data-lignes="{{ x.essai.count('\n') + 2 }}"></div></details>{% endif %}
   <div class="pied-exo">
     <button class="btn petit vert corriger" type="button" data-id="{{ e.id }}">✅ Correction</button>
     <button class="btn valider" type="button" data-id="{{ e.id }}">Vérifier ✓</button>
@@ -56,5 +57,5 @@ window.CORRIGES_HTML = true;
 window.URL_VALIDER = "{{ url_for('verifier_exercice') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=11"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=12"></script>
 {% endblock %}

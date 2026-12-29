@@ -536,6 +536,9 @@
   majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : (notes.length ? Math.round(10 * notes.reduce((a, b) => a + b, 0) / notes.length) / 10 : null));
 
   // ---------------------------------------------------------------- mode « Exercices » : vérifier sans note enregistrée, correction à la demande
+  // bac à sable Python sous un exercice : l'élève essaie le code de la question (pas noté)
+  document.querySelectorAll(".py-essai").forEach(z => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4) } }));
+
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = new Set(), total = D.exercices.length;
     const suivi = () => {

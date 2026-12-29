@@ -904,6 +904,7 @@
   });
   const notes = Object.values(FAITS).map((x) => x.note);
   majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : notes.length ? Math.round(10 * notes.reduce((a, b) => a + b, 0) / notes.length) / 10 : null);
+  document.querySelectorAll(".py-essai").forEach((z) => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4) } }));
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = /* @__PURE__ */ new Set(), total = D.exercices.length;
     const suivi = () => {

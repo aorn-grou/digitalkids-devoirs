@@ -75,7 +75,8 @@
         ]
        },
        "corrige": "8 : sans guillemets, Python calcule.print(&quot;Salut&quot;) : print en minuscules et le texte entre guillemets.5 + 3 : avec des guillemets, c'est du texte, Python l'affiche tel quel.💡 Pour comprendre : guillemets = texte ; sans guillemets = calcul (ou variable).",
-       "correction": "<ol><li><b>8</b> : sans guillemets, Python calcule.</li><li><code>print(&quot;Salut&quot;)</code> : print en minuscules et le texte entre guillemets.</li><li><b>5 + 3</b> : avec des guillemets, c'est du texte, Python l'affiche tel quel.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> guillemets = texte ; sans guillemets = calcul (ou variable).</p>"
+       "correction": "<ol><li><b>8</b> : sans guillemets, Python calcule.</li><li><code>print(&quot;Salut&quot;)</code> : print en minuscules et le texte entre guillemets.</li><li><b>5 + 3</b> : avec des guillemets, c'est du texte, Python l'affiche tel quel.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> guillemets = texte ; sans guillemets = calcul (ou variable).</p>",
+       "essai": "print(5 + 3)\nprint(\"Salut\")\nprint(\"5 + 3\")\n"
       },
       {
        "id": "a3",
@@ -155,7 +156,8 @@
         ]
        },
        "corrige": "Lova : print(prenom) affiche ce qu'il y a dans la boîte.10 : la boîte garde la dernière valeur donnée.le mot prenom : avec des guillemets, c'est du texte.💡 Pour comprendre : sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.",
-       "correction": "<ol><li><b>Lova</b> : print(prenom) affiche ce qu'il y a dans la boîte.</li><li><b>10</b> : la boîte garde la dernière valeur donnée.</li><li><b>le mot prenom</b> : avec des guillemets, c'est du texte.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.</p>"
+       "correction": "<ol><li><b>Lova</b> : print(prenom) affiche ce qu'il y a dans la boîte.</li><li><b>10</b> : la boîte garde la dernière valeur donnée.</li><li><b>le mot prenom</b> : avec des guillemets, c'est du texte.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.</p>",
+       "essai": "prenom = \"Lova\"\nprint(prenom)\nage = 9\nage = 10\nprint(age)\nprint(\"prenom\")\n"
       },
       {
        "id": "b2",
@@ -274,7 +276,8 @@
         ]
        },
        "corrige": "3 + 4 × 2 = 3 + 8 = 11 (la multiplication d'abord).(3 + 4) × 2 = 7 × 2 = 14 (les parenthèses d'abord).20 − 5 × 3 = 20 − 15 = 5.💡 Pour comprendre : * et / passent avant + et -, sauf s'il y a des parenthèses.",
-       "correction": "<ol><li>3 + 4 × 2 = 3 + 8 = <b>11</b> (la multiplication d'abord).</li><li>(3 + 4) × 2 = 7 × 2 = <b>14</b> (les parenthèses d'abord).</li><li>20 − 5 × 3 = 20 − 15 = <b>5</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> * et / passent avant + et -, sauf s'il y a des parenthèses.</p>"
+       "correction": "<ol><li>3 + 4 × 2 = 3 + 8 = <b>11</b> (la multiplication d'abord).</li><li>(3 + 4) × 2 = 7 × 2 = <b>14</b> (les parenthèses d'abord).</li><li>20 − 5 × 3 = 20 − 15 = <b>5</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> * et / passent avant + et -, sauf s'il y a des parenthèses.</p>",
+       "essai": "print(3 + 4 * 2)\nprint((3 + 4) * 2)\nprint(20 - 5 * 3)\n"
       },
       {
        "id": "c2",
@@ -381,7 +384,8 @@
         ]
        },
        "corrige": "12 est plus grand ou égal à 10 : grand.== compare ; = remplit la boîte.Il faut : → if age &gt; 10:💡 Pour comprendre : = range une valeur, == pose une question « est-ce égal ? ».",
-       "correction": "<ol><li>12 est plus grand ou égal à 10 : <b>grand</b>.</li><li><code>==</code> compare ; <code>=</code> remplit la boîte.</li><li>Il faut <b>:</b> → <code>if age &gt; 10:</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> = range une valeur, == pose une question « est-ce égal ? ».</p>"
+       "correction": "<ol><li>12 est plus grand ou égal à 10 : <b>grand</b>.</li><li><code>==</code> compare ; <code>=</code> remplit la boîte.</li><li>Il faut <b>:</b> → <code>if age &gt; 10:</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> = range une valeur, == pose une question « est-ce égal ? ».</p>",
+       "essai": "age = 12\nif age >= 10:\n    print(\"grand\")\nelse:\n    print(\"petit\")\n"
       },
       {
        "id": "d2",
@@ -502,7 +506,8 @@
         ]
        },
        "corrige": "range(4) = 4 tours.range(1, 11) commence à 1……et s'arrête juste avant 11, donc à 10.💡 Pour comprendre : le 2e nombre de range n'est jamais atteint.",
-       "correction": "<ol><li>range(4) = <b>4</b> tours.</li><li>range(1, 11) commence à <b>1</b>…</li><li>…et s'arrête <b>juste avant 11</b>, donc à <b>10</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le 2e nombre de range n'est jamais atteint.</p>"
+       "correction": "<ol><li>range(4) = <b>4</b> tours.</li><li>range(1, 11) commence à <b>1</b>…</li><li>…et s'arrête <b>juste avant 11</b>, donc à <b>10</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le 2e nombre de range n'est jamais atteint.</p>",
+       "essai": "for i in range(4):\n    print(\"Hip\")\nfor i in range(1, 11):\n    print(i)\n"
       },
       {
        "id": "e2",
@@ -608,7 +613,8 @@
         ]
        },
        "corrige": "while = tant que.3, 2, 1 : 3 nombres (à 0, la condition n > 0 est fausse).Sans n = n - 1, n reste 3 : la boucle ne s'arrête jamais.💡 Pour comprendre : dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.",
-       "correction": "<ol><li>while = <b>tant que</b>.</li><li>3, 2, 1 : <b>3</b> nombres (à 0, la condition n > 0 est fausse).</li><li>Sans n = n - 1, n reste 3 : la boucle <b>ne s'arrête jamais</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.</p>"
+       "correction": "<ol><li>while = <b>tant que</b>.</li><li>3, 2, 1 : <b>3</b> nombres (à 0, la condition n > 0 est fausse).</li><li>Sans n = n - 1, n reste 3 : la boucle <b>ne s'arrête jamais</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.</p>",
+       "essai": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\n"
       },
       {
        "id": "f2",
@@ -705,7 +711,8 @@
         ]
        },
        "corrige": "0 + 1 + 1 = 2.5 + 1 = 6.score = 0 au début, sinon le score revient à 0 à chaque question.💡 Pour comprendre : score = score + 1 veut dire : prends le score, ajoute 1, range-le.",
-       "correction": "<ol><li>0 + 1 + 1 = <b>2</b>.</li><li>5 + 1 = <b>6</b>.</li><li><code>score = 0</code> <b>au début</b>, sinon le score revient à 0 à chaque question.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> score = score + 1 veut dire : prends le score, ajoute 1, range-le.</p>"
+       "correction": "<ol><li>0 + 1 + 1 = <b>2</b>.</li><li>5 + 1 = <b>6</b>.</li><li><code>score = 0</code> <b>au début</b>, sinon le score revient à 0 à chaque question.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> score = score + 1 veut dire : prends le score, ajoute 1, range-le.</p>",
+       "essai": "score = 0\nscore = score + 1\nscore = score + 1\nprint(score)\n"
       },
       {
        "id": "g2",
