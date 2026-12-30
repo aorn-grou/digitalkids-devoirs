@@ -158,8 +158,17 @@ PARTIES = {}   # id du 1er exercice de chaque partie → (numéro, « ex. 1 à 3
 def parties_devoir(d):
     """Comme le logiciel : niveau 3, les exercices d'un devoir à la maison en 4 parties notées sur 5."""
     exos = d["exercices"]
-    if d.get("examen") or d.get("niveau") != 3 or len(exos) < 4:   # seulement le niveau 3
+    if d.get("niveau") != 3 or len(exos) < 4:   # seulement le niveau 3
         return {}
+    if d.get("examen"):   # contrôle ou examen : une case par partie du bulletin (sur 5)
+        out, vu = {}, []
+        for k, x in enumerate(exos, 1):
+            b = x.get("bulletin")
+            if b and b not in vu:
+                vu.append(b)
+                nums = [i for i, y in enumerate(exos, 1) if y.get("bulletin") == b]
+                out[x["id"]] = (len(vu), f"{b} · exercices {nums[0]} à {nums[-1]}" if len(nums) > 1 else f"{b} · exercice {nums[0]}")
+        return out
     base, reste = divmod(len(exos), 4)
     out, k = {}, 0
     for p in range(4):

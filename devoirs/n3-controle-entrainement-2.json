@@ -1,0 +1,240 @@
+{
+ "id": "n3-controle-entrainement-2",
+ "niveau": 3,
+ "semaine": "Semaine du 10 février 2027",
+ "titre": "Contrôle d'entraînement 2 · Python : séances 15 et 16",
+ "court": "🏋️ Contrôle 2 · entraînement",
+ "badge": "🏋️",
+ "intro": "C'est ton <b>contrôle d'entraînement</b> : il prépare le vrai contrôle. Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b> : tu vois ta note et la correction tout de suite. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Combien de fois ?",
+   "consigne": "Écris la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "for i in range(5): print(\"Ok\") — combien de « Ok » ?"
+     },
+     {
+      "kind": "champ",
+      "q": "range(1, 8) : quel est le dernier nombre ?"
+     },
+     {
+      "kind": "champ",
+      "q": "range(2, 6) : quel est le premier nombre ?"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "5"
+     ],
+     [
+      "7"
+     ],
+     [
+      "2"
+     ]
+    ]
+   },
+   "corrige": "5 tours · 7 (range s'arrête juste avant 8) · 2.",
+   "dessin": "<svg viewBox=\"0 0 440 210\" width=\"440\" role=\"img\" aria-label=\"La boucle for fait des tours\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"206\" rx=\"18\" fill=\"#F5F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><circle cx=\"105\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"22\"/><circle cx=\"105\" cy=\"43\" r=\"18\" fill=\"#4f46e5\"/><text x=\"105\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text><circle cx=\"164\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"164\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text><circle cx=\"141\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"141\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text><circle cx=\"69\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"69\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text><circle cx=\"46\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"46\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"105\" y=\"113\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><rect x=\"205.0\" y=\"58\" width=\"226\" height=\"32\" rx=\"10\" fill=\"#4f46e5\"/><text x=\"318\" y=\"80\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">for i in range(1, 6):</text><text x=\"320\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">i vaut 1, puis 2, 3, 4, 5</text><text x=\"320\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">→ 5 tours de piste</text></svg>",
+   "chapitre": "Leçon 5 · La boucle for",
+   "lecon": "<p><code>for i in range(5):</code> répète 5 fois. <code>range(1, 8)</code> compte de 1 à 7 (jamais le 8).</p>"
+  },
+  {
+   "id": "e2",
+   "titre": "Je compte jusqu'à 7",
+   "consigne": "Avec une boucle <b>for</b>, affiche les nombres de 1 à 7. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "1\n2\n3\n4\n5\n6\n7",
+    "code_contient": [
+     "for"
+    ]
+   },
+   "corrige": "for i in range(1, 8): puis, décalé : print(i).",
+   "dessin": "<svg viewBox=\"0 0 380 120\" width=\"380\" role=\"img\" aria-label=\"De 1 à 7\"><rect x=\"2\" y=\"2\" width=\"376\" height=\"116\" rx=\"18\" fill=\"#EEF2FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"35\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text><circle cx=\"87\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"87\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text><circle cx=\"139\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"139\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text><circle cx=\"191\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"191\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text><circle cx=\"243\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"243\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">5</text><circle cx=\"295\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"295\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">6</text><circle cx=\"347\" cy=\"60\" r=\"22\" fill=\"#4f46e5\"/><text x=\"347\" y=\"68\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">7</text></svg>",
+   "chapitre": "Leçon 5 · La boucle for",
+   "lecon": "<p>Les lignes à répéter sont <b>décalées de 4 espaces</b> sous le for.</p>",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e3",
+   "titre": "Remets le compte à rebours dans l'ordre",
+   "consigne": "Remets les lignes dans l'ordre (1 = en haut). Les espaces devant montrent le décalage.",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "print(\"Go !\")",
+     "    print(n)",
+     "n = 3",
+     "    n = n - 1",
+     "while n > 0:"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "n = 3",
+     "while n > 0:",
+     "    print(n)",
+     "    n = n - 1",
+     "print(\"Go !\")"
+    ]
+   },
+   "corrige": "1. n = 3 · 2. while n > 0: · 3. print(n) (décalé) · 4. n = n - 1 (décalé) · 5. print(\"Go !\").",
+   "dessin": "<svg viewBox=\"0 0 300 150\" width=\"300\" role=\"img\" aria-label=\"Compte à rebours\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"146\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">3</text><text x=\"140\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">2</text><text x=\"210\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">1</text><text x=\"150\" y=\"125\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">🚦 Go !</text></svg>",
+   "chapitre": "Leçon 6 · La boucle while",
+   "lecon": "<p><code>while</code> = tant que. Dans la boucle, n diminue de 1 : <code>n = n - 1</code>.</p>"
+  },
+  {
+   "id": "e4",
+   "titre": "Partez !",
+   "consigne": "Avec <b>while</b>, affiche 4, 3, 2, 1, puis <i>Partez !</i> Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 6
+   },
+   "solution": {
+    "sortie": "4\n3\n2\n1\nPartez !",
+    "code_contient": [
+     "while"
+    ]
+   },
+   "corrige": "n = 4 · while n > 0: print(n) puis n = n - 1 · après la boucle : print(\"Partez !\").",
+   "dessin": "<svg viewBox=\"0 0 300 150\" width=\"300\" role=\"img\" aria-label=\"Compte à rebours\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"146\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"50\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">4</text><text x=\"105\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">3</text><text x=\"160\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">2</text><text x=\"215\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">1</text><text x=\"150\" y=\"125\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">🏁 Partez !</text></svg>",
+   "chapitre": "Leçon 6 · La boucle while",
+   "lecon": "<p>Dans un while, quelque chose doit changer (n = n - 1) pour que la boucle s'arrête.</p>",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e5",
+   "titre": "Le score",
+   "consigne": "Écris la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "score = 0, puis 4 bonnes réponses (score = score + 1). Score ?"
+     },
+     {
+      "kind": "champ",
+      "q": "score = 7 ; score = score + 2 ; print(score)"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "4"
+     ],
+     [
+      "9"
+     ]
+    ]
+   },
+   "corrige": "0 + 1 + 1 + 1 + 1 = 4 · 7 + 2 = 9.",
+   "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>",
+   "chapitre": "Leçon 7 · Le score",
+   "lecon": "<p>Au début <code>score = 0</code> ; à chaque bonne réponse <code>score = score + 1</code>.</p>"
+  },
+  {
+   "id": "e6",
+   "titre": "Mon quiz de calcul",
+   "consigne": "Fais un quiz de <b>2 questions</b> de calcul (par exemple « 2 + 2 ? ») avec un <b>score</b> affiché à la fin. Clique sur <b>▶ Exécuter</b>, vérifie le résultat, puis <b>Valider</b>.",
+   "type": "python",
+   "data": {
+    "depart": "",
+    "lignes": 10
+   },
+   "solution": {
+    "code_contient": [
+     "score = 0",
+     "score = score + 1",
+     "input("
+    ],
+    "contient": [
+     "score"
+    ]
+   },
+   "corrige": "score = 0 · r = input(\"2 + 2 ? \") · if r == \"4\": score = score + 1 · (2e question pareil) · print(\"Score :\", score, \"/ 2\").",
+   "dessin": "<svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Mon quiz\"><rect x=\"2\" y=\"2\" width=\"336\" height=\"146\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">❓</text><text x=\"210\" y=\"65\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">2 + 2 ? → 4 ✔</text><text x=\"210\" y=\"125\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">🏆 score : 2 / 2</text></svg>",
+   "chapitre": "Leçon 7 · Le score",
+   "lecon": "<p>Chaque question = input + if ; le score compte les bonnes réponses.</p>",
+   "papier": "Écris ton programme sur les lignes, ligne par ligne, comme dans la fenêtre Python.",
+   "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
+   "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette."
+  },
+  {
+   "id": "e7",
+   "titre": "Les 4 outils du programmeur",
+   "consigne": "Relie chaque outil à son exemple.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "une variable",
+     "un calcul",
+     "une condition",
+     "une boucle"
+    ],
+    "droite": [
+     "ville = \"Tana\"",
+     "total = total + 5",
+     "if age > 10:",
+     "while n > 0:"
+    ]
+   },
+   "solution": {
+    "une variable": "ville = \"Tana\"",
+    "un calcul": "total = total + 5",
+    "une condition": "if age > 10:",
+    "une boucle": "while n > 0:"
+   },
+   "corrige": "variable : ville = \"Tana\" · calcul : total = total + 5 · condition : if age > 10: · boucle : while n > 0:",
+   "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>",
+   "chapitre": "Leçon 8 · Le mini-projet",
+   "lecon": "<p>Une <b>variable</b> garde, un <b>calcul</b> change, une <b>condition</b> choisit, une <b>boucle</b> répète.</p>"
+  },
+  {
+   "id": "e8",
+   "titre": "Vrai ou faux ?",
+   "consigne": "Vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "for i in range(3): répète 3 fois.",
+     "while veut dire « tant que ».",
+     "Dans un quiz, on met score = 0 après chaque question.",
+     "elif veut dire « sinon si ».",
+     "Les lignes à répéter ne sont pas décalées."
+    ]
+   },
+   "solution": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Vrai · Faux (score = 0 une seule fois, au début) · Vrai · Faux (elles sont décalées de 4 espaces).",
+   "dessin": "<svg viewBox=\"0 0 300 130\" width=\"300\" role=\"img\" aria-label=\"Vrai ou faux\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"126\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"90\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">✔️</text><text x=\"210\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">❌</text></svg>",
+   "chapitre": "Leçon 8 · Le mini-projet",
+   "lecon": "<p>Ce qu'on a appris aux séances 15 et 16.</p>"
+  }
+ ]
+}

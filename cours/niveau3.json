@@ -474,11 +474,249 @@
    ]
   },
   {
+   "id": "r1",
+   "num": "R1",
+   "etiquette": "Rattrapage 1",
+   "titre": "Rattrapage : séances 13 et 14",
+   "icone": "🔄",
+   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027 · avec le contrôle 1",
+   "intro": "On récapitule les séances 13 et 14, on refait des exercices, puis on fait le <b>contrôle d'entraînement 1</b> et le <b>vrai contrôle 1</b> (dans Mes devoirs).",
+   "parties": [
+    {
+     "titre": "Récap séance 13 · print et variables",
+     "icone": "🐍",
+     "lecon": "<ul class='recap'><li><code>print(&quot;Bonjour&quot;)</code> affiche un message ; le texte entre <b>guillemets</b>, print en <b>minuscules</b>.</li><li>Sans guillemets, Python <b>calcule</b> : <code>print(2 + 3)</code> affiche 5.</li><li>Une <b>variable</b> = une boîte avec un nom : <code>age = 10</code> ; on l'affiche sans guillemets : <code>print(age)</code>.</li><li><code>input(&quot;Question ? &quot;)</code> pose une question ; la réponse va dans une boîte.</li></ul>",
+     "exercices": [
+      {
+       "id": "ra1",
+       "titre": "Texte ou calcul ?",
+       "type": "quiz",
+       "consigne": "Choisis ou écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Que va afficher print(9 + 1) ?"
+         },
+         {
+          "kind": "choix",
+          "q": "Que va afficher print(\"9 + 1\") ?",
+          "options": [
+           "10",
+           "9 + 1"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Quelle ligne est juste ?",
+          "options": [
+           "print(\"Merci\")",
+           "print(Merci)",
+           "Print \"Merci\""
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "10"
+         ],
+         1,
+         0
+        ]
+       },
+       "corrige": "10 : sans guillemets, Python calcule.9 + 1 : avec guillemets, c'est du texte.print(&quot;Merci&quot;) : minuscules, parenthèses, guillemets.💡 Pour comprendre : guillemets = texte ; sans guillemets = calcul ou variable.",
+       "correction": "<ol><li><b>10</b> : sans guillemets, Python calcule.</li><li><b>9 + 1</b> : avec guillemets, c'est du texte.</li><li><code>print(&quot;Merci&quot;)</code> : minuscules, parenthèses, guillemets.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> guillemets = texte ; sans guillemets = calcul ou variable.</p>",
+       "essai": true
+      },
+      {
+       "id": "ra2",
+       "titre": "Ma fiche",
+       "type": "python",
+       "consigne": "Crée 2 variables <b>prenom</b> et <b>ville</b> avec tes informations, puis affiche une phrase pour chacune. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "prenom =",
+         "ville =",
+         "print("
+        ],
+        "lignes_min": 2
+       },
+       "corrige": "prenom = &quot;Tiana&quot; · ville = &quot;Mahajanga&quot;print(&quot;Je m’appelle&quot;, prenom)print(&quot;J’habite à&quot;, ville)💡 Pour comprendre : on remplit la boîte, puis on l'utilise dans print.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 142\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"140\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"108\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">prenom = &quot;Tiana&quot;</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">ville = &quot;Mahajanga&quot;</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Je m’appelle&quot;, prenom)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;J’habite à&quot;, ville)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Je m’appelle Tiana</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">J’habite à Mahajanga</text></svg></div><ol><li><code>prenom = &quot;Tiana&quot;</code> · <code>ville = &quot;Mahajanga&quot;</code></li><li><code>print(&quot;Je m’appelle&quot;, prenom)</code></li><li><code>print(&quot;J’habite à&quot;, ville)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on remplit la boîte, puis on l'utilise dans print.</p>",
+       "dessin": "<svg viewBox=\"0 0 320 170\" width=\"320\" role=\"img\" aria-label=\"Ma carte d&#x27;identité\"><rect x=\"2\" y=\"2\" width=\"316\" height=\"166\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"25\" y=\"25\" width=\"270\" height=\"120\" rx=\"14\" fill=\"#DBEAFE\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"85\" y=\"98\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><text x=\"150\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1e3a8a\" text-anchor=\"start\">prenom : Rivo</text><text x=\"150\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1e3a8a\" text-anchor=\"start\">age : 10</text><text x=\"150\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1e3a8a\" text-anchor=\"start\">ville : Tana</text></svg>"
+      },
+      {
+       "id": "ra3",
+       "titre": "Remets dans l'ordre",
+       "type": "ordre",
+       "consigne": "Le programme demande l'âge, le répète, puis dit au revoir. Remets les lignes dans l'ordre (1 = en haut).",
+       "data": {
+        "items": [
+         "print(\"Au revoir\")",
+         "print(\"Tu as\", age, \"ans\")",
+         "age = input(\"Ton âge ? \")"
+        ]
+       },
+       "solution": {
+        "ordre": [
+         "age = input(\"Ton âge ? \")",
+         "print(\"Tu as\", age, \"ans\")",
+         "print(\"Au revoir\")"
+        ]
+       },
+       "corrige": "age = input(&quot;Ton âge ? &quot;) : on remplit la boîte…print(&quot;Tu as&quot;, age, &quot;ans&quot;) : …puis on l'utilise.print(&quot;Au revoir&quot;) à la fin.💡 Pour comprendre : on ne peut pas afficher une boîte vide.",
+       "correction": "<ol><li><code>age = input(&quot;Ton âge ? &quot;)</code> : on remplit la boîte…</li><li><code>print(&quot;Tu as&quot;, age, &quot;ans&quot;)</code> : …puis on l'utilise.</li><li><code>print(&quot;Au revoir&quot;)</code> à la fin.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on ne peut pas afficher une boîte vide.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"input pose une question\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐍</text><rect x=\"110\" y=\"24\" width=\"210\" height=\"52\" rx=\"14\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M132 76 l-10 16 l26 -16z\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"122\" y=\"73\" width=\"30\" height=\"6\" fill=\"#E0F2FE\"/><text x=\"215.0\" y=\"57.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Ton prénom ?</text><text x=\"380\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><rect x=\"250\" y=\"110\" width=\"150\" height=\"46\" rx=\"14\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M272 156 l-10 16 l26 -16z\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"262\" y=\"153\" width=\"30\" height=\"6\" fill=\"#FFF3B0\"/><text x=\"325.0\" y=\"140.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Hery</text><rect x=\"57.0\" y=\"160\" width=\"326\" height=\"32\" rx=\"10\" fill=\"#0369a1\"/><text x=\"220\" y=\"182\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom = input(&quot;Ton prénom ? &quot;)</text></svg>"
+      },
+      {
+       "id": "ra4",
+       "titre": "Chasse aux erreurs",
+       "type": "python",
+       "consigne": "Ce programme a <b>3 erreurs</b>. Corrige-le pour qu'il affiche <i>Salut</i>, puis <i>Rivo</i>, puis <i>10</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "print(\"Salut)\nnom = \"Rivo\"\nprint(Nom)\nPrint(5 + 5)\n",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "Salut\nRivo\n10"
+       },
+       "corrige": "Ligne 1 : le guillemet de fin manque → print(&quot;Salut&quot;).Ligne 3 : la variable s'appelle nom, pas Nom.Ligne 4 : Print → print en minuscules.💡 Pour comprendre : Python fait attention aux majuscules et aux guillemets.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 142\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"140\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"108\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Salut&quot;)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">nom = &quot;Rivo&quot;</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(nom)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(5 + 5)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Salut</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Rivo</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">10</text></svg></div><ol><li>Ligne 1 : le guillemet de fin manque → <code>print(&quot;Salut&quot;)</code>.</li><li>Ligne 3 : la variable s'appelle <code>nom</code>, pas <code>Nom</code>.</li><li>Ligne 4 : <code>Print</code> → <code>print</code> en minuscules.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Python fait attention aux majuscules et aux guillemets.</p>",
+       "dessin": "<svg viewBox=\"0 0 300 150\" width=\"300\" role=\"img\" aria-label=\"Chasse aux erreurs\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"146\" rx=\"18\" fill=\"#FFF1F2\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"80\" y=\"100\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐞</text><text x=\"170\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔍</text><text x=\"220\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">je lis le message</text><text x=\"220\" y=\"140\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">et je corrige</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"print affiche un message\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"22.0\" y=\"83\" width=\"196\" height=\"32\" rx=\"10\" fill=\"#1d3a8a\"/><text x=\"120\" y=\"105\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(&quot;Bonjour !&quot;)</text><defs><marker id=\"pf21598\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#ff7a00\"/></marker></defs><path d=\"M215 98 L262 98\" stroke=\"#ff7a00\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf21598)\"/><text x=\"345\" y=\"150\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"62\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐍</text><rect x=\"282\" y=\"22\" width=\"150\" height=\"52\" rx=\"14\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M304 74 l-10 16 l26 -16z\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"294\" y=\"71\" width=\"30\" height=\"6\" fill=\"#FFF3B0\"/><text x=\"357.0\" y=\"55.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Bonjour !</text><text x=\"120\" y=\"165\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">j&#x27;écris l&#x27;ordre…</text><text x=\"345\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">…Python l&#x27;affiche</text></svg>",
+      "<svg viewBox=\"0 0 500 175\" width=\"500\" role=\"img\" aria-label=\"Des variables comme des boîtes\"><rect x=\"2\" y=\"2\" width=\"496\" height=\"171\" rx=\"18\" fill=\"#FFFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><path d=\"M20 70 l20 -20 h100 l20 20z\" fill=\"#FFB703\" opacity=\".7\"/><rect x=\"20\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#FFB703\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"90\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom</text><text x=\"90\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Hery&quot;</text><path d=\"M180 70 l20 -20 h100 l20 20z\" fill=\"#8ECAE6\" opacity=\".7\"/><rect x=\"180\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#8ECAE6\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"198\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"250\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">age</text><text x=\"250\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">10</text><path d=\"M340 70 l20 -20 h100 l20 20z\" fill=\"#90BE6D\" opacity=\".7\"/><rect x=\"340\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#90BE6D\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"358\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"410\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">ville</text><text x=\"410\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Tana&quot;</text></svg>"
+     ]
+    },
+    {
+     "titre": "Récap séance 14 · calculs et conditions",
+     "icone": "🧮",
+     "lecon": "<ul class='recap'><li><code>+</code> <code>-</code> <code>*</code> (fois) <code>/</code> (divisé) ; <b>* et / avant + et -</b>, sauf avec des parenthèses.</li><li>Un nombre tapé : <code>n = int(input(&quot;Un nombre ? &quot;))</code>.</li><li><code>if</code> = si, <code>else</code> = sinon ; on compare avec <code>==</code> <code>&gt;</code> <code>&lt;</code> ; les <b>deux-points</b> et le <b>décalage</b> de 4 espaces.</li></ul>",
+     "exercices": [
+      {
+       "id": "ra5",
+       "titre": "Calcule comme Python",
+       "type": "quiz",
+       "consigne": "Que va afficher chaque ligne ?",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "print(1 + 2 * 3)"
+         },
+         {
+          "kind": "champ",
+          "q": "print((1 + 2) * 3)"
+         },
+         {
+          "kind": "champ",
+          "q": "print(12 - 2 * 4)"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "7"
+         ],
+         [
+          "9"
+         ],
+         [
+          "4"
+         ]
+        ]
+       },
+       "corrige": "1 + 6 = 7.3 × 3 = 9.12 − 8 = 4.💡 Pour comprendre : la multiplication passe avant, sauf avec des parenthèses.",
+       "correction": "<ol><li>1 + 6 = <b>7</b>.</li><li>3 × 3 = <b>9</b>.</li><li>12 − 8 = <b>4</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la multiplication passe avant, sauf avec des parenthèses.</p>",
+       "essai": true
+      },
+      {
+       "id": "ra6",
+       "titre": "Les problèmes",
+       "type": "python",
+       "consigne": "Une ligne chacun : combien d'<b>œufs dans 4 boîtes de 6</b> ? combien de <b>secondes dans 5 minutes</b> ? Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "24\n300",
+        "code_contient": [
+         "*"
+        ]
+       },
+       "corrige": "print(4 * 6) → 24 œufsprint(5 * 60) → 300 secondes💡 Pour comprendre : on traduit le problème en calcul.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 98\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"96\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"64\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(4 * 6)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(5 * 60)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">24</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">300</text></svg></div><ol><li><code>print(4 * 6)</code> → 24 œufs</li><li><code>print(5 * 60)</code> → 300 secondes</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on traduit le problème en calcul.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>"
+      },
+      {
+       "id": "ra7",
+       "titre": "Complète la condition",
+       "type": "trous",
+       "consigne": "Écris les mots ou signes qui manquent.",
+       "data": {
+        "texte": "note = 15<br>[] note >= 10[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Réussi\")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"À revoir\")"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "if"
+         ],
+         [
+          ":"
+         ],
+         [
+          "else"
+         ]
+        ],
+        "strict": false
+       },
+       "corrige": "if au début.: à la fin de la ligne if.else pour « sinon ».💡 Pour comprendre : if … : puis else : , avec les lignes décalées.",
+       "correction": "<ol><li><code>if</code> au début.</li><li><b>:</b> à la fin de la ligne if.</li><li><code>else</code> pour « sinon ».</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> if … : puis else : , avec les lignes décalées.</p>"
+      },
+      {
+       "id": "ra8",
+       "titre": "Pair ou impair ?",
+       "type": "python",
+       "consigne": "Le nombre est <b>10</b>. Avec <code>%</code> (le reste), affiche <i>pair</i> ou <i>impair</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "pair",
+        "code_contient": [
+         "%",
+         "if"
+        ]
+       },
+       "corrige": "nombre = 10if nombre % 2 == 0: → print(\"pair\")else: → print(\"impair\")💡 Pour comprendre : 10 % 2 = 0 : le reste est 0, donc pair.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">nombre = 10</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">if nombre % 2 == 0:</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(&quot;pair&quot;)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">else:</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(&quot;impair&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">pair</text></svg></div><ol><li><code>nombre = 10</code></li><li><code>if nombre % 2 == 0:</code> → print(\"pair\")</li><li><code>else:</code> → print(\"impair\")</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> 10 % 2 = 0 : le reste est 0, donc pair.</p>",
+       "dessin": "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>",
+      "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
+     ]
+    }
+   ]
+  },
+  {
    "id": "s15",
    "num": 15,
    "titre": "Boucles et mini-jeu",
    "icone": "🔁",
-   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+   "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
    "parties": [
     {
      "titre": "Leçon 5 · La boucle for : compter jusqu'à 10",
@@ -687,7 +925,7 @@
    "num": 16,
    "titre": "Quiz Python et mini-projet",
    "icone": "🏆",
-   "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
+   "dates": "Mercredi 3 février 2027 · Samedi 6 février 2027",
    "parties": [
     {
      "titre": "Leçon 7 · Le quiz avec score",
@@ -766,7 +1004,7 @@
     {
      "titre": "Leçon 8 · Mini-projet : le grand jeu de devinette",
      "icone": "🎮",
-     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p><p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis <b>l'évaluation du niveau 3</b>.</p>",
+     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p><p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>rattrapage</b>, le <b>contrôle 2</b>, et à la fin l'<b>examen du niveau 3</b>.</p>",
      "images": [
       "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>",
       "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>",
@@ -844,6 +1082,483 @@
        "corrige": "Tester, corriger, garder son code, présenter.💡 Pour comprendre : ce sont les étapes de tous les vrais programmeurs.",
        "correction": "<ol><li>Tester, corriger, garder son code, présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce sont les étapes de tous les vrais programmeurs.</p>"
       }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "num": "R2",
+   "etiquette": "Rattrapage 2",
+   "titre": "Rattrapage : séances 15 et 16",
+   "icone": "🔄",
+   "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027 · avec le contrôle 2",
+   "intro": "On récapitule les séances 15 et 16, on refait des exercices, puis on fait le <b>contrôle d'entraînement 2</b> et le <b>vrai contrôle 2</b> (dans Mes devoirs).",
+   "parties": [
+    {
+     "titre": "Récap séance 15 · les boucles",
+     "icone": "🔁",
+     "lecon": "<ul class='recap'><li><code>for i in range(5):</code> répète 5 fois ; <code>range(1, 6)</code> compte de 1 à 5 (jamais le 6).</li><li>Les lignes à répéter sont <b>décalées de 4 espaces</b>.</li><li><code>while n &gt; 0:</code> = <b>tant que</b> ; dans la boucle, quelque chose doit changer : <code>n = n - 1</code>.</li></ul>",
+     "exercices": [
+      {
+       "id": "rb1",
+       "titre": "Combien de fois ?",
+       "type": "quiz",
+       "consigne": "Écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "for i in range(8): print(\"Ok\") — combien de « Ok » ?"
+         },
+         {
+          "kind": "champ",
+          "q": "range(1, 5) : quel est le dernier nombre ?"
+         },
+         {
+          "kind": "champ",
+          "q": "n = 4 ; while n > 0: print(n) ; n = n - 1 — combien de nombres ?"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "8"
+         ],
+         [
+          "4"
+         ],
+         [
+          "4"
+         ]
+        ]
+       },
+       "corrige": "range(8) = 8 tours.range(1, 5) s'arrête juste avant 5 : 4.4, 3, 2, 1 : 4 nombres.💡 Pour comprendre : le 2e nombre de range n'est jamais atteint.",
+       "correction": "<ol><li>range(8) = <b>8</b> tours.</li><li>range(1, 5) s'arrête juste avant 5 : <b>4</b>.</li><li>4, 3, 2, 1 : <b>4</b> nombres.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> le 2e nombre de range n'est jamais atteint.</p>",
+       "essai": true
+      },
+      {
+       "id": "rb2",
+       "titre": "Je compte jusqu'à 8",
+       "type": "python",
+       "consigne": "Avec une boucle <b>for</b>, affiche les nombres de 1 à 8. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "1\n2\n3\n4\n5\n6\n7\n8",
+        "code_contient": [
+         "for"
+        ]
+       },
+       "corrige": "for i in range(1, 9):décalé : print(i)💡 Pour comprendre : i vaut 1, 2, 3… jusqu'à 8.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 230\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"228\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"196\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">for i in range(1, 9):</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(i)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">1</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">2</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">5</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">6</text><text x=\"350\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">7</text><text x=\"350\" y=\"216\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">8</text></svg></div><ol><li><code>for i in range(1, 9):</code></li><li>décalé : <code>print(i)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> i vaut 1, 2, 3… jusqu'à 8.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 210\" width=\"440\" role=\"img\" aria-label=\"La boucle for fait des tours\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"206\" rx=\"18\" fill=\"#F5F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><circle cx=\"105\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"22\"/><circle cx=\"105\" cy=\"43\" r=\"18\" fill=\"#4f46e5\"/><text x=\"105\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text><circle cx=\"164\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"164\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text><circle cx=\"141\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"141\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text><circle cx=\"69\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"69\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text><circle cx=\"46\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"46\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"105\" y=\"113\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><rect x=\"205.0\" y=\"58\" width=\"226\" height=\"32\" rx=\"10\" fill=\"#4f46e5\"/><text x=\"318\" y=\"80\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">for i in range(1, 6):</text><text x=\"320\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">i vaut 1, puis 2, 3, 4, 5</text><text x=\"320\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">→ 5 tours de piste</text></svg>"
+      },
+      {
+       "id": "rb3",
+       "titre": "La table de 9",
+       "type": "python",
+       "consigne": "Affiche la table de 9 : <i>9 x 1 = 9</i> jusqu'à <i>9 x 10 = 90</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27\n9 x 4 = 36\n9 x 5 = 45\n9 x 6 = 54\n9 x 7 = 63\n9 x 8 = 72\n9 x 9 = 81\n9 x 10 = 90",
+        "code_contient": [
+         "for"
+        ]
+       },
+       "corrige": "for i in range(1, 11): print(9, &quot;x&quot;, i, &quot;=&quot;, 9 * i)💡 Pour comprendre : Python calcule 9 * i à chaque tour.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 274\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"272\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"240\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">for i in range(1, 11):</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(9, &quot;x&quot;, i, &quot;=&quot;, 9 * i)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 1 = 9</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 2 = 18</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 3 = 27</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 4 = 36</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 5 = 45</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 6 = 54</text><text x=\"350\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 7 = 63</text><text x=\"350\" y=\"216\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 8 = 72</text><text x=\"350\" y=\"238\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 9 = 81</text><text x=\"350\" y=\"260\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">9 x 10 = 90</text></svg></div><ol><li><code>for i in range(1, 11):</code></li><li><code>    print(9, &quot;x&quot;, i, &quot;=&quot;, 9 * i)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Python calcule 9 * i à chaque tour.</p>",
+       "dessin": "<svg viewBox=\"0 0 240 160\" width=\"240\" role=\"img\" aria-label=\"La table de 7\"><rect x=\"2\" y=\"2\" width=\"236\" height=\"156\" rx=\"18\" fill=\"#ECFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"120\" y=\"34\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 1 = 7</text><text x=\"120\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 2 = 14</text><text x=\"120\" y=\"82\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 3 = 21</text><text x=\"120\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 4 = 28</text><text x=\"120\" y=\"130\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 5 = 35</text><text x=\"120\" y=\"152\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#047857\" text-anchor=\"middle\">…jusqu&#x27;à 7 x 10 = 70</text></svg>"
+      },
+      {
+       "id": "rb4",
+       "titre": "Prêts, partez !",
+       "type": "python",
+       "consigne": "Avec <b>while</b>, affiche 6, 5, 4, 3, 2, 1, puis <i>Go !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "6\n5\n4\n3\n2\n1\nGo !",
+        "code_contient": [
+         "while"
+        ]
+       },
+       "corrige": "n = 6while n &gt; 0: → décalé : print(n) et n = n - 1après la boucle : print(&quot;Go !&quot;)💡 Pour comprendre : à 0, la condition n > 0 est fausse : la boucle s'arrête.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 208\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"206\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"174\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">n = 6</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">while n &gt; 0:</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(n)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    n = n - 1</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Go !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">6</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">5</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">2</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">1</text><text x=\"350\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Go !</text></svg></div><ol><li><code>n = 6</code></li><li><code>while n &gt; 0:</code> → décalé : <code>print(n)</code> et <code>n = n - 1</code></li><li>après la boucle : <code>print(&quot;Go !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> à 0, la condition n > 0 est fausse : la boucle s'arrête.</p>",
+       "dessin": "<svg viewBox=\"0 0 300 160\" width=\"300\" role=\"img\" aria-label=\"Compte à rebours\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"156\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"40\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">10</text><text x=\"80\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">9</text><text x=\"120\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">8</text><text x=\"160\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">7</text><text x=\"200\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">6</text><text x=\"240\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">5</text><text x=\"150\" y=\"100\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">… 3, 2, 1</text><text x=\"150\" y=\"145\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">🚀 Décollage !</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 210\" width=\"440\" role=\"img\" aria-label=\"La boucle for fait des tours\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"206\" rx=\"18\" fill=\"#F5F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><circle cx=\"105\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"22\"/><circle cx=\"105\" cy=\"43\" r=\"18\" fill=\"#4f46e5\"/><text x=\"105\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text><circle cx=\"164\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"164\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text><circle cx=\"141\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"141\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text><circle cx=\"69\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"69\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text><circle cx=\"46\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"46\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"105\" y=\"113\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><rect x=\"205.0\" y=\"58\" width=\"226\" height=\"32\" rx=\"10\" fill=\"#4f46e5\"/><text x=\"318\" y=\"80\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">for i in range(1, 6):</text><text x=\"320\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">i vaut 1, puis 2, 3, 4, 5</text><text x=\"320\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">→ 5 tours de piste</text></svg>",
+      "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"La boucle while\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"115\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"56\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎲</text><rect x=\"152.0\" y=\"38\" width=\"236\" height=\"32\" rx=\"10\" fill=\"#ea580c\"/><text x=\"270\" y=\"60\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">while essai != secret:</text><text x=\"270\" y=\"105\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">tant que ce n&#x27;est pas trouvé…</text><text x=\"270\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">…on recommence ! 🔄</text><rect x=\"170\" y=\"150\" width=\"200\" height=\"36\" rx=\"12\" fill=\"#22c55e\"/><text x=\"270\" y=\"175\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">trouvé → Gagné ! 🎉</text></svg>"
+     ]
+    },
+    {
+     "titre": "Récap séance 16 · quiz et mini-projet",
+     "icone": "🏆",
+     "lecon": "<ul class='recap'><li>Un quiz : <code>score = 0</code> au début ; à chaque bonne réponse <code>score = score + 1</code> ; à la fin on affiche le score.</li><li>Les 4 outils : une <b>variable</b> garde, un <b>calcul</b> change, une <b>condition</b> choisit, une <b>boucle</b> répète.</li><li><code>elif</code> = « sinon si » : pour un 3e cas (plus grand / plus petit / gagné).</li></ul>",
+     "exercices": [
+      {
+       "id": "rb5",
+       "titre": "Le score",
+       "type": "quiz",
+       "consigne": "Écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "score = 0, puis 2 bonnes réponses. Score ?"
+         },
+         {
+          "kind": "champ",
+          "q": "score = 4 ; score = score + 3 ; print(score)"
+         },
+         {
+          "kind": "choix",
+          "q": "Où met-on score = 0 ?",
+          "options": [
+           "au début, une seule fois",
+           "après chaque question"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "2"
+         ],
+         [
+          "7"
+         ],
+         0
+        ]
+       },
+       "corrige": "0 + 1 + 1 = 2.4 + 3 = 7.au début, sinon le score revient à 0.💡 Pour comprendre : score = score + 1 : on prend le score, on ajoute 1, on le range.",
+       "correction": "<ol><li>0 + 1 + 1 = <b>2</b>.</li><li>4 + 3 = <b>7</b>.</li><li><b>au début</b>, sinon le score revient à 0.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> score = score + 1 : on prend le score, on ajoute 1, on le range.</p>",
+       "essai": true
+      },
+      {
+       "id": "rb6",
+       "titre": "Les 4 outils",
+       "type": "relier",
+       "consigne": "Relie chaque outil à son exemple.",
+       "data": {
+        "gauche": [
+         "une variable",
+         "un calcul",
+         "une condition",
+         "une boucle"
+        ],
+        "droite": [
+         "vies = 3",
+         "vies = vies - 1",
+         "if vies == 0:",
+         "while vies > 0:"
+        ]
+       },
+       "solution": {
+        "une variable": "vies = 3",
+        "un calcul": "vies = vies - 1",
+        "une condition": "if vies == 0:",
+        "une boucle": "while vies > 0:"
+       },
+       "corrige": "variable : vies = 3calcul : vies = vies - 1condition : if vies == 0:boucle : while vies &gt; 0:💡 Pour comprendre : un vrai jeu utilise les 4 outils ensemble.",
+       "correction": "<ol><li>variable : <code>vies = 3</code></li><li>calcul : <code>vies = vies - 1</code></li><li>condition : <code>if vies == 0:</code></li><li>boucle : <code>while vies &gt; 0:</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> un vrai jeu utilise les 4 outils ensemble.</p>",
+       "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>"
+      },
+      {
+       "id": "rb7",
+       "titre": "Mon quiz de 2 questions",
+       "type": "python",
+       "consigne": "Fais un quiz de <b>2 questions</b> (sujet libre) avec un <b>score</b> affiché à la fin. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 10
+       },
+       "solution": {
+        "code_contient": [
+         "score = 0",
+         "score = score + 1",
+         "input("
+        ],
+        "contient": [
+         "score"
+        ]
+       },
+       "corrige": "score = 0 au début.2 fois : r = input(&quot;…&quot;) puis if r == &quot;…&quot;: → score = score + 1à la fin : print(&quot;Score :&quot;, score, &quot;/ 2&quot;)💡 Pour comprendre : chaque question = input + if.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 230\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"228\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"196\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">score = 0</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">r = input(&quot;2 + 2 ? &quot;)</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">if r == &quot;4&quot;:</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    score = score + 1</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">r = input(&quot;Capitale ? &quot;)</text><text x=\"16\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">if r == &quot;Antananarivo&quot;:</text><text x=\"16\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    score = score + 1</text><text x=\"16\" y=\"216\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Score :&quot;, score, &quot;/ 2&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">2 + 2 ? 4</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Capitale ? Antananarivo</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Score : 2 / 2</text></svg></div><ol><li><code>score = 0</code> au début.</li><li>2 fois : <code>r = input(&quot;…&quot;)</code> puis <code>if r == &quot;…&quot;:</code> → <code>score = score + 1</code></li><li>à la fin : <code>print(&quot;Score :&quot;, score, &quot;/ 2&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> chaque question = input + if.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>",
+      "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "num": "R3",
+   "etiquette": "Grand rattrapage",
+   "titre": "Grand rattrapage : séances 13 à 16 (avant l'examen)",
+   "icone": "🎓",
+   "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027 · l'examen ensuite",
+   "intro": "On récapitule les <b>4 séances</b> du niveau 3 avec des exercices, pour bien préparer l'<b>examen du niveau 3</b>.",
+   "parties": [
+    {
+     "titre": "Séance 13 · print et variables",
+     "icone": "🐍",
+     "lecon": "<ul class='recap'><li><code>print(&quot;…&quot;)</code> affiche ; guillemets = texte.</li><li><code>nom = &quot;Lova&quot;</code> range dans une boîte ; <code>print(nom)</code> affiche ce qu'il y a dedans.</li></ul>",
+     "exercices": [
+      {
+       "id": "rc1",
+       "titre": "Dans la boîte",
+       "type": "quiz",
+       "consigne": "Que va afficher le programme ?",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "ville = \"Fianarantsoa\" puis print(ville)"
+         },
+         {
+          "kind": "champ",
+          "q": "n = 5, puis n = 8, puis print(n)"
+         },
+         {
+          "kind": "choix",
+          "q": "print(\"ville\") affiche…",
+          "options": [
+           "le mot ville",
+           "Fianarantsoa"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "Fianarantsoa"
+         ],
+         [
+          "8"
+         ],
+         0
+        ]
+       },
+       "corrige": "Fianarantsoa : le contenu de la boîte.8 : la boîte garde la dernière valeur.le mot ville : avec guillemets, c'est du texte.💡 Pour comprendre : sans guillemets = la boîte ; avec guillemets = le texte.",
+       "correction": "<ol><li><b>Fianarantsoa</b> : le contenu de la boîte.</li><li><b>8</b> : la boîte garde la dernière valeur.</li><li><b>le mot ville</b> : avec guillemets, c'est du texte.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> sans guillemets = la boîte ; avec guillemets = le texte.</p>",
+       "essai": true
+      },
+      {
+       "id": "rc2",
+       "titre": "Bonjour toi !",
+       "type": "python",
+       "consigne": "Le programme demande le prénom avec <code>input</code> puis répond <i>Bonjour …</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "input(",
+         "print("
+        ],
+        "contient": [
+         "bonjour"
+        ]
+       },
+       "corrige": "prenom = input(&quot;Ton prénom ? &quot;)print(&quot;Bonjour&quot;, prenom)💡 Pour comprendre : la réponse tapée va dans la boîte prenom.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 98\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"96\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"64\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">prenom = input(&quot;Ton prénom ? &quot;)</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Bonjour&quot;, prenom)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Ton prénom ? Fara</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Bonjour Fara</text></svg></div><ol><li><code>prenom = input(&quot;Ton prénom ? &quot;)</code></li><li><code>print(&quot;Bonjour&quot;, prenom)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la réponse tapée va dans la boîte prenom.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"input pose une question\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🐍</text><rect x=\"110\" y=\"24\" width=\"210\" height=\"52\" rx=\"14\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M132 76 l-10 16 l26 -16z\" fill=\"#E0F2FE\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"122\" y=\"73\" width=\"30\" height=\"6\" fill=\"#E0F2FE\"/><text x=\"215.0\" y=\"57.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Ton prénom ?</text><text x=\"380\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"60\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><rect x=\"250\" y=\"110\" width=\"150\" height=\"46\" rx=\"14\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><path d=\"M272 156 l-10 16 l26 -16z\" fill=\"#FFF3B0\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"262\" y=\"153\" width=\"30\" height=\"6\" fill=\"#FFF3B0\"/><text x=\"325.0\" y=\"140.0\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">Hery</text><rect x=\"57.0\" y=\"160\" width=\"326\" height=\"32\" rx=\"10\" fill=\"#0369a1\"/><text x=\"220\" y=\"182\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom = input(&quot;Ton prénom ? &quot;)</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 170\" width=\"440\" role=\"img\" aria-label=\"Avec ou sans guillemets\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"166\" rx=\"18\" fill=\"#FAFAFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"32.0\" y=\"38\" width=\"156\" height=\"32\" rx=\"10\" fill=\"#7c3aed\"/><text x=\"110\" y=\"60\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(&quot;5 + 3&quot;)</text><defs><marker id=\"pf20054\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#7c3aed\"/></marker></defs><path d=\"M200 54 L250 54\" stroke=\"#7c3aed\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf20054)\"/><text x=\"330\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#7c3aed\" text-anchor=\"middle\">5 + 3</text><rect x=\"42.0\" y=\"108\" width=\"136\" height=\"32\" rx=\"10\" fill=\"#059669\"/><text x=\"110\" y=\"130\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">print(5 + 3)</text><defs><marker id=\"pf200124\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#059669\"/></marker></defs><path d=\"M200 124 L250 124\" stroke=\"#059669\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#pf200124)\"/><text x=\"330\" y=\"134\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#059669\" text-anchor=\"middle\">8</text><text x=\"395\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7c3aed\" text-anchor=\"middle\">texte</text><text x=\"395\" y=\"134\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#059669\" text-anchor=\"middle\">calcul</text></svg>",
+      "<svg viewBox=\"0 0 500 175\" width=\"500\" role=\"img\" aria-label=\"Des variables comme des boîtes\"><rect x=\"2\" y=\"2\" width=\"496\" height=\"171\" rx=\"18\" fill=\"#FFFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><path d=\"M20 70 l20 -20 h100 l20 20z\" fill=\"#FFB703\" opacity=\".7\"/><rect x=\"20\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#FFB703\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"90\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">prenom</text><text x=\"90\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Hery&quot;</text><path d=\"M180 70 l20 -20 h100 l20 20z\" fill=\"#8ECAE6\" opacity=\".7\"/><rect x=\"180\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#8ECAE6\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"198\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"250\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">age</text><text x=\"250\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">10</text><path d=\"M340 70 l20 -20 h100 l20 20z\" fill=\"#90BE6D\" opacity=\".7\"/><rect x=\"340\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#90BE6D\" stroke=\"#1d3a8a\" stroke-width=\"2.5\"/><rect x=\"358\" y=\"38\" width=\"104\" height=\"28\" rx=\"8\" fill=\"#1d3a8a\"/><text x=\"410\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">ville</text><text x=\"410\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">&quot;Tana&quot;</text></svg>"
+     ]
+    },
+    {
+     "titre": "Séance 14 · calculs et conditions",
+     "icone": "🧮",
+     "lecon": "<ul class='recap'><li>* et / avant + et - ; les parenthèses d'abord.</li><li><code>if … :</code> puis <code>else:</code>, avec le décalage.</li></ul>",
+     "exercices": [
+      {
+       "id": "rc3",
+       "titre": "Calcule et choisis",
+       "type": "quiz",
+       "consigne": "Choisis ou écris la bonne réponse.",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "print(3 + 3 * 3)"
+         },
+         {
+          "kind": "choix",
+          "q": "x = 7 ; if x > 5: print(\"oui\") else: print(\"non\")",
+          "options": [
+           "oui",
+           "non"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "12"
+         ],
+         0
+        ]
+       },
+       "corrige": "3 + 9 = 12.7 est plus grand que 5 : oui.💡 Pour comprendre : la multiplication d'abord ; if choisit une seule ligne.",
+       "correction": "<ol><li>3 + 9 = <b>12</b>.</li><li>7 est plus grand que 5 : <b>oui</b>.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la multiplication d'abord ; if choisit une seule ligne.</p>",
+       "essai": true
+      },
+      {
+       "id": "rc4",
+       "titre": "Le prix des mangues",
+       "type": "python",
+       "consigne": "Une mangue coûte <b>500 Ar</b>. Le programme demande combien de mangues, puis affiche le prix total. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "code_contient": [
+         "int(input(",
+         "500",
+         "*"
+        ],
+        "lignes_min": 1
+       },
+       "corrige": "n = int(input(&quot;Combien de mangues ? &quot;))print(&quot;Prix :&quot;, n * 500, &quot;Ar&quot;)💡 Pour comprendre : int transforme la réponse tapée en nombre pour pouvoir calculer.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 98\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"96\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"64\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">n = int(input(&quot;Combien de mangues ? &quot;))</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Prix :&quot;, n * 500, &quot;Ar&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Combien de mangues ? 4</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Prix : 2000 Ar</text></svg></div><ol><li><code>n = int(input(&quot;Combien de mangues ? &quot;))</code></li><li><code>print(&quot;Prix :&quot;, n * 500, &quot;Ar&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> int transforme la réponse tapée en nombre pour pouvoir calculer.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>",
+      "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
+     ]
+    },
+    {
+     "titre": "Séance 15 · les boucles",
+     "icone": "🔁",
+     "lecon": "<ul class='recap'><li><code>for i in range(1, 6):</code> compte de 1 à 5.</li><li><code>while n &gt; 0:</code> recommence tant que c'est vrai ; <code>n = n - 1</code> pour s'arrêter.</li></ul>",
+     "exercices": [
+      {
+       "id": "rc5",
+       "titre": "La table de 4",
+       "type": "python",
+       "consigne": "Affiche la table de 4 : <i>4 x 1 = 4</i> jusqu'à <i>4 x 10 = 40</i>. Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40",
+        "code_contient": [
+         "for"
+        ]
+       },
+       "corrige": "for i in range(1, 11): print(4, &quot;x&quot;, i, &quot;=&quot;, 4 * i)💡 Pour comprendre : 4 * i est calculé à chaque tour.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 274\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"272\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"240\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">for i in range(1, 11):</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(4, &quot;x&quot;, i, &quot;=&quot;, 4 * i)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 1 = 4</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 2 = 8</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 3 = 12</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 4 = 16</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 5 = 20</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 6 = 24</text><text x=\"350\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 7 = 28</text><text x=\"350\" y=\"216\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 8 = 32</text><text x=\"350\" y=\"238\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 9 = 36</text><text x=\"350\" y=\"260\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">4 x 10 = 40</text></svg></div><ol><li><code>for i in range(1, 11):</code></li><li><code>    print(4, &quot;x&quot;, i, &quot;=&quot;, 4 * i)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> 4 * i est calculé à chaque tour.</p>",
+       "dessin": "<svg viewBox=\"0 0 240 160\" width=\"240\" role=\"img\" aria-label=\"La table de 7\"><rect x=\"2\" y=\"2\" width=\"236\" height=\"156\" rx=\"18\" fill=\"#ECFDF5\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"120\" y=\"34\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 1 = 7</text><text x=\"120\" y=\"58\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 2 = 14</text><text x=\"120\" y=\"82\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 3 = 21</text><text x=\"120\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 4 = 28</text><text x=\"120\" y=\"130\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">7 x 5 = 35</text><text x=\"120\" y=\"152\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#047857\" text-anchor=\"middle\">…jusqu&#x27;à 7 x 10 = 70</text></svg>"
+      },
+      {
+       "id": "rc6",
+       "titre": "Le compte à rebours",
+       "type": "python",
+       "consigne": "Avec <b>while</b>, affiche 3, 2, 1, puis <i>Bonne année !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 6
+       },
+       "solution": {
+        "sortie": "3\n2\n1\nBonne année !",
+        "code_contient": [
+         "while"
+        ]
+       },
+       "corrige": "n = 3while n &gt; 0: → print(n) et n = n - 1print(&quot;Bonne année !&quot;) après la boucle.💡 Pour comprendre : ce qui n'est pas décalé se fait après la boucle.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 164\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"162\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"130\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">n = 3</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">while n &gt; 0:</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    print(n)</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    n = n - 1</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Bonne année !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">3</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">2</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">1</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Bonne année !</text></svg></div><ol><li><code>n = 3</code></li><li><code>while n &gt; 0:</code> → <code>print(n)</code> et <code>n = n - 1</code></li><li><code>print(&quot;Bonne année !&quot;)</code> après la boucle.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce qui n'est pas décalé se fait après la boucle.</p>",
+       "dessin": "<svg viewBox=\"0 0 300 160\" width=\"300\" role=\"img\" aria-label=\"Compte à rebours\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"156\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"40\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">10</text><text x=\"80\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">9</text><text x=\"120\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">8</text><text x=\"160\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">7</text><text x=\"200\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">6</text><text x=\"240\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">5</text><text x=\"150\" y=\"100\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">… 3, 2, 1</text><text x=\"150\" y=\"145\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">🚀 Décollage !</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 210\" width=\"440\" role=\"img\" aria-label=\"La boucle for fait des tours\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"206\" rx=\"18\" fill=\"#F5F7FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><circle cx=\"105\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"22\"/><circle cx=\"105\" cy=\"43\" r=\"18\" fill=\"#4f46e5\"/><text x=\"105\" y=\"50\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text><circle cx=\"164\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"164\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text><circle cx=\"141\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"141\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text><circle cx=\"69\" cy=\"155\" r=\"18\" fill=\"#4f46e5\"/><text x=\"69\" y=\"162\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text><circle cx=\"46\" cy=\"86\" r=\"18\" fill=\"#4f46e5\"/><text x=\"46\" y=\"93\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"105\" y=\"113\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><rect x=\"205.0\" y=\"58\" width=\"226\" height=\"32\" rx=\"10\" fill=\"#4f46e5\"/><text x=\"318\" y=\"80\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">for i in range(1, 6):</text><text x=\"320\" y=\"130\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">i vaut 1, puis 2, 3, 4, 5</text><text x=\"320\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#3730a3\" text-anchor=\"middle\">→ 5 tours de piste</text></svg>",
+      "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"La boucle while\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"115\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"56\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎲</text><rect x=\"152.0\" y=\"38\" width=\"236\" height=\"32\" rx=\"10\" fill=\"#ea580c\"/><text x=\"270\" y=\"60\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">while essai != secret:</text><text x=\"270\" y=\"105\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">tant que ce n&#x27;est pas trouvé…</text><text x=\"270\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">…on recommence ! 🔄</text><rect x=\"170\" y=\"150\" width=\"200\" height=\"36\" rx=\"12\" fill=\"#22c55e\"/><text x=\"270\" y=\"175\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">trouvé → Gagné ! 🎉</text></svg>"
+     ]
+    },
+    {
+     "titre": "Séance 16 · quiz et mini-projet",
+     "icone": "🏆",
+     "lecon": "<ul class='recap'><li><code>score = 0</code> puis <code>score = score + 1</code> à chaque bonne réponse.</li><li>Devine le nombre : <code>while essai != secret:</code> + <code>if / elif</code> pour aider le joueur.</li></ul>",
+     "exercices": [
+      {
+       "id": "rc7",
+       "titre": "Vrai ou faux ?",
+       "type": "vraifaux",
+       "consigne": "Vrai ou faux ?",
+       "data": {
+        "items": [
+         "print affiche un message.",
+         "== compare ; = remplit une boîte.",
+         "for i in range(3): répète 4 fois.",
+         "Après if, il faut les deux-points.",
+         "elif veut dire « sinon si »."
+        ]
+       },
+       "solution": [
+        true,
+        true,
+        false,
+        true,
+        true
+       ],
+       "corrige": "Vrai.Vrai.Faux : range(3) = 3 tours.Vrai.Vrai.💡 Pour comprendre : c'est tout le niveau 3 en 5 phrases !",
+       "correction": "<ol><li>Vrai.</li><li>Vrai.</li><li>Faux : range(3) = <b>3</b> tours.</li><li>Vrai.</li><li>Vrai.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> c'est tout le niveau 3 en 5 phrases !</p>",
+       "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>"
+      },
+      {
+       "id": "rc8",
+       "titre": "Devine le nombre",
+       "type": "python",
+       "consigne": "Le nombre secret est <b>5</b>. Le joueur recommence tant qu'il n'a pas trouvé ; le programme dit <i>Plus grand !</i> ou <i>Plus petit !</i>, puis <i>Gagné !</i> Clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Vérifier</b>.",
+       "data": {
+        "depart": "",
+        "lignes": 10
+       },
+       "solution": {
+        "code_contient": [
+         "while",
+         "if",
+         "input("
+        ],
+        "contient": [
+         "gagné"
+        ]
+       },
+       "corrige": "secret = 5 et essai = 0while essai != secret: → essai = int(input(&quot;? &quot;))if essai &lt; secret: → \"Plus grand !\" · elif essai &gt; secret: → \"Plus petit !\"après la boucle : print(&quot;Gagné !&quot;)💡 Pour comprendre : la boucle redemande tant que ce n'est pas le bon nombre.",
+       "correction": "<div class=\"corr-image\"><b class=\"corr-sous\">👀 La bonne solution et son résultat :</b><svg viewBox=\"0 0 560 252\" width=\"560\" role=\"img\" aria-label=\"Le code et son résultat\"><rect x=\"1\" y=\"1\" width=\"558\" height=\"250\" rx=\"12\" fill=\"#F7F9FF\" stroke=\"#1d3a8a\" stroke-width=\"2\"/><rect x=\"1\" y=\"1\" width=\"558\" height=\"30\" rx=\"12\" fill=\"#1d3a8a\"/><rect x=\"1\" y=\"18\" width=\"558\" height=\"13\" fill=\"#1d3a8a\"/><text x=\"16\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">🐍 la bonne solution</text><rect x=\"440\" y=\"7\" width=\"60\" height=\"18\" rx=\"5\" fill=\"#22c55e\"/><text x=\"470\" y=\"20\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">▶ Run</text><text x=\"350\" y=\"21\" font-family=\"Arial\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Résultat</text><rect x=\"336\" y=\"32\" width=\"222\" height=\"218\" fill=\"#0b1220\"/><text x=\"16\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">secret = 5</text><text x=\"16\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">essai = 0</text><text x=\"16\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">while essai != secret:</text><text x=\"16\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    essai = int(input(&quot;? &quot;))</text><text x=\"16\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    if essai &lt; secret:</text><text x=\"16\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">        print(&quot;Plus grand !&quot;)</text><text x=\"16\" y=\"194\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">    elif essai &gt; secret:</text><text x=\"16\" y=\"216\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">        print(&quot;Plus petit !&quot;)</text><text x=\"16\" y=\"238\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#0b1f4d\" xml:space=\"preserve\">print(&quot;Gagné !&quot;)</text><text x=\"350\" y=\"62\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">? 2</text><text x=\"350\" y=\"84\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Plus grand !</text><text x=\"350\" y=\"106\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">? 9</text><text x=\"350\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Plus petit !</text><text x=\"350\" y=\"150\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">? 5</text><text x=\"350\" y=\"172\" font-family=\"DejaVu Sans Mono,Menlo,monospace\" font-size=\"14\" fill=\"#e5f0ff\" xml:space=\"preserve\">Gagné !</text></svg></div><ol><li><code>secret = 5</code> et <code>essai = 0</code></li><li><code>while essai != secret:</code> → <code>essai = int(input(&quot;? &quot;))</code></li><li><code>if essai &lt; secret:</code> → \"Plus grand !\" · <code>elif essai &gt; secret:</code> → \"Plus petit !\"</li><li>après la boucle : <code>print(&quot;Gagné !&quot;)</code></li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> la boucle redemande tant que ce n'est pas le bon nombre.</p>",
+       "dessin": "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>"
+      }
+     ],
+     "images": [
+      "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>",
+      "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>"
      ]
     }
    ]

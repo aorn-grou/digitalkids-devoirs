@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block titre %}Séance {{ se.num }} · {{ se.titre }} · Digital Kids{% endblock %}
+{% block titre %}{{ se.etiquette or ('Séance ' ~ se.num) }} · {{ se.titre }} · Digital Kids{% endblock %}
 {% block qui %}<a class="btn-lien" href="{{ url_for('cours', niveau=niveau) }}">← Toutes les séances</a>{% if eleve %}<a class="btn-lien" href="{{ url_for('mes_devoirs') }}">Mes devoirs</a>{% else %}<a class="btn-lien" href="{{ url_for('tableau_de_bord') }}">Tableau de bord</a>{% endif %}{% endblock %}
 {% block contenu %}
-<span class="pastille">NIVEAU {{ niveau }} · SÉANCE {{ se.num }}</span>
+<span class="pastille">NIVEAU {{ niveau }} · {{ (se.etiquette or ('Séance ' ~ se.num))|upper }}</span>
 <h1 class="titre-page" style="margin-top:8px">{{ se.icone }} {{ se.titre }}</h1>
 {% if se.dates %}<p class="sous">📅 {{ se.dates }}</p>{% endif %}
+{% if se.intro %}<div class="carte intro-rattrapage">🔄 {{ se.intro|safe }}</div>{% endif %}
 <div class="suivi" id="suivi">
   <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices réussis</b>
   <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>
@@ -42,7 +43,7 @@
   <span hidden id="fin-moy"></span>
 </div>
 <div class="nav-lecons">
-  {% if precedente %}<a class="btn petit gris" href="{{ url_for('cours_seance', niveau=niveau, sid=precedente.id) }}">← Séance {{ precedente.num }}</a>{% else %}<span></span>{% endif %}
+  {% if precedente %}<a class="btn petit gris" href="{{ url_for('cours_seance', niveau=niveau, sid=precedente.id) }}">← {{ precedente.etiquette or ('Séance ' ~ precedente.num) }}</a>{% else %}<span></span>{% endif %}
   {% if suivante %}<a class="btn petit bleu" href="{{ url_for('cours_seance', niveau=niveau, sid=suivante.id) }}">Séance suivante : {{ suivante.titre }} →</a>{% endif %}
 </div>
 {% endblock %}

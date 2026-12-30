@@ -242,7 +242,7 @@ N3_SEANCES = [
     ]},
   ]},
  {"id": "s15", "num": 15, "titre": "Boucles et mini-jeu", "icone": "🔁",
-  "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+  "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
   "parties": [
    {"titre": "Leçon 5 · La boucle for : compter jusqu'à 10", "icone": "🔢",
     "lecon": f"<p>{C('for i in range(5):')} répète 5 fois (comme « répéter 5 fois » de Scratch). {C('range(1, 11)')} compte de <b>1 à 10</b> : la variable {C('i')} change à chaque tour.</p>"
@@ -282,7 +282,7 @@ N3_SEANCES = [
     ]},
   ]},
  {"id": "s16", "num": 16, "titre": "Quiz Python et mini-projet", "icone": "🏆",
-  "dates": "Mercredi 27 janvier 2027 · Samedi 30 janvier 2027",
+  "dates": "Mercredi 3 février 2027 · Samedi 6 février 2027",
   "parties": [
    {"titre": "Leçon 7 · Le quiz avec score", "icone": "❓",
     "lecon": f"<p>Un quiz = des questions + un <b>score</b>. Au début {C('score = 0')} ; à chaque bonne réponse {C('score = score + 1')} ; à la fin {C('print(\"Score :\", score, \"/ 3\")')}.</p>",
@@ -302,7 +302,7 @@ N3_SEANCES = [
     ]},
    {"titre": "Leçon 8 · Mini-projet : le grand jeu de devinette", "icone": "🎮",
     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p>"
-             "<p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis <b>l'évaluation du niveau 3</b>.</p>",
+             "<p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>rattrapage</b>, le <b>contrôle 2</b>, et à la fin l'<b>examen du niveau 3</b>.</p>",
     "images": [editeur(["while essai != secret:", '    essai = int(input("? "))', "    essais = essais + 1", "    if essai < secret:", '        print("Plus grand !")'], ["? 4", "Plus grand !", "? 8", "Gagné en 2 essais !"])],
     "exercices": [
      ex("h1", "Les 4 outils du programmeur", "relier", "Relie chaque outil à son exemple.",
@@ -398,6 +398,192 @@ for _k, _s in enumerate(N3_SEANCES):
                 _x["essai"] = True
 
 
+# ---- niveau 3 : les cours de rattrapage (2 heures) : on récapitule 2 séances (ou les 4) avec des exercices nouveaux
+def recap(*points):
+    return "<ul class='recap'>" + "".join(f"<li>{x}</li>" for x in points) + "</ul>"
+
+
+RATTRAPAGES = [
+ {"id": "r1", "num": "R1", "etiquette": "Rattrapage 1", "titre": "Rattrapage : séances 13 et 14", "icone": "🔄",
+  "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027 · avec le contrôle 1",
+  "intro": "On récapitule les séances 13 et 14, on refait des exercices, puis on fait le <b>contrôle d'entraînement 1</b> et le <b>vrai contrôle 1</b> (dans Mes devoirs).",
+  "parties": [
+   {"titre": "Récap séance 13 · print et variables", "icone": "🐍", "images_ip": ["PRINT", "VARIABLES"],
+    "lecon": recap(f"{C('print(\"Bonjour\")')} affiche un message ; le texte entre <b>guillemets</b>, print en <b>minuscules</b>.",
+                   f"Sans guillemets, Python <b>calcule</b> : {C('print(2 + 3)')} affiche 5.",
+                   f"Une <b>variable</b> = une boîte avec un nom : {C('age = 10')} ; on l'affiche sans guillemets : {C('print(age)')}.",
+                   f"{C('input(\"Question ? \")')} pose une question ; la réponse va dans une boîte."),
+    "exercices": [
+     ex("ra1", "Texte ou calcul ?", "quiz", "Choisis ou écris la bonne réponse.",
+        {"items": [CH("Que va afficher print(9 + 1) ?"), CX('Que va afficher print("9 + 1") ?', ["10", "9 + 1"]), CX("Quelle ligne est juste ?", ['print("Merci")', 'print(Merci)', 'Print "Merci"'])]},
+        {"reponses": [["10"], 1, 0]},
+        pts("<b>10</b> : sans guillemets, Python calcule.", "<b>9 + 1</b> : avec guillemets, c'est du texte.", f"{C('print(\"Merci\")')} : minuscules, parenthèses, guillemets.",
+            pourquoi="guillemets = texte ; sans guillemets = calcul ou variable.")),
+     py("ra2", "Ma fiche", "Crée 2 variables <b>prenom</b> et <b>ville</b> avec tes informations, puis affiche une phrase pour chacune.",
+        "", {"code_contient": ["prenom =", "ville =", "print("], "lignes_min": 2},
+        pts(f"{C('prenom = \"Tiana\"')} · {C('ville = \"Mahajanga\"')}", f"{C('print(\"Je m’appelle\", prenom)')}", f"{C('print(\"J’habite à\", ville)')}",
+            pourquoi="on remplit la boîte, puis on l'utilise dans print.")),
+     ex("ra3", "Remets dans l'ordre", "ordre", "Le programme demande l'âge, le répète, puis dit au revoir. Remets les lignes dans l'ordre (1 = en haut).",
+        {"items": ['print("Au revoir")', 'print("Tu as", age, "ans")', 'age = input("Ton âge ? ")']},
+        {"ordre": ['age = input("Ton âge ? ")', 'print("Tu as", age, "ans")', 'print("Au revoir")']},
+        pts(f"{C('age = input(\"Ton âge ? \")')} : on remplit la boîte…", f"{C('print(\"Tu as\", age, \"ans\")')} : …puis on l'utilise.", f"{C('print(\"Au revoir\")')} à la fin.",
+            pourquoi="on ne peut pas afficher une boîte vide.")),
+     dict(py("ra4", "Chasse aux erreurs", "Ce programme a <b>3 erreurs</b>. Corrige-le pour qu'il affiche <i>Salut</i>, puis <i>Rivo</i>, puis <i>10</i>.",
+        'print("Salut)\nnom = "Rivo"\nprint(Nom)\nPrint(5 + 5)\n', {"sortie": "Salut\nRivo\n10"},
+        pts(f"Ligne 1 : le guillemet de fin manque → {C('print(\"Salut\")')}.", f"Ligne 3 : la variable s'appelle {C('nom')}, pas {C('Nom')}.",
+            f"Ligne 4 : {C('Print')} → {C('print')} en minuscules.", pourquoi="Python fait attention aux majuscules et aux guillemets.")), garder=True),
+    ]},
+   {"titre": "Récap séance 14 · calculs et conditions", "icone": "🧮", "images_ip": ["CALCULS", "SI_SINON"],
+    "lecon": recap(f"{C('+')} {C('-')} {C('*')} (fois) {C('/')} (divisé) ; <b>* et / avant + et -</b>, sauf avec des parenthèses.",
+                   f"Un nombre tapé : {C('n = int(input(\"Un nombre ? \"))')}.",
+                   f"{C('if')} = si, {C('else')} = sinon ; on compare avec {C('==')} {C('>')} {C('<')} ; les <b>deux-points</b> et le <b>décalage</b> de 4 espaces."),
+    "exercices": [
+     ex("ra5", "Calcule comme Python", "quiz", "Que va afficher chaque ligne ?",
+        {"items": [CH("print(1 + 2 * 3)"), CH("print((1 + 2) * 3)"), CH("print(12 - 2 * 4)")]}, {"reponses": [["7"], ["9"], ["4"]]},
+        pts("1 + 6 = <b>7</b>.", "3 × 3 = <b>9</b>.", "12 − 8 = <b>4</b>.", pourquoi="la multiplication passe avant, sauf avec des parenthèses.")),
+     py("ra6", "Les problèmes", "Une ligne chacun : combien d'<b>œufs dans 4 boîtes de 6</b> ? combien de <b>secondes dans 5 minutes</b> ?",
+        "", {"sortie": "24\n300", "code_contient": ["*"]},
+        pts(f"{C('print(4 * 6)')} → 24 œufs", f"{C('print(5 * 60)')} → 300 secondes", pourquoi="on traduit le problème en calcul.")),
+     ex("ra7", "Complète la condition", "trous", "Écris les mots ou signes qui manquent.",
+        {"texte": 'note = 15<br>[] note >= 10[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Réussi")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("À revoir")'},
+        {"reponses": [["if"], [":"], ["else"]], "strict": False},
+        pts(f"{C('if')} au début.", "<b>:</b> à la fin de la ligne if.", f"{C('else')} pour « sinon ».", pourquoi="if … : puis else : , avec les lignes décalées.")),
+     py("ra8", "Pair ou impair ?", f"Le nombre est <b>10</b>. Avec {C('%')} (le reste), affiche <i>pair</i> ou <i>impair</i>.",
+        "", {"sortie": "pair", "code_contient": ["%", "if"]},
+        pts(f"{C('nombre = 10')}", f"{C('if nombre % 2 == 0:')} → print(\"pair\")", f"{C('else:')} → print(\"impair\")", pourquoi="10 % 2 = 0 : le reste est 0, donc pair.")),
+    ]},
+  ]},
+ {"id": "r2", "num": "R2", "etiquette": "Rattrapage 2", "titre": "Rattrapage : séances 15 et 16", "icone": "🔄",
+  "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027 · avec le contrôle 2",
+  "intro": "On récapitule les séances 15 et 16, on refait des exercices, puis on fait le <b>contrôle d'entraînement 2</b> et le <b>vrai contrôle 2</b> (dans Mes devoirs).",
+  "parties": [
+   {"titre": "Récap séance 15 · les boucles", "icone": "🔁", "images_ip": ["FOR", "WHILE"],
+    "lecon": recap(f"{C('for i in range(5):')} répète 5 fois ; {C('range(1, 6)')} compte de 1 à 5 (jamais le 6).",
+                   "Les lignes à répéter sont <b>décalées de 4 espaces</b>.",
+                   f"{C('while n > 0:')} = <b>tant que</b> ; dans la boucle, quelque chose doit changer : {C('n = n - 1')}."),
+    "exercices": [
+     ex("rb1", "Combien de fois ?", "quiz", "Écris la bonne réponse.",
+        {"items": [CH('for i in range(8): print("Ok") — combien de « Ok » ?'), CH("range(1, 5) : quel est le dernier nombre ?"), CH("n = 4 ; while n > 0: print(n) ; n = n - 1 — combien de nombres ?")]},
+        {"reponses": [["8"], ["4"], ["4"]]},
+        pts("range(8) = <b>8</b> tours.", "range(1, 5) s'arrête juste avant 5 : <b>4</b>.", "4, 3, 2, 1 : <b>4</b> nombres.", pourquoi="le 2e nombre de range n'est jamais atteint.")),
+     py("rb2", "Je compte jusqu'à 8", "Avec une boucle <b>for</b>, affiche les nombres de 1 à 8.", "", {"sortie": "\n".join(str(k) for k in range(1, 9)), "code_contient": ["for"]},
+        pts(f"{C('for i in range(1, 9):')}", f"décalé : {C('print(i)')}", pourquoi="i vaut 1, 2, 3… jusqu'à 8.")),
+     py("rb3", "La table de 9", "Affiche la table de 9 : <i>9 x 1 = 9</i> jusqu'à <i>9 x 10 = 90</i>.", "",
+        {"sortie": "\n".join(f"9 x {k} = {9 * k}" for k in range(1, 11)), "code_contient": ["for"]},
+        pts(f"{C('for i in range(1, 11):')}", f"{C('    print(9, \"x\", i, \"=\", 9 * i)')}", pourquoi="Python calcule 9 * i à chaque tour.")),
+     py("rb4", "Prêts, partez !", "Avec <b>while</b>, affiche 6, 5, 4, 3, 2, 1, puis <i>Go !</i>", "",
+        {"sortie": "6\n5\n4\n3\n2\n1\nGo !", "code_contient": ["while"]},
+        pts(f"{C('n = 6')}", f"{C('while n > 0:')} → décalé : {C('print(n)')} et {C('n = n - 1')}", f"après la boucle : {C('print(\"Go !\")')}", pourquoi="à 0, la condition n > 0 est fausse : la boucle s'arrête.")),
+    ]},
+   {"titre": "Récap séance 16 · quiz et mini-projet", "icone": "🏆", "images_ip": ["SCORE", "OUTILS4"],
+    "lecon": recap(f"Un quiz : {C('score = 0')} au début ; à chaque bonne réponse {C('score = score + 1')} ; à la fin on affiche le score.",
+                   "Les 4 outils : une <b>variable</b> garde, un <b>calcul</b> change, une <b>condition</b> choisit, une <b>boucle</b> répète.",
+                   f"{C('elif')} = « sinon si » : pour un 3e cas (plus grand / plus petit / gagné)."),
+    "exercices": [
+     ex("rb5", "Le score", "quiz", "Écris la bonne réponse.",
+        {"items": [CH("score = 0, puis 2 bonnes réponses. Score ?"), CH("score = 4 ; score = score + 3 ; print(score)"), CX("Où met-on score = 0 ?", ["au début, une seule fois", "après chaque question"])]},
+        {"reponses": [["2"], ["7"], 0]},
+        pts("0 + 1 + 1 = <b>2</b>.", "4 + 3 = <b>7</b>.", "<b>au début</b>, sinon le score revient à 0.", pourquoi="score = score + 1 : on prend le score, on ajoute 1, on le range.")),
+     ex("rb6", "Les 4 outils", "relier", "Relie chaque outil à son exemple.",
+        {"gauche": ["une variable", "un calcul", "une condition", "une boucle"], "droite": ["vies = 3", "vies = vies - 1", "if vies == 0:", "while vies > 0:"]},
+        {"une variable": "vies = 3", "un calcul": "vies = vies - 1", "une condition": "if vies == 0:", "une boucle": "while vies > 0:"},
+        pts(f"variable : {C('vies = 3')}", f"calcul : {C('vies = vies - 1')}", f"condition : {C('if vies == 0:')}", f"boucle : {C('while vies > 0:')}", pourquoi="un vrai jeu utilise les 4 outils ensemble.")),
+     py("rb7", "Mon quiz de 2 questions", "Fais un quiz de <b>2 questions</b> (sujet libre) avec un <b>score</b> affiché à la fin.", "",
+        {"code_contient": ["score = 0", "score = score + 1", "input("], "contient": ["score"]},
+        pts(f"{C('score = 0')} au début.", f"2 fois : {C('r = input(\"…\")')} puis {C('if r == \"…\":')} → {C('score = score + 1')}", f"à la fin : {C('print(\"Score :\", score, \"/ 2\")')}",
+            pourquoi="chaque question = input + if."), lignes=10),
+    ]},
+  ]},
+ {"id": "r3", "num": "R3", "etiquette": "Grand rattrapage", "titre": "Grand rattrapage : séances 13 à 16 (avant l'examen)", "icone": "🎓",
+  "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027 · l'examen ensuite",
+  "intro": "On récapitule les <b>4 séances</b> du niveau 3 avec des exercices, pour bien préparer l'<b>examen du niveau 3</b>.",
+  "parties": [
+   {"titre": "Séance 13 · print et variables", "icone": "🐍", "images_ip": ["GUILLEMETS", "VARIABLES"],
+    "lecon": recap(f"{C('print(\"…\")')} affiche ; guillemets = texte.", f"{C('nom = \"Lova\"')} range dans une boîte ; {C('print(nom)')} affiche ce qu'il y a dedans."),
+    "exercices": [
+     ex("rc1", "Dans la boîte", "quiz", "Que va afficher le programme ?",
+        {"items": [CH('ville = "Fianarantsoa" puis print(ville)'), CH("n = 5, puis n = 8, puis print(n)"), CX('print("ville") affiche…', ["le mot ville", "Fianarantsoa"])]},
+        {"reponses": [["Fianarantsoa"], ["8"], 0]},
+        pts("<b>Fianarantsoa</b> : le contenu de la boîte.", "<b>8</b> : la boîte garde la dernière valeur.", "<b>le mot ville</b> : avec guillemets, c'est du texte.", pourquoi="sans guillemets = la boîte ; avec guillemets = le texte.")),
+     py("rc2", "Bonjour toi !", f"Le programme demande le prénom avec {C('input')} puis répond <i>Bonjour …</i>", "",
+        {"code_contient": ["input(", "print("], "contient": ["bonjour"]},
+        pts(f"{C('prenom = input(\"Ton prénom ? \")')}", f"{C('print(\"Bonjour\", prenom)')}", pourquoi="la réponse tapée va dans la boîte prenom.")),
+    ]},
+   {"titre": "Séance 14 · calculs et conditions", "icone": "🧮", "images_ip": ["CALCULS", "SI_SINON"],
+    "lecon": recap("* et / avant + et - ; les parenthèses d'abord.", f"{C('if … :')} puis {C('else:')}, avec le décalage."),
+    "exercices": [
+     ex("rc3", "Calcule et choisis", "quiz", "Choisis ou écris la bonne réponse.",
+        {"items": [CH("print(3 + 3 * 3)"), CX('x = 7 ; if x > 5: print("oui") else: print("non")', ["oui", "non"])]}, {"reponses": [["12"], 0]},
+        pts("3 + 9 = <b>12</b>.", "7 est plus grand que 5 : <b>oui</b>.", pourquoi="la multiplication d'abord ; if choisit une seule ligne.")),
+     py("rc4", "Le prix des mangues", "Une mangue coûte <b>500 Ar</b>. Le programme demande combien de mangues, puis affiche le prix total.", "",
+        {"code_contient": ["int(input(", "500", "*"], "lignes_min": 1},
+        pts(f"{C('n = int(input(\"Combien de mangues ? \"))')}", f"{C('print(\"Prix :\", n * 500, \"Ar\")')}", pourquoi="int transforme la réponse tapée en nombre pour pouvoir calculer.")),
+    ]},
+   {"titre": "Séance 15 · les boucles", "icone": "🔁", "images_ip": ["FOR", "WHILE"],
+    "lecon": recap(f"{C('for i in range(1, 6):')} compte de 1 à 5.", f"{C('while n > 0:')} recommence tant que c'est vrai ; {C('n = n - 1')} pour s'arrêter."),
+    "exercices": [
+     py("rc5", "La table de 4", "Affiche la table de 4 : <i>4 x 1 = 4</i> jusqu'à <i>4 x 10 = 40</i>.", "",
+        {"sortie": "\n".join(f"4 x {k} = {4 * k}" for k in range(1, 11)), "code_contient": ["for"]},
+        pts(f"{C('for i in range(1, 11):')}", f"{C('    print(4, \"x\", i, \"=\", 4 * i)')}", pourquoi="4 * i est calculé à chaque tour.")),
+     py("rc6", "Le compte à rebours", "Avec <b>while</b>, affiche 3, 2, 1, puis <i>Bonne année !</i>", "",
+        {"sortie": "3\n2\n1\nBonne année !", "code_contient": ["while"]},
+        pts(f"{C('n = 3')}", f"{C('while n > 0:')} → {C('print(n)')} et {C('n = n - 1')}", f"{C('print(\"Bonne année !\")')} après la boucle.", pourquoi="ce qui n'est pas décalé se fait après la boucle.")),
+    ]},
+   {"titre": "Séance 16 · quiz et mini-projet", "icone": "🏆", "images_ip": ["SCORE", "DEVINETTE"],
+    "lecon": recap(f"{C('score = 0')} puis {C('score = score + 1')} à chaque bonne réponse.", f"Devine le nombre : {C('while essai != secret:')} + {C('if / elif')} pour aider le joueur."),
+    "exercices": [
+     ex("rc7", "Vrai ou faux ?", "vraifaux", "Vrai ou faux ?",
+        {"items": ["print affiche un message.", "== compare ; = remplit une boîte.", "for i in range(3): répète 4 fois.", "Après if, il faut les deux-points.", "elif veut dire « sinon si »."]},
+        [True, True, False, True, True], pts("Vrai.", "Vrai.", "Faux : range(3) = <b>3</b> tours.", "Vrai.", "Vrai.", pourquoi="c'est tout le niveau 3 en 5 phrases !")),
+     py("rc8", "Devine le nombre", "Le nombre secret est <b>5</b>. Le joueur recommence tant qu'il n'a pas trouvé ; le programme dit <i>Plus grand !</i> ou <i>Plus petit !</i>, puis <i>Gagné !</i>", "",
+        {"code_contient": ["while", "if", "input("], "contient": ["gagné"]},
+        pts(f"{C('secret = 5')} et {C('essai = 0')}", f"{C('while essai != secret:')} → {C('essai = int(input(\"? \"))')}", f"{C('if essai < secret:')} → \"Plus grand !\" · {C('elif essai > secret:')} → \"Plus petit !\"",
+            f"après la boucle : {C('print(\"Gagné !\")')}", pourquoi="la boucle redemande tant que ce n'est pas le bon nombre."), lignes=10),
+    ]},
+  ]},
+]
+ESSAIS_R = {"ra1": 'print(9 + 1)\nprint("9 + 1")\n', "ra5": "print(1 + 2 * 3)\nprint((1 + 2) * 3)\nprint(12 - 2 * 4)\n",
+            "rb1": 'for i in range(8):\n    print("Ok")\n', "rb5": "score = 4\nscore = score + 3\nprint(score)\n",
+            "rc1": 'ville = "Fianarantsoa"\nprint(ville)\nn = 5\nn = 8\nprint(n)\n', "rc3": 'print(3 + 3 * 3)\nx = 7\nif x > 5:\n    print("oui")\nelse:\n    print("non")\n'}
+DESSIN_R = {"ra2": IP.CARTE, "ra4": IP.BUG, "ra6": IP.CALCULS, "ra8": IP.SI_SINON, "rb2": IP.FOR, "rb3": IP.TABLE, "rb4": IP.FUSEE, "rb6": IP.OUTILS4, "rb7": IP.SCORE,
+            "rc2": IP.INPUT, "rc4": IP.CALCULS, "rc5": IP.TABLE, "rc6": IP.FUSEE, "rc8": IP.DEVINETTE, "ra3": IP.INPUT, "rc7": IP.OUTILS4}
+SOLUTIONS_R = {
+ "ra2": ('prenom = "Tiana"\nville = "Mahajanga"\nprint("Je m’appelle", prenom)\nprint("J’habite à", ville)', []),
+ "ra4": ('print("Salut")\nnom = "Rivo"\nprint(nom)\nprint(5 + 5)', []),
+ "ra6": ("print(4 * 6)\nprint(5 * 60)", []),
+ "ra8": ('nombre = 10\nif nombre % 2 == 0:\n    print("pair")\nelse:\n    print("impair")', []),
+ "rb2": ("for i in range(1, 9):\n    print(i)", []),
+ "rb3": ('for i in range(1, 11):\n    print(9, "x", i, "=", 9 * i)', []),
+ "rb4": ('n = 6\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Go !")', []),
+ "rb7": ('score = 0\nr = input("2 + 2 ? ")\nif r == "4":\n    score = score + 1\nr = input("Capitale ? ")\nif r == "Antananarivo":\n    score = score + 1\nprint("Score :", score, "/ 2")', ["4", "Antananarivo"]),
+ "rc2": ('prenom = input("Ton prénom ? ")\nprint("Bonjour", prenom)', ["Fara"]),
+ "rc4": ('n = int(input("Combien de mangues ? "))\nprint("Prix :", n * 500, "Ar")', ["4"]),
+ "rc5": ('for i in range(1, 11):\n    print(4, "x", i, "=", 4 * i)', []),
+ "rc6": ('n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Bonne année !")', []),
+ "rc8": ('secret = 5\nessai = 0\nwhile essai != secret:\n    essai = int(input("? "))\n    if essai < secret:\n        print("Plus grand !")\n    elif essai > secret:\n        print("Plus petit !")\nprint("Gagné !")', ["2", "9", "5"]),
+}
+for _s in RATTRAPAGES:
+    for _p in _s["parties"]:
+        _p["images"] = [getattr(IP, n) for n in _p.pop("images_ip")]
+        for _x in _p["exercices"]:
+            if _x["type"] == "python" and not _x.pop("garder", False):
+                _x["data"]["depart"] = ""
+            _x.pop("garder", None)
+            if _x["id"] in DESSIN_R:
+                _x["dessin"] = DESSIN_R[_x["id"]]
+            if _x["id"] in ESSAIS_R:
+                _x["essai"] = True
+            if _x["id"] in SOLUTIONS_R:
+                code, ent = SOLUTIONS_R[_x["id"]]
+                sortie = executer(code, ent)
+                if _x["type"] == "python" and _x["solution"].get("sortie") is not None:
+                    assert sortie == _x["solution"]["sortie"].split("\n"), (_x["id"], sortie)
+                _x["correction"] = ('<div class="corr-image"><b class="corr-sous">👀 La bonne solution et son résultat :</b>'
+                                    + editeur(code.split("\n"), sortie, "la bonne solution") + "</div>" + _x["correction"])
+R = {x["id"]: x for x in RATTRAPAGES}
+N3_ORDRE = [N3_SEANCES[0], N3_SEANCES[1], R["r1"], N3_SEANCES[2], N3_SEANCES[3], R["r2"], R["r3"]]
+
+
 def main():
     os.makedirs(os.path.join(ICI, "cours"), exist_ok=True)
     carte1 = {"e1": 1, "e2": 2, "e3": 3, "e4": 1, "e5": 9, "e6": 4, "e7": 5, "e8": 6, "e9": 7, "e10": 8, "e11": 8}
@@ -411,7 +597,7 @@ def main():
                    "Créativité, logique et programmation par blocs", carte2)
     for i, s in enumerate(n2["seances"]):
         s["num"] = 5 + i
-    n3 = {"niveau": 3, "titre": "Python (bases)", "seances": N3_SEANCES}
+    n3 = {"niveau": 3, "titre": "Python (bases)", "seances": N3_ORDRE}
     n4 = {"niveau": 4, "titre": "Python : écrire du vrai code", "seances": []}
     for n, d in ((1, n1), (2, n2), (3, n3), (4, n4)):
         ids = [x["id"] for s in d["seances"] for p in s["parties"] for x in p["exercices"]]

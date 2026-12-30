@@ -26,7 +26,7 @@
   </a>
 {% for d in devoirs %}
   <a class="carte devoir-carte" href="{{ url_for('voir_devoir_comme_eleve', eid=eleve.id, devoir_id=d.id) if vue_prof else url_for('devoir', devoir_id=d.id) }}">
-    <span class="pastille" style="align-self:flex-start">{% if d.examen %}📝 ÉVALUATION · {% endif %}{{ d.semaine or 'Devoir' }}</span>
+    <span class="pastille" style="align-self:flex-start">{% if d.court %}{{ d.court|upper }} · {% elif d.examen %}📝 ÉVALUATION · {% endif %}{{ d.semaine or 'Devoir' }}</span>
     <h2>{{ d.titre }}</h2>
     <div class="barre"><i style="width:{{ (100 * d.faits / d.total)|round|int }}%"></i></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">

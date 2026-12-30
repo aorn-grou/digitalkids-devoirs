@@ -1,10 +1,10 @@
 {
  "id": "n3-devoir-4",
  "niveau": 3,
- "semaine": "Semaine du 27 janvier 2027",
+ "semaine": "Semaine du 3 février 2027",
  "titre": "Devoir niveau 3 · Python : quiz et mini-projet (séance 16)",
  "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
- "version": 2,
+ "version": 3,
  "exercices": [
   {
    "id": "e1",

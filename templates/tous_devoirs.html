@@ -15,11 +15,11 @@
   {% for x in liste %}
   <div class="carte biblio-carte {{ 'fait' if x.fait else 'avenir' }}">
     <div class="biblio-tete">
-      <span class="biblio-num">{{ '🎓' if x.examen else x.num }}</span>
+      <span class="biblio-num">{{ x.d.badge if x.d.badge else ('🎓' if x.examen else x.num) }}</span>
       <div style="flex:1">
         <span class="{{ 'chip vert' if x.fait else 'chip orange' }}">{{ '✅ Déjà fait' if x.fait else '⏳ Pas encore fait' }}</span>
         <h2>{{ x.r.titre }}</h2>
-        <p class="aide" style="margin:2px 0 0">{% if x.examen %}Examen d'évaluation{% else %}Devoir n°{{ x.num }}{% endif %} · {{ x.r.semaine or '—' }} · {{ x.nb }} exercices · {{ x.eleves }} élève(s) l'ont fait</p>
+        <p class="aide" style="margin:2px 0 0">{% if x.d.court %}{{ x.d.court }}{% elif x.examen %}Examen d'évaluation{% else %}Devoir n°{{ x.num }}{% endif %} · {{ x.r.semaine or '—' }} · {{ x.nb }} exercices · {{ x.eleves }} élève(s) l'ont fait</p>
       </div>
     </div>
     <div class="biblio-boutons">

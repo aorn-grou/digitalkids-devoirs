@@ -153,15 +153,15 @@ D4 = [
 DEVOIRS = [
  (1, "Devoir niveau 3 · Python : print et variables (séance 13)", "Semaine du 6 janvier 2027", D1),
  (2, "Devoir niveau 3 · Python : calculs et conditions (séance 14)", "Semaine du 13 janvier 2027", D2),
- (3, "Devoir niveau 3 · Python : les boucles (séance 15)", "Semaine du 20 janvier 2027", D3),
- (4, "Devoir niveau 3 · Python : quiz et mini-projet (séance 16)", "Semaine du 27 janvier 2027", D4),
+ (3, "Devoir niveau 3 · Python : les boucles (séance 15)", "Semaine du 27 janvier 2027", D3),
+ (4, "Devoir niveau 3 · Python : quiz et mini-projet (séance 16)", "Semaine du 3 février 2027", D4),
 ]
 
 if __name__ == "__main__":
     for k, titre, semaine, ex in DEVOIRS:
         for x in ex:
             x["dessin"] = DESSINS[k][x["id"]]
-        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO, "version": 2, "exercices": ex}
+        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO, "version": 3, "exercices": ex}
         with open(os.path.join(ICI, "devoirs", f"n3-devoir-{k}.json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
         print(d["id"], len(ex), "exercices")

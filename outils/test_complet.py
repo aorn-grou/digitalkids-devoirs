@@ -163,7 +163,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 16 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 16, "chaque classe reçoit ses propres devoirs niveau 1 et 2 (devoirs 1 à 5, évaluation et 4 devoirs du niveau 3)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 21 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 21, "chaque classe reçoit ses propres devoirs (niveaux 1 et 2 ; niveau 3 : 4 devoirs, 4 contrôles et l examen)")
 r = c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mr Smith", "classe": "Anglais", "matiere": "anglais", "mot_de_passe": "smithsmith"}, follow_redirects=True)
 ism = con.execute("SELECT id FROM profs WHERE nom='Mr Smith'").fetchone()[0]
 ok("Anglais" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ism,)).fetchone()[0] == 0, "une classe d'anglais ne reçoit pas les devoirs d'informatique")
@@ -618,7 +618,14 @@ ok('value="3"' in A.app.test_client().get("/inscription").get_data(as_text=True)
 ht = c.get("/animateur/tous-les-devoirs?niveau=1").get_data(as_text=True)
 ok("Tous les devoirs" in ht and "Niveau 4" in ht and "Déjà fait" in ht, "Tous les devoirs : niveaux, déjà faits et pas encore faits")
 ht3 = c.get("/animateur/tous-les-devoirs?niveau=3").get_data(as_text=True)
-ok(ht3.count("biblio-carte ") == 4 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3, "Tous les devoirs : les 4 devoirs du niveau 3")
+ok(ht3.count("biblio-carte ") == 9 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3 and "✅ Contrôle 1" in ht3 and "🎓 Examen" in ht3, "Tous les devoirs : les 9 devoirs du niveau 3 (devoirs, contrôles, examen)")
+ix = [ht3.index(k) for k in ("séance 13", "séance 14", "entraînement 1 ·", "Contrôle 1 ·", "séance 15", "séance 16", "entraînement 2 ·", "Contrôle 2 ·", "Examen niveau 3")]
+ok(ix == sorted(ix), "niveau 3 : dans l'ordre (S13, S14, contrôle 1, S15, S16, contrôle 2, examen)")
+hc3 = c.get("/cours?niveau=3").get_data(as_text=True)
+ok("Rattrapage 1" in hc3 and "Rattrapage 2" in hc3 and "Grand rattrapage" in hc3 and hc3.index("Séance 14") < hc3.index("Rattrapage 1") < hc3.index("Séance 15"), "séances : rattrapage 1 après la séance 14, puis 15, 16, rattrapage 2 et grand rattrapage")
+ok("RATTRAPAGE 1" in c.get("/cours/3/r1").get_data(as_text=True), "la séance de rattrapage s'ouvre")
+_dex = json.load(open(os.path.join(RACINE, "devoirs", "n3-examen-1.json"), encoding="utf-8"))
+ok(A.note_eval(_dex, {"e1": 20, "e2": 10, "e3": 13.3}) == 4 and A.note_eval(_dex, {x["id"]: 20 for x in _dex["exercices"]}) == 20, "examen niveau 3 : 4 parties sur 5, sans virgule")
 dn3 = json.load(open(os.path.join(RACINE, "devoirs", "n3-devoir-1.json"), encoding="utf-8"))
 ok([len(i) for _, i, _ in A.groupes_devoir(dn3)] == [2, 2, 1, 1] and A.points_parties(dn3, {"e1": 20, "e2": 10, "e3": 20}) == {"Partie 1": 4, "Partie 2": 3, "Partie 3": 0, "Partie 4": 0}, "4 parties sur 5 (pas de virgule)")
 ap3 = c.get("/animateur/apercu/n3-devoir-1").get_data(as_text=True)
@@ -655,6 +662,8 @@ r = _pc.get("/retour-prof")
 ok(r.status_code == 302 and f"/animateur/eleve/{_ev['id']}" in r.headers["Location"] and _pc.get("/animateur/accueil").status_code == 200, "« Revenir à mon compte prof » marche")
 _x = A.app.test_client()
 ok(_x.get("/retour-prof").status_code == 302 and _x.get("/animateur/accueil").status_code == 302, "sans être passé par le prof, /retour-prof ne donne rien")
+A.app.config["PROPAGATE_EXCEPTIONS"] = True
+ok(c.get(f"/animateur/eleve/{_ev['id']}").status_code == 200 and "Ouvrir son compte" in c.get(f"/animateur/eleve/{_ev['id']}").get_data(as_text=True), "la fiche de l'élève s'ouvre (bouton Ouvrir son compte)")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

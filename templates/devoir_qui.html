@@ -4,7 +4,7 @@
 {% block contenu %}
 <div class="qui-devoir">
   <form class="carte form-connexion" method="post" action="{{ url_for('devoir_qui', devoir_id=r.id) }}" autocomplete="off">
-    <span class="pastille">{% if devoir.examen %}📝 ÉVALUATION · {% endif %}{{ devoir.semaine or 'Devoir' }} · Niveau {{ devoir.niveau }}</span>
+    <span class="pastille">{% if devoir.court %}{{ devoir.court|upper }} · {% elif devoir.examen %}📝 ÉVALUATION · {% endif %}{{ devoir.semaine or 'Devoir' }} · Niveau {{ devoir.niveau }}</span>
     <h1 class="titre-page" style="margin:10px 0 4px;font-size:26px">{{ devoir.titre }}</h1>
     <h2 style="font-size:24px;color:var(--nuit);margin:18px 0 6px">✍️ Avant de commencer</h2>
     <p class="sous" style="margin:0 0 12px">Écris <b>ton nom et ton prénom</b>. Ton devoir et ta note iront dans <b>ton</b> compte.</p>

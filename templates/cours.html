@@ -12,9 +12,9 @@
 <p class="aide" style="margin:10px 0 0">Niveau {{ niveau }} · {{ contenu.titre }} · {{ contenu.seances|length }} séance(s)</p>
 <div class="lecons-grille">
   {% for s in contenu.seances %}
-  <a class="carte lecon-carte" href="{{ url_for('cours_seance', niveau=niveau, sid=s.id) }}">
+  <a class="carte lecon-carte{{ ' rattrapage' if s.etiquette }}" href="{{ url_for('cours_seance', niveau=niveau, sid=s.id) }}">
     <span class="lecon-ic">{{ s.icone }}</span>
-    <span class="lecon-num">Séance {{ s.num }}</span>
+    <span class="lecon-num">{{ s.etiquette or ("Séance " ~ s.num) }}</span>
     <h2>{{ s.titre }}</h2>
     {% if s.dates %}<span class="aide">📅 {{ s.dates }}</span>{% endif %}
     <span class="aide">{{ s.parties|length }} leçon(s) · {{ s.parties|map(attribute='exercices')|map('length')|sum }} exercices pratiques</span>

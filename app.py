@@ -727,7 +727,7 @@ def donnees_mes_devoirs(e):
         nd = {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}
         notes = list(nd.values())
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
-                        "faits": len(notes), "examen": bool(d.get("examen")),
+                        "faits": len(notes), "examen": bool(d.get("examen")), "court": d.get("court"),
                         "moyenne": (note_eval(d, nd) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
     pdfs = [dict(x, n=db().execute("SELECT * FROM pdf_notes WHERE pdf_id=? AND eleve_id=?", (x["id"], e["id"])).fetchone())
             for x in db().execute("SELECT * FROM pdf_devoirs WHERE niveau=? AND actif=1 AND classe_id IS ? ORDER BY cree DESC",
@@ -917,6 +917,8 @@ def points_lignes(d, notes):
         c = x.get("bulletin") or x.get("chapitre")
         groupes.setdefault(c, []).append(notes.get(x["id"], 0) or 0)
         bar[c] = x["bareme"]
+    if d.get("niveau") == 3:   # niveau 3 : chaque partie sur 5 a une note entière (pas de virgule)
+        return {c: math.floor(sum(v) / len(v) / 20 * bar[c] + 0.5 + 1e-9) for c, v in groupes.items()}
     return {c: round(sum(v) / len(v) / 20 * bar[c], 3) for c, v in groupes.items()}
 
 
@@ -2168,14 +2170,20 @@ def resultats_devoir(devoir_id):
                      "moy_gen": moyenne([q["sur20"] for q in v])} for k, v in sorted(groupes_part.items(), key=lambda kv: kv[0])]
     # boutons pour passer d'un devoir à l'autre et à l'évaluation (même classe, niveaux 1 et 2)
     onglets = {}
-    for x in db().execute("SELECT id, niveau, contenu FROM devoirs WHERE classe_id IS ?", (r["classe_id"],)):
+    for x in db().execute("SELECT id, niveau, semaine, contenu FROM devoirs WHERE classe_id IS ?", (r["classe_id"],)):
         if not peut_voir(r["classe_id"]):
             break
-        ex = json.loads(x["contenu"]).get("examen")
+        dx = json.loads(x["contenu"])
+        ex = dx.get("examen")
         m = re.search(r"-(devoir|evaluation)-(\d+)$", x["id"])
         num = int(m.group(2)) if m else 0
-        nom = ("🎓 Évaluation" + (f" {num}" if num > 1 else "")) if ex else f"📝 Devoir {num}"
-        onglets.setdefault(x["niveau"], []).append({"id": x["id"], "nom": nom, "ordre": (1 if ex else 0, num), "actif": x["id"] == devoir_id, "examen": bool(ex)})
+        nom = dx.get("court") or (("🎓 Évaluation" + (f" {num}" if num > 1 else "")) if ex else f"📝 Devoir {num}")
+        quand = date_semaine(x["semaine"])
+        if x["niveau"] == 3:   # niveau 3 : dans l'ordre des semaines (devoirs, contrôles, examen)
+            ordre = (quand.toordinal() if quand else 9e9, 1 if ex else 0, num)
+        else:
+            ordre = (1 if ex else 0, num, 0)
+        onglets.setdefault(x["niveau"], []).append({"id": x["id"], "nom": nom, "ordre": ordre, "actif": x["id"] == devoir_id, "examen": bool(ex)})
     onglets = [(n, sorted(v, key=lambda o: o["ordre"])) for n, v in sorted(onglets.items())]
     return render_template("resultats_devoir.html", r=r, exos=exos, participants=participants, absents=absents, groupes_lecon=groupes_lecon, chap_info=chap_info,
                            moy_ex=moy_ex, finis=finis, moy_gen=moyenne([p["sur20"] for p in participants]), chapitres=chapitres, devoir_3col=devoir_3col, groupes_part=groupes_part, examen=bool(d.get("examen")), onglets=onglets)
