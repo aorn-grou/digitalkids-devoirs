@@ -548,7 +548,7 @@ app.jinja_env.globals.update(semaines_du_mois=semaines_du_mois, liste_mois=liste
 
 @app.context_processor
 def contexte():
-    ctx = {"annee": datetime.now().year, "rapports_nouveaux": 0, "demandes_attente": 0, "role": session.get("role"), "moi": None,
+    ctx = {"retour_prof": bool(session.get("retour_prof")), "annee": datetime.now().year, "rapports_nouveaux": 0, "demandes_attente": 0, "role": session.get("role"), "moi": None,
            "classes": [], "classe_choisie": request.args.get("classe", "")}
     if session.get("role") in ("admin", "prof"):
         try:
@@ -2199,6 +2199,39 @@ def apercu(devoir_id):
         abort(404)
     return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True, parties=parties_devoir(d) or [], points={},
                            corriges={e["id"]: e.get("corrige", "") for e in d["exercices"]})
+
+
+RETOUR_PROF_MINUTES = 60
+
+
+@app.route("/animateur/eleve/<int:eid>/ouvrir", methods=["POST"])
+@animateur_requis
+def ouvrir_compte_eleve(eid):
+    """Le prof ouvre le vrai compte de l'élève dans son navigateur (pour vérifier), et peut revenir à son compte."""
+    e = db().execute("SELECT * FROM eleves WHERE id=?", (eid,)).fetchone()
+    if not e or not peut_voir(e["classe_id"]):
+        abort(404)
+    retour = {"role": session.get("role"), "prof_id": session.get("prof_id"), "eleve": e["id"], "quand": datetime.now().timestamp()}
+    session.clear()
+    session.permanent = True
+    session["eleve_id"] = e["id"]
+    session["retour_prof"] = retour
+    return redirect(url_for("mes_devoirs"))
+
+
+@app.route("/retour-prof")
+def retour_prof():
+    """Revenir au compte du prof après avoir ouvert le compte d'un élève (valable 1 heure)."""
+    r = session.get("retour_prof")
+    if not r or datetime.now().timestamp() - r.get("quand", 0) > RETOUR_PROF_MINUTES * 60 or r.get("role") not in ("admin", "prof"):
+        session.clear()
+        return redirect(url_for("animateur_connexion"))
+    session.clear()
+    session.permanent = True
+    session["role"] = r["role"]
+    if r.get("prof_id"):
+        session["prof_id"] = r["prof_id"]
+    return redirect(url_for("eleve_detail", eid=r["eleve"]))
 
 
 @app.route("/animateur/eleve/<int:eid>/voir")

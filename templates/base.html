@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <script src="{{ url_for('static', filename='compat.js') }}?v=1"></script>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=49">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
 <link rel="icon" href="{{ url_for('static', filename='robot.svg') }}">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B47C4">
@@ -43,7 +43,7 @@
     <div class="topbar-droite">{% block qui %}{% endblock %}<a class="btn-installer" href="{{ url_for('installer') }}" data-installer hidden>📲 Installer l'application</a></div>
   </header>
   <main><div class="wrap">
-    {% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+    {% if retour_prof %}<div class="bandeau-prof"><span>👀 Vous êtes dans le <b>compte de l'élève</b>, comme lui. Attention : ce que vous validez ici est enregistré pour lui.</span><a class="btn petit" href="{{ url_for('retour_prof') }}">↩ Revenir à mon compte prof</a></div>{% endif %}{% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
     {{ self.contenu() }}
   </div></main>
   <footer class="pied"><div class="wrap">
@@ -65,7 +65,7 @@
 <div class="ruban"><div class="wrap">{% block ruban %}<span>LE NUMÉRIQUE DES ENFANTS · Apprendre · Créer · Comprendre · S'amuser</span>{% endblock %}</div></div>
 <main><div class="wrap">
   {% if request.endpoint not in ('mes_devoirs', 'connexion', 'accueil') %}<a class="btn-retour retour-eleve" href="{{ url_for('mes_devoirs') if session.get('eleve_id') else url_for('connexion') }}" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">← Retour</a>{% endif %}
-  {% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  {% if retour_prof %}<div class="bandeau-prof"><span>👀 Vous êtes dans le <b>compte de l'élève</b>, comme lui. Attention : ce que vous validez ici est enregistré pour lui.</span><a class="btn petit" href="{{ url_for('retour_prof') }}">↩ Revenir à mon compte prof</a></div>{% endif %}{% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
   {% block contenu %}{% endblock %}
 </div></main>
 <footer class="pied"><div class="wrap">

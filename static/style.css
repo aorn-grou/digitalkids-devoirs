@@ -997,3 +997,5 @@ input.sc-val{min-width:0}
 .tab-niveaux td{vertical-align:middle}
 .niv-actions{white-space:nowrap}
 .niv-actions .f-niv{display:inline-block;margin:2px 0 2px 6px}
+.bandeau-prof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#FFF4D6;border:2px solid #F5C451;color:#5B3B00;font-weight:600}
+.bandeau-prof .btn{margin-left:auto}

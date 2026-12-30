@@ -644,6 +644,17 @@ _nb = _cn.execute("SELECT COUNT(*) FROM reponses").fetchone()[0]
 hd = c.get(f"/animateur/eleve/{_ev['id']}/voir/{_did}").get_data(as_text=True)
 ok("window.DEVOIR" in hd and "window.APERCU = true" in hd and "Ce devoir est pour" in hd, "son devoir, comme il le voit (sans pouvoir valider)")
 ok(c.post("/api/valider", json={"devoir": _did, "ex": "e1", "reponse": None}).status_code in (302, 401, 403) and _cn.execute("SELECT COUNT(*) FROM reponses").fetchone()[0] == _nb, "rien n'est enregistré par le prof")
+_pc = A.app.test_client()
+with _pc.session_transaction() as ss:
+    ss["role"] = "admin"
+r = _pc.post(f"/animateur/eleve/{_ev['id']}/ouvrir")
+hm = _pc.get("/mes-devoirs").get_data(as_text=True)
+ok(r.status_code == 302 and f"Bonjour {_ev['prenom']}" in hm and "Revenir à mon compte prof" in hm and "Tableau de bord" not in hm, "« Ouvrir son compte » : le vrai compte de l'élève, sans le menu du prof")
+ok(_pc.get("/animateur/accueil").status_code == 302, "dans le compte de l'élève, plus d'accès prof")
+r = _pc.get("/retour-prof")
+ok(r.status_code == 302 and f"/animateur/eleve/{_ev['id']}" in r.headers["Location"] and _pc.get("/animateur/accueil").status_code == 200, "« Revenir à mon compte prof » marche")
+_x = A.app.test_client()
+ok(_x.get("/retour-prof").status_code == 302 and _x.get("/animateur/accueil").status_code == 302, "sans être passé par le prof, /retour-prof ne donne rien")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)
