@@ -506,7 +506,7 @@
   const montrerResultat = (id, note, corrige) => {
     const res = document.getElementById("res-" + id);
     if (D.examen) res.replaceChildren(el("div", { class: "corr enregistre" }, el("b", { text: "✓ RÉPONSE ENREGISTRÉE" }), el("span", { text: "Bien joué ! Passe à l'exercice suivant." })));
-    else res.replaceChildren(el("span", { class: "note-ronde" + classeNote(note) }, String(note).replace(".", ","), el("small", { text: "/20" })),
+    else res.replaceChildren(el("span", { class: "note-ronde" + classeNote(note) }, String(Math.round(note)), el("small", { text: "/20" })),
       el("div", { class: "corr" }, el("b", { text: "CORRIGÉ" }), el("span", { text: corrige || "" })));
     res.hidden = false;
     const sec = document.getElementById("exo-" + id);
@@ -533,22 +533,29 @@
       res.hidden = false;
     }
   });
-  // les points de chaque exercice (en haut à droite) ; leur somme = la note du devoir /20
-  const virgule = v => String(Math.round(v * 10) / 10).replace(".", ",");
+  // les 4 parties notées sur 5 (leur somme = la note du devoir /20) et la note de chaque exercice, sans virgule
   const majPoints = pts => {
     let somme = 0;
-    Object.entries(pts || {}).forEach(([id, v]) => {
+    document.querySelectorAll(".pts-partie").forEach(b => {
+      const v = (pts || {})[b.dataset.nom];
+      if (v == null) return;
       somme += v;
-      const b = document.getElementById("pts-" + id);
-      if (!b) return;
-      const bar = parseFloat(b.dataset.bar);
-      b.firstChild.textContent = virgule(v);
-      b.classList.toggle("plein", v >= bar); b.classList.toggle("bas", v < bar / 2); b.classList.add("fait");
+      b.firstChild.textContent = String(v);
+      b.classList.add("fait"); b.classList.toggle("plein", v >= 5); b.classList.toggle("bas", v < 3);
     });
-    return Math.round(somme * 10) / 10;
+    return somme;
   };
+  const noteExo = (id, note) => {
+    const b = document.getElementById("pts-" + id);
+    if (!b || note == null) return;
+    const v = Math.round(note);
+    b.firstChild.textContent = String(v);
+    b.classList.add("fait"); b.classList.toggle("plein", v >= 20); b.classList.toggle("bas", v < 10);
+  };
+  Object.entries(FAITS).forEach(([id, f]) => noteExo(id, f.note));
   const notes = Object.values(FAITS).map(x => x.note);
-  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : majPoints(window.POINTS));
+  majPoints(window.POINTS);
+  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : window.NOTE20);
 
   // ---------------------------------------------------------------- mode « Exercices » : vérifier sans note enregistrée, correction à la demande
   // bac à sable Python sous un exercice : l'élève essaie le code de la question (pas noté)
@@ -607,7 +614,9 @@
       const j = await r.json();
       if (!r.ok) throw new Error(j.erreur || "Erreur");
       montrerResultat(id, j.note, j.corrige);
-      majSuivi(j.faits, j.total, D.examen ? j.moyenne : majPoints(j.points));
+      noteExo(id, j.note);
+      majPoints(j.points);
+      majSuivi(j.faits, j.total, D.examen ? j.moyenne : j.note20);
     } catch (e) {
       bt.disabled = false; bt.dataset.confirme = ""; bt.textContent = "Valider ✓";
       const res = document.getElementById("res-" + id);

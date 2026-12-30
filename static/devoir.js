@@ -865,7 +865,7 @@
     const res = document.getElementById("res-" + id);
     if (D.examen) res.replaceChildren(el("div", { class: "corr enregistre" }, el("b", { text: "\u2713 R\xC9PONSE ENREGISTR\xC9E" }), el("span", { text: "Bien jou\xE9 ! Passe \xE0 l'exercice suivant." })));
     else res.replaceChildren(
-      el("span", { class: "note-ronde" + classeNote(note) }, String(note).replace(".", ","), el("small", { text: "/20" })),
+      el("span", { class: "note-ronde" + classeNote(note) }, String(Math.round(note)), el("small", { text: "/20" })),
       el("div", { class: "corr" }, el("b", { text: "CORRIG\xC9" }), el("span", { text: corrige || "" }))
     );
     res.hidden = false;
@@ -903,23 +903,32 @@
       res.hidden = false;
     }
   });
-  const virgule = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
   const majPoints = (pts) => {
     let somme = 0;
-    Object.entries(pts || {}).forEach(([id, v]) => {
+    document.querySelectorAll(".pts-partie").forEach((b) => {
+      const v = (pts || {})[b.dataset.nom];
+      if (v == null) return;
       somme += v;
-      const b = document.getElementById("pts-" + id);
-      if (!b) return;
-      const bar = parseFloat(b.dataset.bar);
-      b.firstChild.textContent = virgule(v);
-      b.classList.toggle("plein", v >= bar);
-      b.classList.toggle("bas", v < bar / 2);
+      b.firstChild.textContent = String(v);
       b.classList.add("fait");
+      b.classList.toggle("plein", v >= 5);
+      b.classList.toggle("bas", v < 3);
     });
-    return Math.round(somme * 10) / 10;
+    return somme;
   };
+  const noteExo = (id, note) => {
+    const b = document.getElementById("pts-" + id);
+    if (!b || note == null) return;
+    const v = Math.round(note);
+    b.firstChild.textContent = String(v);
+    b.classList.add("fait");
+    b.classList.toggle("plein", v >= 20);
+    b.classList.toggle("bas", v < 10);
+  };
+  Object.entries(FAITS).forEach(([id, f]) => noteExo(id, f.note));
   const notes = Object.values(FAITS).map((x) => x.note);
-  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : majPoints(window.POINTS));
+  majPoints(window.POINTS);
+  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : window.NOTE20);
   document.querySelectorAll(".py-essai").forEach((z) => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4), placeholder: "\u270F\uFE0F Recopie ici le code de la question, puis clique sur \u25B6 Ex\xE9cuter pour voir si tu avais raison." } }));
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = /* @__PURE__ */ new Set(), total = D.exercices.length;
@@ -993,7 +1002,9 @@
       const j = await r.json();
       if (!r.ok) throw new Error(j.erreur || "Erreur");
       montrerResultat(id, j.note, j.corrige);
-      majSuivi(j.faits, j.total, D.examen ? j.moyenne : majPoints(j.points));
+      noteExo(id, j.note);
+      majPoints(j.points);
+      majSuivi(j.faits, j.total, D.examen ? j.moyenne : j.note20);
     } catch (e) {
       bt.disabled = false;
       bt.dataset.confirme = "";

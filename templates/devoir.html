@@ -17,9 +17,11 @@
   <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>
   {% if not devoir.examen %}<span class="suivi-note">Ma note : <b id="suivi-moy">0</b> / 20</span>{% endif %}
 </div>
+{% set debut_partie = {} %}{% for nom, ids, nums in parties %}{% set _ = debut_partie.update({ids[0]: (loop.index, nums)}) %}{% endfor %}
 {% for e in devoir.exercices %}
+{% if e.id in debut_partie %}{% set pn = debut_partie[e.id] %}<div class="partie-tete" id="partie-{{ pn[0] }}"><span class="partie-nom">🧩 Partie {{ pn[0] }}</span><span class="aide">{{ pn[1] }}</span><span class="pts-partie" data-nom="Partie {{ pn[0] }}"><b>…</b> / 5</span></div>{% endif %}
 <section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
-  <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2>{% if bareme and bareme[e.id] %}<span class="pts-ex" id="pts-{{ e.id }}" data-bar="{{ bareme[e.id] }}"><b>…</b> / {{ bareme[e.id]|string|replace('.0','')|replace('.',',') }} pts</span>{% endif %}</div>
+  <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2>{% if parties and not devoir.examen %}<span class="pts-ex" id="pts-{{ e.id }}"><b>…</b> / 20</span>{% endif %}</div>
   {% if e.chapitre %}<div class="chapitre">📘 {{ e.chapitre }}</div>{% endif %}
   {% if devoir.examen %}{% if e.indice %}<div class="indice"><b>💡 Pour t'aider à réfléchir</b><span>{{ e.indice|safe }}</span></div>{% endif %}
   {% else %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
@@ -46,11 +48,12 @@
 window.DEVOIR = {{ devoir|tojson }};
 window.FAITS = {{ faits|tojson }};
 window.POINTS = {{ (points or {})|tojson }};
+window.NOTE20 = {{ (note20 if note20 is defined else none)|tojson }};
 window.NOTE_FINALE = {{ (note_finale if note_finale is defined else none)|tojson }};
 window.APERCU = {{ 'true' if apercu else 'false' }};
 window.CORRIGES = {{ (corriges or {})|tojson }};
 window.URL_VALIDER = "{{ url_for('valider') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=14"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=16"></script>
 {% endblock %}

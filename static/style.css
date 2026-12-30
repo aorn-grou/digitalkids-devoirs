@@ -981,3 +981,9 @@ input.sc-val{min-width:0}
 .suivi-note b{font-size:20px}
 .rang{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;margin-right:8px;border-radius:50%;background:#EEF2FF;color:var(--nuit,#0b1f4d);font-weight:900;font-size:15px;vertical-align:middle;float:left}
 .rang.r1,.rang.r2,.rang.r3{background:none;font-size:24px}
+.partie-tete{display:flex;align-items:center;gap:12px;margin:26px 0 10px;padding:10px 16px;border-radius:16px;background:var(--nuit,#0b1f4d);color:#fff}
+.partie-tete .partie-nom{font-weight:900;font-size:19px}
+.partie-tete .aide{color:#C7D5F5}
+.pts-partie{margin-left:auto;background:#fff;color:var(--nuit,#0b1f4d);border-radius:12px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.pts-partie b{font-size:20px}
+.pts-partie.fait{background:#FFF7E6;color:#92400E}.pts-partie.fait.plein{background:#E8FBEF;color:#15803D}.pts-partie.fait.bas{background:#FFF1F1;color:#B91C1C}

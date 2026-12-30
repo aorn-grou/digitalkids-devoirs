@@ -748,8 +748,39 @@ def devoir(devoir_id):
     note_finale = None
     if d.get("examen") and len(faits) == len(d["exercices"]):
         note_finale = note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id))})
-    bareme, points = ({}, {}) if d.get("examen") else (bareme_exercices(d), points_exercices(d, {k: v["note"] for k, v in faits.items()}))
-    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale, bareme=bareme, points=points)
+    parties = parties_devoir(d) or []
+    notes_faites = {k: v["note"] for k, v in faits.items()}
+    points = points_parties(d, notes_faites) if parties else {}
+    note20 = None if d.get("examen") or not faits else note_eval(d, notes_faites)
+    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale, parties=parties, points=points, note20=note20)
+
+
+# devoirs à la maison du niveau 3 : les exercices sont regroupés en 4 parties notées chacune sur 5 (4 × 5 = 20).
+# Les parties suivent l'ordre des exercices ; pas de virgule : chaque partie a une note entière.
+NB_PARTIES, POINTS_PARTIE = 4, 5
+
+
+def parties_devoir(d):
+    """Niveau 3 : les 4 parties d'un devoir à la maison [(nom, ids des exercices, « ex. 1 à 3 »)], sinon None."""
+    exos = d["exercices"]
+    if d.get("examen") or d.get("niveau") != 3 or len(exos) < NB_PARTIES:
+        return None
+    base, reste = divmod(len(exos), NB_PARTIES)
+    out, k = [], 0
+    for p in range(NB_PARTIES):
+        n = base + (1 if p < reste else 0)
+        bloc = exos[k:k + n]
+        nums = f"ex. {k + 1}" if n == 1 else f"ex. {k + 1} à {k + n}"
+        out.append((f"Partie {p + 1}", [x["id"] for x in bloc], nums))
+        k += n
+    return out
+
+
+def points_parties(d, notes):
+    """Points entiers de chaque partie (sur 5) : la moyenne des exercices de la partie ramenée sur 5,
+    arrondie au point le plus proche (un exercice pas fait compte 0)."""
+    return {nom: math.floor(sum(notes.get(i, 0) or 0 for i in ids) / len(ids) / 20 * POINTS_PARTIE + 0.5 + 1e-9)
+            for nom, ids, _ in parties_devoir(d) or []}
 
 
 # devoirs à la maison : 3 grandes colonnes (mêmes exercices dans tous les devoirs d'un niveau).
@@ -764,9 +795,12 @@ GROUPES_DEVOIR = {
 }
 
 
-def groupes_devoir(d, niveau):
-    """Les 3 colonnes d'un devoir à la maison, ou None si ce devoir n'a pas la forme habituelle."""
-    g = GROUPES_DEVOIR.get(niveau)
+def groupes_devoir(d, niveau=None):
+    """Les colonnes d'un devoir à la maison : 4 parties sur 5 (niveau 3), 3 grandes colonnes (niveaux 1 et 2), ou None."""
+    pts = parties_devoir(d)
+    if pts:
+        return pts
+    g = GROUPES_DEVOIR.get(niveau or d.get("niveau"))
     if d.get("examen") or not g:
         return None
     ids = sorted(x["id"] for x in d["exercices"])
@@ -780,6 +814,8 @@ def note_eval(d, notes):
     exos = d["exercices"]
     if not exos:
         return 0
+    if parties_devoir(d):   # devoir du niveau 3 : la somme des 4 parties sur 5
+        return sum(points_parties(d, notes).values())
     cle = lambda x: x.get("bulletin") or x.get("chapitre")
     cols = points_colonnes(d, notes)
     if cols is not None:   # 3 colonnes arrondies au demi-point : le total = leur somme
@@ -791,8 +827,6 @@ def note_eval(d, notes):
         for x in exos:
             groupes.setdefault(cle(x), []).append(notes.get(x["id"], 0) or 0)
         return round(sum(sum(v) / len(v) for v in groupes.values()) / len(groupes), 1)
-    if not d.get("examen"):   # devoir à la maison : arrondi au demi-point, comme les devoirs à 3 colonnes
-        return demi(sum(v or 0 for v in notes.values()) / len(exos))
     return round(sum(v or 0 for v in notes.values()) / len(exos), 1)
 
 
@@ -828,40 +862,6 @@ def repartir(exacts, bars, total):
     return out
 
 
-def bareme_exercices(d):
-    """Devoir à la maison : combien de points vaut chaque exercice (au demi-point, le tout fait 20)."""
-    exos = d["exercices"]
-    if not exos:
-        return {}
-    return repartir({x["id"]: 20 / len(exos) for x in exos}, {x["id"]: 20 for x in exos}, 20)
-
-
-def points_exercices(d, notes):
-    """Devoir à la maison : les points gagnés à chaque exercice validé, au demi-point.
-    Leur somme = la note du devoir /20 (le calcul de la note ne change pas : on la partage entre les exercices)."""
-    bars, nb = bareme_exercices(d), len(d["exercices"])
-    faits = [i for i in bars if i in notes]
-    if not faits:
-        return {}
-    exacts = {i: (notes[i] or 0) / nb for i in faits}
-    total = note_eval(d, notes)
-    out = {i: min(bars[i], math.floor(v * 2 + 1e-9) / 2) for i, v in exacts.items()}
-    manque = int(round((total - sum(out.values())) * 2))
-    # les demi-points qui manquent : d'abord aux exercices les plus près du demi-point du dessus
-    ordre = sorted(faits, key=lambda i: (exacts[i] == 0, -(exacts[i] - out[i])))
-    while manque > 0:
-        i = next((i for i in ordre if out[i] + 0.5 <= bars[i] + 1e-9), None)
-        if i is None:
-            break
-        out[i] += 0.5; manque -= 1; ordre.remove(i); ordre.append(i)
-    while manque < 0:
-        i = next((i for i in reversed(ordre) if out[i] >= 0.5), None)
-        if i is None:
-            break
-        out[i] -= 0.5; manque += 1
-    return out
-
-
 def bareme_colonnes(d):
     """Barème (au demi-point) des 3 grandes colonnes, ou None."""
     exos = d["exercices"]
@@ -875,6 +875,8 @@ def bareme_colonnes(d):
                 vu.add(c)
                 out[x["groupe"]] = out.get(x["groupe"], 0) + x["bareme"]
         return out
+    if parties_devoir(d):
+        return {nom: POINTS_PARTIE for nom, _, _ in parties_devoir(d)}
     gd = groupes_devoir(d, d.get("niveau"))
     if not gd:
         return None
@@ -896,6 +898,8 @@ def points_colonnes(d, notes):
         for x in exos:
             cs.setdefault(x["groupe"], set()).add(x.get("bulletin") or x.get("chapitre"))
         exacts = {g: sum(lignes[c] for c in v) for g, v in cs.items()}
+    elif parties_devoir(d):   # devoir du niveau 3 : les 4 parties sur 5
+        return points_parties(d, notes)
     else:
         nb = len(exos)
         exacts = {nom: sum(notes.get(i, 0) or 0 for i in ids) / nb for nom, ids, _ in groupes_devoir(d, d.get("niveau"))}
@@ -941,9 +945,8 @@ def valider():
         return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]),
                        moyenne=note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}) if fini else None)
     tout = {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}
-    pts = points_exercices(d, tout)
     return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes),
-                   points=pts, note20=round(sum(pts.values()), 1))
+                   points=points_parties(d, tout), note20=note_eval(d, tout))
 
 
 # ------------------------------------------------------------------ exercices d'entraînement (non notés)
@@ -2053,7 +2056,7 @@ def apercu(devoir_id):
     r, d = charger_devoir(devoir_id)
     if not r or not peut_voir(r["classe_id"]):
         abort(404)
-    return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True, bareme={} if d.get("examen") else bareme_exercices(d), points={},
+    return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True, parties=parties_devoir(d) or [], points={},
                            corriges={e["id"]: e.get("corrige", "") for e in d["exercices"]})
 
 
