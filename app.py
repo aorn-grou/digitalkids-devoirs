@@ -1513,6 +1513,65 @@ def eleves():
     return render_template("eleves.html", eleves=liste, par_cours=par_cours, a_placer=a_placer, tous_cours=tous, noms=nom_classes())
 
 
+@app.route("/animateur/niveaux", methods=["GET", "POST"])
+@animateur_requis
+def niveaux():
+    """Monter de niveau : les élèves rangés par niveau, avec toutes leurs notes, et un bouton par élève."""
+    if request.method == "POST":
+        e = db().execute("SELECT * FROM eleves WHERE id=?", (request.form.get("eleve", ""),)).fetchone()
+        sens = 1 if request.form.get("action") == "monter" else -1
+        if e and peut_voir(e["classe_id"]) and 1 <= e["niveau"] + sens <= 4:
+            db().execute("UPDATE eleves SET niveau=? WHERE id=?", (e["niveau"] + sens, e["id"]))
+            db().commit()
+            qui = "l'administrateur" if est_admin() else (prof_courant() or {"nom": "le prof"})["nom"]
+            noter(e["id"], "niveau", f"{'monte' if sens > 0 else 'redescend'} au niveau {e['niveau'] + sens} (par {qui})")
+            flash(f"{'⬆️' if sens > 0 else '⬇️'} {e['prenom']} est maintenant au niveau {e['niveau'] + sens}."
+                  + (f" Il/elle voit les devoirs et les séances du niveau {e['niveau'] + sens}." if sens > 0 else ""))
+        return redirect(url_for("niveaux", niveau=request.form.get("retour", "1"), **args_classe()))
+    n = request.args.get("niveau", "1")
+    niveau = int(n) if n in ("1", "2", "3", "4") else 1
+    tous = [e for e in db().execute("SELECT * FROM eleves ORDER BY lower(prenom)") if visible(e["classe_id"])]
+    compte = {k: sum(1 for e in tous if e["niveau"] == k) for k in (1, 2, 3, 4)}
+    liste = [e for e in tous if e["niveau"] == niveau]
+    # tous les devoirs (une seule fois) et toutes les réponses de ces élèves
+    devs = {r["id"]: (r, json.loads(r["contenu"])) for r in db().execute("SELECT * FROM devoirs")}
+    reps = {}
+    ids = [e["id"] for e in liste]
+    for k in range(0, len(ids), 500):
+        part = ids[k:k + 500]
+        for x in db().execute(f"SELECT eleve_id, devoir_id, ex_id, note, date FROM reponses WHERE eleve_id IN ({','.join('?' * len(part))})", part):
+            reps.setdefault(x["eleve_id"], {}).setdefault(x["devoir_id"], []).append(x)
+    crs = {c["id"]: c for c in tous_creneaux()}
+    lignes = []
+    for e in liste:
+        mes = reps.get(e["id"], {})
+        fini_dev, evals, derniere = [], [], None
+        for did, xs in mes.items():
+            if did not in devs:
+                continue
+            r, d = devs[did]
+            derniere = max([derniere or ""] + [x["date"] for x in xs])
+            if len(xs) < len(d["exercices"]):
+                continue
+            note = note_eval(d, {x["ex_id"]: x["note"] for x in xs})
+            (evals if d.get("examen") else fini_dev).append({"niveau": r["niveau"], "note": note, "titre": r["titre"]})
+        a_faire = [r for r in devoirs_de(e) if not json.loads(r["contenu"]).get("examen")]
+        faits_niv = sum(1 for r in a_faire if r["id"] in mes and len(mes[r["id"]]) >= len(devs[r["id"]][1]["exercices"]))
+        moy = round(sum(x["note"] for x in fini_dev) / len(fini_dev), 1) if fini_dev else None
+        evals.sort(key=lambda x: x["niveau"])
+        lignes.append({"e": e, "cr": crs.get(e["creneau_id"]), "faits": len(fini_dev), "faits_niv": faits_niv, "a_faire": len(a_faire),
+                       "moy": moy, "evals": evals, "derniere": derniere})
+    # un tableau par cours (mercredi, samedi, cours particulier…), la meilleure moyenne en premier
+    groupes = {}
+    for l in lignes:
+        cr = l["cr"]
+        cle = (9, 0, "Sans cours") if not cr else ((8, cr["jour"], "Cours particulier · " + cr["horaire"]) if cr.get("particulier") else (cr["jour"], 0, cr["horaire"]))
+        groupes.setdefault(cle, []).append(l)
+    groupes = [{"nom": k[2], "lignes": sorted(v, key=lambda l: (-(l["moy"] if l["moy"] is not None else -1), l["e"]["prenom"].lower()))}
+               for k, v in sorted(groupes.items(), key=lambda kv: kv[0])]
+    return render_template("niveaux.html", niveau=niveau, compte=compte, groupes=groupes, nb=len(liste), noms=nom_classes())
+
+
 def valider_demande(d, cr, niveau, qui):
     """Inscrit l'élève de la demande (ou le relie à un élève déjà écrit par l'administrateur avec le même nom)."""
     eid, nouveau = ajouter_eleve(d["nom"], niveau, cr, d["classe_id"])

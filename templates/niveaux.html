@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titre %}Monter de niveau · Digital Kids{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">⬆️ Monter de niveau</h1>
+<p class="sous">Choisis un niveau : tous ses élèves apparaissent avec leurs notes. Clique sur <b>⬆️ Monter</b> à côté d'un élève pour le faire passer au niveau suivant.</p>
+<div class="bascule niveaux-cours" style="margin-top:10px">
+  {% for k in (1, 2, 3, 4) %}<a href="{{ url_for('niveaux', niveau=k, **({'classe': request.args.classe} if request.args.classe else {})) }}" class="{{ 'on' if niveau == k }}">Élèves niveau {{ k }} <span class="nb-niv">{{ compte[k] }}</span></a>{% endfor %}
+</div>
+{% if nb == 0 %}<div class="carte" style="margin-top:16px"><p style="margin:0">Pas encore d'élève au niveau {{ niveau }}.</p></div>{% endif %}
+{% for g in groupes %}
+<h3 class="grp-titre">📅 {{ g.nom }} · {{ g.lignes|length }} élève(s)</h3>
+<div class="defile"><table class="tableau-notes res-table tab-niveaux">
+  <thead><tr><th class="res-nom">Élève</th><th>Devoirs du niveau {{ niveau }}</th><th>Devoirs finis<br><small>(tous niveaux)</small></th><th class="res-tot">Moyenne des devoirs</th><th>Évaluations</th><th>Dernière activité</th><th>Niveau</th></tr></thead>
+  <tbody>{% for l in g.lignes %}{% set m = l.moy %}<tr>
+    <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a>{% if role == 'admin' and l.e.classe_id in noms %}<br><small class="aide">{{ noms[l.e.classe_id].classe }}</small>{% endif %}</td>
+    <td><b>{{ l.faits_niv }}</b> / {{ l.a_faire }}</td>
+    <td>{{ l.faits }}</td>
+    <td class="res-tot t20 {{ '' if m is none else ('ok' if m >= 14 else ('moy' if m >= 10 else 'ko')) }}">{% if m is none %}–{% else %}<b>{{ m|string|replace('.0','')|replace('.',',') }}</b><small> / 20</small>{% endif %}</td>
+    <td>{% for x in l.evals %}<span class="chip {{ 'vert' if x.note >= 14 else ('orange' if x.note >= 10 else '') }}">N{{ x.niveau }} : {{ x.note|string|replace('.0','')|replace('.',',') }}/20</span> {% else %}–{% endfor %}</td>
+    <td class="aide">{% if l.derniere %}{{ l.derniere[8:10] }}/{{ l.derniere[5:7] }}/{{ l.derniere[0:4] }}{% else %}–{% endif %}</td>
+    <td class="niv-actions">
+      <span class="chip">Niveau {{ l.e.niveau }}</span>
+      {% if l.e.niveau < 4 %}<form method="post" class="f-niv"><input type="hidden" name="eleve" value="{{ l.e.id }}"><input type="hidden" name="action" value="monter"><input type="hidden" name="retour" value="{{ niveau }}">{% if request.args.classe %}<input type="hidden" name="classe_filtre" value="{{ request.args.classe }}">{% endif %}
+        <button class="btn petit vert b-niv" type="submit" data-texte="⬆️ Monter au niveau {{ l.e.niveau + 1 }}">⬆️ Monter au niveau {{ l.e.niveau + 1 }}</button></form>{% endif %}
+      {% if l.e.niveau > 1 %}<form method="post" class="f-niv"><input type="hidden" name="eleve" value="{{ l.e.id }}"><input type="hidden" name="action" value="descendre"><input type="hidden" name="retour" value="{{ niveau }}">{% if request.args.classe %}<input type="hidden" name="classe_filtre" value="{{ request.args.classe }}">{% endif %}
+        <button class="btn petit gris b-niv" type="submit" title="En cas d'erreur" data-texte="⬇️">⬇️</button></form>{% endif %}
+    </td></tr>{% endfor %}</tbody>
+</table></div>
+{% endfor %}
+<p class="aide" style="margin-top:14px">Il faut cliquer <b>deux fois</b> sur le bouton (pour éviter les erreurs). ⬇️ = redescendre d'un niveau, en cas d'erreur. Chaque changement est écrit dans <b>Activité en ligne</b>.</p>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll(".b-niv").forEach(b => b.addEventListener("click", ev => {
+  if (b.dataset.ok === "1") return;
+  ev.preventDefault(); b.dataset.ok = "1"; b.textContent = "Sûr ? Clique encore";
+  setTimeout(() => { b.dataset.ok = ""; b.textContent = b.dataset.texte; }, 4000);
+}));
+</script>
+{% endblock %}

@@ -34,7 +34,7 @@
 {% for l in lignes %}
   <div class="evt evt-{{ l.type }}">
     <span class="h">{{ l.date[11:19] }}</span>
-    <span class="ic">{{ {'connexion':'🔑','inscription':'✨','debut':'▶️','exercice':'✏️','fini':'🏁','autre_compte':'⚠️'}.get(l.type, '•') }}</span>
+    <span class="ic">{{ {'connexion':'🔑','inscription':'✨','debut':'▶️','exercice':'✏️','fini':'🏁','autre_compte':'⚠️','niveau':'⬆️'}.get(l.type, '•') }}</span>
     <span><b>{{ l.prenom or 'Élève supprimé' }}</b>{% if role == 'admin' and l.classe_id in noms %} <span class="chip gris">{{ noms[l.classe_id].classe }}</span>{% endif %}
       {% if l.type == 'connexion' %}s'est connecté(e) · niveau {{ l.niveau }} · code {{ l.code }}
       {% elif l.type == 'inscription' %}a créé son compte · {{ l.detail }} · code {{ l.code }}

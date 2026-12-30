@@ -624,6 +624,18 @@ ok([len(i) for _, i, _ in A.groupes_devoir(dn3)] == [2, 2, 1, 1] and A.points_pa
 ap3 = c.get("/animateur/apercu/n3-devoir-1").get_data(as_text=True)
 ok(ap3.count('class="partie-tete"') == 4 and ap3.count('class="pts-ex"') == 6, "niveau 3 : 4 parties sur 5 et la note de chaque exercice")
 ok(A.groupes_devoir(json.load(open(os.path.join(RACINE, "devoirs", "n1-devoir-1.json"), encoding="utf-8")))[0][0] == "⌨️ Clavier et écriture", "niveau 1 : les 3 colonnes ne changent pas")
+hn = c.get("/animateur/niveaux?niveau=1").get_data(as_text=True)
+ok("Monter de niveau" in hn and "Élèves niveau 3" in hn and "Moyenne des devoirs" in hn and "Monter au niveau 2" in hn, "page Monter de niveau : boutons de niveau, notes et bouton par élève")
+_cn = _sq.connect(A.BASE); _cn.row_factory = _sq.Row
+_e1 = _cn.execute("SELECT * FROM eleves WHERE niveau=1 LIMIT 1").fetchone()
+c.post("/animateur/niveaux", data={"eleve": str(_e1["id"]), "action": "monter", "retour": "1"})
+ok(_cn.execute("SELECT niveau FROM eleves WHERE id=?", (_e1["id"],)).fetchone()[0] == 2 and _cn.execute("SELECT COUNT(*) FROM journal WHERE eleve_id=? AND type='niveau'", (_e1["id"],)).fetchone()[0] == 1, "un clic : l'élève monte au niveau 2 (et c'est noté dans l'activité)")
+c.post("/animateur/niveaux", data={"eleve": str(_e1["id"]), "action": "descendre", "retour": "2"})
+ok(_cn.execute("SELECT niveau FROM eleves WHERE id=?", (_e1["id"],)).fetchone()[0] == 1, "⬇️ : on peut le redescendre en cas d'erreur")
+_pb_e = _cn.execute("SELECT * FROM eleves WHERE classe_id IS NOT NULL AND classe_id != ? LIMIT 1", (ia,)).fetchone()
+if _pb_e:
+    _av = _pb_e["niveau"]; pa.post("/animateur/niveaux", data={"eleve": str(_pb_e["id"]), "action": "monter"})
+    ok(_cn.execute("SELECT niveau FROM eleves WHERE id=?", (_pb_e["id"],)).fetchone()[0] == _av, "un prof ne peut pas changer le niveau d'un élève d'une autre classe")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

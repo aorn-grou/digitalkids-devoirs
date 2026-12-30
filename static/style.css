@@ -993,3 +993,7 @@ input.sc-val{min-width:0}
 .pour-qui .btn-lien{margin-left:auto}
 .pour-qui .btn-lien{color:var(--nuit,#0b1f4d);border-color:#9DB3E6;background:#fff}
 .pour-qui .btn-lien:hover{color:var(--nuit,#0b1f4d);background:#DCE6FF}
+.nb-niv{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:rgba(11,31,77,.1);font-size:13px}
+.tab-niveaux td{vertical-align:middle}
+.niv-actions{white-space:nowrap}
+.niv-actions .f-niv{display:inline-block;margin:2px 0 2px 6px}
