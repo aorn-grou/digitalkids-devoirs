@@ -7,7 +7,7 @@
   <input type="search" id="nq" placeholder="Rechercher un élève…" aria-label="Rechercher un élève" style="min-width:240px">
   <button class="btn petit gris" onclick="window.print()">Imprimer</button>
 </div>
-<p class="sous">Pour chaque devoir : le nom et prénom de l'élève, sa note sur 20, le jour et l'heure où il l'a fini.</p>
+<p class="sous">Pour chaque devoir : les élèves classés de la meilleure note à la plus petite, avec le jour et l'heure où ils ont fini.</p>
 {% for b in blocs %}
 <div class="carte bloc-notes" style="margin-top:14px">
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
@@ -19,9 +19,9 @@
   </div>
   {% if b.lignes %}
   <div class="defile" style="margin-top:10px"><table class="tableau-notes res-table">
-    <thead><tr><th>N°</th><th class="res-nom">Nom et prénom</th><th>Cours</th><th>Exercices</th><th class="res-tot">Note /20</th><th>Jour</th><th>Heure de fin</th></tr></thead>
+    <thead><tr><th>Rang</th><th class="res-nom">Nom et prénom</th><th>Cours</th><th>Exercices</th><th class="res-tot">Note /20</th><th>Jour</th><th>Heure de fin</th></tr></thead>
     <tbody>{% for l in b.lignes %}{% set n = l.sur20 %}<tr data-nom="{{ l.e.prenom|lower }}">
-      <td>{{ loop.index }}</td>
+      <td>{% set rg = l.rang %}<span class="rang r{{ rg if rg <= 3 else 'x' }}" style="float:none">{{ ['🥇','🥈','🥉'][rg-1] if rg <= 3 else rg }}</span></td>
       <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a></td>
       <td class="aide">{{ l.cr.horaire if l.cr else '—' }}</td>
       <td>{{ l.faits }}/{{ l.total }}{% if l.fini %} ✅{% endif %}</td>

@@ -151,11 +151,37 @@ def dessin(ex):
     return f'<div class="dess">{ex["dessin"]}</div>' if ex.get("dessin") else ""
 
 
+BAREME = {}   # points de chaque exercice d'un devoir à la maison (rempli par construire)
+
+
+def bareme_exercices(d):
+    """Comme le logiciel : chaque exercice vaut 20 / nombre d'exercices, au demi-point, le tout fait 20."""
+    exos = d["exercices"]
+    if d.get("examen") or not exos:
+        return {}
+    part = 20 / len(exos)
+    out = {x["id"]: int(part * 2 + 1e-9) / 2 for x in exos}
+    manque = int(round((20 - sum(out.values())) * 2))
+    for x in exos:
+        if manque <= 0:
+            break
+        if part - out[x["id"]] > 1e-9:
+            out[x["id"]] += 0.5; manque -= 1
+    return out
+
+
+def case_note(ex):
+    b = BAREME.get(ex["id"])
+    if not b:
+        return ""
+    return f'<span class="case-note"><i></i>/ {str(b).replace(".0", "").replace(".", ",")}</span>'
+
+
 def bloc_ex(ex, num):
     tag = '<span class="tag">3 façons</span>' if ex["type"] in ECRAN else '<span class="tag plein">Tout le monde</span>'
-    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}'
+    return (f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span><span class="droite-h3">{tag}{case_note(ex)}</span></h3>{chap(ex)}{dessin(ex)}'
             f'<p class="consigne">{consigne_papier(ex)}</p>{papier(ex, num)}</div>') if ex["type"] not in ECRAN else (
-            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span>{tag}</h3>{chap(ex)}{dessin(ex)}'
+            f'<div class="ex"><h3><span>Exercice {num} : {esc(ex["titre"])}</span><span class="droite-h3">{tag}{case_note(ex)}</span></h3>{chap(ex)}{dessin(ex)}'
             + (f'<p class="consigne">{consigne_papier(ex)}</p>' if ex["type"] == "python" else "") + f'{papier(ex, num)}</div>')
 
 
@@ -175,7 +201,7 @@ def tableau_parents(d):
 
 
 def page_gauche(d, k, total, lecons_html, premiere, derniere=False):
-    ident = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
+    ident = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
              '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon à gauche, puis fais les exercices à droite. '
              'Les exercices « <b>2 façons</b> » se font <b>sur le site Digital Kids</b> (ordinateur ou tablette) ou <b>sans écran</b>, sur la feuille. '
              'Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
@@ -196,17 +222,18 @@ def construire(d, paquets, essai=False):
     """Une feuille A4 paysage = 2 colonnes : on écrit les petites leçons puis les exercices, et le texte
     continue de la colonne de gauche à celle de droite (comme un journal)."""
     total = len(paquets)
+    BAREME.clear(); BAREME.update(bareme_exercices(d))
     feuilles = []
     titre1 = esc(d["titre"].split(" · ")[0]); titre2 = esc(" · ".join(d["titre"].split(" · ")[1:]))
     for k, (debut, fin) in enumerate(paquets, 1):
         exs = d["exercices"][debut:fin]
         premiere = debut == 0 if essai else k == 1
         derniere = fin == len(d["exercices"]) if essai else k == total
-        intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
+        intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
                  '<div class="cadre"><h3>Comment faire ton évaluation ?</h3><p>Lis le petit indice 💡, réfléchis, puis fais l\'exercice. '
                  'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
                  'Pas d\'écran ? Tout se fait sur la feuille. Montre tout ce que tu as appris !</p></div>') if premiere and d.get("examen") else (
-                 '<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span></div>'
+                 '<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
                  '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon, puis fais l\'exercice. '
                  'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
                  'Pas d\'écran ? Tout se fait sur la feuille. Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
@@ -224,6 +251,12 @@ def construire(d, paquets, essai=False):
 
 CSS_FLUX = """
 .dess { float: right; width: 44mm; margin: 0 0 1mm 2mm; border: 1px solid #000; border-radius: 6px; padding: 1mm; background: #fff; } .dess svg { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.15); } .ex::after { content: ""; display: block; clear: both; }
+.droite-h3 { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+.case-note { border: 1.5px solid #000; border-radius: 5px; padding: 0 4px; font-size: 9pt; font-weight: bold; white-space: nowrap; display: inline-flex; align-items: flex-end; gap: 2px; height: 6mm; }
+.case-note i { display: inline-block; width: 8mm; }
+.case-total { border: 2px solid #000; border-radius: 6px; padding: 1mm 3mm; font-size: 10pt; white-space: nowrap; display: inline-flex; align-items: flex-end; gap: 3px; }
+.case-total i { display: inline-block; width: 12mm; border-bottom: 1px dotted #000; }
+.ident { align-items: flex-end; }
 .chap { font-size: 8pt; font-weight: bold; border: 1px solid #000; border-radius: 8px; display: inline-block; padding: 0 6px; margin: 1px 0 2px; }
 .feuille { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 18mm; padding: 8mm 10mm 7mm; position: relative; }
 .feuille::after { content: ""; position: absolute; left: 50%; top: 6mm; bottom: 6mm; border-left: 1px dashed #888; }

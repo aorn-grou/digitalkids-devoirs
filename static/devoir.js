@@ -903,8 +903,23 @@
       res.hidden = false;
     }
   });
+  const virgule = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+  const majPoints = (pts) => {
+    let somme = 0;
+    Object.entries(pts || {}).forEach(([id, v]) => {
+      somme += v;
+      const b = document.getElementById("pts-" + id);
+      if (!b) return;
+      const bar = parseFloat(b.dataset.bar);
+      b.firstChild.textContent = virgule(v);
+      b.classList.toggle("plein", v >= bar);
+      b.classList.toggle("bas", v < bar / 2);
+      b.classList.add("fait");
+    });
+    return Math.round(somme * 10) / 10;
+  };
   const notes = Object.values(FAITS).map((x) => x.note);
-  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : notes.length ? Math.round(10 * notes.reduce((a, b) => a + b, 0) / notes.length) / 10 : null);
+  majSuivi(notes.length, D.exercices.length, D.examen ? window.NOTE_FINALE : majPoints(window.POINTS));
   document.querySelectorAll(".py-essai").forEach((z) => T.python(z, { data: { depart: z.dataset.code || "", lignes: Number(z.dataset.lignes || 4), placeholder: "\u270F\uFE0F Recopie ici le code de la question, puis clique sur \u25B6 Ex\xE9cuter pour voir si tu avais raison." } }));
   if (window.MODE_EXERCICE) {
     const M = window.MODE_EXERCICE, reussis = /* @__PURE__ */ new Set(), total = D.exercices.length;
@@ -978,7 +993,7 @@
       const j = await r.json();
       if (!r.ok) throw new Error(j.erreur || "Erreur");
       montrerResultat(id, j.note, j.corrige);
-      majSuivi(j.faits, j.total, j.moyenne);
+      majSuivi(j.faits, j.total, D.examen ? j.moyenne : majPoints(j.points));
     } catch (e) {
       bt.disabled = false;
       bt.dataset.confirme = "";

@@ -25,11 +25,11 @@
   {% if participants %}
   {% if chap_info %}
   {% for grp in groupes_part %}{% set participants = grp.parts %}{% set moy_gen = grp.moy_gen %}{% set moy_ex = grp.moy_ex %}<h3 class="grp-titre" data-nom="">📅 {{ grp.nom }} · {{ grp.parts|length }} élève(s)</h3><div class="defile" style="margin-top:12px"><table class="tableau-notes res-table">
-    <thead><tr><th class="res-nom">Élève</th><th>Faits</th>
+    <thead><tr><th class="res-nom">Rang · Élève</th><th>Faits</th>
       {% for g in chap_info %}<th class="th-lecon-seule" title="Exercices {{ g.nums|join(', ') }} : {{ g.titres|join(' · ') }}">{% if g.dom %}<span class="dom">{{ g.dom }}</span>{% endif %}<span class="lc">{{ g.quoi }}</span><small class="res-ex">{{ g.lecons|join(' + ') }}{% if not g.lignes %} · ex. {{ g.nums|join(', ') }}{% endif %}</small>{% if g.bar %}<span class="bareme">sur {{ g.bar }} pts</span>{% endif %}</th>{% endfor %}
       <th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
-      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
+      <td class="res-nom">{% set rg = p.rang %}<span class="rang r{{ rg if rg <= 3 else 'x' }}">{{ ['🥇','🥈','🥉'][rg-1] if rg <= 3 else rg }}</span><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
       <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
       {% for g in chap_info %}{% set n = p.chap[g.c] %}<td class="res-n {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}">{% if g.bar %}<b>{{ p.pts[g.c]|string|replace('.0','') }}</b><small> / {{ g.bar }}</small>{% else %}{{ n|string|replace('.0','') }}{% endif %}</td>{% endfor %}
       {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
@@ -42,10 +42,10 @@
   <details class="detail-ex no-print" style="margin-top:14px" data-note="le Total /20 est calculé avec les lignes du bulletin"><summary><b>Voir le détail exercice par exercice</b></summary>
   {% for grp in groupes_part %}{% set participants = grp.parts %}{% set moy_gen = grp.moy_gen %}{% set moy_ex = grp.moy_ex %}<h3 class="grp-titre" data-nom="">📅 {{ grp.nom }} · {{ grp.parts|length }} élève(s)</h3><div class="defile" style="margin-top:12px"><table class="tableau-notes res-table">
     <thead>{% if chapitres %}<tr class="ligne-lecons"><th class="res-nom"></th><th></th><th></th>{% for g in groupes_lecon %}<th colspan="{{ g.n }}" class="th-lecon">{{ g.c or '—' }}</th>{% endfor %}<th></th><th></th></tr>{% endif %}
-    <tr><th class="res-nom">Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
+    <tr><th class="res-nom">Rang · Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
       {% for x in exos %}<th title="{{ x.titre }}{% if x.chapitre %} — {{ x.chapitre }}{% endif %}">{{ loop.index }}<br><small class="res-ex">{{ x.titre }}</small></th>{% endfor %}<th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
-      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
+      <td class="res-nom">{% set rg = p.rang %}<span class="rang r{{ rg if rg <= 3 else 'x' }}">{{ ['🥇','🥈','🥉'][rg-1] if rg <= 3 else rg }}</span><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
       {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
       <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
       {% for x in exos %}{% set n = p.notes.get(x.id) %}<td class="res-n {{ 'res-vide' if n is none else ('ok' if n >= 14 else ('moy' if n >= 10 else 'ko')) }}">{{ n|string|replace('.0','') if n is not none else '·' }}</td>{% endfor %}
@@ -60,10 +60,10 @@
   {% else %}
   {% for grp in groupes_part %}{% set participants = grp.parts %}{% set moy_gen = grp.moy_gen %}{% set moy_ex = grp.moy_ex %}<h3 class="grp-titre" data-nom="">📅 {{ grp.nom }} · {{ grp.parts|length }} élève(s)</h3><div class="defile" style="margin-top:12px"><table class="tableau-notes res-table">
     <thead>{% if chapitres %}<tr class="ligne-lecons"><th class="res-nom"></th><th></th><th></th>{% for g in groupes_lecon %}<th colspan="{{ g.n }}" class="th-lecon">{{ g.c or '—' }}</th>{% endfor %}<th></th><th></th></tr>{% endif %}
-    <tr><th class="res-nom">Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
+    <tr><th class="res-nom">Rang · Élève</th><th class="res-tot">Total /20</th><th>Faits</th>
       {% for x in exos %}<th title="{{ x.titre }}{% if x.chapitre %} — {{ x.chapitre }}{% endif %}">{{ loop.index }}<br><small class="res-ex">{{ x.titre }}</small></th>{% endfor %}<th class="res-tot">Total /20</th><th>Dernière activité</th></tr></thead>
     <tbody>{% for p in participants %}<tr data-nom="{{ p.e.prenom|lower }}">
-      <td class="res-nom"><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
+      <td class="res-nom">{% set rg = p.rang %}<span class="rang r{{ rg if rg <= 3 else 'x' }}">{{ ['🥇','🥈','🥉'][rg-1] if rg <= 3 else rg }}</span><a href="{{ url_for('eleve_detail', eid=p.e.id) }}"><b>{{ p.e.prenom }}</b></a><br><small class="aide">{{ p.cr.horaire if p.cr else 'sans cours' }}</small></td>
       {% set n20 = p.sur20 %}<td class="res-tot t20 {{ 'ok' if n20 >= 14 else ('moy' if n20 >= 10 else 'ko') }}"><b>{{ n20|string|replace('.0','') }}</b><small> / 20</small></td>
       <td>{{ p.faits }}/{{ exos|length }}{% if p.faits == exos|length %} ✅{% endif %}</td>
       {% for x in exos %}{% set n = p.notes.get(x.id) %}<td class="res-n {{ 'res-vide' if n is none else ('ok' if n >= 14 else ('moy' if n >= 10 else 'ko')) }}">{{ n|string|replace('.0','') if n is not none else '·' }}</td>{% endfor %}
@@ -77,8 +77,8 @@
   {% if chapitres %}
   <h2 style="color:var(--nuit);margin-top:22px">📘 Notes par chapitre (pour le bulletin)</h2>
   {% for grp in groupes_part %}{% set participants = grp.parts %}{% set moy_gen = grp.moy_gen %}{% set moy_ex = grp.moy_ex %}<h3 class="grp-titre" data-nom="">📅 {{ grp.nom }} · {{ grp.parts|length }} élève(s)</h3><div class="defile"><table class="tableau-notes res-table">
-    <thead><tr><th class="res-nom">Élève</th>{% for c in chapitres %}<th title="{{ c }}"><small>{{ c }}</small></th>{% endfor %}<th class="res-tot">Total /20</th></tr></thead>
-    <tbody>{% for p in participants %}<tr><td class="res-nom"><b>{{ p.e.prenom }}</b></td>
+    <thead><tr><th class="res-nom">Rang · Élève</th>{% for c in chapitres %}<th title="{{ c }}"><small>{{ c }}</small></th>{% endfor %}<th class="res-tot">Total /20</th></tr></thead>
+    <tbody>{% for p in participants %}<tr><td class="res-nom">{% set rg = p.rang %}<span class="rang r{{ rg if rg <= 3 else 'x' }}">{{ ['🥇','🥈','🥉'][rg-1] if rg <= 3 else rg }}</span><b>{{ p.e.prenom }}</b></td>
       {% for c in chapitres %}{% set n = p.chap[c] %}<td class="res-n {{ 'ok' if n >= 14 else ('moy' if n >= 10 else 'ko') }}">{{ n|string|replace('.0','') }}</td>{% endfor %}
       <td class="res-tot t20"><b>{{ p.sur20|string|replace('.0','') }}</b><small> / 20</small></td></tr>{% endfor %}</tbody>
   </table></div>{% endfor %}

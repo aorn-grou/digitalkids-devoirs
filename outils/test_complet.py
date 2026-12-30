@@ -62,6 +62,9 @@ def faire(prenom, niveau, bonnes=True):
     j2 = cl.post("/api/valider", json={"devoir": d["id"], "ex": d["exercices"][0]["id"], "reponse": None}).get_json()
     ok(j2["note"] == (20.0 if bonnes else 0.0), "une 2e validation ne change pas la note")
     ok(j["moyenne"] == (20.0 if bonnes else 0.0) and j["faits"] == len(d["exercices"]), f"moyenne finale {j['moyenne']}/20")
+    ok(j["note20"] == (20.0 if bonnes else 0.0) and len(j["points"]) == len(d["exercices"]), f"la somme des points de chaque exercice = {j['note20']}/20")
+    page = cl.get(f"/devoir/n{niveau}-devoir-1").get_data(as_text=True)
+    ok('class="pts-ex"' in page and "Ma note" in page and "window.POINTS" in page, "les points de chaque exercice s'affichent en haut à droite")
 
 faire("Rivo", 1, True)
 faire("Fanja", 2, True)
@@ -583,6 +586,8 @@ ht = c.get("/animateur/tous-les-devoirs?niveau=1").get_data(as_text=True)
 ok("Tous les devoirs" in ht and "Niveau 4" in ht and "Déjà fait" in ht, "Tous les devoirs : niveaux, déjà faits et pas encore faits")
 ht3 = c.get("/animateur/tous-les-devoirs?niveau=3").get_data(as_text=True)
 ok(ht3.count("biblio-carte ") == 4 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3, "Tous les devoirs : les 4 devoirs du niveau 3")
+dn3 = json.load(open(os.path.join(RACINE, "devoirs", "n3-devoir-1.json"), encoding="utf-8"))
+ok(sum(A.bareme_exercices(dn3).values()) == 20 and A.points_exercices(dn3, {"e1": 20, "e2": 10}) == {"e1": 3.5, "e2": 1.5}, "barème et points par exercice (le total fait 20)")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

@@ -972,3 +972,12 @@ input.sc-val{min-width:0}
 .biblio-num{min-width:46px;height:46px;border-radius:14px;background:var(--nuit,#0b1f4d);color:#fff;font:800 20px/46px var(--titre,inherit);text-align:center}
 .biblio-carte.avenir .biblio-num{background:#f59e0b}
 .biblio-boutons{display:flex;gap:8px;flex-wrap:wrap}
+.exo-tete{position:relative}
+.pts-ex{margin-left:auto;align-self:flex-start;background:#F1F5FF;border:2px solid #C7D5F5;color:var(--nuit,#0b1f4d);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.pts-ex b{font-size:20px}
+.pts-ex.fait{background:#FFF7E6;border-color:#FBC97A;color:#92400E}
+.pts-ex.fait.plein{background:#E8FBEF;border-color:#86E0A8;color:#15803D}
+.pts-ex.fait.bas{background:#FFF1F1;border-color:#F8B4B4;color:#B91C1C}
+.suivi-note b{font-size:20px}
+.rang{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;margin-right:8px;border-radius:50%;background:#EEF2FF;color:var(--nuit,#0b1f4d);font-weight:900;font-size:15px;vertical-align:middle;float:left}
+.rang.r1,.rang.r2,.rang.r3{background:none;font-size:24px}

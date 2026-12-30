@@ -748,7 +748,8 @@ def devoir(devoir_id):
     note_finale = None
     if d.get("examen") and len(faits) == len(d["exercices"]):
         note_finale = note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id))})
-    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale)
+    bareme, points = ({}, {}) if d.get("examen") else (bareme_exercices(d), points_exercices(d, {k: v["note"] for k, v in faits.items()}))
+    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale, bareme=bareme, points=points)
 
 
 # devoirs à la maison : 3 grandes colonnes (mêmes exercices dans tous les devoirs d'un niveau).
@@ -790,6 +791,8 @@ def note_eval(d, notes):
         for x in exos:
             groupes.setdefault(cle(x), []).append(notes.get(x["id"], 0) or 0)
         return round(sum(sum(v) / len(v) for v in groupes.values()) / len(groupes), 1)
+    if not d.get("examen"):   # devoir à la maison : arrondi au demi-point, comme les devoirs à 3 colonnes
+        return demi(sum(v or 0 for v in notes.values()) / len(exos))
     return round(sum(v or 0 for v in notes.values()) / len(exos), 1)
 
 
@@ -822,6 +825,40 @@ def repartir(exacts, bars, total):
         if out[c] + 0.5 <= bars[c] + 1e-9:
             out[c] += 0.5
             manque -= 1
+    return out
+
+
+def bareme_exercices(d):
+    """Devoir à la maison : combien de points vaut chaque exercice (au demi-point, le tout fait 20)."""
+    exos = d["exercices"]
+    if not exos:
+        return {}
+    return repartir({x["id"]: 20 / len(exos) for x in exos}, {x["id"]: 20 for x in exos}, 20)
+
+
+def points_exercices(d, notes):
+    """Devoir à la maison : les points gagnés à chaque exercice validé, au demi-point.
+    Leur somme = la note du devoir /20 (le calcul de la note ne change pas : on la partage entre les exercices)."""
+    bars, nb = bareme_exercices(d), len(d["exercices"])
+    faits = [i for i in bars if i in notes]
+    if not faits:
+        return {}
+    exacts = {i: (notes[i] or 0) / nb for i in faits}
+    total = note_eval(d, notes)
+    out = {i: min(bars[i], math.floor(v * 2 + 1e-9) / 2) for i, v in exacts.items()}
+    manque = int(round((total - sum(out.values())) * 2))
+    # les demi-points qui manquent : d'abord aux exercices les plus près du demi-point du dessus
+    ordre = sorted(faits, key=lambda i: (exacts[i] == 0, -(exacts[i] - out[i])))
+    while manque > 0:
+        i = next((i for i in ordre if out[i] + 0.5 <= bars[i] + 1e-9), None)
+        if i is None:
+            break
+        out[i] += 0.5; manque -= 1; ordre.remove(i); ordre.append(i)
+    while manque < 0:
+        i = next((i for i in reversed(ordre) if out[i] >= 0.5), None)
+        if i is None:
+            break
+        out[i] -= 0.5; manque += 1
     return out
 
 
@@ -903,7 +940,10 @@ def valider():
         fini = len(notes) == len(d["exercices"])
         return jsonify(note=None, corrige="", faits=len(notes), total=len(d["exercices"]),
                        moyenne=note_eval(d, {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}) if fini else None)
-    return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes))
+    tout = {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}
+    pts = points_exercices(d, tout)
+    return jsonify(note=note, corrige=ex.get("corrige", ""), faits=len(notes), total=len(d["exercices"]), moyenne=moyenne(notes),
+                   points=pts, note20=round(sum(pts.values()), 1))
 
 
 # ------------------------------------------------------------------ exercices d'entraînement (non notés)
@@ -1855,7 +1895,9 @@ def notes_des_devoirs():
             e = eleves[eid]
             lignes.append({"e": e, "cr": noms_cr.get(e["creneau_id"]), "faits": len(reps), "total": nb, "fini": len(reps) == nb,
                            "sur20": note_eval(d, {x["ex_id"]: x["note"] for x in reps}), "debut": dates[0], "fin": dates[-1]})
-        lignes.sort(key=lambda l: l["fin"], reverse=True)
+        lignes.sort(key=lambda l: (-(l["sur20"] or 0), -l["faits"], l["e"]["prenom"].lower()))   # classement par note
+        for k, l in enumerate(lignes):
+            l["rang"] = lignes[k - 1]["rang"] if k and l["sur20"] == lignes[k - 1]["sur20"] else k + 1
         blocs.append({"r": r, "lignes": lignes, "classe": nom_classes().get(r["classe_id"]), "nb": nb})
     return render_template("notes_des_devoirs.html", blocs=blocs)
 
@@ -1882,7 +1924,7 @@ def resultats_devoir(devoir_id):
                                  "total": round(sum(notes.values()), 1), "sur20": note_eval(d, notes)})
         elif meme_classe(e["classe_id"], r["classe_id"]) and e["niveau"] == r["niveau"]:
             absents.append({"e": e, "cr": noms_cr.get(e["creneau_id"])})
-    participants.sort(key=lambda p: (-p["faits"], -(p["moyenne"] or 0), p["e"]["prenom"].lower()))
+    participants.sort(key=lambda p: (-(p["sur20"] or 0), -p["faits"], p["e"]["prenom"].lower()))   # classement : la meilleure note en premier
     moy_ex = {x["id"]: moyenne([p["notes"][x["id"]] for p in participants if x["id"] in p["notes"]]) for x in exos}
     finis = sum(1 for p in participants if p["faits"] == len(exos))
     # bulletin : note /20 par chapitre (un exercice pas fait compte 0)
@@ -1972,6 +2014,9 @@ def resultats_devoir(devoir_id):
     def moy_grp(vals):
         vals = [v for v in vals if v is not None]
         return round(sum(vals) / len(vals), 1) if vals else None
+    for v in groupes_part.values():   # rang dans le groupe (même note = même rang)
+        for k, q in enumerate(v):
+            q["rang"] = v[k - 1]["rang"] if k and q["sur20"] == v[k - 1]["sur20"] else k + 1
     groupes_part = [{"nom": k[2], "parts": v,
                      "moy_pts": {g["c"]: moy_grp([q["pts"].get(g["c"]) for q in v]) for g in chap_info},
                      "moy_chap": {g["c"]: moy_grp([q["chap"].get(g["c"]) for q in v]) for g in chap_info},
@@ -2008,7 +2053,7 @@ def apercu(devoir_id):
     r, d = charger_devoir(devoir_id)
     if not r or not peut_voir(r["classe_id"]):
         abort(404)
-    return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True,
+    return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True, bareme={} if d.get("examen") else bareme_exercices(d), points={},
                            corriges={e["id"]: e.get("corrige", "") for e in d["exercices"]})
 
 

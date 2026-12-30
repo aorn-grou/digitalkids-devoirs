@@ -15,11 +15,11 @@
 <div class="suivi" id="suivi">
   <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices validés</b>
   <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>
-  {% if not devoir.examen %}<span>Moyenne : <b id="suivi-moy">–</b> /20</span>{% endif %}
+  {% if not devoir.examen %}<span class="suivi-note">Ma note : <b id="suivi-moy">0</b> / 20</span>{% endif %}
 </div>
 {% for e in devoir.exercices %}
 <section class="carte exo" id="exo-{{ e.id }}" data-id="{{ e.id }}">
-  <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2></div>
+  <div class="exo-tete"><span class="num">{{ loop.index }}</span><h2>{{ e.titre }}</h2>{% if bareme and bareme[e.id] %}<span class="pts-ex" id="pts-{{ e.id }}" data-bar="{{ bareme[e.id] }}"><b>…</b> / {{ bareme[e.id]|string|replace('.0','')|replace('.',',') }} pts</span>{% endif %}</div>
   {% if e.chapitre %}<div class="chapitre">📘 {{ e.chapitre }}</div>{% endif %}
   {% if devoir.examen %}{% if e.indice %}<div class="indice"><b>💡 Pour t'aider à réfléchir</b><span>{{ e.indice|safe }}</span></div>{% endif %}
   {% else %}<div class="lecon">{{ e.lecon|safe }}</div>{% endif %}
@@ -37,7 +37,7 @@
   {% if devoir.examen %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton évaluation ! 🎉</h2>
   <p style="font-size:24px;font-weight:900">Ta note : <span id="fin-moy">{{ (note_finale|string|replace('.', ',')) if note_finale is defined and note_finale is not none else '' }}</span> / 20</p>
   {% else %}<h2 style="font-size:30px;color:var(--nuit)">Bravo, tu as terminé ton devoir ! 🎉</h2>
-  <p style="font-size:20px;font-weight:800">Ta moyenne : <span id="fin-moy"></span> / 20</p>{% endif %}
+  <p style="font-size:24px;font-weight:900">Ta note : <span id="fin-moy"></span> / 20</p>{% endif %}
   {% if eleve %}<a class="btn bleu" href="{{ url_for('mes_devoirs') }}">Retour à mes devoirs</a>{% endif %}
 </div>
 {% endblock %}
@@ -45,11 +45,12 @@
 <script>
 window.DEVOIR = {{ devoir|tojson }};
 window.FAITS = {{ faits|tojson }};
+window.POINTS = {{ (points or {})|tojson }};
 window.NOTE_FINALE = {{ (note_finale if note_finale is defined else none)|tojson }};
 window.APERCU = {{ 'true' if apercu else 'false' }};
 window.CORRIGES = {{ (corriges or {})|tojson }};
 window.URL_VALIDER = "{{ url_for('valider') }}";
 </script>
 <script src="{{ url_for('static', filename='scratch.js') }}?v=3"></script>
-<script src="{{ url_for('static', filename='devoir.js') }}?v=13"></script>
+<script src="{{ url_for('static', filename='devoir.js') }}?v=14"></script>
 {% endblock %}
