@@ -1,5 +1,5 @@
 """Test de bout en bout : animateur, élèves, devoirs, notes. Lancer : python3 outils/test_complet.py"""
-import json, os, re, shutil, sys, tempfile
+import json, re, os, re, shutil, sys, tempfile
 os.environ["DK_SANS_CLASSES"] = "1"
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
@@ -636,6 +636,14 @@ _pb_e = _cn.execute("SELECT * FROM eleves WHERE classe_id IS NOT NULL AND classe
 if _pb_e:
     _av = _pb_e["niveau"]; pa.post("/animateur/niveaux", data={"eleve": str(_pb_e["id"]), "action": "monter"})
     ok(_cn.execute("SELECT niveau FROM eleves WHERE id=?", (_pb_e["id"],)).fetchone()[0] == _av, "un prof ne peut pas changer le niveau d'un élève d'une autre classe")
+_ev = _cn.execute("SELECT * FROM eleves WHERE niveau=1 AND classe_id IS NOT NULL LIMIT 1").fetchone()
+hv = c.get(f"/animateur/eleve/{_ev['id']}/voir").get_data(as_text=True)
+ok("VUE DE L'ÉLÈVE" in hv and f"Bonjour {_ev['prenom']}" in hv and f"/animateur/eleve/{_ev['id']}/voir/" in hv and "Retour à la fiche" in hv, "« Voir comme l'élève » : sa page Mes devoirs, en lecture seule")
+_did = re.search(r"/animateur/eleve/\d+/voir/([\w-]+)", hv).group(1)
+_nb = _cn.execute("SELECT COUNT(*) FROM reponses").fetchone()[0]
+hd = c.get(f"/animateur/eleve/{_ev['id']}/voir/{_did}").get_data(as_text=True)
+ok("window.DEVOIR" in hd and "window.APERCU = true" in hd and "Ce devoir est pour" in hd, "son devoir, comme il le voit (sans pouvoir valider)")
+ok(c.post("/api/valider", json={"devoir": _did, "ex": "e1", "reponse": None}).status_code in (302, 401, 403) and _cn.execute("SELECT COUNT(*) FROM reponses").fetchone()[0] == _nb, "rien n'est enregistré par le prof")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

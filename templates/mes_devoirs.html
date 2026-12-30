@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block titre %}Mes devoirs · Digital Kids{% endblock %}
-{% block qui %}<a class="btn-lien" href="{{ url_for('cours') }}">🎓 Mes séances de cours</a><a class="btn-lien" href="{{ url_for('exercices') }}">📚 Exercice</a><span>👋 {{ eleve.prenom }}</span><span class="pastille">Niveau {{ eleve.niveau }}</span><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>{% endblock %}
+{% block qui %}{% if vue_prof %}<span class="pastille">👀 VUE DE L'ÉLÈVE</span><a class="btn-lien" href="{{ url_for('eleve_detail', eid=eleve.id) }}">← Retour à la fiche</a>{% else %}<a class="btn-lien" href="{{ url_for('cours') }}">🎓 Mes séances de cours</a><a class="btn-lien" href="{{ url_for('exercices') }}">📚 Exercice</a><span>👋 {{ eleve.prenom }}</span><span class="pastille">Niveau {{ eleve.niveau }}</span><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>{% endif %}{% endblock %}
 {% block contenu %}
+{% if vue_prof %}<div class="flash">👀 Vous voyez la page de <b>{{ eleve.prenom }}</b> exactement comme il/elle la voit (niveau {{ eleve.niveau }}). Lecture seule : rien n'est enregistré.</div>{% endif %}
 <h1 class="titre-page">Bonjour {{ eleve.prenom }} !</h1>
 <p class="sous">Voici tes devoirs. Clique sur un devoir pour le faire.</p>
 <a class="hero-action exo-bouton" href="{{ url_for('cours') }}">
@@ -24,7 +25,7 @@
     <span class="btn petit bleu" style="align-self:flex-start">Jouer ➜</span>
   </a>
 {% for d in devoirs %}
-  <a class="carte devoir-carte" href="{{ url_for('devoir', devoir_id=d.id) }}">
+  <a class="carte devoir-carte" href="{{ url_for('voir_devoir_comme_eleve', eid=eleve.id, devoir_id=d.id) if vue_prof else url_for('devoir', devoir_id=d.id) }}">
     <span class="pastille" style="align-self:flex-start">{% if d.examen %}📝 ÉVALUATION · {% endif %}{{ d.semaine or 'Devoir' }}</span>
     <h2>{{ d.titre }}</h2>
     <div class="barre"><i style="width:{{ (100 * d.faits / d.total)|round|int }}%"></i></div>

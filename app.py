@@ -715,6 +715,12 @@ def mes_devoirs():
     if not e:
         session.clear()
         return redirect(url_for("connexion"))
+    devoirs, pdfs = donnees_mes_devoirs(e)
+    return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs, pdfs=pdfs)
+
+
+def donnees_mes_devoirs(e):
+    """Les devoirs (en ligne et sur papier) d'un élève, avec ce qu'il a déjà fait."""
     devoirs = []
     for r in devoirs_de(e):
         d = json.loads(r["contenu"])
@@ -726,7 +732,7 @@ def mes_devoirs():
     pdfs = [dict(x, n=db().execute("SELECT * FROM pdf_notes WHERE pdf_id=? AND eleve_id=?", (x["id"], e["id"])).fetchone())
             for x in db().execute("SELECT * FROM pdf_devoirs WHERE niveau=? AND actif=1 AND classe_id IS ? ORDER BY cree DESC",
                                   (e["niveau"], e["classe_id"]))]
-    return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs, pdfs=pdfs)
+    return devoirs, pdfs
 
 
 def devoir_autorise(r, e):
@@ -2193,6 +2199,39 @@ def apercu(devoir_id):
         abort(404)
     return render_template("devoir.html", eleve=None, devoir=version_eleve(d), faits={}, apercu=True, parties=parties_devoir(d) or [], points={},
                            corriges={e["id"]: e.get("corrige", "") for e in d["exercices"]})
+
+
+@app.route("/animateur/eleve/<int:eid>/voir")
+@animateur_requis
+def voir_comme_eleve(eid):
+    """Ce que l'élève voit (« Mes devoirs »), en lecture seule pour le prof."""
+    e = db().execute("SELECT * FROM eleves WHERE id=?", (eid,)).fetchone()
+    if not e or not peut_voir(e["classe_id"]):
+        abort(404)
+    devoirs, pdfs = donnees_mes_devoirs(e)
+    return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs, pdfs=pdfs, vue_prof=True)
+
+
+@app.route("/animateur/eleve/<int:eid>/voir/<devoir_id>")
+@animateur_requis
+def voir_devoir_comme_eleve(eid, devoir_id):
+    """Un devoir comme l'élève le voit, avec ses réponses et ses notes (lecture seule : rien n'est enregistré)."""
+    e = db().execute("SELECT * FROM eleves WHERE id=?", (eid,)).fetchone()
+    r, d = charger_devoir(devoir_id)
+    if not e or not peut_voir(e["classe_id"]) or not devoir_autorise(r, e):
+        abort(404)
+    faits = {}
+    for x in db().execute("SELECT * FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id)):
+        ex = next((y for y in d["exercices"] if y["id"] == x["ex_id"]), None)
+        if ex:
+            faits[x["ex_id"]] = ({"note": None, "corrige": "", "reponse": json.loads(x["reponse"])} if d.get("examen") else
+                                 {"note": x["note"], "corrige": ex.get("corrige", ""), "reponse": json.loads(x["reponse"])})
+    notes = {k: v["note"] for k, v in faits.items()}
+    parties = parties_devoir(d) or []
+    note_finale = note_eval(d, notes) if d.get("examen") and len(faits) == len(d["exercices"]) else None
+    return render_template("devoir.html", eleve=e, pour=e, vue_prof=True, devoir=version_eleve(d), faits=faits, apercu=True, corriges={},
+                           note_finale=note_finale, parties=parties, points=points_parties(d, notes) if parties else {},
+                           note20=None if d.get("examen") or not faits else note_eval(d, notes))
 
 
 # ------------------------------------------------------------------ rapport

@@ -527,7 +527,7 @@
     const fait = FAITS[ex.id];
     etats[ex.id] = f(zone, ex, fait ? fait.reponse : undefined);
     if (fait) montrerResultat(ex.id, fait.note, fait.corrige);
-    if (window.APERCU) {
+    if (window.APERCU && window.CORRIGES[ex.id]) {
       const res = document.getElementById("res-" + ex.id);
       res.replaceChildren(el("div", { class: "corr" }, el("b", { text: "CORRIGÉ (visible seulement par l'animateur)" }), el("span", { text: window.CORRIGES[ex.id] || "" })));
       res.hidden = false;
