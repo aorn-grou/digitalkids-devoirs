@@ -3,8 +3,8 @@
  "niveau": 3,
  "semaine": "Semaine du 13 janvier 2027",
  "titre": "Devoir niveau 3 · Python : calculs et conditions (séance 14)",
- "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse.",
- "version": 3,
+ "intro": "Lis la petite leçon, écris ton code dans la fenêtre Python, clique sur <b>▶ Exécuter</b> pour voir le résultat, puis sur <b>Valider</b>. Attention : après « Valider », tu ne peux plus changer ta réponse. À la fin, un peu de révision des niveaux 1 et 2.",
+ "version": 4,
  "exercices": [
   {
    "id": "e1",
@@ -173,6 +173,99 @@
    "ordinateur": "Sur le site Digital Kids : écris ton code dans la fenêtre Python, puis ▶ Exécuter.",
    "tablette": "Sur la tablette aussi : ouvre le site Digital Kids et écris ton code avec le clavier de la tablette.",
    "dessin": "<svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Grand ou petit\"><rect x=\"2\" y=\"2\" width=\"336\" height=\"146\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"80\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">42</text><text x=\"160\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">&lt;</text><text x=\"240\" y=\"95\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">50</text><text x=\"170\" y=\"135\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">→ petit</text></svg>"
+  },
+  {
+   "id": "r1",
+   "titre": "⌨️ Test de vitesse (2 minutes)",
+   "lecon": "<p>On tape avec les <b>bons doigts</b>, <b>sans regarder</b> le clavier. D'abord bien taper, ensuite taper vite.</p>",
+   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes, sans faute.",
+   "type": "frappe",
+   "data": {
+    "texte": "Le soleil se lève sur la colline. Les poules picorent le riz dans la cour.",
+    "duree": 120
+   },
+   "solution": {
+    "mots_cible": 20
+   },
+   "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
+   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le soleil se lève sur la colline. Les poules picorent le riz dans la cour. »",
+   "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte le plus de fois possible, sans regarder le clavier. Nombre de mots : ……",
+   "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……",
+   "chapitre": "🔁 Révision niveau 1 · Le clavier : la vitesse",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"52\" r=\"32\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M46 52 v-22 M46 52 l14 8\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"52\" r=\"3\" fill=\"#111\"/><text x=\"46\" y=\"78\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2 min</text><rect x=\"92\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Z</text><rect x=\"114\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">É</text><rect x=\"136\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><rect x=\"92\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">U</text><rect x=\"114\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text></svg>"
+  },
+  {
+   "id": "r2",
+   "titre": "📁 Je range et je répare",
+   "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+   "consigne": "1. Déplace <b>chat.png</b> de <b>Textes</b> vers <b>Images</b>. 2. Renomme <b>doc1.txt</b> en <b>recette.txt</b>. 3. Le fichier <b>poeme.txt</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+   "type": "dossiers",
+   "data": {
+    "arbre": {
+     "Bureau": {
+      "Mon dossier": {
+       "Images": {},
+       "Textes": {
+        "chat.png": null,
+        "doc1.txt": null
+       },
+       "Exercices": {}
+      }
+     }
+    },
+    "corbeille": {
+     "poeme.txt": "Bureau/Mon dossier/Textes"
+    }
+   },
+   "solution": {
+    "buts": [
+     {
+      "existe": "Bureau/Mon dossier/Images/chat.png"
+     },
+     {
+      "absent": "Bureau/Mon dossier/Textes/chat.png"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Textes/recette.txt"
+     },
+     {
+      "existe": "Bureau/Mon dossier/Textes/poeme.txt"
+     }
+    ]
+   },
+   "corrige": "chat.png → Déplacer vers → Images · doc1.txt → Renommer → recette · Corbeille → poeme.txt → Restaurer.",
+   "papier": "Écris la bonne action : 1) chat.png va dans Images → ………………… 2) doc1 devient recette → ………………… 3) poeme revient de la Corbeille → …………………",
+   "ordinateur": "Dans Mon dossier : crée un fichier texte « doc1 », renomme-le « recette » (clic droit → Renommer), supprime-le, puis récupère-le dans la Corbeille (Restaurer). Coche : ☐",
+   "tablette": "Dans Fichiers : renomme une photo en « chat », déplace-la dans un dossier « Images », supprime-la puis récupère-la (Corbeille ou « Supprimés récemment »). Coche : ☐",
+   "chapitre": "🔁 Révision niveau 1 · Ranger, renommer, la corbeille",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 30 h40 l-4 56 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M10 30 h48 M26 30 v-6 h16 v6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M26 40 v38 M34 40 v38 M42 40 v38\" stroke=\"#111\" stroke-width=\"1.2\"/><g transform=\"translate(40,4) scale(0.8)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><path d=\"M66 20 q20 -14 40 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M100 18 l7 7 l-9 2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><g transform=\"translate(110,38) scale(1.0)\"><path d=\"M0 4 h12 l4 4 h22 v22 h-38z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M0 10 h38 v20 h-38z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/></g><text x=\"129.0\" y=\"80.0\" font-size=\"8.5\" text-anchor=\"middle\" fill=\"#111\">Textes</text></svg>"
+  },
+  {
+   "id": "r3",
+   "titre": "🧩 Le cadenas",
+   "lecon": "<p>« <b>bien placé</b> » = bon chiffre à la bonne place · « <b>mal placé</b> » = le chiffre est dans le code, mais ailleurs · « <b>rien</b> » = ces chiffres ne sont pas dans le code.</p>",
+   "consigne": "Trouve le code du cadenas grâce aux indices.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>4 9 1</td><td>1 chiffre bien placé</td></tr><tr><td>5 3 8</td><td>rien n'est bon</td></tr><tr><td>7 4 6</td><td>2 chiffres bons mais mal placés</td></tr><tr><td>2 6 0</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>1 2 9</td><td>1 chiffre bien placé</td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Le code est :",
+      "placeholder": "3 chiffres"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "427"
+     ]
+    ]
+   },
+   "corrige": "4 2 7. 5, 3, 8 ne sont pas dans le code ; 4 est bien placé (4 9 1) ; 2 est bien placé au milieu (1 2 9) ; 7 et 4 sont mal placés dans 7 4 6, donc 7 est à la fin.",
+   "chapitre": "🔁 Révision niveau 2 · Logique : le cadenas",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M50 40 v-12 a30 30 0 0 1 60 0 v12\" fill=\"none\" stroke=\"#111\" stroke-width=\"7\"/><rect x=\"30\" y=\"38\" width=\"100\" height=\"56\" rx=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"42\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"52\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"70\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"80\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><rect x=\"98\" y=\"52\" width=\"20\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"108\" y=\"72\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>"
   }
  ]
 }

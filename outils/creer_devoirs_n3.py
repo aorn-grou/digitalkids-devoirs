@@ -6,6 +6,7 @@ import html, json, os, sys
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ICI, "outils"))
 import images_python as IP  # noqa: E402
+import revision_n12 as RV  # noqa: E402
 from images_python import cadre, t  # noqa: E402
 
 
@@ -161,7 +162,9 @@ if __name__ == "__main__":
     for k, titre, semaine, ex in DEVOIRS:
         for x in ex:
             x["dessin"] = DESSINS[k][x["id"]]
-        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO, "version": 3, "exercices": ex}
+        rv = RV.pour_devoir(f"n3-devoir-{k}")   # + un peu des niveaux 1 et 2 (clavier, raccourcis, dossiers, logique)
+        RV.verifier(rv)
+        d = {"id": f"n3-devoir-{k}", "niveau": 3, "semaine": semaine, "titre": titre, "intro": INTRO + " À la fin, un peu de révision des niveaux 1 et 2.", "version": 4, "exercices": ex + rv}
         with open(os.path.join(ICI, "devoirs", f"n3-devoir-{k}.json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
-        print(d["id"], len(ex), "exercices")
+        print(d["id"], len(ex), "exercices Python +", len(rv), "de révision")

@@ -163,7 +163,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 21 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 21, "chaque classe reçoit ses propres devoirs (niveaux 1 et 2 ; niveau 3 : 4 devoirs, 4 contrôles et l examen)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 19 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 19, "chaque classe reçoit ses propres devoirs (niveaux 1 et 2 ; niveau 3 : 4 devoirs et 3 devoirs de rattrapage)")
 r = c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mr Smith", "classe": "Anglais", "matiere": "anglais", "mot_de_passe": "smithsmith"}, follow_redirects=True)
 ism = con.execute("SELECT id FROM profs WHERE nom='Mr Smith'").fetchone()[0]
 ok("Anglais" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ism,)).fetchone()[0] == 0, "une classe d'anglais ne reçoit pas les devoirs d'informatique")
@@ -618,18 +618,41 @@ ok('value="3"' in A.app.test_client().get("/inscription").get_data(as_text=True)
 ht = c.get("/animateur/tous-les-devoirs?niveau=1").get_data(as_text=True)
 ok("Tous les devoirs" in ht and "Niveau 4" in ht and "Déjà fait" in ht, "Tous les devoirs : niveaux, déjà faits et pas encore faits")
 ht3 = c.get("/animateur/tous-les-devoirs?niveau=3").get_data(as_text=True)
-ok(ht3.count("biblio-carte ") == 9 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3 and "✅ Contrôle 1" in ht3 and "🎓 Examen" in ht3, "Tous les devoirs : les 9 devoirs du niveau 3 (devoirs, contrôles, examen)")
-ix = [ht3.index(k) for k in ("séance 13", "séance 14", "entraînement 1 ·", "Contrôle 1 ·", "séance 15", "séance 16", "entraînement 2 ·", "Contrôle 2 ·", "Examen niveau 3")]
-ok(ix == sorted(ix), "niveau 3 : dans l'ordre (S13, S14, contrôle 1, S15, S16, contrôle 2, examen)")
+ok(ht3.count("biblio-carte ") == 7 and "6 janvier 2027" in ht3 and "Pas encore fait" in ht3 and "Devoir de rattrapage 1" in ht3 and "grand rattrapage" in ht3 and "Contrôle" not in ht3 and "Examen" not in ht3, "Tous les devoirs : les 7 devoirs du niveau 3 (plus de contrôles ni d'examen)")
+ix = [ht3.index(k) for k in ("séance 13", "séance 14", "Devoir de rattrapage 1", "séance 15", "séance 16", "Devoir de rattrapage 2", "Devoir du grand rattrapage")]
+ok(ix == sorted(ix), "niveau 3 : dans l'ordre (S13, S14, rattrapage 1, S15, S16, rattrapage 2, grand rattrapage)")
 hc3 = c.get("/cours?niveau=3").get_data(as_text=True)
 ok("Rattrapage 1" in hc3 and "Rattrapage 2" in hc3 and "Grand rattrapage" in hc3 and hc3.index("Séance 14") < hc3.index("Rattrapage 1") < hc3.index("Séance 15"), "séances : rattrapage 1 après la séance 14, puis 15, 16, rattrapage 2 et grand rattrapage")
 ok("RATTRAPAGE 1" in c.get("/cours/3/r1").get_data(as_text=True), "la séance de rattrapage s'ouvre")
-_dex = json.load(open(os.path.join(RACINE, "devoirs", "n3-examen-1.json"), encoding="utf-8"))
-ok(A.note_eval(_dex, {"e1": 20, "e2": 10, "e3": 13.3}) == 4 and A.note_eval(_dex, {x["id"]: 20 for x in _dex["exercices"]}) == 20, "examen niveau 3 : 4 parties sur 5, sans virgule")
+_c3 = json.load(open(os.path.join(RACINE, "cours", "niveau3.json"), encoding="utf-8"))
+for _s in _c3["seances"]:
+    _p = _s["parties"][-1]
+    assert _p["titre"] == "Petit rappel des niveaux 1 et 2" and len(_p["exercices"]) == 3, _s["id"]
+    for x in _p["exercices"]:
+        rep = chemin_bfs(x["solution"]["grille"]) if x["type"] == "chemin" else (x["solution"]["cases"][0] if x["type"] == "grille_clic" else (None if x["type"] == "dossiers" else bonne_reponse(x)))
+        if x["type"] == "frappe": rep = {"texte": (x["data"]["texte"] + " ") * 3}
+        if x["type"] == "dossiers":   # on fait les buts : enlever ce qui doit partir, créer ce qui doit exister
+            arbre = json.loads(json.dumps(x["data"]["arbre"]))
+            def _noeud(chemin, creer=False):
+                n = arbre
+                for part in chemin.split("/")[:-1]:
+                    if creer: n = n.setdefault(part, {})
+                    else: n = n.get(part, {})
+                return n, chemin.split("/")[-1]
+            for b in x["solution"]["buts"]:
+                if "absent" in b:
+                    n, f = _noeud(b["absent"]); n.pop(f, None)
+            for b in x["solution"]["buts"]:
+                if "existe" in b:
+                    n, f = _noeud(b["existe"], True); n.setdefault(f, {} if b.get("dossier") else None)
+            rep = {"arbre": arbre}
+        j = c.post("/api/exercices/verifier", json={"niveau": 3, "lecon": _s["id"], "source": "cours", "ex": x["id"], "reponse": rep}).get_json()
+        assert j["note"] == 20.0, (_s["id"], x["id"], x["type"], j)
+ok(True, "chaque cours du niveau 3 a son petit rappel des niveaux 1 et 2 (raccourcis, clavier, dossiers et Corbeille, logique), et chaque exercice a 20/20")
 dn3 = json.load(open(os.path.join(RACINE, "devoirs", "n3-devoir-1.json"), encoding="utf-8"))
-ok([len(i) for _, i, _ in A.groupes_devoir(dn3)] == [2, 2, 1, 1] and A.points_parties(dn3, {"e1": 20, "e2": 10, "e3": 20}) == {"Partie 1": 4, "Partie 2": 3, "Partie 3": 0, "Partie 4": 0}, "4 parties sur 5 (pas de virgule)")
+ok([len(i) for _, i, _ in A.groupes_devoir(dn3)] == [3, 2, 2, 2] and A.points_parties(dn3, {"e1": 20, "e2": 10, "e3": 20, "e4": 20}) == {"Partie 1": 4, "Partie 2": 3, "Partie 3": 0, "Partie 4": 0}, "4 parties sur 5 (pas de virgule)")
 ap3 = c.get("/animateur/apercu/n3-devoir-1").get_data(as_text=True)
-ok(ap3.count('class="partie-tete"') == 4 and ap3.count('class="pts-ex"') == 6, "niveau 3 : 4 parties sur 5 et la note de chaque exercice")
+ok(ap3.count('class="partie-tete"') == 4 and ap3.count('class="pts-ex"') == 9, "niveau 3 : 4 parties sur 5 et la note de chaque exercice")
 ok(A.groupes_devoir(json.load(open(os.path.join(RACINE, "devoirs", "n1-devoir-1.json"), encoding="utf-8")))[0][0] == "⌨️ Clavier et écriture", "niveau 1 : les 3 colonnes ne changent pas")
 hn = c.get("/animateur/niveaux?niveau=1").get_data(as_text=True)
 ok("Monter de niveau" in hn and "Élèves niveau 3" in hn and "Moyenne des devoirs" in hn and "Monter au niveau 2" in hn, "page Monter de niveau : boutons de niveau, notes et bouton par élève")

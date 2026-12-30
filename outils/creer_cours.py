@@ -302,7 +302,7 @@ N3_SEANCES = [
     ]},
    {"titre": "Leçon 8 · Mini-projet : le grand jeu de devinette", "icone": "🎮",
     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p>"
-             "<p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>rattrapage</b>, le <b>contrôle 2</b>, et à la fin l'<b>examen du niveau 3</b>.</p>",
+             "<p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>cours de rattrapage 2</b> et son devoir.</p>",
     "images": [editeur(["while essai != secret:", '    essai = int(input("? "))', "    essais = essais + 1", "    if essai < secret:", '        print("Plus grand !")'], ["? 4", "Plus grand !", "? 8", "Gagné en 2 essais !"])],
     "exercices": [
      ex("h1", "Les 4 outils du programmeur", "relier", "Relie chaque outil à son exemple.",
@@ -405,8 +405,8 @@ def recap(*points):
 
 RATTRAPAGES = [
  {"id": "r1", "num": "R1", "etiquette": "Rattrapage 1", "titre": "Rattrapage : séances 13 et 14", "icone": "🔄",
-  "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027 · avec le contrôle 1",
-  "intro": "On récapitule les séances 13 et 14, on refait des exercices, puis on fait le <b>contrôle d'entraînement 1</b> et le <b>vrai contrôle 1</b> (dans Mes devoirs).",
+  "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+  "intro": "Le résumé des séances 13 et 14 : on revoit les leçons, on refait des exercices, et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir de rattrapage 1</b> (dans Mes devoirs).",
   "parties": [
    {"titre": "Récap séance 13 · print et variables", "icone": "🐍", "images_ip": ["PRINT", "VARIABLES"],
     "lecon": recap(f"{C('print(\"Bonjour\")')} affiche un message ; le texte entre <b>guillemets</b>, print en <b>minuscules</b>.",
@@ -454,8 +454,8 @@ RATTRAPAGES = [
     ]},
   ]},
  {"id": "r2", "num": "R2", "etiquette": "Rattrapage 2", "titre": "Rattrapage : séances 15 et 16", "icone": "🔄",
-  "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027 · avec le contrôle 2",
-  "intro": "On récapitule les séances 15 et 16, on refait des exercices, puis on fait le <b>contrôle d'entraînement 2</b> et le <b>vrai contrôle 2</b> (dans Mes devoirs).",
+  "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027",
+  "intro": "Le résumé des séances 15 et 16 : on revoit les leçons, on refait des exercices, et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir de rattrapage 2</b> (dans Mes devoirs).",
   "parties": [
    {"titre": "Récap séance 15 · les boucles", "icone": "🔁", "images_ip": ["FOR", "WHILE"],
     "lecon": recap(f"{C('for i in range(5):')} répète 5 fois ; {C('range(1, 6)')} compte de 1 à 5 (jamais le 6).",
@@ -494,9 +494,9 @@ RATTRAPAGES = [
             pourquoi="chaque question = input + if."), lignes=10),
     ]},
   ]},
- {"id": "r3", "num": "R3", "etiquette": "Grand rattrapage", "titre": "Grand rattrapage : séances 13 à 16 (avant l'examen)", "icone": "🎓",
-  "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027 · l'examen ensuite",
-  "intro": "On récapitule les <b>4 séances</b> du niveau 3 avec des exercices, pour bien préparer l'<b>examen du niveau 3</b>.",
+ {"id": "r3", "num": "R3", "etiquette": "Grand rattrapage", "titre": "Grand rattrapage : séances 13 à 16", "icone": "🎓",
+  "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027",
+  "intro": "Le résumé des <b>4 séances</b> du niveau 3, avec des exercices et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir du grand rattrapage</b> (dans Mes devoirs).",
   "parties": [
    {"titre": "Séance 13 · print et variables", "icone": "🐍", "images_ip": ["GUILLEMETS", "VARIABLES"],
     "lecon": recap(f"{C('print(\"…\")')} affiche ; guillemets = texte.", f"{C('nom = \"Lova\"')} range dans une boîte ; {C('print(nom)')} affiche ce qu'il y a dedans."),
@@ -582,6 +582,39 @@ for _s in RATTRAPAGES:
                                     + editeur(code.split("\n"), sortie, "la bonne solution") + "</div>" + _x["correction"])
 R = {x["id"]: x for x in RATTRAPAGES}
 N3_ORDRE = [N3_SEANCES[0], N3_SEANCES[1], R["r1"], N3_SEANCES[2], N3_SEANCES[3], R["r2"], R["r3"]]
+
+
+# ---- dans chaque cours du niveau 3 : un petit rappel des niveaux 1 et 2 (clavier, raccourcis, fichiers et Corbeille, jeux de logique)
+def _ex_niveau(n, lecon, eid):
+    d = json.load(open(os.path.join(ICI, "exercices", f"niveau{n}.json"), encoding="utf-8"))
+    return next(x for l in d["lecons"] if l["id"] == lecon for x in l["exercices"] if x["id"] == eid)
+
+
+def _ex_devoir(fichier, eid):
+    d = json.load(open(os.path.join(ICI, "devoirs", fichier), encoding="utf-8"))
+    return next(x for x in d["exercices"] if x["id"] == eid)
+
+
+RAPPEL_LECON = ("<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> "
+                "(<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), "
+                "les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>")
+RAPPELS = {   # cours : [(source, …), …]  — 2 exercices du niveau 1 + 1 jeu de logique du niveau 2
+ "s13": [("n", 1, "l5", "e6"), ("n", 1, "l1", "e4"), ("d", "n2-devoir-1.json", "e1")],
+ "s14": [("d", "n1-devoir-1.json", "e6"), ("n", 1, "l7", "e1"), ("d", "n2-devoir-1.json", "e6")],
+ "r1":  [("d", "n1-devoir-5.json", "e8"), ("d", "n1-devoir-1.json", "e9"), ("d", "n2-devoir-1.json", "e2")],
+ "s15": [("n", 1, "l3", "e6"), ("d", "n1-devoir-2.json", "e6"), ("d", "n2-devoir-2.json", "e7")],
+ "s16": [("d", "n1-devoir-3.json", "e8"), ("n", 1, "l6", "e6"), ("d", "n2-devoir-1.json", "e9")],
+ "r2":  [("n", 1, "l8", "e2"), ("d", "n1-devoir-4.json", "e8"), ("d", "n2-devoir-1.json", "e10")],
+ "r3":  [("n", 1, "l12", "e3"), ("d", "n1-devoir-5.json", "e6"), ("d", "n2-devoir-1.json", "e5")],
+}
+for _s in N3_ORDRE:
+    _xs = []
+    for k, src in enumerate(RAPPELS[_s["id"]], 1):
+        brut = _ex_niveau(*src[1:]) if src[0] == "n" else _ex_devoir(*src[1:])
+        x = prep(brut, f"rap{k}")
+        x["titre"] = ("🧩 Niveau 2 · " if k == 3 else ("📁 Niveau 1 · " if x["type"] == "dossiers" else "⌨️ Niveau 1 · ")) + x["titre"]
+        _xs.append(x)
+    _s["parties"].append({"titre": "Petit rappel des niveaux 1 et 2", "icone": "🔁", "lecon": RAPPEL_LECON, "images": [], "exercices": _xs})
 
 
 def main():

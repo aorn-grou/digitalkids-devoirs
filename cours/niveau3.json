@@ -232,6 +232,106 @@
        "correction": "<ol><li><code>print(&quot;Bonjour !&quot;)</code></li><li><code>age = input(&quot;Ton âge ? &quot;)</code> : on remplit la boîte…</li><li><code>print(&quot;Tu as&quot;, age, &quot;ans&quot;)</code> : …avant de l'utiliser.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> on ne peut pas afficher une boîte vide : d'abord on la remplit, ensuite on l'utilise.</p>"
       }
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e6",
+       "titre": "⌨️ Niveau 1 · Le bon raccourci",
+       "consigne": "Relie chaque action à son raccourci.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Enregistrer",
+         "Ouvrir",
+         "Imprimer",
+         "Annuler"
+        ],
+        "droite": [
+         "Ctrl + S",
+         "Ctrl + O",
+         "Ctrl + P",
+         "Ctrl + Z"
+        ]
+       },
+       "solution": {
+        "Enregistrer": "Ctrl + S",
+        "Ouvrir": "Ctrl + O",
+        "Imprimer": "Ctrl + P",
+        "Annuler": "Ctrl + Z"
+       },
+       "corrige": "Enregistrer → Ctrl + S · Ouvrir → Ctrl + O · Imprimer → Ctrl + P · Annuler → Ctrl + Z.",
+       "correction": "<ol><li>Enregistrer → Ctrl + S.</li><li>Ouvrir → Ctrl + O.</li><li>Imprimer → Ctrl + P.</li><li>Annuler → Ctrl + Z.</li></ol>"
+      },
+      {
+       "id": "rap2-e4",
+       "titre": "⌨️ Niveau 1 · Je tape la rangée de repos",
+       "consigne": "Recopie le modèle le plus de fois possible en 1 minute, sans regarder tes doigts.",
+       "type": "frappe",
+       "data": {
+        "texte": "qsdf jklm fjfj dkdk slsl qsdf jklm",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 10
+       },
+       "corrige": "Il fallait 10 groupes justes. Garde les index sur F et J et regarde l'écran.",
+       "correction": "<ol><li>Il fallait 10 groupes justes.</li><li>Garde les index sur F et J et regarde l&#x27;écran.</li></ol>"
+      },
+      {
+       "id": "rap3-e1",
+       "titre": "🧩 Niveau 2 · Trouve la suite",
+       "lecon": "<p>Une <b>suite</b> suit une règle : 2, 4, 6, 8 → on ajoute 2. Pour trouver le nombre suivant, je cherche ce qui change d'un nombre à l'autre.</p>",
+       "consigne": "Trouve ce qui vient ensuite.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "champ",
+          "q": "5, 10, 15, 20, …"
+         },
+         {
+          "kind": "champ",
+          "q": "2, 4, 8, 16, …"
+         },
+         {
+          "kind": "champ",
+          "q": "30, 27, 24, …"
+         },
+         {
+          "kind": "choix",
+          "q": "● ▲ ▲ ● ▲ ▲ ● … … : quelles formes viennent ensuite ?",
+          "options": [
+           "● ●",
+           "▲ ▲",
+           "● ▲",
+           "▲ ●"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "25"
+         ],
+         [
+          "32"
+         ],
+         [
+          "21"
+         ],
+         1
+        ]
+       },
+       "corrige": "25 (+5) · 32 (on double) · 21 (−3) · ▲ ▲ (un rond, deux triangles).",
+       "correction": "<ol><li>25 (+5).</li><li>32 (on double).</li><li>21 (−3).</li><li>▲ ▲ (un rond, deux triangles).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Une suite suit une règle : 2, 4, 6, 8 → on ajoute 2. Pour trouver le nombre suivant, je cherche ce qui change d&#x27;un nombre à l&#x27;autre.</p>"
+      }
+     ]
     }
    ]
   },
@@ -470,6 +570,99 @@
        "dessin": "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
       }
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e6",
+       "titre": "📁 Niveau 1 · Le dossier Dessins",
+       "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier, puis <b>Nouveau dossier</b>, j'écris son nom. Pour entrer dans un dossier : double-clic.</p>",
+       "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Images</b> et crée un dossier <b>Dessins</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "poeme.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {}
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Images/Dessins",
+          "dossier": true
+         }
+        ]
+       },
+       "corrige": "Bureau → Mon dossier → Images → Nouveau dossier → Dessins.",
+       "correction": "<ol><li>Bureau → Mon dossier → Images → Nouveau dossier → Dessins.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pour créer un dossier : je vais dans le bon dossier, puis Nouveau dossier, j&#x27;écris son nom. Pour entrer dans un dossier : double-clic.</p>"
+      },
+      {
+       "id": "rap2-e1",
+       "titre": "⌨️ Niveau 1 · Les raccourcis magiques",
+       "consigne": "Relie chaque raccourci à ce qu'il fait.",
+       "type": "relier",
+       "data": {
+        "gauche": [
+         "Ctrl + C",
+         "Ctrl + V",
+         "Ctrl + X",
+         "Ctrl + Z"
+        ],
+        "droite": [
+         "copier",
+         "coller",
+         "couper",
+         "annuler"
+        ]
+       },
+       "solution": {
+        "Ctrl + C": "copier",
+        "Ctrl + V": "coller",
+        "Ctrl + X": "couper",
+        "Ctrl + Z": "annuler"
+       },
+       "corrige": "Ctrl+C copier · Ctrl+V coller · Ctrl+X couper · Ctrl+Z annuler.",
+       "correction": "<ol><li>Ctrl+C copier.</li><li>Ctrl+V coller.</li><li>Ctrl+X couper.</li><li>Ctrl+Z annuler.</li></ol>"
+      },
+      {
+       "id": "rap3-e6",
+       "titre": "🧩 Niveau 2 · Le cadenas",
+       "lecon": "<p>Un détective élimine ce qui est impossible. « <b>bien placé</b> » = bon chiffre à la bonne place · « <b>mal placé</b> » = le chiffre est dans le code, mais ailleurs · « <b>rien</b> » = ces chiffres ne sont pas dans le code.</p>",
+       "consigne": "Trouve le code du cadenas grâce aux indices.",
+       "type": "quiz",
+       "data": {
+        "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>8 5 2</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>7 5 0</td><td>rien n'est bon</td></tr><tr><td>1 5 6</td><td>1 bien placé et 1 mal placé</td></tr><tr><td>6 2 3</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>5 1 0</td><td>1 chiffre bon mais mal placé</td></tr></table>",
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Le code est :",
+          "placeholder": "3 chiffres"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "168"
+         ]
+        ]
+       },
+       "corrige": "1 6 8. 7, 5, 0 ne sont pas dans le code ; 1 est en 1re place, 6 au milieu, 8 à la fin.",
+       "correction": "<ol><li>1 6 8.</li><li>7, 5, 0 ne sont pas dans le code ; 1 est en 1re place, 6 au milieu, 8 à la fin.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un détective élimine ce qui est impossible. « bien placé » = bon chiffre à la bonne place · « mal placé » = le chiffre est dans le code, mais ailleurs · « rien » = ces chiffres ne sont pas dans le code.</p>"
+      }
+     ]
     }
    ]
   },
@@ -479,8 +672,8 @@
    "etiquette": "Rattrapage 1",
    "titre": "Rattrapage : séances 13 et 14",
    "icone": "🔄",
-   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027 · avec le contrôle 1",
-   "intro": "On récapitule les séances 13 et 14, on refait des exercices, puis on fait le <b>contrôle d'entraînement 1</b> et le <b>vrai contrôle 1</b> (dans Mes devoirs).",
+   "dates": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+   "intro": "Le résumé des séances 13 et 14 : on revoit les leçons, on refait des exercices, et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir de rattrapage 1</b> (dans Mes devoirs).",
    "parties": [
     {
      "titre": "Récap séance 13 · print et variables",
@@ -708,6 +901,138 @@
       "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Les signes de calcul\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"20\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"65\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">+</text><text x=\"65\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">plus</text><rect x=\"124\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#f59e0b\"/><text x=\"169\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">−</text><text x=\"169\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#f59e0b\" text-anchor=\"middle\">-</text><text x=\"169\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">moins</text><rect x=\"228\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#10b981\"/><text x=\"273\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">×</text><text x=\"273\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#10b981\" text-anchor=\"middle\">*</text><text x=\"273\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">fois</text><rect x=\"332\" y=\"22\" width=\"90\" height=\"70\" rx=\"14\" fill=\"#3b82f6\"/><text x=\"377\" y=\"70\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">÷</text><text x=\"377\" y=\"128\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"700\" fill=\"#3b82f6\" text-anchor=\"middle\">/</text><text x=\"377\" y=\"160\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">divisé</text><text x=\"220\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">en maths  ↓  en Python</text></svg>",
       "<svg viewBox=\"0 0 460 240\" width=\"460\" role=\"img\" aria-label=\"if et else : deux chemins\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"236\" rx=\"18\" fill=\"#F7FFF7\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"120\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧒</text><path d=\"M100 110 h60\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"80\" width=\"140\" height=\"60\" rx=\"12\" fill=\"#FDE68A\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">mot de passe</text><text x=\"220\" y=\"128\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">juste ?</text><path d=\"M290 100 L360 50\" stroke=\"#16a34a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M290 120 L360 175\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"305\" y=\"62\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"end\">if : OUI</text><text x=\"305\" y=\"182\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">else : NON</text><text x=\"410\" y=\"64\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔓</text><text x=\"410\" y=\"196\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔒</text><text x=\"410\" y=\"92\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Bienvenue !</text><text x=\"410\" y=\"224\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Accès refusé</text></svg>"
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e8",
+       "titre": "📁 Niveau 1 · Je range et je répare",
+       "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+       "consigne": "1. Déplace <b>baobab.png</b> de <b>Textes</b> vers <b>Images</b>. 2. Renomme <b>essai.txt</b> en <b>recette.txt</b>. 3. Le fichier <b>soleil.png</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "essai.txt": null,
+            "baobab.png": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {
+         "soleil.png": "Bureau/Mon dossier/Images"
+        }
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Images/baobab.png"
+         },
+         {
+          "absent": "Bureau/Mon dossier/Textes/baobab.png"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Textes/recette.txt"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Images/soleil.png"
+         }
+        ]
+       },
+       "corrige": "baobab.png → Déplacer vers → Images · essai.txt → Renommer → recette · Corbeille → soleil.png → Restaurer.",
+       "correction": "<ol><li>baobab.png → Déplacer vers → Images.</li><li>essai.txt → Renommer → recette.</li><li>Corbeille → soleil.png → Restaurer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Renommer : choisir le fichier puis Renommer. Déplacer : Déplacer vers… Supprimer : le fichier va dans la Corbeille. Restaurer : il revient à sa place.</p>"
+      },
+      {
+       "id": "rap2-e9",
+       "titre": "⌨️ Niveau 1 · Les raccourcis",
+       "lecon": "<p>La règle magique : <b>d'abord je sélectionne, ensuite je choisis</b>. <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer.</p>",
+       "consigne": "Écris la bonne lettre après Ctrl +.",
+       "type": "trous",
+       "data": {
+        "texte": "Ctrl + [] = copier · Ctrl + [] = coller · Ctrl + [] = annuler<br>Ctrl + [] = enregistrer · Ctrl + [] = couper"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "c"
+         ],
+         [
+          "v"
+         ],
+         [
+          "z"
+         ],
+         [
+          "s"
+         ],
+         [
+          "x"
+         ]
+        ],
+        "strict": false
+       },
+       "corrige": "C = copier · V = coller · Z = annuler · S = enregistrer · X = couper.",
+       "correction": "<ol><li>C = copier.</li><li>V = coller.</li><li>Z = annuler.</li><li>S = enregistrer.</li><li>X = couper.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> La règle magique : d&#x27;abord je sélectionne, ensuite je choisis. Ctrl+C copier · Ctrl+V coller · Ctrl+X couper · Ctrl+Z annuler · Ctrl+S enregistrer.</p>"
+      },
+      {
+       "id": "rap3-e2",
+       "titre": "🧩 Niveau 2 · L'intrus",
+       "lecon": "<p>Un <b>intrus</b> est celui qui ne suit pas la règle du groupe. Je cherche d'abord ce que les autres ont en commun.</p>",
+       "consigne": "Dans chaque groupe, choisis l'intrus.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "a) chat · lion · zébu · avion",
+          "options": [
+           "chat",
+           "lion",
+           "zébu",
+           "avion"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "b) 11 · 13 · 15 · 18",
+          "options": [
+           "11",
+           "13",
+           "15",
+           "18"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "c) Scratch · Python · Writer · ballon",
+          "options": [
+           "Scratch",
+           "Python",
+           "Writer",
+           "ballon"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         3,
+         3,
+         3
+        ]
+       },
+       "corrige": "a) avion (pas un animal) · b) 18 (le seul nombre pair) · c) ballon (pas un logiciel).",
+       "correction": "<ol><li>a) avion (pas un animal).</li><li>b) 18 (le seul nombre pair).</li><li>c) ballon (pas un logiciel).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un intrus est celui qui ne suit pas la règle du groupe. Je cherche d&#x27;abord ce que les autres ont en commun.</p>"
+      }
+     ]
     }
    ]
   },
@@ -917,6 +1242,114 @@
        "dessin": "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"La boucle while\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#FFF7ED\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"70\" y=\"115\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"56\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎲</text><rect x=\"152.0\" y=\"38\" width=\"236\" height=\"32\" rx=\"10\" fill=\"#ea580c\"/><text x=\"270\" y=\"60\" font-family=\"DejaVu Sans Mono,Menlo,Consolas,monospace\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">while essai != secret:</text><text x=\"270\" y=\"105\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">tant que ce n&#x27;est pas trouvé…</text><text x=\"270\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">…on recommence ! 🔄</text><rect x=\"170\" y=\"150\" width=\"200\" height=\"36\" rx=\"12\" fill=\"#22c55e\"/><text x=\"270\" y=\"175\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">trouvé → Gagné ! 🎉</text></svg>"
       }
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e6",
+       "titre": "⌨️ Niveau 1 · Je tape avec les accents",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Le garçon va à l'école. Sa mère prépare le thé.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 10
+       },
+       "corrige": "Il fallait 10 mots justes. ç = touche 9, à = 0, è = 7, é = 2.",
+       "correction": "<ol><li>Il fallait 10 mots justes. ç = touche 9, à = 0, è = 7, é = 2.</li></ol>"
+      },
+      {
+       "id": "rap2-e6",
+       "titre": "📁 Niveau 1 · Le dossier Histoires",
+       "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis <b>Nouveau dossier</b>, j'écris son nom.</p>",
+       "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Textes</b> et crée un dossier <b>Histoires</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {
+            "chat.png": null
+           },
+           "Textes": {
+            "poeme.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {}
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Textes/Histoires",
+          "dossier": true
+         }
+        ]
+       },
+       "corrige": "Bureau → Mon dossier → Textes → Nouveau dossier → Histoires.",
+       "ordinateur": "Sur le Bureau : clic droit → Nouveau → Dossier → « Mon dossier ». Dedans, crée « Textes », puis dans Textes crée « Histoires ». Coche : ☐",
+       "tablette": "Dans l'application Fichiers (ou Mes fichiers), crée un dossier « Textes », puis dedans un dossier « Histoires ». Coche : ☐",
+       "correction": "<ol><li>Bureau → Mon dossier → Textes → Nouveau dossier → Histoires.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis Nouveau dossier, j&#x27;écris son nom.</p>"
+      },
+      {
+       "id": "rap3-e7",
+       "titre": "🧩 Niveau 2 · Le Mastermind",
+       "lecon": "<p>● = bonne couleur <b>bien placée</b> · ○ = bonne couleur <b>mal placée</b>. On compare les essais pour éliminer des couleurs.</p>",
+       "consigne": "Code de 3 couleurs parmi Rouge, Bleu, Vert, Jaune (pas deux fois la même). Essai 1 : Vert – Rouge – Bleu → ● ○. Essai 2 : Vert – Jaune – Bleu → ● ●. Essai 3 : Jaune – Bleu – Rouge → ● ○. Choisis les 3 couleurs du code.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "1re couleur",
+          "options": [
+           "Rouge",
+           "Bleu",
+           "Vert",
+           "Jaune"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "2e couleur",
+          "options": [
+           "Rouge",
+           "Bleu",
+           "Vert",
+           "Jaune"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "3e couleur",
+          "options": [
+           "Rouge",
+           "Bleu",
+           "Vert",
+           "Jaune"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         2,
+         3,
+         0
+        ]
+       },
+       "corrige": "Vert – Jaune – Rouge. Essai 3 : Rouge est bien placé à la fin, Jaune est dans le code mais pas au début. Essai 2 : Vert et Jaune sont bien placés (Bleu n'est pas dans le code).",
+       "correction": "<ol><li>Vert – Jaune – Rouge.</li><li>Essai 3 : Rouge est bien placé à la fin, Jaune est dans le code mais pas au début.</li><li>Essai 2 : Vert et Jaune sont bien placés (Bleu n&#x27;est pas dans le code).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ● = bonne couleur bien placée · ○ = bonne couleur mal placée. On compare les essais pour éliminer des couleurs.</p>"
+      }
+     ]
     }
    ]
   },
@@ -1004,7 +1437,7 @@
     {
      "titre": "Leçon 8 · Mini-projet : le grand jeu de devinette",
      "icone": "🎮",
-     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p><p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>rattrapage</b>, le <b>contrôle 2</b>, et à la fin l'<b>examen du niveau 3</b>.</p>",
+     "lecon": "<p>On assemble <b>tout</b> ce qu'on a appris : une <b>variable</b> (le secret, les essais), un <b>calcul</b> (essais + 1), une <b>condition</b> (plus grand / plus petit) et une <b>boucle</b> (tant que ce n'est pas trouvé).</p><p>Ensuite : on fait tester son jeu par un camarade, on corrige, on présente. Puis le <b>cours de rattrapage 2</b> et son devoir.</p>",
      "images": [
       "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>",
       "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>",
@@ -1083,6 +1516,127 @@
        "correction": "<ol><li>Tester, corriger, garder son code, présenter.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> ce sont les étapes de tous les vrais programmeurs.</p>"
       }
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e8",
+       "titre": "📁 Niveau 1 · Je range et je répare",
+       "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+       "consigne": "1. Déplace <b>lion.png</b> de <b>Textes</b> vers <b>Images</b>. 2. Renomme <b>notes.txt</b> en <b>courses.txt</b>. 3. Le fichier <b>calcul.txt</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "lion.png": null,
+            "notes.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {
+         "calcul.txt": "Bureau/Mon dossier/Exercices"
+        }
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Images/lion.png"
+         },
+         {
+          "absent": "Bureau/Mon dossier/Textes/lion.png"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Textes/courses.txt"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Exercices/calcul.txt"
+         }
+        ]
+       },
+       "corrige": "lion.png → Déplacer vers → Images · notes.txt → Renommer → courses · Corbeille → calcul.txt → Restaurer.",
+       "correction": "<ol><li>lion.png → Déplacer vers → Images.</li><li>notes.txt → Renommer → courses.</li><li>Corbeille → calcul.txt → Restaurer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Renommer : choisir le fichier puis Renommer. Déplacer : Déplacer vers… Supprimer : le fichier va dans la Corbeille. Restaurer : il revient à sa place.</p>"
+      },
+      {
+       "id": "rap2-e6",
+       "titre": "⌨️ Niveau 1 · Attention à la Corbeille",
+       "consigne": "Choisis la bonne réponse.",
+       "type": "quiz",
+       "data": {
+        "items": [
+         {
+          "kind": "choix",
+          "q": "J'ai supprimé mon dessin par erreur. Je vais…",
+          "options": [
+           "dans la Corbeille et je restaure",
+           "pleurer, il est perdu",
+           "éteindre l'ordinateur"
+          ]
+         },
+         {
+          "kind": "choix",
+          "q": "Quand on vide la Corbeille, les fichiers…",
+          "options": [
+           "sont perdus pour toujours",
+           "reviennent sur le Bureau"
+          ]
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         0,
+         0
+        ]
+       },
+       "corrige": "Corbeille → Restaurer · perdus pour toujours.",
+       "correction": "<ol><li>Corbeille → Restaurer.</li><li>perdus pour toujours.</li></ol>"
+      },
+      {
+       "id": "rap3-e9",
+       "titre": "🧩 Niveau 2 · Morpion : gagne !",
+       "lecon": "<p>Avant de jouer, je me pose 2 questions : <b>1) puis-je gagner ?</b> <b>2) dois-je bloquer ?</b> Une ligne gagnante peut être horizontale, verticale ou en diagonale.</p>",
+       "consigne": "C'est à X de jouer. Clique sur la case où X gagne tout de suite.",
+       "type": "grille_clic",
+       "data": {
+        "plateau": [
+         [
+          "X",
+          "",
+          "O"
+         ],
+         [
+          "O",
+          "X",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "cols": "ABC",
+        "rows": "123",
+        "pion": "X"
+       },
+       "solution": {
+        "cases": [
+         "C3"
+        ]
+       },
+       "corrige": "C3 : la diagonale A1 – B2 – C3.",
+       "correction": "<ol><li>C3 : la diagonale A1 – B2 – C3.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Avant de jouer, je me pose 2 questions : 1) puis-je gagner ? 2) dois-je bloquer ? Une ligne gagnante peut être horizontale, verticale ou en diagonale.</p>"
+      }
+     ]
     }
    ]
   },
@@ -1092,8 +1646,8 @@
    "etiquette": "Rattrapage 2",
    "titre": "Rattrapage : séances 15 et 16",
    "icone": "🔄",
-   "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027 · avec le contrôle 2",
-   "intro": "On récapitule les séances 15 et 16, on refait des exercices, puis on fait le <b>contrôle d'entraînement 2</b> et le <b>vrai contrôle 2</b> (dans Mes devoirs).",
+   "dates": "Mercredi 10 février 2027 · Samedi 13 février 2027",
+   "intro": "Le résumé des séances 15 et 16 : on revoit les leçons, on refait des exercices, et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir de rattrapage 2</b> (dans Mes devoirs).",
    "parties": [
     {
      "titre": "Récap séance 15 · les boucles",
@@ -1303,6 +1857,111 @@
       "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>",
       "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>"
      ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e2",
+       "titre": "⌨️ Niveau 1 · Ma vitesse",
+       "consigne": "Recopie le texte le plus de fois possible en 1 minute.",
+       "type": "frappe",
+       "data": {
+        "texte": "Les enfants de Digital Kids apprennent le clavier. Ils tapent vite et bien.",
+        "duree": 60
+       },
+       "solution": {
+        "mots_cible": 12
+       },
+       "corrige": "Il fallait 12 mots justes. Entraîne-toi encore : doigts sur la rangée de repos, yeux sur l'écran.",
+       "correction": "<ol><li>Il fallait 12 mots justes.</li><li>Entraîne-toi encore : doigts sur la rangée de repos, yeux sur l&#x27;écran.</li></ol>"
+      },
+      {
+       "id": "rap2-e8",
+       "titre": "📁 Niveau 1 · Je range et je répare",
+       "lecon": "<p><b>Renommer</b> : choisir le fichier puis Renommer. <b>Déplacer</b> : Déplacer vers… <b>Supprimer</b> : le fichier va dans la Corbeille. <b>Restaurer</b> : il revient à sa place.</p>",
+       "consigne": "1. Déplace <b>chat.png</b> de <b>Exercices</b> vers <b>Images</b>. 2. Renomme <b>brouillon.txt</b> en <b>conte.txt</b>. 3. Le fichier <b>fleur.png</b> a été supprimé par erreur : récupère-le depuis la Corbeille.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {},
+           "Textes": {
+            "brouillon.txt": null
+           },
+           "Exercices": {
+            "chat.png": null
+           }
+          }
+         }
+        },
+        "corbeille": {
+         "fleur.png": "Bureau/Mon dossier/Images"
+        }
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Images/chat.png"
+         },
+         {
+          "absent": "Bureau/Mon dossier/Exercices/chat.png"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Textes/conte.txt"
+         },
+         {
+          "existe": "Bureau/Mon dossier/Images/fleur.png"
+         }
+        ]
+       },
+       "corrige": "chat.png → Déplacer vers → Images · brouillon.txt → Renommer → conte · Corbeille → fleur.png → Restaurer.",
+       "correction": "<ol><li>chat.png → Déplacer vers → Images.</li><li>brouillon.txt → Renommer → conte.</li><li>Corbeille → fleur.png → Restaurer.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Renommer : choisir le fichier puis Renommer. Déplacer : Déplacer vers… Supprimer : le fichier va dans la Corbeille. Restaurer : il revient à sa place.</p>"
+      },
+      {
+       "id": "rap3-e10",
+       "titre": "🧩 Niveau 2 · Les coordonnées",
+       "lecon": "<p>Pour lire une case, on donne <b>la lettre de la colonne</b>, puis <b>le chiffre de la ligne</b> : B3, E1…</p>",
+       "consigne": "Écris la case de chaque étoile.",
+       "type": "quiz",
+       "data": {
+        "html": "<table class='gridtab'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td>★</td><td></td><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td>★</td><td></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td><td></td><td>★</td></tr></table>",
+        "items": [
+         {
+          "kind": "champ",
+          "q": "Étoile de la ligne 1"
+         },
+         {
+          "kind": "champ",
+          "q": "Étoile de la ligne 2"
+         },
+         {
+          "kind": "champ",
+          "q": "Étoile de la ligne 3"
+         }
+        ]
+       },
+       "solution": {
+        "reponses": [
+         [
+          "a1"
+         ],
+         [
+          "c2"
+         ],
+         [
+          "e3"
+         ]
+        ]
+       },
+       "corrige": "A1 · C2 · E3.",
+       "correction": "<ol><li>A1.</li><li>C2.</li><li>E3.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pour lire une case, on donne la lettre de la colonne, puis le chiffre de la ligne : B3, E1…</p>"
+      }
+     ]
     }
    ]
   },
@@ -1310,10 +1969,10 @@
    "id": "r3",
    "num": "R3",
    "etiquette": "Grand rattrapage",
-   "titre": "Grand rattrapage : séances 13 à 16 (avant l'examen)",
+   "titre": "Grand rattrapage : séances 13 à 16",
    "icone": "🎓",
-   "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027 · l'examen ensuite",
-   "intro": "On récapitule les <b>4 séances</b> du niveau 3 avec des exercices, pour bien préparer l'<b>examen du niveau 3</b>.",
+   "dates": "Mercredi 17 février 2027 · Samedi 20 février 2027",
+   "intro": "Le résumé des <b>4 séances</b> du niveau 3, avec des exercices et un petit rappel des niveaux 1 et 2. Ensuite : le <b>devoir du grand rattrapage</b> (dans Mes devoirs).",
    "parties": [
     {
      "titre": "Séance 13 · print et variables",
@@ -1559,6 +2218,142 @@
      "images": [
       "<svg viewBox=\"0 0 440 190\" width=\"440\" role=\"img\" aria-label=\"Le score du quiz\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"186\" rx=\"18\" fill=\"#F0FDF4\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"30\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"85\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 1</text><text x=\"85\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"160\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#ef4444\"/><text x=\"215\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 2</text><text x=\"215\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✘ 0</text><rect x=\"290\" y=\"30\" width=\"110\" height=\"70\" rx=\"14\" fill=\"#22c55e\"/><text x=\"345\" y=\"60\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Question 3</text><text x=\"345\" y=\"90\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">✔ +1</text><rect x=\"120\" y=\"120\" width=\"200\" height=\"54\" rx=\"14\" fill=\"#FFB703\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"220\" y=\"155\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🏆 score : 2 / 3</text></svg>",
       "<svg viewBox=\"0 0 440 200\" width=\"440\" role=\"img\" aria-label=\"Le jeu de devinette\"><rect x=\"2\" y=\"2\" width=\"436\" height=\"196\" rx=\"18\" fill=\"#F0F9FF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"60\" y=\"110\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🎯</text><rect x=\"140\" y=\"30\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#3b82f6\"/><text x=\"275\" y=\"57\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 4  →  Plus grand ! ⬆️</text><rect x=\"140\" y=\"80\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#f97316\"/><text x=\"275\" y=\"107\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 9  →  Plus petit ! ⬇️</text><rect x=\"140\" y=\"130\" width=\"270\" height=\"40\" rx=\"12\" fill=\"#22c55e\"/><text x=\"275\" y=\"157\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">? 7  →  Gagné en 3 essais ! 🎉</text></svg>"
+     ]
+    },
+    {
+     "titre": "Petit rappel des niveaux 1 et 2",
+     "icone": "🔁",
+     "lecon": "<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>",
+     "images": [],
+     "exercices": [
+      {
+       "id": "rap1-e3",
+       "titre": "⌨️ Niveau 1 · Les raccourcis (révision)",
+       "consigne": "Écris la bonne lettre.",
+       "type": "trous",
+       "data": {
+        "texte": "Ctrl + [] copier · Ctrl + [] coller · Ctrl + [] couper · Ctrl + [] enregistrer · Ctrl + [] annuler"
+       },
+       "solution": {
+        "reponses": [
+         [
+          "c"
+         ],
+         [
+          "v"
+         ],
+         [
+          "x"
+         ],
+         [
+          "s"
+         ],
+         [
+          "z"
+         ]
+        ]
+       },
+       "corrige": "C copier · V coller · X couper · S enregistrer · Z annuler.",
+       "correction": "<ol><li>C copier.</li><li>V coller.</li><li>X couper.</li><li>S enregistrer.</li><li>Z annuler.</li></ol>"
+      },
+      {
+       "id": "rap2-e6",
+       "titre": "📁 Niveau 1 · Le dossier Maths",
+       "lecon": "<p>Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis <b>Nouveau dossier</b>, j'écris son nom.</p>",
+       "consigne": "Dans l'ordinateur ci-dessous, va dans <b>Mon dossier → Exercices</b> et crée un dossier <b>Maths</b>.",
+       "type": "dossiers",
+       "data": {
+        "arbre": {
+         "Bureau": {
+          "Mon dossier": {
+           "Images": {
+            "zebu.png": null
+           },
+           "Textes": {
+            "lettre.txt": null
+           },
+           "Exercices": {}
+          }
+         }
+        },
+        "corbeille": {}
+       },
+       "solution": {
+        "buts": [
+         {
+          "existe": "Bureau/Mon dossier/Exercices/Maths",
+          "dossier": true
+         }
+        ]
+       },
+       "corrige": "Bureau → Mon dossier → Exercices → Nouveau dossier → Maths.",
+       "correction": "<ol><li>Bureau → Mon dossier → Exercices → Nouveau dossier → Maths.</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Pour créer un dossier : je vais dans le bon dossier (double-clic pour entrer), puis Nouveau dossier, j&#x27;écris son nom.</p>"
+      },
+      {
+       "id": "rap3-e5",
+       "titre": "🧩 Niveau 2 · Guide le robot",
+       "lecon": "<p>Un robot comprend des ordres précis : <b>→ droite, ← gauche, ↑ haut, ↓ bas</b>. Une suite d'ordres dans le bon ordre s'appelle un <b>algorithme</b>.</p>",
+       "consigne": "Clique sur les flèches pour emmener le robot 🤖 jusqu'au drapeau 🚩 sans passer sur les cases noires. Clique sur « Tester » pour voir s'il arrive.",
+       "type": "chemin",
+       "data": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "#",
+          "",
+          "D"
+         ]
+        ]
+       },
+       "solution": {
+        "grille": [
+         [
+          "R",
+          "",
+          "",
+          ""
+         ],
+         [
+          "#",
+          "#",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "",
+          "",
+          "#"
+         ],
+         [
+          "",
+          "#",
+          "",
+          "D"
+         ]
+        ]
+       },
+       "corrige": "Un chemin juste : → → ↓ ↓ ↓ → (droite, droite, bas, bas, bas, droite).",
+       "correction": "<ol><li>Un chemin juste : → → ↓ ↓ ↓ → (droite, droite, bas, bas, bas, droite).</li></ol><p class=\"corr-pourquoi\">💡 <b>Pour comprendre :</b> Un robot comprend des ordres précis : → droite, ← gauche, ↑ haut, ↓ bas. Une suite d&#x27;ordres dans le bon ordre s&#x27;appelle un algorithme.</p>"
+      }
      ]
     }
    ]

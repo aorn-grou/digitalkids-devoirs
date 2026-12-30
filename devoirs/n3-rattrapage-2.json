@@ -1,11 +1,11 @@
 {
- "id": "n3-controle-entrainement-2",
+ "id": "n3-rattrapage-2",
  "niveau": 3,
  "semaine": "Semaine du 10 février 2027",
- "titre": "Contrôle d'entraînement 2 · Python : séances 15 et 16",
- "court": "🏋️ Contrôle 2 · entraînement",
- "badge": "🏋️",
- "intro": "C'est ton <b>contrôle d'entraînement</b> : il prépare le vrai contrôle. Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b> : tu vois ta note et la correction tout de suite. Attention : après « Valider », tu ne peux plus changer ta réponse.",
+ "titre": "Devoir de rattrapage 2 · Python : séances 15 et 16",
+ "court": "🔄 Devoir de rattrapage 2",
+ "badge": "R2",
+ "intro": "C'est ton <b>devoir de rattrapage</b> : il reprend ce qu'on a vu au cours de rattrapage. Lis la petite leçon, écris ton code, puis clique sur <b>Valider</b> : tu vois ta note et la correction tout de suite. Attention : après « Valider », tu ne peux plus changer ta réponse. À la fin, un peu de révision des niveaux 1 et 2.",
  "version": 1,
  "exercices": [
   {
@@ -235,6 +235,97 @@
    "dessin": "<svg viewBox=\"0 0 300 130\" width=\"300\" role=\"img\" aria-label=\"Vrai ou faux\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"126\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><text x=\"90\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">✔️</text><text x=\"210\" y=\"85\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"50\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">❌</text></svg>",
    "chapitre": "Leçon 8 · Le mini-projet",
    "lecon": "<p>Ce qu'on a appris aux séances 15 et 16.</p>"
+  },
+  {
+   "id": "r1",
+   "titre": "⌨️ Les raccourcis",
+   "lecon": "<p><kbd>Ctrl</kbd>+<kbd>A</kbd> tout sélectionner · <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</p>",
+   "consigne": "Écris la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Pour enregistrer : Ctrl + [] · pour coller : Ctrl + [] · pour tout sélectionner : Ctrl + []<br>Pour annuler : Ctrl + [] · pour copier : Ctrl + []"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "s"
+     ],
+     [
+      "v"
+     ],
+     [
+      "a"
+     ],
+     [
+      "z"
+     ],
+     [
+      "c"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "S enregistrer · V coller · A tout sélectionner · Z annuler · C copier.",
+   "chapitre": "🔁 Révision niveau 1 · Les raccourcis",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"34\" width=\"40\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"50\" width=\"40\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"30.0\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Ctrl</text><text x=\"60\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">+</text><rect x=\"76\" y=\"34\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"50\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"88.0\" y=\"48\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><text x=\"114\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">=</text><rect x=\"128\" y=\"30\" width=\"26\" height=\"28\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"133\" y=\"30\" width=\"16\" height=\"9\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><rect x=\"132\" y=\"45\" width=\"18\" height=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"80\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">quelle lettre ?</text></svg>"
+  },
+  {
+   "id": "r2",
+   "titre": "📁 Le bon nom de fichier",
+   "lecon": "<p>Un bon nom est <b>court</b>, dit <b>ce qu'il y a dedans</b>, sans espace (on met un tiret) : <i>ma-recette</i>.</p>",
+   "consigne": "Range chaque nom : bon nom ou mauvais nom ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "recette-gateau",
+     "aaaa",
+     "carte-madagascar",
+     "Nouveau document 3",
+     "liste-courses",
+     "truc truc truc final"
+    ]
+   },
+   "solution": {
+    "recette-gateau": "Bon nom",
+    "aaaa": "Mauvais nom",
+    "carte-madagascar": "Bon nom",
+    "Nouveau document 3": "Mauvais nom",
+    "liste-courses": "Bon nom",
+    "truc truc truc final": "Mauvais nom"
+   },
+   "corrige": "Bons noms : recette-gateau, carte-madagascar, liste-courses. Mauvais : aaaa, Nouveau document 3, truc truc truc final (ne disent pas ce qu'il y a dedans, avec des espaces).",
+   "chapitre": "🔁 Révision niveau 1 · Le nom des fichiers",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"27\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">recette-gateau</text><circle cx=\"27\" cy=\"78\" r=\"10\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M22 78 l4 4 l7 -8\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\"/><g transform=\"translate(110,10) scale(1.0)\"><path d=\"M0 0 h18 l8 8 v26 h-26z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M18 0 v8 h8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><path d=\"M5 15 h16 M5 20 h16 M5 25 h11\" stroke=\"#b5b5b5\" stroke-width=\"2\"/></g><text x=\"123\" y=\"58\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">aaaa</text><circle cx=\"123\" cy=\"78\" r=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><path d=\"M118 73 l10 10 M128 73 l-10 10\" stroke=\"#111\" stroke-width=\"2.4\"/><text x=\"75\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#111\">?</text></svg>"
+  },
+  {
+   "id": "r3",
+   "titre": "🧩 Remets dans l'ordre",
+   "lecon": "<p>Un <b>algorithme</b> est une suite d'instructions dans le <b>bon ordre</b>, comme une recette.</p>",
+   "consigne": "Remets les étapes pour planter un arbre (1 = la première).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "arroser",
+     "creuser un trou",
+     "reboucher le trou avec la terre",
+     "mettre la graine dans le trou"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "creuser un trou",
+     "mettre la graine dans le trou",
+     "reboucher le trou avec la terre",
+     "arroser"
+    ]
+   },
+   "corrige": "1 creuser · 2 mettre la graine · 3 reboucher · 4 arroser.",
+   "chapitre": "🔁 Révision niveau 2 · Logique : remettre dans l'ordre",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 20 q8 -12 16 0 q-8 12 -16 0z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M64 8 v-4\" stroke=\"#111\"/><path d=\"M48 26 h32 v6 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 40 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><path d=\"M68 48 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><g transform=\"translate(34,52)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(126,52) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><rect x=\"110\" y=\"20\" width=\"30\" height=\"18\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"32\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">savon</text><text x=\"4\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#111\">1 → 4</text></svg>"
   }
  ]
 }

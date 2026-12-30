@@ -1,15 +1,15 @@
-"""Niveau 3 (Python) : les devoirs de contrôle et l'examen.
-- Contrôle 1 (séances 13 et 14) : un contrôle d'entraînement (avec petite leçon, note et corrigé tout de suite)
-  puis le vrai contrôle (comme l'évaluation : un petit indice, la note à la fin). Même chose pour le contrôle 2 (séances 15 et 16).
-- L'examen (séances 13 à 16), après le grand rattrapage : comme l'évaluation des niveaux 1 et 2.
-Chaque contrôle et l'examen sont notés en 4 parties sur 5 (4 × 5 = 20), sans virgule.
-Lance : python3 outils/creer_controles_n3.py  (vérifie aussi que chaque exercice a 20/20 avec la bonne réponse)."""
+"""Niveau 3 (Python) : les devoirs des cours de rattrapage (un devoir par cours de rattrapage).
+- Devoir de rattrapage 1 : séances 13 et 14 · Devoir de rattrapage 2 : séances 15 et 16 · Devoir du grand rattrapage : séances 13 à 16.
+Comme les autres devoirs du niveau 3 : une petite leçon par exercice, la note et le corrigé tout de suite, 4 parties sur 5 (sans virgule).
+(Les fonctions « vrai contrôle » et « examen » restent ici si on en a besoin plus tard, mais ne sont plus créées.)
+Lance : python3 outils/creer_devoirs_rattrapage_n3.py  (vérifie aussi que chaque exercice a 20/20 avec la bonne réponse)."""
 import html, json, os, subprocess, sys
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ICI, "outils"))
 sys.path.insert(0, ICI)
 import images_python as IP  # noqa: E402
+import revision_n12 as RV  # noqa: E402
 from images_python import cadre, t, code_pastille, fleche  # noqa: E402
 
 C = lambda x: f"<code>{html.escape(x)}</code>"
@@ -45,7 +45,7 @@ IMG = {
  "rizieres": sc(360, 150, "#F0FDF4", t(60, 95, 50, "🌾"), t(215, 65, 20, "8 sacs × 50 kg", "#15803d"), t(215, 115, 20, "= ? kg de riz", "#b45309"), titre="Le riz"),
 }
 
-INTRO_ENTR = ("C'est ton <b>contrôle d'entraînement</b> : il prépare le vrai contrôle. Lis la petite leçon, fais l'exercice, puis clique sur <b>Valider</b> : "
+INTRO_ENTR = ("C'est ton <b>devoir de rattrapage</b> : il reprend ce qu'on a vu au cours de rattrapage. Lis la petite leçon, écris ton code, puis clique sur <b>Valider</b> : "
               "tu vois ta note et la correction tout de suite. Attention : après « Valider », tu ne peux plus changer ta réponse.")
 INTRO_CTRL = ("C'est ton <b>vrai contrôle</b> : montre ce que tu as appris ! Lis bien le petit indice 💡, réfléchis, puis clique sur <b>Valider</b>. "
               "Ta note sur 20 s'affiche à la fin. Tu ne peux pas changer ta réponse après « Valider ».")
@@ -251,8 +251,8 @@ def controle2(examen):
 X13, X14, X15, X16 = ("🐍 Séance 13 · print et variables", "🧮 Séance 14 · Calculs et conditions", "🔁 Séance 15 · Les boucles", "🏆 Séance 16 · Quiz et mini-projet")
 
 
-def examen():
-    K = dict(examen=True)
+def examen(exam=True):
+    K = dict(examen=exam)
     ex = [
      E("e1", "print et les guillemets", "Avec des guillemets : du texte. Sans guillemets : un calcul ou une variable.",
        "Choisis ou écris la bonne réponse.", "quiz",
@@ -304,12 +304,10 @@ def examen():
     return ex
 
 
-DEVOIRS = [   # (clé, id, titre, court, semaine, intro, examen, exercices)
- ((1, 0), "n3-controle-entrainement-1", "Contrôle d'entraînement 1 · Python : séances 13 et 14", "🏋️ Contrôle 1 · entraînement", "Semaine du 20 janvier 2027", INTRO_ENTR, False, lambda: controle1(False)),
- ((1, 1), "n3-controle-1", "Contrôle 1 · Python : séances 13 et 14", "✅ Contrôle 1", "Semaine du 20 janvier 2027", INTRO_CTRL, True, lambda: controle1(True)),
- ((2, 0), "n3-controle-entrainement-2", "Contrôle d'entraînement 2 · Python : séances 15 et 16", "🏋️ Contrôle 2 · entraînement", "Semaine du 10 février 2027", INTRO_ENTR, False, lambda: controle2(False)),
- ((2, 1), "n3-controle-2", "Contrôle 2 · Python : séances 15 et 16", "✅ Contrôle 2", "Semaine du 10 février 2027", INTRO_CTRL, True, lambda: controle2(True)),
- ((3, 1), "n3-examen-1", "Examen niveau 3 · Python : séances 13 à 16", "🎓 Examen", "Semaine du 24 février 2027", INTRO_EXAM, True, examen),
+DEVOIRS = [   # (clé des solutions, id, titre, court, badge, semaine, exercices)
+ ((1, 0), "n3-rattrapage-1", "Devoir de rattrapage 1 · Python : séances 13 et 14", "🔄 Devoir de rattrapage 1", "R1", "Semaine du 20 janvier 2027", lambda: controle1(False)),
+ ((2, 0), "n3-rattrapage-2", "Devoir de rattrapage 2 · Python : séances 15 et 16", "🔄 Devoir de rattrapage 2", "R2", "Semaine du 10 février 2027", lambda: controle2(False)),
+ ((3, 1), "n3-rattrapage-3", "Devoir du grand rattrapage · Python : séances 13 à 16", "🎓 Devoir du grand rattrapage", "R3", "Semaine du 17 février 2027", lambda: examen(False)),
 ]
 
 
@@ -341,19 +339,14 @@ def verifier(cle, d):
 
 
 if __name__ == "__main__":
-    for cle, did, titre, court, semaine, intro, exam, fabrique in DEVOIRS:
+    for cle, did, titre, court, badge, semaine, fabrique in DEVOIRS:
         ex = fabrique()
-        badge = {"n3-controle-entrainement-1": "🏋️", "n3-controle-1": "C1", "n3-controle-entrainement-2": "🏋️", "n3-controle-2": "C2", "n3-examen-1": "🎓"}[did]
-        d = {"id": did, "niveau": 3, "semaine": semaine, "titre": titre, "court": court, "badge": badge, "intro": intro, "version": VERSION, "exercices": ex}
-        if exam:
-            d["examen"] = True
-        lignes = {}
-        for x in ex:
-            if exam:
-                lignes.setdefault(x["bulletin"], 0)
-                lignes[x["bulletin"]] += 1
-        assert not exam or (len(lignes) == 4 and all(x["bareme"] == 5 for x in ex)), did
-        verifier(cle, d)
+        assert not any(x.get("indice") for x in ex)
+        verifier(cle, {"id": did, "exercices": ex})
+        rv = RV.pour_devoir(did)   # + un peu des niveaux 1 et 2
+        RV.verifier(rv)
+        d = {"id": did, "niveau": 3, "semaine": semaine, "titre": titre, "court": court, "badge": badge,
+             "intro": INTRO_ENTR + " À la fin, un peu de révision des niveaux 1 et 2.", "version": VERSION, "exercices": ex + rv}
         with open(os.path.join(ICI, "devoirs", f"{did}.json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
-        print(f"{did:28} {len(ex):2} exercices · {'contrôle/examen (note à la fin)' if exam else 'entraînement (note tout de suite)'} · 20/20 ✔")
+        print(f"{did:18} {len(ex):2} exercices Python + {len(rv)} de révision · 20/20 ✔")
