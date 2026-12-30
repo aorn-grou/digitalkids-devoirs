@@ -60,7 +60,7 @@
     {% for l, c in absents %}<div class="evt ligne"><span><a href="{{ url_for('eleve_detail', eid=l.e.id) }}"><b>{{ l.e.prenom }}</b></a> · {{ c.libelle }}</span><span class="chip rouge">{{ l.absents }} absence(s)</span></div>
     {% else %}<p class="aide">Personne n'a 2 absences ou plus ce mois. 👍</p>{% endfor %}
     <h3 style="margin:14px 0 4px;color:var(--nuit)">Dernières activités en ligne</h3>
-    {% for l in recents %}<div class="evt"><span class="h">{{ l.date[8:10] }}/{{ l.date[5:7] }} · {{ l.date[11:16] }}</span><span><b>{{ l.prenom or '?' }}</b> · {{ {'connexion':'connexion','inscription':'nouveau compte','debut':'a commencé un devoir','exercice':l.detail,'fini':'a terminé · ' ~ l.detail}.get(l.type, l.type) }}</span></div>
+    {% for l in recents %}<div class="evt"><span class="h">{{ l.date[8:10] }}/{{ l.date[5:7] }} · {{ l.date[11:16] }}</span><span><b>{{ l.prenom or '?' }}</b> · {{ {'connexion':'connexion','inscription':'nouveau compte','debut':'a commencé un devoir','exercice':l.detail,'fini':'a terminé · ' ~ l.detail,'autre_compte':'⚠️ ' ~ l.detail}.get(l.type, l.type) }}</span></div>
     {% else %}<p class="aide">Aucune activité.</p>{% endfor %}
   </div>
 </div>

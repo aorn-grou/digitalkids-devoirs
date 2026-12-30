@@ -12,7 +12,7 @@
 <div class="grille-admin" style="margin-top:16px">
   <div class="carte">
     <h2 style="color:var(--nuit)">Dernières activités</h2>
-    {% for l in recents %}<div class="evt"><span class="h">{{ l.date[8:10] }}/{{ l.date[5:7] }} · {{ l.date[11:16] }}</span><span><b>{{ l.prenom or '?' }}</b> · {{ {'connexion':'connexion','inscription':'nouveau compte','debut':'a commencé un devoir','exercice':l.detail,'fini':'a terminé · ' ~ l.detail}.get(l.type, l.type) }}</span></div>
+    {% for l in recents %}<div class="evt"><span class="h">{{ l.date[8:10] }}/{{ l.date[5:7] }} · {{ l.date[11:16] }}</span><span><b>{{ l.prenom or '?' }}</b> · {{ {'connexion':'connexion','inscription':'nouveau compte','debut':'a commencé un devoir','exercice':l.detail,'fini':'a terminé · ' ~ l.detail,'autre_compte':'⚠️ ' ~ l.detail}.get(l.type, l.type) }}</span></div>
     {% else %}<p class="aide">Aucune activité pour l'instant.</p>{% endfor %}
     <a class="btn petit bleu" href="{{ url_for('rapports', **({'classe': classe_choisie} if classe_choisie else {})) }}" style="margin-top:10px">Voir le rapport complet</a>
   </div>

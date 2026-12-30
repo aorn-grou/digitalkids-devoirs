@@ -4,6 +4,7 @@ administrateur (voit tout). Installable comme une application (PWA)."""
 import math
 import calendar
 import csv
+import difflib
 import io
 import json
 from html import escape as html_escape
@@ -732,13 +733,85 @@ def devoir_autorise(r, e):
     return r and r["actif"] and r["niveau"] == e["niveau"] and meme_classe(r["classe_id"], e["classe_id"])
 
 
-@app.route("/devoir/<devoir_id>")
+def mots_nom(t):
+    """« RAKOTO Mirado-Manana » → {"rakoto", "mirado", "manana"} (sans majuscules, accents ni tirets)."""
+    t = unicodedata.normalize("NFD", str(t or "").lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return [m for m in re.split(r"[^a-z0-9]+", t) if m]
+
+
+def trouver_eleve_par_nom(r, nom):
+    """L'élève (du même cours et du même niveau que le devoir) qui a ce nom et prénom.
+    Renvoie (élève, None) ou (None, message d'erreur)."""
+    w = mots_nom(nom)
+    cands = [x for x in db().execute("SELECT * FROM eleves") if devoir_autorise(r, x)]
+    if len(w) < 2:   # un seul mot : seulement si l'élève est inscrit avec un seul mot
+        seul = [x for x in cands if mots_nom(x["prenom"]) == w]
+        if len(w) == 1 and len(seul) == 1:
+            return seul[0], None
+        return None, "Écris ton nom ET ton prénom (au moins 2 mots)."
+    W = set(w)
+    pareil = [x for x in cands if set(mots_nom(x["prenom"])) == W]
+    if not pareil:
+        pareil = [x for x in cands if W <= set(mots_nom(x["prenom"]))]
+    if not pareil:   # une petite faute de frappe : le nom le plus proche
+        cle = " ".join(sorted(w))
+        notes = sorted(((difflib.SequenceMatcher(None, cle, " ".join(sorted(mots_nom(x["prenom"])))).ratio(), x) for x in cands),
+                       key=lambda t: -t[0])
+        if notes and notes[0][0] >= 0.85 and (len(notes) == 1 or notes[1][0] < notes[0][0] - 0.05):
+            pareil = [notes[0][1]]
+    if len(pareil) == 1:
+        return pareil[0], None
+    if len(pareil) > 1:
+        return None, "Plusieurs élèves ont ce nom : écris ton nom et tous tes prénoms."
+    return None, "Je ne trouve pas ce nom dans ton cours. Vérifie l'orthographe (comme sur ta fiche d'inscription)."
+
+
+def eleve_du_devoir(r):
+    """L'élève pour qui on fait ce devoir (celui qui a écrit son nom et prénom), ou None."""
+    eid = (session.get("pour") or {}).get(r["id"]) if r else None
+    x = db().execute("SELECT * FROM eleves WHERE id=?", (eid,)).fetchone() if eid else None
+    return x if x and devoir_autorise(r, x) else None
+
+
+@app.route("/devoir/<devoir_id>/qui", methods=["POST"])
 @eleve_requis
-def devoir(devoir_id):
+def devoir_qui(devoir_id):
     e = eleve_courant()
     r, d = charger_devoir(devoir_id)
     if not e or not devoir_autorise(r, e):
         abort(404)
+    nom = request.form.get("nom", "").strip()[:80]
+    x, erreur = trouver_eleve_par_nom(r, nom)
+    if erreur:
+        return render_template("devoir_qui.html", eleve=e, devoir=d, r=r, erreur=erreur, nom=nom)
+    pour = dict(session.get("pour") or {})
+    pour[r["id"]] = x["id"]
+    session["pour"] = pour
+    if x["id"] != e["id"]:   # l'élève était sur le compte d'un autre : le devoir va dans son vrai compte
+        noter(x["id"], "autre_compte", f"{r['titre']} : fait depuis le compte de {e['prenom']}")
+    return redirect(url_for("devoir", devoir_id=devoir_id))
+
+
+@app.route("/devoir/<devoir_id>/pas-moi")
+@eleve_requis
+def devoir_pas_moi(devoir_id):
+    pour = dict(session.get("pour") or {})
+    pour.pop(devoir_id, None)
+    session["pour"] = pour
+    return redirect(url_for("devoir", devoir_id=devoir_id))
+
+
+@app.route("/devoir/<devoir_id>")
+@eleve_requis
+def devoir(devoir_id):
+    connecte = eleve_courant()
+    r, d = charger_devoir(devoir_id)
+    if not connecte or not devoir_autorise(r, connecte):
+        abort(404)
+    e = eleve_du_devoir(r)
+    if not e:   # d'abord : « Écris ton nom et ton prénom »
+        return render_template("devoir_qui.html", eleve=connecte, devoir=d, r=r, erreur=None, nom="")
     faits = {}
     for x in db().execute("SELECT * FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], devoir_id)):
         ex = next((y for y in d["exercices"] if y["id"] == x["ex_id"]), None)
@@ -752,7 +825,7 @@ def devoir(devoir_id):
     notes_faites = {k: v["note"] for k, v in faits.items()}
     points = points_parties(d, notes_faites) if parties else {}
     note20 = None if d.get("examen") or not faits else note_eval(d, notes_faites)
-    return render_template("devoir.html", eleve=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale, parties=parties, points=points, note20=note20)
+    return render_template("devoir.html", eleve=connecte, pour=e, devoir=version_eleve(d), faits=faits, note_finale=note_finale, parties=parties, points=points, note20=note20)
 
 
 # devoirs à la maison du niveau 3 : les exercices sont regroupés en 4 parties notées chacune sur 5 (4 × 5 = 20).
@@ -914,11 +987,14 @@ def note_sur20(notes, nb_exos):
 @app.route("/api/valider", methods=["POST"])
 @eleve_requis
 def valider():
-    e = eleve_courant()
+    connecte = eleve_courant()
     corps = request.get_json(silent=True) or {}
     r, d = charger_devoir(str(corps.get("devoir", "")))
-    if not e or not devoir_autorise(r, e):
+    if not connecte or not devoir_autorise(r, connecte):
         return jsonify(erreur="Devoir introuvable."), 404
+    e = eleve_du_devoir(r)   # la note va à l'élève qui a écrit son nom et prénom
+    if not e:
+        return jsonify(erreur="Écris d'abord ton nom et ton prénom (recharge la page)."), 403
     ex = next((y for y in d["exercices"] if y["id"] == corps.get("ex")), None)
     if not ex:
         return jsonify(erreur="Exercice introuvable."), 404

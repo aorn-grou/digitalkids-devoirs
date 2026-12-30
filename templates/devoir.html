@@ -12,6 +12,7 @@
     <p class="sous">{{ devoir.intro|safe }}</p>
   </div>
 </div>
+{% if pour %}<div class="pour-qui">👤 Ce devoir est pour : <b>{{ pour.prenom }}</b>{% if pour.id != eleve.id %} <span class="chip orange">tu es sur le compte de {{ eleve.prenom }}</span>{% endif %} <a class="btn-lien" href="{{ url_for('devoir_pas_moi', devoir_id=devoir.id) }}">Ce n'est pas moi</a></div>{% endif %}
 <div class="suivi" id="suivi">
   <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices validés</b>
   <div class="barre"><i id="suivi-barre" style="width:0%"></i></div>

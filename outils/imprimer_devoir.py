@@ -21,6 +21,7 @@ body { margin: 0; font: calc(10.2pt * var(--k, 1))/1.3 'DejaVu Sans', sans-serif
 .tete h1 { font-size: 14pt; margin: 0; line-height: 1.15; }
 .tete .droite { text-align: right; font-size: 8pt; }
 .ident { display: flex; gap: 10px; font-size: 9pt; margin: 2px 0 6px; }
+.ident .nomp { flex: 2.4 !important; }
 .ident span { flex: 1; border-bottom: 1px dotted #000; padding-bottom: 2px; }
 .niv { display: inline-block; border: 1.5px solid #000; border-radius: 10px; padding: 0 7px; font-weight: bold; font-size: 8.5pt; }
 .corps { flex: 1; overflow: hidden; }
@@ -204,7 +205,7 @@ def tableau_parents(d):
 
 
 def page_gauche(d, k, total, lecons_html, premiere, derniere=False):
-    ident = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
+    ident = ('<div class="ident"><span class="nomp">Nom et prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
              '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon à gauche, puis fais les exercices à droite. '
              'Les exercices « <b>2 façons</b> » se font <b>sur le site Digital Kids</b> (ordinateur ou tablette) ou <b>sans écran</b>, sur la feuille. '
              'Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""
@@ -232,11 +233,11 @@ def construire(d, paquets, essai=False):
         exs = d["exercices"][debut:fin]
         premiere = debut == 0 if essai else k == 1
         derniere = fin == len(d["exercices"]) if essai else k == total
-        intro = ('<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
+        intro = ('<div class="ident"><span class="nomp">Nom et prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
                  '<div class="cadre"><h3>Comment faire ton évaluation ?</h3><p>Lis le petit indice 💡, réfléchis, puis fais l\'exercice. '
                  'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
                  'Pas d\'écran ? Tout se fait sur la feuille. Montre tout ce que tu as appris !</p></div>') if premiere and d.get("examen") else (
-                 '<div class="ident"><span>Prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
+                 '<div class="ident"><span class="nomp">Nom et prénom :</span><span>Classe :</span><span>Date :</span><b class="case-total">Note : <i></i> / 20</b></div>'
                  '<div class="cadre"><h3>Comment faire ton devoir ?</h3><p>Lis la petite leçon, puis fais l\'exercice. '
                  'Les exercices « <b>3 façons</b> » : choisis ta ligne : 💻 <b>ordinateur</b>, 📱 <b>tablette</b> ou ✏️ <b>sans écran</b> (sur la feuille). '
                  'Pas d\'écran ? Tout se fait sur la feuille. Rapporte la feuille à la prochaine séance.</p></div>') if premiere else ""

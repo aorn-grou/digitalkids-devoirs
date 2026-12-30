@@ -44,6 +44,10 @@ def bonne_reponse(e):
             del md["Textes"]["liste-courses.txt"]; md["Exercices"]["courses.txt"] = None; md["Images"]["soleil.png"] = None
         return {"arbre": arbre}
 
+def qui(cl, did, nom):
+    """L'élève écrit son nom et prénom avant de commencer le devoir."""
+    return cl.post(f"/devoir/{did}/qui", data={"nom": nom}, follow_redirects=True)
+
 def faire(prenom, niveau, bonnes=True):
     cl = A.app.test_client()
     e = els[prenom]
@@ -52,6 +56,10 @@ def faire(prenom, niveau, bonnes=True):
     autre = 2 if niveau == 1 else 1
     ok(cl.get(f"/devoir/n{autre}-devoir-1").status_code == 404, f"{prenom} ne voit pas le devoir de l'autre niveau")
     page = cl.get(f"/devoir/n{niveau}-devoir-1").get_data(as_text=True)
+    ok("Avant de commencer" in page and "window.DEVOIR" not in page, f"{prenom} doit d'abord écrire son nom et prénom")
+    ok(cl.post("/api/valider", json={"devoir": f"n{niveau}-devoir-1", "ex": "e1", "reponse": None}).status_code == 403, "sans nom et prénom, pas de validation")
+    ok("Je ne trouve pas" in qui(cl, f"n{niveau}-devoir-1", "Personne Inconnue").get_data(as_text=True), "un nom inconnu est refusé")
+    page = qui(cl, f"n{niveau}-devoir-1", prenom.upper()).get_data(as_text=True)
     ok('"solution"' not in page and "corrige" not in page.split("window.DEVOIR")[1].split("window.FAITS")[0], "la page élève ne contient ni solutions ni corrigés")
     d = json.load(open(os.path.join(RACINE, "devoirs", f"n{niveau}-devoir-1.json"), encoding="utf-8"))
     for ex in d["exercices"]:
@@ -123,6 +131,7 @@ c.post("/animateur/demandes", data={"action": "valider", "demande": str(dm)})
 ok(con.execute("SELECT code, niveau FROM eleves WHERE prenom='Tojo'").fetchone() is not None and "validée" in el.get("/inscription/envoyee").get_data(as_text=True), "le professeur valide : Tojo est inscrit")
 r = el.post("/connexion", data={"identifiant": "Tojo", "code": "1234"}); ok(r.status_code == 302, "Tojo se connecte après validation")
 ok("n2-devoir-1" in el.get("/mes-devoirs").get_data(as_text=True), "Tojo voit le devoir niveau 2")
+qui(el, "n2-devoir-1", "Tojo")
 el.post("/api/valider", json={"devoir": "n2-devoir-1", "ex": "e3", "reponse": {"4": "Pair", "9": "Impair", "12": "Pair", "15": "Impair", "22": "Pair", "7": "Impair"}})
 el2 = A.app.test_client()
 r = el2.post("/connexion", data={"identifiant": "tojo", "code": "1234"}); ok(r.status_code == 302, "Tojo se reconnecte avec son prénom (minuscules) et son code")
@@ -175,6 +184,7 @@ ok(f"c{ia}-n1-devoir-1" in ea.get("/mes-devoirs").get_data(as_text=True) and f"c
 ok(ea.get(f"/devoir/c{ib}-n1-devoir-1").status_code == 404 and ea.get("/devoir/n1-devoir-1").status_code == 404, "Mamy ne peut pas ouvrir le devoir de l'autre classe")
 ok(ea.post("/api/valider", json={"devoir": f"c{ib}-n1-devoir-1", "ex": "e1", "reponse": None}).status_code == 404, "valider un devoir d'une autre classe est refusé")
 ex1 = d1["exercices"][0]
+qui(ea, f"c{ia}-n1-devoir-1", "mamy")
 j = ea.post("/api/valider", json={"devoir": f"c{ia}-n1-devoir-1", "ex": ex1["id"], "reponse": bonne_reponse(ex1)}).get_json()
 ok(j["note"] == 20.0, "Mamy valide un exercice de sa classe : 20/20")
 ta, tb = pa.get("/animateur/tableau").get_data(as_text=True), pb.get("/animateur/tableau").get_data(as_text=True)
@@ -502,13 +512,35 @@ r = A.app.test_client().post("/inscription", data={"nom": "Rabe", "prenom": "Par
 ok(r.status_code == 302 and c5.execute("SELECT niveau FROM demandes WHERE nom='Rabe Particulier' AND creneau_id=?", (cp[0][0],)).fetchone()[0] == 2, "demande cours particulier envoyée (niveau 2 possible)")
 tk = A.app.test_client(); tk.post("/animateur", data={"identifiant": "toky", "mot_de_passe": "toky1234"})
 ok("Rabe Particulier" in tk.get("/animateur/demandes").get_data(as_text=True) and "cours particulier" in tk.get("/animateur/demandes").get_data(as_text=True), "Prof Toky reçoit la demande du cours particulier")
+# ---- un élève est sur le compte d'un autre : le devoir va dans le compte qui correspond au nom écrit
+_ca = _sq.connect(A.BASE); _ca.row_factory = _sq.Row
+_ca.execute("UPDATE eleves SET prenom='RAZAFY Mamy Lova' WHERE prenom='Mamy'"); _ca.commit()
+mamy = _ca.execute("SELECT * FROM eleves WHERE prenom='RAZAFY Mamy Lova'").fetchone()
+_cols = [x[1] for x in _ca.execute("PRAGMA table_info(eleves)") if x[1] != "id"]
+_vals = {k: mamy[k] for k in _cols}; _vals.update(prenom="RABE Hery", identifiant="rabe-hery-test", code="4949")
+_ca.execute(f"INSERT INTO eleves ({','.join(_cols)}) VALUES ({','.join('?' * len(_cols))})", [_vals[k] for k in _cols]); _ca.commit()
+copain = A.app.test_client()
+with copain.session_transaction() as ss:
+    ss["eleve_id"] = _ca.execute("SELECT id FROM eleves WHERE prenom='RABE Hery'").fetchone()[0]
+did = f"c{ia}-n1-devoir-1"
+pgc = qui(copain, did, "lova razafy").get_data(as_text=True)
+ok("Ce devoir est pour" in pgc and "RAZAFY Mamy Lova" in pgc and "tu es sur le compte de RABE Hery" in pgc, "sur le compte d'un autre : le devoir est pour l'élève dont on a écrit le nom")
+ex2 = d1["exercices"][1]
+copain.post("/api/valider", json={"devoir": did, "ex": ex2["id"], "reponse": bonne_reponse(ex2)})
+hery = _ca.execute("SELECT id FROM eleves WHERE prenom='RABE Hery'").fetchone()[0]
+ok(_ca.execute("SELECT COUNT(*) FROM reponses WHERE eleve_id=? AND devoir_id=? AND ex_id=?", (mamy["id"], did, ex2["id"])).fetchone()[0] == 1
+   and _ca.execute("SELECT COUNT(*) FROM reponses WHERE eleve_id=?", (hery,)).fetchone()[0] == 0, "la note va dans le vrai compte, pas dans le compte où il est connecté")
+ok(_ca.execute("SELECT COUNT(*) FROM journal WHERE eleve_id=? AND type='autre_compte'", (mamy["id"],)).fetchone()[0] == 1, "le prof est prévenu (activité : était sur le compte d'un autre)")
+ok("Avant de commencer" in copain.get(f"/devoir/{did}/pas-moi", follow_redirects=True).get_data(as_text=True), "« Ce n'est pas moi » : on réécrit son nom")
+ok("Je ne trouve pas" in qui(copain, f"c{ib}-n1-devoir-1", "Soa").get_data(as_text=True) or copain.post(f"/devoir/c{ib}-n1-devoir-1/qui", data={"nom": "Soa"}).status_code == 404, "on ne peut pas faire le devoir d'un élève d'une autre classe")
+_ca.execute("UPDATE eleves SET prenom='Mamy' WHERE id=?", (mamy["id"],)); _ca.commit()
 # ---- évaluation : l'élève ne voit ni la note ni le corrigé, le prof garde la note
 c6 = _sq.connect(A.BASE); c6.row_factory = _sq.Row
 ev = c6.execute("SELECT * FROM eleves WHERE niveau=1 AND classe_id IS NOT NULL").fetchone()
 evid = c6.execute("SELECT id FROM devoirs WHERE id LIKE ? ", (f"c{ev['classe_id']}-n1-evaluation-1",)).fetchone()[0]
 c6.execute("UPDATE devoirs SET actif=1 WHERE id=?", (evid,)); c6.commit()
 ce = A.app.test_client(); ce.post("/connexion", data={"identifiant": ev["identifiant"], "code": ev["code"]})
-pg = ce.get(f"/devoir/{evid}").get_data(as_text=True)
+pg = qui(ce, evid, ev["prenom"]).get_data(as_text=True)
 ok("Pour t'aider à réfléchir" in pg and 'class="lecon"' not in pg, "évaluation : indice affiché, pas de leçon")
 dev = json.load(open(os.path.join(RACINE, "devoirs", "n1-evaluation-1.json"), encoding="utf-8"))
 j = ce.post("/api/valider", json={"devoir": evid, "ex": "e5", "reponse": [True, True, True, False]}).get_json()
@@ -577,6 +609,7 @@ if cr3:
     hm3 = c3.get("/mes-devoirs").get_data(as_text=True)
     ok("Python : print et variables" in hm3 and "Logique, algorithmes" not in hm3, "l'élève du niveau 3 voit les devoirs Python (et plus ceux du niveau 2)")
     d3 = con.execute("SELECT id FROM devoirs WHERE id LIKE '%n3-devoir-1' AND classe_id IS (SELECT classe_id FROM eleves WHERE id=?)", (e3,)).fetchone()[0]
+    qui(c3, d3, con.execute("SELECT prenom FROM eleves WHERE id=?", (e3,)).fetchone()[0])
     ok("py-" in c3.get(f"/devoir/{d3}").get_data(as_text=True) or c3.get(f"/devoir/{d3}").status_code == 200, "le devoir Python s'ouvre")
     r = c3.post("/api/valider", json={"devoir": d3, "ex": "e6", "reponse": {"code": 'print("Bonjour")\nnom = "Lova"\nprint(nom)', "sortie": "Bonjour\nLova\n"}})
     ok(r.get_json().get("note") == 20, "devoir Python : le bon programme est noté 20/20")
