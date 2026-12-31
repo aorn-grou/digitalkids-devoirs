@@ -72,7 +72,7 @@ def esc(t):
 
 
 SERRE = {}
-ECRAN = {"affiche", "dossiers", "fenetre", "frappe", "scratch", "python"}
+ECRAN = {"affiche", "dossiers", "fenetre", "frappe", "scratch", "python", "typingclub"}
 
 
 def papier(ex, num):
@@ -88,6 +88,8 @@ def papier(ex, num):
             if d.get("depart"):
                 out.append(f'<pre class="code-papier">{esc(d["depart"])}</pre>')
             out.append('<div class="ligne"></div>' * max(4, min(8, int(d.get("lignes", 6)))))
+        elif t == "typingclub":
+            out.append("".join(f'<p class="tc-papier">Niveau <b>{n}</b> : ⭐ étoiles ……… · mots/min ……… · précision ………%</p>' for n in d.get("lecons", [])))
         elif t in ("dossiers", "frappe", "fenetre", "scratch"):
             out.append('<div class="ligne"></div><div class="ligne"></div>')
         out.append(f'<p class="site">Tu as accès au site Digital Kids ? Tu peux aussi faire l\'exercice {num} en ligne.</p>')

@@ -238,36 +238,39 @@
   },
   {
    "id": "r1",
-   "titre": "⌨️ Les raccourcis",
-   "lecon": "<p><kbd>Ctrl</kbd>+<kbd>A</kbd> tout sélectionner · <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</p>",
-   "consigne": "Écris la bonne lettre.",
-   "type": "trous",
+   "titre": "⌨️ Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "<p><b>Les raccourcis de Windows</b> font gagner du temps : <kbd>Alt + Tab</kbd> passer d&#x27;une fenêtre à l&#x27;autre · <kbd>Alt + F4</kbd> fermer la fenêtre · <kbd>Win + D</kbd> afficher le Bureau · <kbd>Win + E</kbd> ouvrir l&#x27;Explorateur de fichiers · <kbd>Win + L</kbd> verrouiller l&#x27;ordinateur · <kbd>F2</kbd> renommer un fichier · <kbd>Suppr</kbd> mettre à la Corbeille · <kbd>Maj + Suppr</kbd> supprimer pour toujours (sans Corbeille) · <kbd>F5</kbd> actualiser la page · <kbd>Ctrl + T</kbd> nouvel onglet · <kbd>Ctrl + W</kbd> fermer l&#x27;onglet.</p>",
+   "dessin": "<svg viewBox=\"0 0 470 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les raccourcis clavier de Windows\" font-family=\"system-ui,sans-serif\"><rect width=\"470\" height=\"420\" rx=\"18\" fill=\"#F5F8FF\" stroke=\"#C7D5F5\" stroke-width=\"2\"/><text x=\"235\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0b1f4d\">⌨️ Les raccourcis de Windows</text><rect x=\"14\" y=\"44\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#7c3aed\"/><rect x=\"14\" y=\"64\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Alt</text><rect x=\"62\" y=\"44\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"64\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"83.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Tab</text><text x=\"200\" y=\"62\" font-size=\"14\" fill=\"#0b1f4d\">→ passer d&#x27;une fenêtre à l&#x27;autre</text><rect x=\"14\" y=\"78\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#7c3aed\"/><rect x=\"14\" y=\"98\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Alt</text><rect x=\"62\" y=\"78\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"98\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"82.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F4</text><text x=\"200\" y=\"96\" font-size=\"14\" fill=\"#0b1f4d\">→ fermer la fenêtre</text><rect x=\"14\" y=\"112\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#0891b2\"/><rect x=\"14\" y=\"132\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Win</text><rect x=\"62\" y=\"112\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"132\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"82.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">D</text><text x=\"200\" y=\"130\" font-size=\"14\" fill=\"#0b1f4d\">→ afficher le Bureau</text><rect x=\"14\" y=\"146\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#0891b2\"/><rect x=\"14\" y=\"166\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Win</text><rect x=\"62\" y=\"146\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"166\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"82.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">E</text><text x=\"200\" y=\"164\" font-size=\"14\" fill=\"#0b1f4d\">→ ouvrir l&#x27;Explorateur de fichiers</text><rect x=\"14\" y=\"180\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#0891b2\"/><rect x=\"14\" y=\"200\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Win</text><rect x=\"62\" y=\"180\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"200\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"82.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">L</text><text x=\"200\" y=\"198\" font-size=\"14\" fill=\"#0b1f4d\">→ verrouiller l&#x27;ordinateur</text><rect x=\"14\" y=\"214\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"234\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"34.0\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F2</text><text x=\"200\" y=\"232\" font-size=\"14\" fill=\"#0b1f4d\">→ renommer un fichier</text><rect x=\"14\" y=\"248\" width=\"62\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"268\" width=\"62\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"45.0\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Suppr</text><text x=\"200\" y=\"266\" font-size=\"14\" fill=\"#0b1f4d\">→ mettre à la Corbeille</text><rect x=\"14\" y=\"282\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#ea580c\"/><rect x=\"14\" y=\"302\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Maj</text><rect x=\"62\" y=\"282\" width=\"62\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"302\" width=\"62\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"93.0\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Suppr</text><text x=\"200\" y=\"300\" font-size=\"14\" fill=\"#0b1f4d\">→ supprimer pour toujours (sans Corbeille)</text><rect x=\"14\" y=\"316\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"336\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"34.0\" y=\"334\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F5</text><text x=\"200\" y=\"334\" font-size=\"14\" fill=\"#0b1f4d\">→ actualiser la page</text><rect x=\"14\" y=\"350\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"370\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"350\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"370\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">T</text><text x=\"200\" y=\"368\" font-size=\"14\" fill=\"#0b1f4d\">→ nouvel onglet</text><rect x=\"14\" y=\"384\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"404\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"402\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"384\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"404\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"402\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">W</text><text x=\"200\" y=\"402\" font-size=\"14\" fill=\"#0b1f4d\">→ fermer l&#x27;onglet</text></svg>",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
    "data": {
-    "texte": "Pour enregistrer : Ctrl + [] · pour coller : Ctrl + [] · pour tout sélectionner : Ctrl + []<br>Pour annuler : Ctrl + [] · pour copier : Ctrl + []"
+    "gauche": [
+     "Alt + Tab",
+     "Alt + F4",
+     "Win + D",
+     "Win + E",
+     "Win + L",
+     "F2"
+    ],
+    "droite": [
+     "renommer un fichier",
+     "verrouiller l'ordinateur",
+     "ouvrir l'Explorateur de fichiers",
+     "afficher le Bureau",
+     "fermer la fenêtre",
+     "passer d'une fenêtre à l'autre"
+    ]
    },
    "solution": {
-    "reponses": [
-     [
-      "s"
-     ],
-     [
-      "v"
-     ],
-     [
-      "a"
-     ],
-     [
-      "z"
-     ],
-     [
-      "c"
-     ]
-    ],
-    "strict": false
+    "Alt + Tab": "passer d'une fenêtre à l'autre",
+    "Alt + F4": "fermer la fenêtre",
+    "Win + D": "afficher le Bureau",
+    "Win + E": "ouvrir l'Explorateur de fichiers",
+    "Win + L": "verrouiller l'ordinateur",
+    "F2": "renommer un fichier"
    },
-   "corrige": "S enregistrer · V coller · A tout sélectionner · Z annuler · C copier.",
-   "chapitre": "🔁 Révision niveau 1 · Les raccourcis",
-   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"34\" width=\"40\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"50\" width=\"40\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"30.0\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Ctrl</text><text x=\"60\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">+</text><rect x=\"76\" y=\"34\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"50\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"88.0\" y=\"48\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><text x=\"114\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">=</text><rect x=\"128\" y=\"30\" width=\"26\" height=\"28\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"133\" y=\"30\" width=\"16\" height=\"9\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><rect x=\"132\" y=\"45\" width=\"18\" height=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"80\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">quelle lettre ?</text></svg>"
+   "corrige": "Alt + Tab = passer d'une fenêtre à l'autre · Alt + F4 = fermer la fenêtre · Win + D = afficher le Bureau · Win + E = ouvrir l'Explorateur de fichiers · Win + L = verrouiller l'ordinateur · F2 = renommer un fichier.",
+   "chapitre": "🔁 Révision niveau 1 · Les fenêtres et Explorateur et navigateur"
   },
   {
    "id": "r2",

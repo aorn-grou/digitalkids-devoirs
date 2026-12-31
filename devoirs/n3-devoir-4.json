@@ -145,21 +145,45 @@
   },
   {
    "id": "r1",
-   "titre": "⌨️ Test de vitesse (2 minutes)",
-   "lecon": "<p>On tape avec les <b>bons doigts</b>, <b>sans regarder</b> le clavier. D'abord bien taper, ensuite taper vite.</p>",
-   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes, sans faute.",
-   "type": "frappe",
+   "titre": "⌨️ Les raccourcis de Windows",
+   "type": "trous",
+   "lecon": "<p><b>Les raccourcis de Windows</b> font gagner du temps : <kbd>F2</kbd> renommer un fichier · <kbd>Suppr</kbd> mettre à la Corbeille · <kbd>Maj + Suppr</kbd> supprimer pour toujours (sans Corbeille) · <kbd>F5</kbd> actualiser la page · <kbd>Ctrl + T</kbd> nouvel onglet · <kbd>Ctrl + W</kbd> fermer l&#x27;onglet.</p>",
+   "dessin": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les raccourcis clavier de Windows\" font-family=\"system-ui,sans-serif\"><rect width=\"470\" height=\"250\" rx=\"18\" fill=\"#F5F8FF\" stroke=\"#C7D5F5\" stroke-width=\"2\"/><text x=\"235\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0b1f4d\">⌨️ Les raccourcis de Windows</text><rect x=\"14\" y=\"44\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"64\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"34.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F2</text><text x=\"200\" y=\"62\" font-size=\"14\" fill=\"#0b1f4d\">→ renommer un fichier</text><rect x=\"14\" y=\"78\" width=\"62\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"98\" width=\"62\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"45.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Suppr</text><text x=\"200\" y=\"96\" font-size=\"14\" fill=\"#0b1f4d\">→ mettre à la Corbeille</text><rect x=\"14\" y=\"112\" width=\"42\" height=\"26\" rx=\"7\" fill=\"#ea580c\"/><rect x=\"14\" y=\"132\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"35.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Maj</text><rect x=\"62\" y=\"112\" width=\"62\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"62\" y=\"132\" width=\"62\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"93.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Suppr</text><text x=\"200\" y=\"130\" font-size=\"14\" fill=\"#0b1f4d\">→ supprimer pour toujours (sans Corbeille)</text><rect x=\"14\" y=\"146\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"14\" y=\"166\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"34.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F5</text><text x=\"200\" y=\"164\" font-size=\"14\" fill=\"#0b1f4d\">→ actualiser la page</text><rect x=\"14\" y=\"180\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"200\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"180\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"200\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">T</text><text x=\"200\" y=\"198\" font-size=\"14\" fill=\"#0b1f4d\">→ nouvel onglet</text><rect x=\"14\" y=\"214\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"234\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"214\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"234\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">W</text><text x=\"200\" y=\"232\" font-size=\"14\" fill=\"#0b1f4d\">→ fermer l&#x27;onglet</text></svg>",
+   "consigne": "Écris la touche qui manque dans chaque raccourci.",
    "data": {
-    "texte": "Le zébu tire la charrette. Les enfants jouent au ballon dans la cour.",
-    "duree": 120
+    "texte": "[] = renommer un fichier<br>[] = mettre à la Corbeille<br>Maj + [] = supprimer pour toujours (sans Corbeille)<br>[] = actualiser la page<br>Ctrl + [] = nouvel onglet<br>Ctrl + [] = fermer l&#x27;onglet"
    },
    "solution": {
-    "mots_cible": 20
+    "reponses": [
+     [
+      "F2"
+     ],
+     [
+      "Suppr",
+      "suppr",
+      "supprimer",
+      "del"
+     ],
+     [
+      "Suppr",
+      "suppr",
+      "supprimer",
+      "del"
+     ],
+     [
+      "F5"
+     ],
+     [
+      "T"
+     ],
+     [
+      "W"
+     ]
+    ],
+    "strict": false
    },
-   "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
-   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le zébu tire la charrette. Les enfants jouent au ballon dans la cour. »",
-   "chapitre": "🔁 Révision niveau 1 · Le clavier : la vitesse",
-   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"52\" r=\"32\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M46 52 v-22 M46 52 l14 8\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"52\" r=\"3\" fill=\"#111\"/><text x=\"46\" y=\"78\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2 min</text><rect x=\"92\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Z</text><rect x=\"114\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">É</text><rect x=\"136\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><rect x=\"92\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">U</text><rect x=\"114\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text></svg>"
+   "corrige": "F2 = renommer un fichier · Suppr = mettre à la Corbeille · Maj + Suppr = supprimer pour toujours (sans Corbeille) · F5 = actualiser la page · Ctrl + T = nouvel onglet · Ctrl + W = fermer l'onglet.",
+   "chapitre": "🔁 Révision niveau 1 · Explorateur et navigateur"
   },
   {
    "id": "r2",

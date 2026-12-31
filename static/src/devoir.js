@@ -438,6 +438,25 @@
     function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   };
 
+  // ---------------------------------------------------------------- TypingClub : l'élève fait le niveau sur le site, puis écrit ses étoiles
+  T.typingclub = (zone, ex, prev) => {
+    const url = ex.data.url || "https://www.typingclub.com/";
+    const lignes = {};
+    const bouton = el("a", { class: "btn bleu", href: url, target: "_blank", rel: "noopener", text: "⌨️ Ouvrir TypingClub ↗" });
+    const tab = el("div", { class: "tc-lignes" });
+    (ex.data.lecons || []).forEach(n => {
+      const p = (prev || {})[String(n)] || {};
+      const et = el("select", { "aria-label": "étoiles du niveau " + n }, ...[0, 1, 2, 3, 4, 5].map(k => el("option", { value: k, text: k ? "⭐".repeat(k) + " (" + k + ")" : "0 étoile" })));
+      et.value = String(p.etoiles || 0);
+      const mpm = el("input", { type: "number", min: 0, max: 200, inputmode: "numeric", placeholder: "mots/min", value: p.mpm || "" });
+      const pr = el("input", { type: "number", min: 0, max: 100, inputmode: "numeric", placeholder: "% précision", value: p.precision || "" });
+      lignes[n] = { et, mpm, pr };
+      tab.append(el("div", { class: "tc-ligne" }, el("b", { text: "Niveau " + n }), et, mpm, el("span", { text: "mots/min" }), pr, el("span", { text: "% de précision" })));
+    });
+    zone.append(el("div", { class: "tc-haut" }, bouton, el("span", { class: "aide", text: "Fais les niveaux sur TypingClub, puis reviens ici et écris ce que tu as obtenu." })), tab);
+    return { get: () => { const r = {}; Object.entries(lignes).forEach(([n, l]) => { r[n] = { etoiles: +l.et.value, mpm: +l.mpm.value || 0, precision: +l.pr.value || 0 }; }); return r; } };
+  };
+
   // ---------------------------------------------------------------- ordinateur simulé
   T.dossiers = (zone, ex) => {
     const arbre = JSON.parse(JSON.stringify(ex.data.arbre));

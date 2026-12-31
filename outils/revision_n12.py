@@ -53,7 +53,9 @@ DEVOIRS = {
 
 
 def pour_devoir(did):
-    return [exercice(src, eid, f"r{k + 1}") for k, (src, eid) in enumerate(DEVOIRS[did])]
+    """Les raccourcis de Windows (à la place de l'ancien exercice de clavier, trop facile), les dossiers / la Corbeille, la logique."""
+    import raccourcis_windows as RW
+    return [RW.pour(did, "r1")] + [exercice(src, eid, f"r{k + 2}") for k, (src, eid) in enumerate(DEVOIRS[did][1:])]
 
 
 def verifier(xs):
@@ -71,6 +73,8 @@ def bonne_reponse(x):
     s, d, t = x["solution"], x.get("data", {}), x["type"]
     if t in ("relier", "classer", "vraifaux"):
         return s
+    if t == "quiz" and all(isinstance(a, int) for a in s["reponses"]):
+        return s["reponses"]
     if t == "trous":
         return [a[0] for a in s["reponses"]]
     if t == "quiz":

@@ -434,7 +434,7 @@ for niv in (1, 2):
         for x in l["exercices"]:
             assert A.verifier_devoir({"id": "test-x", "niveau": 1, "titre": "t", "exercices": [x]}) is None, (l["id"], x["id"])
             assert x.get("corrige"), (l["id"], x["id"])
-            rep = chemin_bfs(x["solution"]["grille"]) if x["type"] == "chemin" else (["", "", ""] if x["type"] == "grille_clic" else bonne_reponse(x))
+            rep = x["solution"]["reponses"] if x["type"] == "quiz" and all(isinstance(a, int) for a in x["solution"]["reponses"]) else chemin_bfs(x["solution"]["grille"]) if x["type"] == "chemin" else (["", "", ""] if x["type"] == "grille_clic" else bonne_reponse(x))
             if x["type"] == "grille_clic": rep = x["solution"]["cases"][0]
             if x["type"] == "frappe": rep = {"texte": (x["data"]["texte"] + " ") * 3}
             j = eleve_x.post("/api/exercices/verifier", json={"niveau": niv, "lecon": l["id"], "ex": x["id"], "reponse": rep}).get_json()
@@ -627,7 +627,7 @@ ok("RATTRAPAGE 1" in c.get("/cours/3/r1").get_data(as_text=True), "la séance de
 _c3 = json.load(open(os.path.join(RACINE, "cours", "niveau3.json"), encoding="utf-8"))
 for _s in _c3["seances"]:
     _p = _s["parties"][-1]
-    assert _p["titre"] == "Petit rappel des niveaux 1 et 2" and len(_p["exercices"]) == 3, _s["id"]
+    assert _p["titre"] == "Petit rappel des niveaux 1 et 2" and len(_p["exercices"]) >= 3 and "raccourci" in _p["exercices"][0]["titre"].lower(), _s["id"]
     for x in _p["exercices"]:
         rep = chemin_bfs(x["solution"]["grille"]) if x["type"] == "chemin" else (x["solution"]["cases"][0] if x["type"] == "grille_clic" else (None if x["type"] == "dossiers" else bonne_reponse(x)))
         if x["type"] == "frappe": rep = {"texte": (x["data"]["texte"] + " ") * 3}

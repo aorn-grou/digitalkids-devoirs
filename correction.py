@@ -242,6 +242,24 @@ def c_frappe(data, sol, rep):
     return ratio(min(justes, sol["mots_cible"]), sol["mots_cible"])
 
 
+def c_typingclub(data, sol, rep):
+    """rep : {"151": {"etoiles": 4, "mpm": 18, "precision": 95}, …}. Les niveaux faits sur TypingClub :
+    la note vient des étoiles (5 étoiles = 20/20 ; un niveau pas fait compte 0)."""
+    rep = rep or {}
+    lecons = [str(n) for n in data.get("lecons", [])]
+    if not lecons:
+        return 0.0
+    total = 0.0
+    for n in lecons:
+        r = rep.get(n) or {}
+        try:
+            et = max(0, min(5, int(r.get("etoiles", 0))))
+        except (TypeError, ValueError):
+            et = 0
+        total += et / 5
+    return ratio(total, len(lecons))
+
+
 def c_dossiers(data, sol, rep):
     """rep : {arbre: {...}} état final de l'ordinateur simulé. Un point par but atteint."""
     arbre = (rep or {}).get("arbre") or {}
@@ -272,7 +290,7 @@ def c_dossiers(data, sol, rep):
 CORRECTEURS = {
     "relier": c_relier, "classer": c_classer, "vraifaux": c_vraifaux, "trous": c_trous, "quiz": c_quiz,
     "ordre": c_ordre, "blocs": c_blocs, "scratch": c_scratch, "grille_clic": c_grille_clic, "etapes": c_etapes, "python": c_python, "texte": c_texte, "chemin": c_chemin,
-    "fenetre": c_fenetre, "affiche": c_affiche, "frappe": c_frappe, "dossiers": c_dossiers,
+    "fenetre": c_fenetre, "affiche": c_affiche, "frappe": c_frappe, "typingclub": c_typingclub, "dossiers": c_dossiers,
 }
 
 

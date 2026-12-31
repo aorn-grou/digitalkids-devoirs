@@ -595,11 +595,10 @@ def _ex_devoir(fichier, eid):
     return next(x for x in d["exercices"] if x["id"] == eid)
 
 
-RAPPEL_LECON = ("<p>Un petit rappel pour ne pas oublier : le <b>clavier</b> (les bons doigts, les accents), les <b>raccourcis</b> "
-                "(<kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler), "
+RAPPEL_LECON = ("<p>Un petit rappel pour ne pas oublier : les <b>raccourcis clavier de Windows</b>, "
                 "les <b>dossiers, fichiers et la Corbeille</b> (niveau 1), et un <b>jeu de logique</b> (niveau 2).</p>")
 RAPPELS = {   # cours : [(source, …), …]  — 2 exercices du niveau 1 + 1 jeu de logique du niveau 2
- "s13": [("n", 1, "l5", "e6"), ("n", 1, "l1", "e4"), ("d", "n2-devoir-1.json", "e1")],
+ "s13": [("d", "n1-evaluation-1.json", "e8"), ("n", 1, "l1", "e4"), ("d", "n2-devoir-1.json", "e1")],
  "s14": [("d", "n1-devoir-1.json", "e6"), ("n", 1, "l7", "e1"), ("d", "n2-devoir-1.json", "e6")],
  "r1":  [("d", "n1-devoir-5.json", "e8"), ("d", "n1-devoir-1.json", "e9"), ("d", "n2-devoir-1.json", "e2")],
  "s15": [("n", 1, "l3", "e6"), ("d", "n1-devoir-2.json", "e6"), ("d", "n2-devoir-2.json", "e7")],
@@ -607,14 +606,22 @@ RAPPELS = {   # cours : [(source, …), …]  — 2 exercices du niveau 1 + 1 je
  "r2":  [("n", 1, "l8", "e2"), ("d", "n1-devoir-4.json", "e8"), ("d", "n2-devoir-1.json", "e10")],
  "r3":  [("n", 1, "l12", "e3"), ("d", "n1-devoir-5.json", "e6"), ("d", "n2-devoir-1.json", "e5")],
 }
+import raccourcis_windows as RW  # noqa: E402
+FICHES = {"s13": ["copier"], "s14": ["fichiers"], "r1": ["copier", "fichiers"], "s15": ["fenetres"], "s16": ["explorateur"], "r2": ["fenetres", "explorateur"], "r3": ["systeme"]}
 for _s in N3_ORDRE:
-    _xs = []
+    # les raccourcis de Windows (à la place des exercices de clavier trop faciles), puis les dossiers / la Corbeille et la logique
+    _xs = [prep(RW.pour(_s["id"], "e1"), "rap0")]
+    _xs[0]["titre"] = "⌨️ Niveau 1 · " + _xs[0]["titre"].replace("⌨️ ", "")
+    _xs[0].pop("dessin", None)   # la fiche des raccourcis est déjà en image juste au-dessus
     for k, src in enumerate(RAPPELS[_s["id"]], 1):
         brut = _ex_niveau(*src[1:]) if src[0] == "n" else _ex_devoir(*src[1:])
         x = prep(brut, f"rap{k}")
-        x["titre"] = ("🧩 Niveau 2 · " if k == 3 else ("📁 Niveau 1 · " if x["type"] == "dossiers" else "⌨️ Niveau 1 · ")) + x["titre"]
+        if k < 3 and x["type"] not in ("dossiers",) and "Corbeille" not in x.get("titre", ""):
+            continue   # l'ancien exercice de clavier (trop facile) : remplacé par les raccourcis de Windows
+        x["titre"] = ("🧩 Niveau 2 · " if k == 3 else "📁 Niveau 1 · ") + x["titre"]
         _xs.append(x)
-    _s["parties"].append({"titre": "Petit rappel des niveaux 1 et 2", "icone": "🔁", "lecon": RAPPEL_LECON, "images": [], "exercices": _xs})
+    _s["parties"].append({"titre": "Petit rappel des niveaux 1 et 2", "icone": "🔁", "lecon": RAPPEL_LECON + RW.lecon(*FICHES[_s["id"]]),
+                          "images": [RW.fiche(*FICHES[_s["id"]])], "exercices": _xs})
 
 
 def main():

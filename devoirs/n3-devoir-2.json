@@ -176,23 +176,36 @@
   },
   {
    "id": "r1",
-   "titre": "⌨️ Test de vitesse (2 minutes)",
-   "lecon": "<p>On tape avec les <b>bons doigts</b>, <b>sans regarder</b> le clavier. D'abord bien taper, ensuite taper vite.</p>",
-   "consigne": "Clique sur <b>Commencer</b>, puis recopie le texte le plus de fois possible pendant 2 minutes, sans faute.",
-   "type": "frappe",
+   "titre": "⌨️ Les raccourcis de Windows",
+   "type": "trous",
+   "lecon": "<p><b>Les raccourcis de Windows</b> font gagner du temps : <kbd>Ctrl + S</kbd> enregistrer · <kbd>Ctrl + N</kbd> nouveau document · <kbd>Ctrl + O</kbd> ouvrir un fichier · <kbd>Ctrl + P</kbd> imprimer · <kbd>Ctrl + F</kbd> rechercher un mot.</p>",
+   "dessin": "<svg viewBox=\"0 0 470 216\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les raccourcis clavier de Windows\" font-family=\"system-ui,sans-serif\"><rect width=\"470\" height=\"216\" rx=\"18\" fill=\"#F5F8FF\" stroke=\"#C7D5F5\" stroke-width=\"2\"/><text x=\"235\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0b1f4d\">⌨️ Les raccourcis de Windows</text><rect x=\"14\" y=\"44\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"64\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"44\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"64\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">S</text><text x=\"200\" y=\"62\" font-size=\"14\" fill=\"#0b1f4d\">→ enregistrer</text><rect x=\"14\" y=\"78\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"98\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"78\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"98\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">N</text><text x=\"200\" y=\"96\" font-size=\"14\" fill=\"#0b1f4d\">→ nouveau document</text><rect x=\"14\" y=\"112\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"132\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"112\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"132\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">O</text><text x=\"200\" y=\"130\" font-size=\"14\" fill=\"#0b1f4d\">→ ouvrir un fichier</text><rect x=\"14\" y=\"146\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"166\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"146\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"166\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">P</text><text x=\"200\" y=\"164\" font-size=\"14\" fill=\"#0b1f4d\">→ imprimer</text><rect x=\"14\" y=\"180\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"200\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"180\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"200\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F</text><text x=\"200\" y=\"198\" font-size=\"14\" fill=\"#0b1f4d\">→ rechercher un mot</text></svg>",
+   "consigne": "Écris la touche qui manque dans chaque raccourci.",
    "data": {
-    "texte": "Le soleil se lève sur la colline. Les poules picorent le riz dans la cour.",
-    "duree": 120
+    "texte": "Ctrl + [] = enregistrer<br>Ctrl + [] = nouveau document<br>Ctrl + [] = ouvrir un fichier<br>Ctrl + [] = imprimer<br>Ctrl + [] = rechercher un mot"
    },
    "solution": {
-    "mots_cible": 20
+    "reponses": [
+     [
+      "S"
+     ],
+     [
+      "N"
+     ],
+     [
+      "O"
+     ],
+     [
+      "P"
+     ],
+     [
+      "F"
+     ]
+    ],
+    "strict": false
    },
-   "corrige": "La note compte les mots bien tapés : 20 mots justes ou plus en 2 minutes = 20/20.",
-   "papier": "Recopie la phrase 2 fois, le plus proprement possible : « Le soleil se lève sur la colline. Les poules picorent le riz dans la cour. »",
-   "ordinateur": "Ouvre Writer, mets un minuteur de 2 minutes et recopie le texte le plus de fois possible, sans regarder le clavier. Nombre de mots : ……",
-   "tablette": "Dans une application de notes, recopie le texte pendant 2 minutes. Nombre de mots : ……",
-   "chapitre": "🔁 Révision niveau 1 · Le clavier : la vitesse",
-   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"52\" r=\"32\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M46 52 v-22 M46 52 l14 8\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"46\" cy=\"52\" r=\"3\" fill=\"#111\"/><text x=\"46\" y=\"78\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">2 min</text><rect x=\"92\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Z</text><rect x=\"114\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">É</text><rect x=\"136\" y=\"28\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"42\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">B</text><rect x=\"92\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"92\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"102.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">U</text><rect x=\"114\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"124.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">C</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"136\" y=\"68\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"146.0\" y=\"66\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">H</text></svg>"
+   "corrige": "Ctrl + S = enregistrer · Ctrl + N = nouveau document · Ctrl + O = ouvrir un fichier · Ctrl + P = imprimer · Ctrl + F = rechercher un mot.",
+   "chapitre": "🔁 Révision niveau 1 · Les fichiers"
   },
   {
    "id": "r2",

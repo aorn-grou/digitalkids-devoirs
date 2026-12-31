@@ -250,36 +250,39 @@
   },
   {
    "id": "r1",
-   "titre": "⌨️ Les raccourcis",
-   "lecon": "<p><kbd>Ctrl</kbd>+<kbd>A</kbd> tout sélectionner · <kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</p>",
-   "consigne": "Écris la bonne lettre.",
-   "type": "trous",
+   "titre": "⌨️ Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "<p><b>Les raccourcis de Windows</b> font gagner du temps : <kbd>Ctrl + C</kbd> copier · <kbd>Ctrl + X</kbd> couper · <kbd>Ctrl + V</kbd> coller · <kbd>Ctrl + Z</kbd> annuler · <kbd>Ctrl + Y</kbd> rétablir · <kbd>Ctrl + A</kbd> tout sélectionner · <kbd>Ctrl + S</kbd> enregistrer · <kbd>Ctrl + N</kbd> nouveau document · <kbd>Ctrl + O</kbd> ouvrir un fichier · <kbd>Ctrl + P</kbd> imprimer · <kbd>Ctrl + F</kbd> rechercher un mot.</p>",
+   "dessin": "<svg viewBox=\"0 0 470 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les raccourcis clavier de Windows\" font-family=\"system-ui,sans-serif\"><rect width=\"470\" height=\"420\" rx=\"18\" fill=\"#F5F8FF\" stroke=\"#C7D5F5\" stroke-width=\"2\"/><text x=\"235\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0b1f4d\">⌨️ Les raccourcis de Windows</text><rect x=\"14\" y=\"44\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"64\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"44\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"64\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">C</text><text x=\"200\" y=\"62\" font-size=\"14\" fill=\"#0b1f4d\">→ copier</text><rect x=\"14\" y=\"78\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"98\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"78\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"98\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">X</text><text x=\"200\" y=\"96\" font-size=\"14\" fill=\"#0b1f4d\">→ couper</text><rect x=\"14\" y=\"112\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"132\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"112\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"132\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">V</text><text x=\"200\" y=\"130\" font-size=\"14\" fill=\"#0b1f4d\">→ coller</text><rect x=\"14\" y=\"146\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"166\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"146\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"166\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Z</text><text x=\"200\" y=\"164\" font-size=\"14\" fill=\"#0b1f4d\">→ annuler</text><rect x=\"14\" y=\"180\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"200\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"180\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"200\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Y</text><text x=\"200\" y=\"198\" font-size=\"14\" fill=\"#0b1f4d\">→ rétablir</text><rect x=\"14\" y=\"214\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"234\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"214\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"234\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">A</text><text x=\"200\" y=\"232\" font-size=\"14\" fill=\"#0b1f4d\">→ tout sélectionner</text><rect x=\"14\" y=\"248\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"268\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"248\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"268\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">S</text><text x=\"200\" y=\"266\" font-size=\"14\" fill=\"#0b1f4d\">→ enregistrer</text><rect x=\"14\" y=\"282\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"302\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"282\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"302\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">N</text><text x=\"200\" y=\"300\" font-size=\"14\" fill=\"#0b1f4d\">→ nouveau document</text><rect x=\"14\" y=\"316\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"336\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"334\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"316\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"336\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"334\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">O</text><text x=\"200\" y=\"334\" font-size=\"14\" fill=\"#0b1f4d\">→ ouvrir un fichier</text><rect x=\"14\" y=\"350\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"370\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"350\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"370\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">P</text><text x=\"200\" y=\"368\" font-size=\"14\" fill=\"#0b1f4d\">→ imprimer</text><rect x=\"14\" y=\"384\" width=\"52\" height=\"26\" rx=\"7\" fill=\"#2563eb\"/><rect x=\"14\" y=\"404\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"40.0\" y=\"402\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">Ctrl</text><rect x=\"72\" y=\"384\" width=\"40\" height=\"26\" rx=\"7\" fill=\"#0b1f4d\"/><rect x=\"72\" y=\"404\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#000\" opacity=\".18\"/><text x=\"92.0\" y=\"402\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fff\">F</text><text x=\"200\" y=\"402\" font-size=\"14\" fill=\"#0b1f4d\">→ rechercher un mot</text></svg>",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
    "data": {
-    "texte": "Ctrl + [] = copier · Ctrl + [] = tout sélectionner · Ctrl + [] = coller<br>Ctrl + [] = enregistrer · Ctrl + [] = couper"
+    "gauche": [
+     "Ctrl + C",
+     "Ctrl + X",
+     "Ctrl + V",
+     "Ctrl + Z",
+     "Ctrl + Y",
+     "Ctrl + A"
+    ],
+    "droite": [
+     "tout sélectionner",
+     "rétablir",
+     "annuler",
+     "coller",
+     "couper",
+     "copier"
+    ]
    },
    "solution": {
-    "reponses": [
-     [
-      "c"
-     ],
-     [
-      "a"
-     ],
-     [
-      "v"
-     ],
-     [
-      "s"
-     ],
-     [
-      "x"
-     ]
-    ],
-    "strict": false
+    "Ctrl + C": "copier",
+    "Ctrl + X": "couper",
+    "Ctrl + V": "coller",
+    "Ctrl + Z": "annuler",
+    "Ctrl + Y": "rétablir",
+    "Ctrl + A": "tout sélectionner"
    },
-   "corrige": "C copier · A tout sélectionner · V coller · S enregistrer · X couper.",
-   "chapitre": "🔁 Révision niveau 1 · Les raccourcis",
-   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"34\" width=\"40\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"50\" width=\"40\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"30.0\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">Ctrl</text><text x=\"60\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">+</text><rect x=\"76\" y=\"34\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"50\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#b5b5b5\"/><text x=\"88.0\" y=\"48\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">?</text><text x=\"114\" y=\"49\" font-size=\"16\" font-weight=\"bold\" fill=\"#111\">=</text><rect x=\"128\" y=\"30\" width=\"26\" height=\"28\" rx=\"3\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"133\" y=\"30\" width=\"16\" height=\"9\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><rect x=\"132\" y=\"45\" width=\"18\" height=\"10\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"80\" y=\"84\" font-size=\"9\" text-anchor=\"middle\" fill=\"#111\">quelle lettre ?</text></svg>"
+   "corrige": "Ctrl + C = copier · Ctrl + X = couper · Ctrl + V = coller · Ctrl + Z = annuler · Ctrl + Y = rétablir · Ctrl + A = tout sélectionner.",
+   "chapitre": "🔁 Révision niveau 1 · Copier, couper, coller et Les fichiers"
   },
   {
    "id": "r2",
