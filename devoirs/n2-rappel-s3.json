@@ -1,0 +1,209 @@
+{
+ "id": "n2-rappel-s3",
+ "niveau": 2,
+ "rappel": true,
+ "seance": "s3",
+ "seance_avant": "s2",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 7 · L'algorithme du robot",
+ "court": "🔁 Rappel · Séance 7",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 6 : L'algorithme du robot",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Se brosser les dents",
+   "consigne": "Remets les étapes dans l'ordre.",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "rincer la bouche",
+     "mettre le dentifrice sur la brosse",
+     "ranger la brosse",
+     "brosser les dents"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "mettre le dentifrice sur la brosse",
+     "brosser les dents",
+     "rincer la bouche",
+     "ranger la brosse"
+    ]
+   },
+   "corrige": "1 dentifrice · 2 brosser · 3 rincer · 4 ranger.",
+   "chapitre": "Leçon 2 · L'algorithme du robot",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Guide le robot",
+   "consigne": "Clique sur les flèches pour amener le robot 🤖 jusqu'au drapeau sans toucher les murs, puis lance.",
+   "type": "chemin",
+   "data": {
+    "grille": [
+     [
+      "R",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "#",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "solution": {
+    "grille": [
+     [
+      "R",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "#",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "corrige": "Un chemin juste : → ↓ ↓ → → ↓ (droite, bas, bas, droite, droite, bas).",
+   "chapitre": "Leçon 2 · L'algorithme du robot",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "C'est quoi ?",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Un algorithme, c'est…",
+      "options": [
+       "une suite d'instructions dans le bon ordre",
+       "un ordinateur",
+       "un jeu vidéo"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Le robot fait…",
+      "options": [
+       "exactement ce qu'on lui dit",
+       "ce qu'il veut"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     0
+    ]
+   },
+   "corrige": "Une suite d'instructions dans le bon ordre · exactement ce qu'on lui dit.",
+   "chapitre": "Leçon 2 · L'algorithme du robot",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "Le labyrinthe (comme à l'examen)",
+   "lecon": "",
+   "consigne": "Clique sur les flèches pour amener le robot R jusqu'au drapeau D, puis lance.",
+   "type": "chemin",
+   "data": {
+    "grille": [
+     [
+      "R",
+      "",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "solution": {
+    "grille": [
+     [
+      "R",
+      "",
+      "",
+      ""
+     ],
+     [
+      "#",
+      "#",
+      "",
+      "#"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "#",
+      "#",
+      "D"
+     ]
+    ]
+   },
+   "corrige": "Un chemin juste : → → ↓ ↓ → ↓.",
+   "chapitre": "Leçon 2 · L'algorithme du robot",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(14,34)\" stroke=\"#111\" stroke-width=\"1.8\"><rect x=\"0\" y=\"10\" width=\"40\" height=\"30\" rx=\"7\" fill=\"#fff\"/><circle cx=\"13\" cy=\"24\" r=\"4\" fill=\"#111\"/><circle cx=\"27\" cy=\"24\" r=\"4\" fill=\"#111\"/><path d=\"M20 10 v-8\" /><circle cx=\"20\" cy=\"0\" r=\"3\" fill=\"#e6e6e6\"/><rect x=\"6\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/><rect x=\"24\" y=\"40\" width=\"10\" height=\"8\" fill=\"#e6e6e6\"/></g><path d=\"M62 60 h20 v-22 h22 v-14 h14\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M114 20 l6 4 l-6 4\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><g transform=\"translate(126,8)\"><path d=\"M0 0 v52\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"16\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"0\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"16\" y=\"0\" width=\"8\" height=\"8\" fill=\"#111\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" fill=\"#111\"/></g></svg>"
+  }
+ ]
+}

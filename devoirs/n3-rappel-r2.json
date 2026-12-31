@@ -1,0 +1,194 @@
+{
+ "id": "n3-rappel-r2",
+ "niveau": 3,
+ "rappel": true,
+ "seance": "r2",
+ "seance_avant": "s16",
+ "semaine": "Mercredi 10 février 2027 · Samedi 13 février 2027",
+ "titre": "Petit rappel avant la rattrapage 2 · Quiz Python et mini-projet",
+ "court": "🔁 Rappel · Rattrapage 2",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 16 : Quiz Python et mini-projet",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Le score",
+   "type": "quiz",
+   "consigne": "Écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "score = 0, puis 2 bonnes réponses (score = score + 1). Score ?"
+     },
+     {
+      "kind": "champ",
+      "q": "score = 5 ; score = score + 1 ; print(score)"
+     },
+     {
+      "kind": "choix",
+      "q": "Où met-on score = 0 ?",
+      "options": [
+       "au début, une seule fois",
+       "après chaque question"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "2"
+     ],
+     [
+      "6"
+     ],
+     0
+    ]
+   },
+   "corrige": "0 + 1 + 1 = 2.5 + 1 = 6.score = 0 au début, sinon le score revient à 0 à chaque question.💡 Pour comprendre : score = score + 1 veut dire : prends le score, ajoute 1, range-le.",
+   "chapitre": "Leçon 7 · Le quiz avec score",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Les 4 outils du programmeur",
+   "type": "relier",
+   "consigne": "Relie chaque outil à son exemple.",
+   "data": {
+    "gauche": [
+     "une variable",
+     "un calcul",
+     "une condition",
+     "une boucle"
+    ],
+    "droite": [
+     "secret = 7",
+     "essais = essais + 1",
+     "if essai < secret: print(\"Plus grand !\")",
+     "while essai != secret:"
+    ]
+   },
+   "solution": {
+    "une variable": "secret = 7",
+    "un calcul": "essais = essais + 1",
+    "une condition": "if essai < secret: print(\"Plus grand !\")",
+    "une boucle": "while essai != secret:"
+   },
+   "corrige": "variable : secret = 7calcul : essais = essais + 1condition : if essai &lt; secret:boucle : while essai != secret:💡 Pour comprendre : avec ces 4 outils, on peut déjà faire de vrais jeux !",
+   "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>",
+   "chapitre": "Leçon 8 · Mini-projet : le grand jeu de devinette",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "⌨️ Niveau 1 · Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
+   "data": {
+    "gauche": [
+     "F2",
+     "Suppr",
+     "Maj + Suppr",
+     "F5",
+     "Ctrl + T",
+     "Ctrl + W"
+    ],
+    "droite": [
+     "fermer l'onglet",
+     "nouvel onglet",
+     "actualiser la page",
+     "supprimer pour toujours (sans Corbeille)",
+     "mettre à la Corbeille",
+     "renommer un fichier"
+    ]
+   },
+   "solution": {
+    "F2": "renommer un fichier",
+    "Suppr": "mettre à la Corbeille",
+    "Maj + Suppr": "supprimer pour toujours (sans Corbeille)",
+    "F5": "actualiser la page",
+    "Ctrl + T": "nouvel onglet",
+    "Ctrl + W": "fermer l'onglet"
+   },
+   "corrige": "F2 = renommer un fichier · Suppr = mettre à la Corbeille · Maj + Suppr = supprimer pour toujours (sans Corbeille) · F5 = actualiser la page · Ctrl + T = nouvel onglet · Ctrl + W = fermer l'onglet.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  },
+  {
+   "id": "e4",
+   "titre": "📁 Niveau 1 · Attention à la Corbeille",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "J'ai supprimé mon dessin par erreur. Je vais…",
+      "options": [
+       "dans la Corbeille et je restaure",
+       "pleurer, il est perdu",
+       "éteindre l'ordinateur"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Quand on vide la Corbeille, les fichiers…",
+      "options": [
+       "sont perdus pour toujours",
+       "reviennent sur le Bureau"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     0
+    ]
+   },
+   "corrige": "Corbeille → Restaurer · perdus pour toujours.",
+   "chapitre": "Petit rappel des niveaux 1 et 2",
+   "lecon": ""
+  },
+  {
+   "id": "e5",
+   "titre": "🧩 Niveau 2 · Morpion : gagne !",
+   "lecon": "",
+   "consigne": "C'est à X de jouer. Clique sur la case où X gagne tout de suite.",
+   "type": "grille_clic",
+   "data": {
+    "plateau": [
+     [
+      "X",
+      "",
+      "O"
+     ],
+     [
+      "O",
+      "X",
+      ""
+     ],
+     [
+      "",
+      "",
+      ""
+     ]
+    ],
+    "cols": "ABC",
+    "rows": "123",
+    "pion": "X"
+   },
+   "solution": {
+    "cases": [
+     "C3"
+    ]
+   },
+   "corrige": "C3 : la diagonale A1 – B2 – C3.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  }
+ ]
+}

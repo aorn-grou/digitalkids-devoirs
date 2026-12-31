@@ -5,6 +5,8 @@
 <span class="pastille">NIVEAU {{ niveau }} · {{ (se.etiquette or ('Séance ' ~ se.num))|upper }}</span>
 <h1 class="titre-page" style="margin-top:8px">{{ se.icone }} {{ se.titre }}</h1>
 {% if se.dates %}<p class="sous">📅 {{ se.dates }}</p>{% endif %}
+{% if rappel %}<div class="rappel-avant"><span style="font-size:30px">🔁</span><span><b>Avant de commencer : le petit rappel</b><br><span class="aide">⏱️ 15 minutes maximum, sur ce qu'on a fait à la séance d'avant.</span></span>
+  {% if eleve %}<a class="btn" href="{{ url_for('devoir', devoir_id=rappel.id) }}">Faire mon petit rappel ➜</a>{% else %}<a class="btn" href="{{ url_for('rappels_prof', niveau=niveau) }}">📉 Voir les résultats</a><a class="btn gris" href="{{ url_for('apercu', devoir_id=rappel.id) }}">👀 Aperçu</a>{% endif %}</div>{% endif %}
 {% if se.intro %}<div class="carte intro-rattrapage">🔄 {{ se.intro|safe }}</div>{% endif %}
 <div class="suivi" id="suivi">
   <b id="suivi-txt">0 / {{ devoir.exercices|length }} exercices réussis</b>

@@ -1,0 +1,172 @@
+{
+ "id": "n2-rappel-s6",
+ "niveau": 2,
+ "rappel": true,
+ "seance": "s6",
+ "seance_avant": "s5",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 10 · Programme et bug",
+ "court": "🔁 Rappel · Séance 10",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 9 : Programme et bug",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "C'est quoi un bug ?",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Un bug, c'est…",
+      "options": [
+       "une erreur dans le programme",
+       "un insecte dans l'écran",
+       "un nouveau jeu"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour trouver un bug, je…",
+      "options": [
+       "lis le programme étape par étape",
+       "éteins l'ordinateur",
+       "tape très fort sur le clavier"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     0
+    ]
+   },
+   "corrige": "Une erreur dans le programme · on lit étape par étape.",
+   "chapitre": "Leçon 5 · Programme et bug",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Le sandwich sans bug",
+   "consigne": "Remets les étapes dans l'ordre pour que le programme marche.",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "mettre la garniture",
+     "manger",
+     "couper le pain",
+     "fermer le sandwich",
+     "prendre le pain"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "prendre le pain",
+     "couper le pain",
+     "mettre la garniture",
+     "fermer le sandwich",
+     "manger"
+    ]
+   },
+   "corrige": "1 prendre · 2 couper · 3 garniture · 4 fermer · 5 manger.",
+   "chapitre": "Leçon 5 · Programme et bug",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Robot : évite le bug",
+   "consigne": "Amène le robot au drapeau sans toucher les murs.",
+   "type": "chemin",
+   "data": {
+    "grille": [
+     [
+      "",
+      "",
+      "",
+      "D"
+     ],
+     [
+      "",
+      "#",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "R",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "solution": {
+    "grille": [
+     [
+      "",
+      "",
+      "",
+      "D"
+     ],
+     [
+      "",
+      "#",
+      "#",
+      ""
+     ],
+     [
+      "",
+      "",
+      "#",
+      ""
+     ],
+     [
+      "R",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "corrige": "Un chemin juste : → → → ↑ ↑ ↑ (droite 3 fois, puis haut 3 fois).",
+   "chapitre": "Leçon 5 · Programme et bug",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "Remets dans l'ordre (comme à l'examen)",
+   "lecon": "",
+   "consigne": "Remets les étapes pour se laver les mains (1 = la première).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "frotter les mains",
+     "rincer les mains",
+     "mouiller les mains",
+     "mettre du savon"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "mouiller les mains",
+     "mettre du savon",
+     "frotter les mains",
+     "rincer les mains"
+    ]
+   },
+   "corrige": "1 mouiller · 2 savon · 3 frotter · 4 rincer.",
+   "chapitre": "Leçon 5 · Programme et bug",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 20 q8 -12 16 0 q-8 12 -16 0z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M64 8 v-4\" stroke=\"#111\"/><path d=\"M48 26 h32 v6 h-32z\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 40 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><path d=\"M68 48 q2 6 0 8 q-3 -2 0 -8z\" fill=\"#e6e6e6\" stroke=\"#111\"/><g transform=\"translate(34,52)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><g transform=\"translate(126,52) scale(-1,1)\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"><path d=\"M0 40 v-18 q0-4 4-4 q4 0 4 4 v-14 q0-4 4-4 q4 0 4 4 v12 v-16 q0-4 4-4 q4 0 4 4 v16 v-12 q0-4 4-4 q4 0 4 4 v22 q0 14 -14 16 h-8 q-10 0 -14 -16z\"/></g><rect x=\"110\" y=\"20\" width=\"30\" height=\"18\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"32\" font-size=\"8\" text-anchor=\"middle\" fill=\"#111\">savon</text><text x=\"4\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#111\">1 → 4</text></svg>"
+  }
+ ]
+}

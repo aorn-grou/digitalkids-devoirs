@@ -702,10 +702,16 @@ def deconnexion():
     return redirect(url_for("connexion"))
 
 
-def devoirs_de(e):
+def est_rappel(devoir_id):
+    """Les « petits rappels » (avant chaque séance) ne sont pas des devoirs : ils ont leur page et ne comptent pas dans les moyennes."""
+    return "-rappel-" in (devoir_id or "")
+
+
+def devoirs_de(e, rappels=False):
+    filtre = "id LIKE '%-rappel-%'" if rappels else "id NOT LIKE '%-rappel-%'"
     if e["classe_id"] is None:
-        return db().execute("SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND classe_id IS NULL ORDER BY cree DESC, id DESC", (e["niveau"],)).fetchall()
-    return db().execute("SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND classe_id=? ORDER BY cree DESC, id DESC", (e["niveau"], e["classe_id"])).fetchall()
+        return db().execute(f"SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND classe_id IS NULL AND {filtre} ORDER BY cree DESC, id DESC", (e["niveau"],)).fetchall()
+    return db().execute(f"SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND classe_id=? AND {filtre} ORDER BY cree DESC, id DESC", (e["niveau"], e["classe_id"])).fetchall()
 
 
 @app.route("/mes-devoirs")
@@ -719,15 +725,15 @@ def mes_devoirs():
     return render_template("mes_devoirs.html", eleve=e, devoirs=devoirs, pdfs=pdfs)
 
 
-def donnees_mes_devoirs(e):
+def donnees_mes_devoirs(e, rappels=False):
     """Les devoirs (en ligne et sur papier) d'un élève, avec ce qu'il a déjà fait."""
     devoirs = []
-    for r in devoirs_de(e):
+    for r in devoirs_de(e, rappels):
         d = json.loads(r["contenu"])
         nd = {x["ex_id"]: x["note"] for x in db().execute("SELECT ex_id, note FROM reponses WHERE eleve_id=? AND devoir_id=?", (e["id"], r["id"]))}
         notes = list(nd.values())
         devoirs.append({"id": r["id"], "titre": r["titre"], "semaine": r["semaine"], "total": len(d["exercices"]),
-                        "faits": len(notes), "examen": bool(d.get("examen")), "court": d.get("court"),
+                        "faits": len(notes), "examen": bool(d.get("examen")), "court": d.get("court"), "seance": d.get("seance"), "sujet": d.get("sujet"),
                         "moyenne": (note_eval(d, nd) if len(notes) == len(d["exercices"]) else None) if d.get("examen") else moyenne(notes)})
     pdfs = [dict(x, n=db().execute("SELECT * FROM pdf_notes WHERE pdf_id=? AND eleve_id=?", (x["id"], e["id"])).fetchone())
             for x in db().execute("SELECT * FROM pdf_devoirs WHERE niveau=? AND actif=1 AND classe_id IS ? ORDER BY cree DESC",
@@ -1149,9 +1155,71 @@ def cours_seance(niveau, sid):
     exos = exercices_seance(se)
     page = version_eleve({"id": f"cours{niveau}-{sid}", "titre": se["titre"], "exercices": exos})
     e = eleve_courant() if session.get("eleve_id") else None
-    return render_template("cours_seance.html", eleve=e, niveau=niveau, se=se, devoir=page,
+    cid = e["classe_id"] if e else (None if est_admin() else session.get("prof_id"))
+    rappel = rappel_de_seance(niveau, sid, cid) if (e or not est_admin()) else None
+    if est_admin() and not e:   # l'admin : le rappel de la classe qui a le plus d'élèves
+        rappel = next((r for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND id LIKE ?", (niveau, f"%n{niveau}-rappel-{sid}")) if id_base(r["id"]) == f"n{niveau}-rappel-{sid}"), None)
+    return render_template("cours_seance.html", eleve=e, niveau=niveau, se=se, devoir=page, rappel=rappel,
                            corriges={x["id"]: x.get("correction") or html_escape(x.get("corrige", "")) for x in exos},
                            precedente=seances[i - 1] if i > 0 else None, suivante=seances[i + 1] if i + 1 < len(seances) else None)
+
+
+# ------------------------------------------------------------------ petits rappels (avant chaque séance)
+def rappel_de_seance(niveau, sid, classe_id):
+    """Le petit rappel à faire avant cette séance (pour cette classe), ou None."""
+    base = f"n{niveau}-rappel-{sid}"
+    for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND actif=1 AND classe_id IS ? AND (id=? OR id LIKE ?)", (niveau, classe_id, base, f"c%-{base}")):
+        if id_base(r["id"]) == base:
+            return r
+    return None
+
+
+@app.route("/rappels")
+@eleve_requis
+def rappels_eleve():
+    e = eleve_courant()
+    if not e:
+        return redirect(url_for("connexion"))
+    devoirs, _ = donnees_mes_devoirs(e, rappels=True)
+    ordre = {s["id"]: k for k, s in enumerate((charger_cours(e["niveau"]) or {}).get("seances", []))}
+    devoirs.sort(key=lambda x: ordre.get(x["seance"], 99))
+    return render_template("rappels_eleve.html", eleve=e, devoirs=devoirs)
+
+
+@app.route("/animateur/rappels")
+@animateur_requis
+def rappels_prof():
+    """Les petits rappels d'un niveau : qui les a faits, la moyenne, et les points faibles (exercices les moins réussis)."""
+    n = request.args.get("niveau", "1")
+    niveau = int(n) if n in ("1", "2", "3", "4") else 1
+    classes = [p for p in toutes_classes() if visible(p["id"])]
+    if est_admin():
+        c = request.args.get("classe", "")
+        nb = lambda p: db().execute("SELECT COUNT(*) FROM eleves WHERE classe_id=?", (p["id"],)).fetchone()[0]
+        cid = int(c) if c.isdigit() else (max(classes, key=nb)["id"] if classes else None)
+    else:
+        cid = session.get("prof_id")
+    ordre = {s["id"]: k for k, s in enumerate((charger_cours(niveau) or {}).get("seances", []))}
+    noms = {e["id"]: e["prenom"] for e in db().execute("SELECT id, prenom FROM eleves")}
+    liste = []
+    for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND classe_id IS ? AND id LIKE '%-rappel-%'", (niveau, cid)):
+        d = json.loads(r["contenu"])
+        par_eleve = {}
+        for x in db().execute("SELECT eleve_id, ex_id, note FROM reponses WHERE devoir_id=?", (r["id"],)):
+            par_eleve.setdefault(x["eleve_id"], {})[x["ex_id"]] = x["note"]
+        exos = []
+        for x in d["exercices"]:
+            ns = [v[x["id"]] for v in par_eleve.values() if x["id"] in v]
+            moy = round(sum(ns) / len(ns) * 5) if ns else None   # en % (note /20 × 5)
+            exos.append({"x": x, "moy": moy, "nb": len(ns), "rates": sum(1 for v in ns if v < 10)})
+        faibles = sorted([e for e in exos if e["moy"] is not None], key=lambda e: e["moy"])
+        finis = {eid: note_eval(d, v) for eid, v in par_eleve.items() if len(v) >= len(d["exercices"])}
+        difficulte = sorted([(noms.get(eid, "?"), n20) for eid, n20 in finis.items() if n20 < 10], key=lambda t: t[1])
+        liste.append({"r": r, "d": d, "exos": exos, "faibles": faibles, "nb": len(par_eleve), "finis": len(finis),
+                      "moy": round(sum(finis.values()) / len(finis), 1) if finis else None, "difficulte": difficulte,
+                      "ordre": ordre.get(d.get("seance"), 99)})
+    liste.sort(key=lambda l: l["ordre"])
+    return render_template("rappels_prof.html", liste=liste, niveau=niveau, classes=classes, cid=cid)
 
 
 @app.route("/atelier-scratch")
@@ -1342,9 +1410,9 @@ def mot_de_passe_oublie():
 @animateur_requis
 def tableau():
     eleves = [e for e in db().execute("SELECT * FROM eleves ORDER BY niveau, prenom") if visible(e["classe_id"])]
-    devoirs = [d for d in db().execute("SELECT id, niveau, titre, semaine, actif, contenu, classe_id FROM devoirs ORDER BY niveau, cree DESC") if visible(d["classe_id"])]
+    devoirs = [d for d in db().execute("SELECT id, niveau, titre, semaine, actif, contenu, classe_id FROM devoirs WHERE id NOT LIKE '%-rappel-%' ORDER BY niveau, cree DESC") if visible(d["classe_id"])]
     notes = {}
-    for x in db().execute("SELECT eleve_id, devoir_id, COUNT(*) n, AVG(note) m FROM reponses GROUP BY eleve_id, devoir_id"):
+    for x in db().execute("SELECT eleve_id, devoir_id, COUNT(*) n, AVG(note) m FROM reponses WHERE devoir_id NOT LIKE '%-rappel-%' GROUP BY eleve_id, devoir_id"):
         notes[(x["eleve_id"], x["devoir_id"])] = (x["n"], round(x["m"], 1))
     nb_ex = {d["id"]: len(json.loads(d["contenu"])["exercices"]) for d in devoirs}
     derniere = {x["eleve_id"]: x["d"] for x in db().execute("SELECT eleve_id, MAX(date) d FROM journal WHERE type IN ('connexion','inscription') GROUP BY eleve_id")}
@@ -1555,7 +1623,7 @@ def niveaux():
         mes = reps.get(e["id"], {})
         fini_dev, evals, derniere = [], [], None
         for did, xs in mes.items():
-            if did not in devs:
+            if did not in devs or est_rappel(did):
                 continue
             r, d = devs[did]
             derniere = max([derniere or ""] + [x["date"] for x in xs])
@@ -1827,7 +1895,7 @@ def tous_devoirs():
         cid = session.get("prof_id")
     aujourdhui = datetime.now().date()
     liste = []
-    for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND classe_id IS ?", (niveau, cid)):
+    for r in db().execute("SELECT * FROM devoirs WHERE niveau=? AND classe_id IS ? AND id NOT LIKE '%-rappel-%'", (niveau, cid)):
         d = json.loads(r["contenu"])
         m = re.search(r"-(devoir|evaluation)-(\d+)$", r["id"])
         num = int(m.group(2)) if m else 0
@@ -2027,7 +2095,7 @@ def notes_des_devoirs():
     blocs = []
     for r in db().execute("SELECT * FROM devoirs ORDER BY niveau, cree DESC, id"):
         d = json.loads(r["contenu"])
-        if d.get("examen") or not visible(r["classe_id"]):
+        if d.get("examen") or d.get("rappel") or not visible(r["classe_id"]):
             continue
         nb = len(d["exercices"])
         par_eleve = {}
@@ -2170,7 +2238,7 @@ def resultats_devoir(devoir_id):
                      "moy_gen": moyenne([q["sur20"] for q in v])} for k, v in sorted(groupes_part.items(), key=lambda kv: kv[0])]
     # boutons pour passer d'un devoir à l'autre et à l'évaluation (même classe, niveaux 1 et 2)
     onglets = {}
-    for x in db().execute("SELECT id, niveau, semaine, contenu FROM devoirs WHERE classe_id IS ?", (r["classe_id"],)):
+    for x in db().execute("SELECT id, niveau, semaine, contenu FROM devoirs WHERE classe_id IS ? AND (id LIKE '%-rappel-%') = ?", (r["classe_id"], 1 if est_rappel(devoir_id) else 0)):
         if not peut_voir(r["classe_id"]):
             break
         dx = json.loads(x["contenu"])
@@ -2428,7 +2496,7 @@ def tableau_de_bord():
                         "cours": [x for x in crs if x["classe_id"] == p["id"]],
                         "taux": taux(sum(l["presents"] for l in lp), sum(l["absents"] for l in lp))})
     finis = sum(1 for x in db().execute("SELECT eleve_id FROM journal WHERE type='fini' AND substr(date,1,7)=?", (mois,)) if x["eleve_id"] in ids)
-    notes = [x["note"] for x in db().execute("SELECT eleve_id, note FROM reponses WHERE substr(date,1,7)=?", (mois,)) if x["eleve_id"] in ids]
+    notes = [x["note"] for x in db().execute("SELECT eleve_id, note FROM reponses WHERE substr(date,1,7)=? AND devoir_id NOT LIKE '%-rappel-%'", (mois,)) if x["eleve_id"] in ids]
     recents = [l for l in db().execute("""SELECT j.*, e.prenom FROM journal j LEFT JOIN eleves e ON e.id = j.eleve_id
                                           ORDER BY j.id DESC LIMIT 300""") if l["eleve_id"] in ids][:6]
     sans_cours = sum(1 for e in eleves_ if not e["creneau_id"])

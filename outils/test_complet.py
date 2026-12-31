@@ -163,7 +163,7 @@ ok("identifiant : mrhery" in r.get_data(as_text=True), "admin crée l'animateur 
 c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mme Lova", "classe": "Classe B", "mot_de_passe": "lovalova"})
 P = {p["nom"]: dict(p) for p in con.execute("SELECT * FROM profs")}
 ia, ib = P["Mr Hery"]["id"], P["Mme Lova"]["id"]
-ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 19 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 19, "chaque classe reçoit ses propres devoirs (niveaux 1 et 2 ; niveau 3 : 4 devoirs et 3 devoirs de rattrapage)")
+ok(con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ia,)).fetchone()[0] == 35 and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ib,)).fetchone()[0] == 35, "chaque classe reçoit ses propres devoirs (19 devoirs + 16 petits rappels)")
 r = c.post("/animateur/profs", data={"action": "ajouter", "nom": "Mr Smith", "classe": "Anglais", "matiere": "anglais", "mot_de_passe": "smithsmith"}, follow_redirects=True)
 ism = con.execute("SELECT id FROM profs WHERE nom='Mr Smith'").fetchone()[0]
 ok("Anglais" in r.get_data(as_text=True) and con.execute("SELECT COUNT(*) FROM devoirs WHERE classe_id=?", (ism,)).fetchone()[0] == 0, "une classe d'anglais ne reçoit pas les devoirs d'informatique")
@@ -687,6 +687,24 @@ _x = A.app.test_client()
 ok(_x.get("/retour-prof").status_code == 302 and _x.get("/animateur/accueil").status_code == 302, "sans être passé par le prof, /retour-prof ne donne rien")
 A.app.config["PROPAGATE_EXCEPTIONS"] = True
 ok(c.get(f"/animateur/eleve/{_ev['id']}").status_code == 200 and "Ouvrir son compte" in c.get(f"/animateur/eleve/{_ev['id']}").get_data(as_text=True), "la fiche de l'élève s'ouvre (bouton Ouvrir son compte)")
+# ---- petits rappels : avant chaque séance, 15 minutes sur la séance d'avant ; le prof voit les points faibles
+hr = c.get("/animateur/rappels?niveau=3").get_data(as_text=True)
+ok("Petits rappels" in hr and hr.count("rappel-bloc") == 6 and "Points faibles" not in hr, "page Petits rappels (prof) : 6 rappels au niveau 3")
+ok("Petit rappel" in c.get("/cours/3/s14").get_data(as_text=True) and "Petit rappel" not in c.get("/cours/3/s13").get_data(as_text=True).split("rappel-avant")[0][-10:] , "la séance 14 propose le petit rappel avant de commencer")
+ok("-rappel-" not in c.get("/animateur/tous-les-devoirs?niveau=3").get_data(as_text=True), "les rappels ne sont pas mélangés aux devoirs")
+_cr = _sq.connect(A.BASE); _cr.row_factory = _sq.Row
+_e3r = _cr.execute("SELECT * FROM eleves WHERE niveau=1 AND classe_id IS NOT NULL LIMIT 1").fetchone()
+_rid = _cr.execute("SELECT id FROM devoirs WHERE id LIKE '%n1-rappel-s2' AND classe_id IS ?", (_e3r["classe_id"],)).fetchone()[0]
+_cl = A.app.test_client()
+with _cl.session_transaction() as ss:
+    ss["eleve_id"] = _e3r["id"]
+ok("Mes petits rappels" in _cl.get("/rappels").get_data(as_text=True) and _rid in _cl.get("/rappels").get_data(as_text=True), "l'élève a sa page Mes petits rappels")
+ok(_rid not in _cl.get("/mes-devoirs").get_data(as_text=True) and "Mes petits rappels" in _cl.get("/mes-devoirs").get_data(as_text=True), "les rappels ne sont pas dans Mes devoirs (un bouton y mène)")
+qui(_cl, _rid, _e3r["prenom"])
+_dr = json.loads(_cr.execute("SELECT contenu FROM devoirs WHERE id=?", (_rid,)).fetchone()[0])
+_cl.post("/api/valider", json={"devoir": _rid, "ex": _dr["exercices"][0]["id"], "reponse": None})
+hr1 = c.get("/animateur/rappels?niveau=1").get_data(as_text=True)
+ok("Points faibles" in hr1 and "0 %" in hr1, "le prof voit le point faible (exercice raté : 0 %)")
 ok(A.date_semaine("Semaine du 22 décembre 2026").isoformat() == "2026-12-22" and A.date_semaine("Décembre 2026").month == 12, "lecture des dates de semaine")
 # ---- invitation d'un nouveau prof
 r = c.post("/animateur/profs", data={"action": "inviter", "matiere": "anglais"}, follow_redirects=True)

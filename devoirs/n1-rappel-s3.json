@@ -1,0 +1,192 @@
+{
+ "id": "n1-rappel-s3",
+ "niveau": 1,
+ "rappel": true,
+ "seance": "s3",
+ "seance_avant": "s2",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 3 · Écrire : majuscules, accents et touches",
+ "court": "🔁 Rappel · Séance 3",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 2 : Écrire : majuscules, accents et touches",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "La bonne touche",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Pour écrire UNE majuscule, je…",
+      "options": [
+       "garde Maj appuyée et tape la lettre",
+       "appuie sur Entrée",
+       "appuie sur Espace"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "La touche qui efface la lettre à GAUCHE du curseur :",
+      "options": [
+       "⌫ retour arrière",
+       "Suppr",
+       "Échap"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour aller à la ligne, j'appuie sur…",
+      "options": [
+       "Espace",
+       "Entrée ↵",
+       "Maj"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     0,
+     1
+    ]
+   },
+   "corrige": "Maj + lettre · ⌫ efface à gauche · Entrée va à la ligne.",
+   "chapitre": "Leçon 2 · Majuscules, espace, effacer",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "À quoi sert la touche ?",
+   "consigne": "Relie chaque touche à ce qu'elle fait.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "Espace",
+     "Entrée ↵",
+     "⌫ retour arrière",
+     "Suppr",
+     "Verr Maj"
+    ],
+    "droite": [
+     "un blanc entre deux mots",
+     "aller à la ligne",
+     "effacer à gauche",
+     "effacer à droite",
+     "tout en majuscules"
+    ]
+   },
+   "solution": {
+    "Espace": "un blanc entre deux mots",
+    "Entrée ↵": "aller à la ligne",
+    "⌫ retour arrière": "effacer à gauche",
+    "Suppr": "effacer à droite",
+    "Verr Maj": "tout en majuscules"
+   },
+   "corrige": "Espace → blanc · Entrée → ligne · ⌫ → efface à gauche · Suppr → efface à droite · Verr Maj → tout en majuscules.",
+   "chapitre": "Leçon 2 · Majuscules, espace, effacer",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "é, è, à ou ç ?",
+   "consigne": "Complète chaque mot avec la bonne lettre (é, è, à ou ç).",
+   "type": "trous",
+   "data": {
+    "texte": "l'[]cole · ma m[]re · le gar[]on · il va [] Tana · une le[]on · mon fr[]re"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "é"
+     ],
+     [
+      "è"
+     ],
+     [
+      "ç"
+     ],
+     [
+      "à"
+     ],
+     [
+      "ç"
+     ],
+     [
+      "è"
+     ]
+    ],
+    "strict": true
+   },
+   "corrige": "l'école · ma mère · le garçon · il va à Tana · une leçon · mon frère.",
+   "chapitre": "Leçon 3 · Accents et ponctuation",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "Sur quelle touche ?",
+   "consigne": "Relie chaque lettre à la touche du chiffre où elle se trouve.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "é",
+     "è",
+     "ç",
+     "à"
+    ],
+    "droite": [
+     "2",
+     "7",
+     "9",
+     "0"
+    ]
+   },
+   "solution": {
+    "é": "2",
+    "è": "7",
+    "ç": "9",
+    "à": "0"
+   },
+   "corrige": "é → 2 · è → 7 · ç → 9 · à → 0.",
+   "chapitre": "Leçon 3 · Accents et ponctuation",
+   "lecon": ""
+  },
+  {
+   "id": "e5",
+   "titre": "Quelle touche ?",
+   "consigne": "Relie chaque touche à ce qu'elle fait.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "Échap",
+     "Tab",
+     "←",
+     "Verr Num",
+     "Ctrl"
+    ],
+    "droite": [
+     "annuler, fermer un menu",
+     "aller à la case suivante",
+     "déplacer le curseur à gauche",
+     "allumer les chiffres de droite",
+     "faire des raccourcis"
+    ]
+   },
+   "solution": {
+    "Échap": "annuler, fermer un menu",
+    "Tab": "aller à la case suivante",
+    "←": "déplacer le curseur à gauche",
+    "Verr Num": "allumer les chiffres de droite",
+    "Ctrl": "faire des raccourcis"
+   },
+   "corrige": "Échap → annuler · Tab → case suivante · ← → curseur à gauche · Verr Num → chiffres de droite · Ctrl → raccourcis.",
+   "chapitre": "Leçon 10 · Les touches spéciales",
+   "lecon": ""
+  }
+ ]
+}

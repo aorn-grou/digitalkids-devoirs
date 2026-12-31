@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Mes petits rappels · Digital Kids{% endblock %}
+{% block qui %}<a class="btn-lien" href="{{ url_for('mes_devoirs') }}">📝 Mes devoirs</a><a class="btn-lien" href="{{ url_for('cours') }}">🎓 Mes séances de cours</a><span>👋 {{ eleve.prenom }}</span><span class="pastille">Niveau {{ eleve.niveau }}</span><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">🔁 Mes petits rappels</h1>
+<p class="sous">Avant chaque nouvelle séance : <b>15 minutes maximum</b> pour te rappeler ce qu'on a fait à la séance d'avant. Réponds de mémoire, puis regarde la correction.</p>
+{% if not devoirs %}<div class="carte" style="margin-top:16px"><p style="margin:0">Pas encore de petit rappel pour le niveau {{ eleve.niveau }}.</p></div>{% endif %}
+<div class="grille-devoirs">
+{% for d in devoirs %}
+  <a class="carte devoir-carte rappel-carte" href="{{ url_for('devoir', devoir_id=d.id) }}">
+    <span class="pastille" style="align-self:flex-start">{{ d.court|upper }} · ⏱️ 15 MIN</span>
+    <h2>{{ d.titre }}</h2>
+    <p class="aide" style="margin:0">Sur {{ d.sujet }}</p>
+    <div class="barre"><i style="width:{{ (100 * d.faits / d.total)|round|int }}%"></i></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span style="font-weight:800">{{ d.faits }} / {{ d.total }} exercices faits</span>
+      {% if d.moyenne is not none %}<span class="note-ronde {{ 'n-faible' if d.moyenne < 10 else ('n-moy' if d.moyenne < 14 else '') }}">{{ d.moyenne }}<small>/20</small></span>
+      {% else %}<span class="note-ronde n-vide">–<small>/20</small></span>{% endif %}
+    </div>
+    <span class="btn petit" style="align-self:flex-start">{{ 'Continuer' if d.faits else 'Commencer' }} ➜</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

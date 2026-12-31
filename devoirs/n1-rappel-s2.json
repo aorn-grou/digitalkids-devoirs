@@ -1,0 +1,184 @@
+{
+ "id": "n1-rappel-s2",
+ "niveau": 1,
+ "rappel": true,
+ "seance": "s2",
+ "seance_avant": "s1",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 2 · Les doigts, la souris et l'ordinateur",
+ "court": "🔁 Rappel · Séance 2",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 1 : Les doigts, la souris et l'ordinateur",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Quel doigt pour quelle touche ?",
+   "consigne": "Relie chaque touche au doigt qui la tape.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "F",
+     "D",
+     "K",
+     "L",
+     "Espace"
+    ],
+    "droite": [
+     "index gauche",
+     "majeur gauche",
+     "majeur droit",
+     "annulaire droit",
+     "pouce"
+    ]
+   },
+   "solution": {
+    "F": "index gauche",
+    "D": "majeur gauche",
+    "K": "majeur droit",
+    "L": "annulaire droit",
+    "Espace": "pouce"
+   },
+   "corrige": "F → index gauche · D → majeur gauche · K → majeur droit · L → annulaire droit · Espace → pouce.",
+   "chapitre": "Leçon 1 · Les doigts et la souris",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "La souris",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Pour ouvrir un dossier, je fais…",
+      "options": [
+       "un clic droit",
+       "un double-clic",
+       "je glisse"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour ouvrir un petit menu avec des choix, je fais…",
+      "options": [
+       "un clic droit",
+       "un double-clic",
+       "rien"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour déplacer une icône, je…",
+      "options": [
+       "fais un double-clic",
+       "la glisse en gardant le bouton appuyé",
+       "appuie sur Entrée"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1,
+     0,
+     1
+    ]
+   },
+   "corrige": "Ouvrir = double-clic · menu = clic droit · déplacer = glisser en gardant le bouton appuyé.",
+   "chapitre": "Leçon 1 · Les doigts et la souris",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "À quoi ça sert ?",
+   "consigne": "Relie chaque partie à ce qu'elle fait.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "écran",
+     "clavier",
+     "souris",
+     "haut-parleurs",
+     "imprimante"
+    ],
+    "droite": [
+     "je vois",
+     "j'écris",
+     "je clique",
+     "j'entends",
+     "je sors une feuille"
+    ]
+   },
+   "solution": {
+    "écran": "je vois",
+    "clavier": "j'écris",
+    "souris": "je clique",
+    "haut-parleurs": "j'entends",
+    "imprimante": "je sors une feuille"
+   },
+   "corrige": "écran → je vois · clavier → j'écris · souris → je clique · haut-parleurs → j'entends · imprimante → feuille.",
+   "chapitre": "Leçon 9 · Les parties de l'ordinateur",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "Entrée ou sortie ?",
+   "consigne": "Range chaque partie.",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Fait entrer (entrée)",
+     "Fait sortir (sortie)"
+    ],
+    "items": [
+     "clavier",
+     "écran",
+     "souris",
+     "imprimante",
+     "micro",
+     "haut-parleurs"
+    ]
+   },
+   "solution": {
+    "clavier": "Fait entrer (entrée)",
+    "écran": "Fait sortir (sortie)",
+    "souris": "Fait entrer (entrée)",
+    "imprimante": "Fait sortir (sortie)",
+    "micro": "Fait entrer (entrée)",
+    "haut-parleurs": "Fait sortir (sortie)"
+   },
+   "corrige": "Entrée : clavier, souris, micro · Sortie : écran, imprimante, haut-parleurs.",
+   "chapitre": "Leçon 9 · Les parties de l'ordinateur",
+   "lecon": ""
+  },
+  {
+   "id": "e5",
+   "titre": "Éteindre l'ordinateur",
+   "consigne": "Remets les étapes dans l'ordre.",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "cliquer sur Arrêter",
+     "fermer les fenêtres",
+     "enregistrer mon travail",
+     "cliquer sur Démarrer"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "enregistrer mon travail",
+     "fermer les fenêtres",
+     "cliquer sur Démarrer",
+     "cliquer sur Arrêter"
+    ]
+   },
+   "corrige": "1 enregistrer · 2 fermer les fenêtres · 3 Démarrer · 4 Arrêter.",
+   "chapitre": "Leçon 11 · Prendre soin de l'ordinateur",
+   "lecon": ""
+  }
+ ]
+}

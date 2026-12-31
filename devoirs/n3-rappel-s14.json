@@ -1,0 +1,207 @@
+{
+ "id": "n3-rappel-s14",
+ "niveau": 3,
+ "rappel": true,
+ "seance": "s14",
+ "seance_avant": "s13",
+ "semaine": "Mercredi 13 janvier 2027 · Samedi 16 janvier 2027",
+ "titre": "Petit rappel avant la séance 14 · Découverte de Python et variables",
+ "court": "🔁 Rappel · Séance 14",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 13 : Découverte de Python et variables",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "print juste ou faux ?",
+   "type": "quiz",
+   "consigne": "Choisis ou écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Que va afficher print(5 + 3) ?"
+     },
+     {
+      "kind": "choix",
+      "q": "Quelle ligne est juste ?",
+      "options": [
+       "Print(\"Salut\")",
+       "print(\"Salut\")",
+       "print(Salut)"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Que va afficher print(\"5 + 3\") ?",
+      "options": [
+       "8",
+       "5 + 3"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "8"
+     ],
+     1,
+     1
+    ]
+   },
+   "corrige": "8 : sans guillemets, Python calcule.print(&quot;Salut&quot;) : print en minuscules et le texte entre guillemets.5 + 3 : avec des guillemets, c'est du texte, Python l'affiche tel quel.💡 Pour comprendre : guillemets = texte ; sans guillemets = calcul (ou variable).",
+   "chapitre": "Leçon 1 · Python et print()",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Dans la boîte",
+   "type": "quiz",
+   "consigne": "Que va afficher le programme ?",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "prenom = \"Lova\" puis print(prenom)"
+     },
+     {
+      "kind": "champ",
+      "q": "age = 9, puis age = 10, puis print(age)"
+     },
+     {
+      "kind": "choix",
+      "q": "print(\"prenom\") affiche…",
+      "options": [
+       "le mot prenom",
+       "le prénom qui est dans la boîte"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "Lova"
+     ],
+     [
+      "10"
+     ],
+     0
+    ]
+   },
+   "corrige": "Lova : print(prenom) affiche ce qu'il y a dans la boîte.10 : la boîte garde la dernière valeur donnée.le mot prenom : avec des guillemets, c'est du texte.💡 Pour comprendre : sans guillemets = le contenu de la variable ; avec guillemets = le texte écrit.",
+   "chapitre": "Leçon 2 · Les variables : ma carte d'identité",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Remets le programme dans l'ordre",
+   "type": "ordre",
+   "consigne": "Le programme demande l'âge et l'affiche. Remets les lignes dans l'ordre (1 = en haut).",
+   "data": {
+    "items": [
+     "print(\"Tu as\", age, \"ans\")",
+     "print(\"Bonjour !\")",
+     "age = input(\"Ton âge ? \")"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "print(\"Bonjour !\")",
+     "age = input(\"Ton âge ? \")",
+     "print(\"Tu as\", age, \"ans\")"
+    ]
+   },
+   "corrige": "print(&quot;Bonjour !&quot;)age = input(&quot;Ton âge ? &quot;) : on remplit la boîte…print(&quot;Tu as&quot;, age, &quot;ans&quot;) : …avant de l'utiliser.💡 Pour comprendre : on ne peut pas afficher une boîte vide : d'abord on la remplit, ensuite on l'utilise.",
+   "chapitre": "Leçon 2 · Les variables : ma carte d'identité",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "⌨️ Niveau 1 · Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
+   "data": {
+    "gauche": [
+     "Ctrl + C",
+     "Ctrl + X",
+     "Ctrl + V",
+     "Ctrl + Z",
+     "Ctrl + Y",
+     "Ctrl + A"
+    ],
+    "droite": [
+     "tout sélectionner",
+     "rétablir",
+     "annuler",
+     "coller",
+     "couper",
+     "copier"
+    ]
+   },
+   "solution": {
+    "Ctrl + C": "copier",
+    "Ctrl + X": "couper",
+    "Ctrl + V": "coller",
+    "Ctrl + Z": "annuler",
+    "Ctrl + Y": "rétablir",
+    "Ctrl + A": "tout sélectionner"
+   },
+   "corrige": "Ctrl + C = copier · Ctrl + X = couper · Ctrl + V = coller · Ctrl + Z = annuler · Ctrl + Y = rétablir · Ctrl + A = tout sélectionner.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  },
+  {
+   "id": "e5",
+   "titre": "🧩 Niveau 2 · Trouve la suite",
+   "lecon": "",
+   "consigne": "Trouve ce qui vient ensuite.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "5, 10, 15, 20, …"
+     },
+     {
+      "kind": "champ",
+      "q": "2, 4, 8, 16, …"
+     },
+     {
+      "kind": "champ",
+      "q": "30, 27, 24, …"
+     },
+     {
+      "kind": "choix",
+      "q": "● ▲ ▲ ● ▲ ▲ ● … … : quelles formes viennent ensuite ?",
+      "options": [
+       "● ●",
+       "▲ ▲",
+       "● ▲",
+       "▲ ●"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "25"
+     ],
+     [
+      "32"
+     ],
+     [
+      "21"
+     ],
+     1
+    ]
+   },
+   "corrige": "25 (+5) · 32 (on double) · 21 (−3) · ▲ ▲ (un rond, deux triangles).",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  }
+ ]
+}

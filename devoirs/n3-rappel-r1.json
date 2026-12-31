@@ -1,0 +1,181 @@
+{
+ "id": "n3-rappel-r1",
+ "niveau": 3,
+ "rappel": true,
+ "seance": "r1",
+ "seance_avant": "s14",
+ "semaine": "Mercredi 20 janvier 2027 · Samedi 23 janvier 2027",
+ "titre": "Petit rappel avant la rattrapage 1 · Calculs et conditions",
+ "court": "🔁 Rappel · Rattrapage 1",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 14 : Calculs et conditions",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Calcule comme Python",
+   "type": "quiz",
+   "consigne": "Que va afficher chaque ligne ?",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "print(3 + 4 * 2)"
+     },
+     {
+      "kind": "champ",
+      "q": "print((3 + 4) * 2)"
+     },
+     {
+      "kind": "champ",
+      "q": "print(20 - 5 * 3)"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "11"
+     ],
+     [
+      "14"
+     ],
+     [
+      "5"
+     ]
+    ]
+   },
+   "corrige": "3 + 4 × 2 = 3 + 8 = 11 (la multiplication d'abord).(3 + 4) × 2 = 7 × 2 = 14 (les parenthèses d'abord).20 − 5 × 3 = 20 − 15 = 5.💡 Pour comprendre : * et / passent avant + et -, sauf s'il y a des parenthèses.",
+   "chapitre": "Leçon 3 · Les calculs et le calcul magique",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Si… sinon…",
+   "type": "quiz",
+   "consigne": "Choisis ou écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "age = 12 ; if age >= 10: print(\"grand\") else: print(\"petit\"). Que s'affiche-t-il ?"
+     },
+     {
+      "kind": "choix",
+      "q": "== veut dire…",
+      "options": [
+       "est égal à (pour comparer)",
+       "met une valeur dans la boîte"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "if age > 10 — qu'est-ce qui manque à la fin ?",
+      "options": [
+       "les deux-points :",
+       "des guillemets"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "grand"
+     ],
+     0,
+     0
+    ]
+   },
+   "corrige": "12 est plus grand ou égal à 10 : grand.== compare ; = remplit la boîte.Il faut : → if age &gt; 10:💡 Pour comprendre : = range une valeur, == pose une question « est-ce égal ? ».",
+   "chapitre": "Leçon 4 · if / else : le mot de passe secret",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Complète le mot de passe",
+   "type": "trous",
+   "consigne": "Écris les mots qui manquent.",
+   "data": {
+    "texte": "mdp = input(\"Mot de passe ? \")<br>[] mdp == \"banane\"[]<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Bienvenue !\")<br>[]:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Accès refusé\")"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "if"
+     ],
+     [
+      ":"
+     ],
+     [
+      "else"
+     ]
+    ],
+    "strict": false
+   },
+   "corrige": "if au début de la condition.: à la fin de la ligne if.else pour « sinon ».💡 Pour comprendre : if … : puis else : , avec les lignes décalées en dessous.",
+   "chapitre": "Leçon 4 · if / else : le mot de passe secret",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "⌨️ Niveau 1 · Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
+   "data": {
+    "gauche": [
+     "Ctrl + S",
+     "Ctrl + N",
+     "Ctrl + O",
+     "Ctrl + P",
+     "Ctrl + F"
+    ],
+    "droite": [
+     "rechercher un mot",
+     "imprimer",
+     "ouvrir un fichier",
+     "nouveau document",
+     "enregistrer"
+    ]
+   },
+   "solution": {
+    "Ctrl + S": "enregistrer",
+    "Ctrl + N": "nouveau document",
+    "Ctrl + O": "ouvrir un fichier",
+    "Ctrl + P": "imprimer",
+    "Ctrl + F": "rechercher un mot"
+   },
+   "corrige": "Ctrl + S = enregistrer · Ctrl + N = nouveau document · Ctrl + O = ouvrir un fichier · Ctrl + P = imprimer · Ctrl + F = rechercher un mot.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  },
+  {
+   "id": "e5",
+   "titre": "🧩 Niveau 2 · Le cadenas",
+   "lecon": "",
+   "consigne": "Trouve le code du cadenas grâce aux indices.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='mini'><tr><th>Code</th><th>Indice</th></tr><tr><td>8 5 2</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>7 5 0</td><td>rien n'est bon</td></tr><tr><td>1 5 6</td><td>1 bien placé et 1 mal placé</td></tr><tr><td>6 2 3</td><td>1 chiffre bon mais mal placé</td></tr><tr><td>5 1 0</td><td>1 chiffre bon mais mal placé</td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Le code est :",
+      "placeholder": "3 chiffres"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "168"
+     ]
+    ]
+   },
+   "corrige": "1 6 8. 7, 5, 0 ne sont pas dans le code ; 1 est en 1re place, 6 au milieu, 8 à la fin.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "n3-rappel-s16",
+ "niveau": 3,
+ "rappel": true,
+ "seance": "s16",
+ "seance_avant": "s15",
+ "semaine": "Mercredi 3 février 2027 · Samedi 6 février 2027",
+ "titre": "Petit rappel avant la séance 16 · Boucles et mini-jeu",
+ "court": "🔁 Rappel · Séance 16",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 15 : Boucles et mini-jeu",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Combien de fois ?",
+   "type": "quiz",
+   "consigne": "Écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "for i in range(4): print(\"Hip\") — combien de « Hip » ?"
+     },
+     {
+      "kind": "champ",
+      "q": "range(1, 11) commence à…"
+     },
+     {
+      "kind": "champ",
+      "q": "…et s'arrête à…"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "4"
+     ],
+     [
+      "1"
+     ],
+     [
+      "10"
+     ]
+    ]
+   },
+   "corrige": "range(4) = 4 tours.range(1, 11) commence à 1……et s'arrête juste avant 11, donc à 10.💡 Pour comprendre : le 2e nombre de range n'est jamais atteint.",
+   "chapitre": "Leçon 5 · La boucle for : compter jusqu'à 10",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Tant que…",
+   "type": "quiz",
+   "consigne": "Choisis ou écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "while veut dire…",
+      "options": [
+       "tant que",
+       "toujours",
+       "si"
+      ]
+     },
+     {
+      "kind": "champ",
+      "q": "n = 3 ; while n > 0: print(n) ; n = n - 1 — combien de nombres s'affichent ?"
+     },
+     {
+      "kind": "choix",
+      "q": "Si on oublie n = n - 1, la boucle…",
+      "options": [
+       "ne s'arrête jamais",
+       "s'arrête tout de suite"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     [
+      "3"
+     ],
+     0
+    ]
+   },
+   "corrige": "while = tant que.3, 2, 1 : 3 nombres (à 0, la condition n > 0 est fausse).Sans n = n - 1, n reste 3 : la boucle ne s'arrête jamais.💡 Pour comprendre : dans un while, quelque chose doit changer pour que la boucle s'arrête un jour.",
+   "chapitre": "Leçon 6 · La boucle while et « Devine le nombre »",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "⌨️ Niveau 1 · Les raccourcis de Windows",
+   "type": "relier",
+   "lecon": "",
+   "consigne": "Relie chaque raccourci à ce qu'il fait.",
+   "data": {
+    "gauche": [
+     "Alt + Tab",
+     "Alt + F4",
+     "Win + D",
+     "Win + E",
+     "Win + L"
+    ],
+    "droite": [
+     "verrouiller l'ordinateur",
+     "ouvrir l'Explorateur de fichiers",
+     "afficher le Bureau",
+     "fermer la fenêtre",
+     "passer d'une fenêtre à l'autre"
+    ]
+   },
+   "solution": {
+    "Alt + Tab": "passer d'une fenêtre à l'autre",
+    "Alt + F4": "fermer la fenêtre",
+    "Win + D": "afficher le Bureau",
+    "Win + E": "ouvrir l'Explorateur de fichiers",
+    "Win + L": "verrouiller l'ordinateur"
+   },
+   "corrige": "Alt + Tab = passer d'une fenêtre à l'autre · Alt + F4 = fermer la fenêtre · Win + D = afficher le Bureau · Win + E = ouvrir l'Explorateur de fichiers · Win + L = verrouiller l'ordinateur.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  },
+  {
+   "id": "e4",
+   "titre": "🧩 Niveau 2 · Le Mastermind",
+   "lecon": "",
+   "consigne": "Code de 3 couleurs parmi Rouge, Bleu, Vert, Jaune (pas deux fois la même). Essai 1 : Vert – Rouge – Bleu → ● ○. Essai 2 : Vert – Jaune – Bleu → ● ●. Essai 3 : Jaune – Bleu – Rouge → ● ○. Choisis les 3 couleurs du code.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "1re couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "2e couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "3e couleur",
+      "options": [
+       "Rouge",
+       "Bleu",
+       "Vert",
+       "Jaune"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     2,
+     3,
+     0
+    ]
+   },
+   "corrige": "Vert – Jaune – Rouge. Essai 3 : Rouge est bien placé à la fin, Jaune est dans le code mais pas au début. Essai 2 : Vert et Jaune sont bien placés (Bleu n'est pas dans le code).",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  }
+ ]
+}

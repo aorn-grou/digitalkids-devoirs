@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titre %}Petits rappels · Digital Kids{% endblock %}
+{% block qui %}{% include '_qui.html' %}{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">🔁 Petits rappels</h1>
+<p class="sous">Avant chaque séance, les élèves font un petit rappel de 15 minutes sur la séance d'avant. Ici, vous voyez <b>ce qu'ils ont retenu</b> et <b>leurs points faibles</b> : les exercices les moins réussis sont en premier.</p>
+{% if role == 'admin' and classes|length > 1 %}<div class="onglets-ligne" style="margin:6px 0"><span class="onglets-niv">Classe</span>
+  {% for p in classes %}<a class="onglet-res{{ ' actif' if p.id == cid }}" href="{{ url_for('rappels_prof', niveau=niveau, classe=p.id) }}">{{ p.classe }} · {{ p.nom }}</a>{% endfor %}</div>{% endif %}
+<div class="bascule niveaux-cours" style="margin-top:10px">
+  {% for n in (1, 2, 3, 4) %}<a href="{{ url_for('rappels_prof', niveau=n, classe=cid if role == 'admin' else none) }}" class="{{ 'on' if niveau == n }}">Niveau {{ n }}</a>{% endfor %}
+</div>
+{% if not liste %}<div class="carte" style="margin-top:16px"><p style="margin:0">Pas de petit rappel pour le niveau {{ niveau }}.</p></div>{% endif %}
+{% for l in liste %}
+<div class="carte rappel-bloc">
+  <div class="rappel-tete">
+    <div style="flex:1 1 380px">
+      <span class="pastille">{{ l.d.court|upper }}{% if l.r.semaine %} · {{ l.r.semaine }}{% endif %}</span>
+      <h2>{{ l.r.titre }}</h2>
+      <p class="aide" style="margin:2px 0 0">Sur {{ l.d.sujet }} · {{ l.d.exercices|length }} exercices · ⏱️ 15 min</p>
+    </div>
+    <div class="rappel-chiffres">
+      <span><b>{{ l.finis }}</b> élève(s) ont fini{% if l.nb > l.finis %} · {{ l.nb - l.finis }} en cours{% endif %}</span>
+      <span class="{{ '' if l.moy is none else ('ok' if l.moy >= 14 else ('moy' if l.moy >= 10 else 'ko')) }} rappel-moy">{% if l.moy is none %}–{% else %}{{ l.moy|string|replace('.0','')|replace('.',',') }}{% endif %}<small> / 20</small></span>
+    </div>
+  </div>
+  {% if l.faibles %}
+  <h3 class="grp-titre" style="margin-top:12px">📉 Points faibles (du moins réussi au mieux réussi)</h3>
+  <div class="faibles">{% for e in l.faibles %}
+    <div class="faible {{ 'ok' if e.moy >= 70 else ('moy' if e.moy >= 50 else 'ko') }}">
+      <div class="faible-txt"><b>{{ e.x.titre }}</b><small>{{ e.x.chapitre }}</small></div>
+      <div class="faible-barre"><i style="width:{{ e.moy }}%"></i></div>
+      <span class="faible-pct">{{ e.moy }} %</span>
+      <span class="aide">{{ e.rates }} / {{ e.nb }} en dessous de 10</span>
+    </div>{% endfor %}
+  </div>
+  {% if l.difficulte %}<p style="margin:12px 0 0"><b>😟 Élèves à aider :</b> {% for nom, n20 in l.difficulte %}<span class="chip">{{ nom }} · {{ n20|string|replace('.0','')|replace('.',',') }}/20</span> {% endfor %}</p>{% endif %}
+  {% else %}<p class="aide" style="margin:10px 0 0">Personne ne l'a encore fait.</p>{% endif %}
+  <div class="biblio-boutons" style="margin-top:12px">
+    <a class="btn petit gris" href="{{ url_for('apercu', devoir_id=l.r.id) }}">👀 Aperçu</a>
+    <a class="btn petit" href="{{ url_for('resultats_devoir', devoir_id=l.r.id) }}">📊 Résultats par élève</a>
+    <a class="btn petit vert" href="{{ url_for('corrige_devoir', devoir_id=l.r.id) }}">📖 Corrigé</a>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

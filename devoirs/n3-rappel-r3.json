@@ -1,0 +1,231 @@
+{
+ "id": "n3-rappel-r3",
+ "niveau": 3,
+ "rappel": true,
+ "seance": "r3",
+ "seance_avant": "r2",
+ "semaine": "Mercredi 17 février 2027 · Samedi 20 février 2027",
+ "titre": "Petit rappel avant la grand rattrapage · Rattrapage : séances 15 et 16",
+ "court": "🔁 Rappel · Grand rattrapage",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la rattrapage 2 : Rattrapage : séances 15 et 16",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Combien de fois ?",
+   "type": "quiz",
+   "consigne": "Écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "for i in range(8): print(\"Ok\") — combien de « Ok » ?"
+     },
+     {
+      "kind": "champ",
+      "q": "range(1, 5) : quel est le dernier nombre ?"
+     },
+     {
+      "kind": "champ",
+      "q": "n = 4 ; while n > 0: print(n) ; n = n - 1 — combien de nombres ?"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "8"
+     ],
+     [
+      "4"
+     ],
+     [
+      "4"
+     ]
+    ]
+   },
+   "corrige": "range(8) = 8 tours.range(1, 5) s'arrête juste avant 5 : 4.4, 3, 2, 1 : 4 nombres.💡 Pour comprendre : le 2e nombre de range n'est jamais atteint.",
+   "chapitre": "Récap séance 15 · les boucles",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Le score",
+   "type": "quiz",
+   "consigne": "Écris la bonne réponse.",
+   "data": {
+    "items": [
+     {
+      "kind": "champ",
+      "q": "score = 0, puis 2 bonnes réponses. Score ?"
+     },
+     {
+      "kind": "champ",
+      "q": "score = 4 ; score = score + 3 ; print(score)"
+     },
+     {
+      "kind": "choix",
+      "q": "Où met-on score = 0 ?",
+      "options": [
+       "au début, une seule fois",
+       "après chaque question"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "2"
+     ],
+     [
+      "7"
+     ],
+     0
+    ]
+   },
+   "corrige": "0 + 1 + 1 = 2.4 + 3 = 7.au début, sinon le score revient à 0.💡 Pour comprendre : score = score + 1 : on prend le score, on ajoute 1, on le range.",
+   "chapitre": "Récap séance 16 · quiz et mini-projet",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Les 4 outils",
+   "type": "relier",
+   "consigne": "Relie chaque outil à son exemple.",
+   "data": {
+    "gauche": [
+     "une variable",
+     "un calcul",
+     "une condition",
+     "une boucle"
+    ],
+    "droite": [
+     "vies = 3",
+     "vies = vies - 1",
+     "if vies == 0:",
+     "while vies > 0:"
+    ]
+   },
+   "solution": {
+    "une variable": "vies = 3",
+    "un calcul": "vies = vies - 1",
+    "une condition": "if vies == 0:",
+    "une boucle": "while vies > 0:"
+   },
+   "corrige": "variable : vies = 3calcul : vies = vies - 1condition : if vies == 0:boucle : while vies &gt; 0:💡 Pour comprendre : un vrai jeu utilise les 4 outils ensemble.",
+   "dessin": "<svg viewBox=\"0 0 460 150\" width=\"460\" role=\"img\" aria-label=\"Les 4 outils du programmeur\"><rect x=\"2\" y=\"2\" width=\"456\" height=\"146\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1d3a8a\" stroke-width=\"3\"/><rect x=\"15\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#FFB703\"/><text x=\"65\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">📦</text><text x=\"65\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">variable</text><rect x=\"127\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#10b981\"/><text x=\"177\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🧮</text><text x=\"177\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">calcul</text><rect x=\"239\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#ef4444\"/><text x=\"289\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔀</text><text x=\"289\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">condition</text><rect x=\"351\" y=\"25\" width=\"100\" height=\"100\" rx=\"16\" fill=\"#6366f1\"/><text x=\"401\" y=\"72\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#0b1f4d\" text-anchor=\"middle\">🔁</text><text x=\"401\" y=\"108\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">boucle</text></svg>",
+   "chapitre": "Récap séance 16 · quiz et mini-projet",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "⌨️ Niveau 1 · Quel raccourci ?",
+   "type": "quiz",
+   "lecon": "",
+   "consigne": "Choisis le bon raccourci.",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "Pour passer d'une fenêtre à l'autre…",
+      "options": [
+       "Alt + Tab",
+       "Alt + F4",
+       "Win + D"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour fermer la fenêtre…",
+      "options": [
+       "Ctrl + W",
+       "Alt + F4",
+       "Win + L"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour renommer un fichier choisi…",
+      "options": [
+       "F5",
+       "Suppr",
+       "F2"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour voir le Bureau tout de suite…",
+      "options": [
+       "Win + D",
+       "Win + E",
+       "Alt + Tab"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "Pour supprimer sans passer par la Corbeille…",
+      "options": [
+       "Suppr",
+       "Maj + Suppr",
+       "Ctrl + Z"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ]
+   },
+   "corrige": "Pour passer d'une fenêtre à l'autre… → Alt + Tab · Pour fermer la fenêtre… → Alt + F4 · Pour renommer un fichier choisi… → F2 · Pour voir le Bureau tout de suite… → Win + D · Pour supprimer sans passer par la Corbeille… → Maj + Suppr.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  },
+  {
+   "id": "e5",
+   "titre": "🧩 Niveau 2 · Les coordonnées",
+   "lecon": "",
+   "consigne": "Écris la case de chaque étoile.",
+   "type": "quiz",
+   "data": {
+    "html": "<table class='gridtab'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td>★</td><td></td><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td>★</td><td></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td><td></td><td>★</td></tr></table>",
+    "items": [
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 1"
+     },
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 2"
+     },
+     {
+      "kind": "champ",
+      "q": "Étoile de la ligne 3"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     [
+      "a1"
+     ],
+     [
+      "c2"
+     ],
+     [
+      "e3"
+     ]
+    ]
+   },
+   "corrige": "A1 · C2 · E3.",
+   "chapitre": "Petit rappel des niveaux 1 et 2"
+  }
+ ]
+}

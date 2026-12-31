@@ -1,0 +1,160 @@
+{
+ "id": "n1-rappel-s4",
+ "niveau": 1,
+ "rappel": true,
+ "seance": "s4",
+ "seance_avant": "s3",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 4 · Mes dossiers et mes fichiers",
+ "court": "🔁 Rappel · Séance 4",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 3 : Mes dossiers et mes fichiers",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Créer un dossier",
+   "consigne": "Remets les étapes dans l'ordre (1 = la première).",
+   "type": "ordre",
+   "data": {
+    "items": [
+     "appuyer sur Entrée",
+     "choisir Dossier",
+     "faire un clic droit sur le Bureau",
+     "écrire le nom du dossier",
+     "choisir Nouveau"
+    ]
+   },
+   "solution": {
+    "ordre": [
+     "faire un clic droit sur le Bureau",
+     "choisir Nouveau",
+     "choisir Dossier",
+     "écrire le nom du dossier",
+     "appuyer sur Entrée"
+    ]
+   },
+   "corrige": "1 clic droit sur le Bureau · 2 Nouveau · 3 Dossier · 4 écrire le nom · 5 Entrée.",
+   "chapitre": "Leçon 4 · Mon dossier sur le Bureau",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Dossier ou fichier ?",
+   "consigne": "Range chaque nom : est-ce un dossier ou un fichier ?",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "📁 Dossier",
+     "📄 Fichier"
+    ],
+    "items": [
+     "Mes images",
+     "dessin.png",
+     "Exercices",
+     "lettre.odt",
+     "chanson.mp3",
+     "Documents"
+    ]
+   },
+   "solution": {
+    "Mes images": "📁 Dossier",
+    "dessin.png": "📄 Fichier",
+    "Exercices": "📁 Dossier",
+    "lettre.odt": "📄 Fichier",
+    "chanson.mp3": "📄 Fichier",
+    "Documents": "📁 Dossier"
+   },
+   "corrige": "Les fichiers ont souvent un point et une extension (.png, .odt, .mp3). Dossiers : Mes images, Exercices, Documents.",
+   "chapitre": "Leçon 4 · Mon dossier sur le Bureau",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Les raccourcis",
+   "consigne": "Complète avec la bonne lettre.",
+   "type": "trous",
+   "data": {
+    "texte": "Enregistrer : Ctrl + [] · Ouvrir : Ctrl + [] · Imprimer : Ctrl + []"
+   },
+   "solution": {
+    "reponses": [
+     [
+      "s"
+     ],
+     [
+      "o"
+     ],
+     [
+      "p"
+     ]
+    ]
+   },
+   "corrige": "Ctrl + S enregistrer · Ctrl + O ouvrir · Ctrl + P imprimer.",
+   "chapitre": "Leçon 5 · Enregistrer et rouvrir",
+   "lecon": ""
+  },
+  {
+   "id": "e4",
+   "titre": "Bon nom ou mauvais nom ?",
+   "consigne": "Range chaque nom de fichier.",
+   "type": "classer",
+   "data": {
+    "categories": [
+     "Bon nom",
+     "Mauvais nom"
+    ],
+    "items": [
+     "ma-recette",
+     "Document1",
+     "devoir-maths",
+     "Sans nom 1",
+     "poeme-maman",
+     "aaaa"
+    ]
+   },
+   "solution": {
+    "ma-recette": "Bon nom",
+    "Document1": "Mauvais nom",
+    "devoir-maths": "Bon nom",
+    "Sans nom 1": "Mauvais nom",
+    "poeme-maman": "Bon nom",
+    "aaaa": "Mauvais nom"
+   },
+   "corrige": "Bons noms : ma-recette, devoir-maths, poeme-maman (on sait ce qu'il y a dedans). Document1, Sans nom 1 et aaaa ne disent rien.",
+   "chapitre": "Leçon 5 · Enregistrer et rouvrir",
+   "lecon": ""
+  },
+  {
+   "id": "e5",
+   "titre": "Comment faire ?",
+   "consigne": "Relie chaque action à la façon de la faire.",
+   "type": "relier",
+   "data": {
+    "gauche": [
+     "Renommer",
+     "Déplacer",
+     "Supprimer",
+     "Récupérer un fichier supprimé"
+    ],
+    "droite": [
+     "clic droit puis « Renommer » (ou F2)",
+     "glisser le fichier sur le dossier",
+     "touche Suppr",
+     "ouvrir la Corbeille puis « Restaurer »"
+    ]
+   },
+   "solution": {
+    "Renommer": "clic droit puis « Renommer » (ou F2)",
+    "Déplacer": "glisser le fichier sur le dossier",
+    "Supprimer": "touche Suppr",
+    "Récupérer un fichier supprimé": "ouvrir la Corbeille puis « Restaurer »"
+   },
+   "corrige": "Renommer → clic droit « Renommer » (F2) · Déplacer → glisser · Supprimer → Suppr · Récupérer → Corbeille, « Restaurer ».",
+   "chapitre": "Leçon 6 · Renommer, déplacer, supprimer",
+   "lecon": ""
+  }
+ ]
+}

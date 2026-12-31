@@ -1,0 +1,108 @@
+{
+ "id": "n2-rappel-s8",
+ "niveau": 2,
+ "rappel": true,
+ "seance": "s8",
+ "seance_avant": "s7",
+ "semaine": "",
+ "titre": "Petit rappel avant la séance 12 · Si… alors… sinon",
+ "court": "🔁 Rappel · Séance 12",
+ "badge": "🔁",
+ "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
+ "duree_minutes": 15,
+ "sujet": "ce qu'on a fait à la séance 11 : Si… alors… sinon",
+ "version": 1,
+ "exercices": [
+  {
+   "id": "e1",
+   "titre": "Si… alors… sinon",
+   "consigne": "Choisis la bonne réponse.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "SI il pleut ALORS parapluie SINON casquette. Il fait beau, je prends…",
+      "options": [
+       "mon parapluie",
+       "ma casquette"
+      ]
+     },
+     {
+      "kind": "choix",
+      "q": "SI le feu est rouge ALORS je m'arrête SINON j'avance. Le feu est rouge, je…",
+      "options": [
+       "m'arrête",
+       "avance"
+      ]
+     },
+     {
+      "kind": "champ",
+      "q": "SI le chat touche l'étoile ALORS score + 1. Le score est 3, le chat touche l'étoile. Le score devient…"
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1,
+     0,
+     [
+      "4"
+     ]
+    ]
+   },
+   "corrige": "Il fait beau → casquette · rouge → je m'arrête · 3 + 1 = 4.",
+   "chapitre": "Leçon 7 · Si… alors… sinon",
+   "lecon": ""
+  },
+  {
+   "id": "e2",
+   "titre": "Vrai ou faux ?",
+   "consigne": "Lis chaque phrase : vrai ou faux ?",
+   "type": "vraifaux",
+   "data": {
+    "items": [
+     "Une condition permet au programme de choisir.",
+     "Le bloc « si … alors » est orange (Contrôle).",
+     "Ce qui est dans « si » se fait toujours, même si c'est faux."
+    ]
+   },
+   "solution": [
+    true,
+    true,
+    false
+   ],
+   "corrige": "Vrai · Vrai · Faux (seulement si la condition est vraie).",
+   "chapitre": "Leçon 7 · Si… alors… sinon",
+   "lecon": ""
+  },
+  {
+   "id": "e3",
+   "titre": "Si… alors… sinon (comme à l'examen)",
+   "lecon": "",
+   "consigne": "Réponds à la question.",
+   "type": "quiz",
+   "data": {
+    "items": [
+     {
+      "kind": "choix",
+      "q": "SI il fait froid ALORS je mets un pull SINON je mets un tee-shirt. Il fait chaud, je mets…",
+      "options": [
+       "un pull",
+       "un tee-shirt",
+       "un manteau"
+      ]
+     }
+    ]
+   },
+   "solution": {
+    "reponses": [
+     1
+    ]
+   },
+   "corrige": "un tee-shirt (il ne fait pas froid : c'est le « sinon »).",
+   "chapitre": "Leçon 7 · Si… alors… sinon",
+   "dessin": "<svg viewBox=\"0 0 160 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, Arial, sans-serif\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#111\" stroke-width=\"6\"/><path d=\"M80 96 v-36 M80 60 l-44 -30 M80 60 l44 -30\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><rect x=\"8\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"34\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">ALORS</text><rect x=\"100\" y=\"6\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#e6e6e6\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"126\" y=\"20\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SINON</text><rect x=\"56\" y=\"62\" width=\"48\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"80\" y=\"75\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">SI … ?</text></svg>"
+  }
+ ]
+}

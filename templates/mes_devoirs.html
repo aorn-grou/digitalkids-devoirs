@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block titre %}Mes devoirs · Digital Kids{% endblock %}
-{% block qui %}{% if vue_prof %}<span class="pastille">👀 VUE DE L'ÉLÈVE</span><a class="btn petit gris" href="{{ url_for('eleve_detail', eid=eleve.id) }}">← Retour à la fiche</a>{% else %}<a class="btn-lien" href="{{ url_for('cours') }}">🎓 Mes séances de cours</a><a class="btn-lien" href="{{ url_for('exercices') }}">📚 Exercice</a><span>👋 {{ eleve.prenom }}</span><span class="pastille">Niveau {{ eleve.niveau }}</span><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>{% endif %}{% endblock %}
+{% block qui %}{% if vue_prof %}<span class="pastille">👀 VUE DE L'ÉLÈVE</span><a class="btn petit gris" href="{{ url_for('eleve_detail', eid=eleve.id) }}">← Retour à la fiche</a>{% else %}<a class="btn-lien" href="{{ url_for('cours') }}">🎓 Mes séances de cours</a><a class="btn-lien" href="{{ url_for('rappels_eleve') }}">🔁 Petits rappels</a><a class="btn-lien" href="{{ url_for('exercices') }}">📚 Exercice</a><span>👋 {{ eleve.prenom }}</span><span class="pastille">Niveau {{ eleve.niveau }}</span><a class="btn-lien" href="{{ url_for('deconnexion') }}">Sortir</a>{% endif %}{% endblock %}
 {% block contenu %}
 {% if vue_prof %}<div class="flash"><span>👀 Vous voyez la page de <b>{{ eleve.prenom }}</b> exactement comme il/elle la voit (niveau {{ eleve.niveau }}). Lecture seule : rien n'est enregistré.</span></div>{% endif %}
 <h1 class="titre-page">Bonjour {{ eleve.prenom }} !</h1>
@@ -9,6 +9,11 @@
   <span class="hero-ic">🎓</span>
   <span class="hero-txt"><b>Mes séances de cours</b><small>Les leçons de chaque séance, avec des images, des exercices pratiques et la correction expliquée.</small></span>
 </a>
+{% if not vue_prof %}<a class="hero-action exo-bouton" href="{{ url_for('rappels_eleve') }}">
+  <span class="hero-ic">🔁</span>
+  <span class="hero-txt"><b>Mes petits rappels</b><small>Avant chaque séance : 15 minutes pour te rappeler ce qu'on a fait à la séance d'avant, avec la correction.</small></span>
+  <span class="hero-fleche">→</span>
+</a>{% endif %}
 <a class="hero-action exo-bouton" href="{{ url_for('exercices') }}">
   <span class="hero-ic">📚</span>
   <span class="hero-txt"><b>Exercice</b><small>Des petites leçons et des exercices pour t'entraîner, avec la correction. Pas de note !</small></span>
