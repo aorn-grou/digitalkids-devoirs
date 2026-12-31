@@ -9,7 +9,7 @@ ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAPIDES = ("quiz", "trous", "relier", "vraifaux", "classer", "ordre", "grille_clic")   # quelques minutes chacun
 AUSSI = ("chemin", "dossiers", "fenetre")   # un peu plus longs : seulement s'il n'y a pas assez d'exercices rapides
 NB = 5
-VERSION = 1
+VERSION = 2
 INTRO = ("⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : "
          "réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. "
          "Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.")
@@ -17,6 +17,16 @@ INTRO = ("⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est u
 
 def nom_seance(s):
     return s.get("etiquette") or f"Séance {s['num']}"
+
+
+def le(s):
+    """« la séance 14 », « le rattrapage 1 », « le grand rattrapage »."""
+    return ("le " if s.get("etiquette") else "la ") + nom_seance(s).lower()
+
+
+def au(s):
+    """« à la séance 13 », « au rattrapage 1 »."""
+    return ("au " if s.get("etiquette") else "à la ") + nom_seance(s).lower()
 
 
 def choisir(seance):
@@ -63,9 +73,9 @@ def main():
                 continue
             did = f"n{niveau}-rappel-{cible['id']}"
             d = {"id": did, "niveau": niveau, "rappel": True, "seance": cible["id"], "seance_avant": avant["id"],
-                 "semaine": cible.get("dates", ""), "titre": f"Petit rappel avant la {nom_seance(cible).lower()} · {avant['titre']}",
+                 "semaine": cible.get("dates", ""), "titre": f"Petit rappel avant {le(cible)} · {avant['titre']}",
                  "court": f"🔁 Rappel · {nom_seance(cible)}", "badge": "🔁", "intro": INTRO, "duree_minutes": 15,
-                 "sujet": f"ce qu'on a fait à la {nom_seance(avant).lower()} : {avant['titre']}", "version": VERSION, "exercices": exos}
+                 "sujet": f"ce qu'on a fait {au(avant)} : {avant['titre']}", "version": VERSION, "exercices": exos}
             with open(os.path.join(ICI, "devoirs", f"{did}.json"), "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, indent=1)
             faits.append((did, len(exos)))

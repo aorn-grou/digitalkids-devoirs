@@ -5,13 +5,13 @@
  "seance": "r3",
  "seance_avant": "r2",
  "semaine": "Mercredi 17 février 2027 · Samedi 20 février 2027",
- "titre": "Petit rappel avant la grand rattrapage · Rattrapage : séances 15 et 16",
+ "titre": "Petit rappel avant le grand rattrapage · Rattrapage : séances 15 et 16",
  "court": "🔁 Rappel · Grand rattrapage",
  "badge": "🔁",
  "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
  "duree_minutes": 15,
- "sujet": "ce qu'on a fait à la rattrapage 2 : Rattrapage : séances 15 et 16",
- "version": 1,
+ "sujet": "ce qu'on a fait au rattrapage 2 : Rattrapage : séances 15 et 16",
+ "version": 2,
  "exercices": [
   {
    "id": "e1",

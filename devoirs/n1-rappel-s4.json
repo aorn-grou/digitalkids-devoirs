@@ -11,7 +11,7 @@
  "intro": "⏱️ <b>15 minutes maximum</b>, avant de commencer le cours. C'est un <b>petit rappel</b> de ce qu'on a fait à la dernière séance : réponds de mémoire, sans regarder la leçon, puis clique sur <b>Valider</b>. Tu vois ta note et la correction tout de suite. Ce n'est pas grave si tu te trompes : ça aide ton professeur à savoir ce qu'il faut revoir.",
  "duree_minutes": 15,
  "sujet": "ce qu'on a fait à la séance 3 : Mes dossiers et mes fichiers",
- "version": 1,
+ "version": 2,
  "exercices": [
   {
    "id": "e1",
